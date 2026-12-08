@@ -761,7 +761,7 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
 
 .th-v{position:absolute;left:0;right:0;bottom:0;top:var(--hvt,34%);width:100%;height:calc(100% - var(--hvt,34%));object-fit:cover;object-position:50% 42%;z-index:-2;opacity:0;transition:opacity 1.6s ease;filter:saturate(1.08) contrast(1.06) brightness(.95);pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26%);mask-image:linear-gradient(180deg,transparent 0,#000 26%)}
 .th-v.on{opacity:1}
-.th img{transition:opacity 1.6s ease}.th:has(.th-v.on) img{opacity:.12}
+.th img{transition:opacity 1.6s ease}.th.hv-on img{opacity:.12}
 @media(min-width:700px){.th-v{--hvt:24%}}
 </style>
 </head>
@@ -2079,17 +2079,23 @@ anRun();
 const HV={id:null,url:null,el:null,io:null};
 function heroVid(){const th=document.getElementById('th');if(!th)return;const id=S.heroVid||null;
   const rm=matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData);
-  if(!id||rm){if(HV.el){HV.el.remove();HV.el=null;HV.id=null}return}
+  if(!id||rm){clearTimeout(HV.t);HV.ph=0;th.classList.remove('hv-on');if(HV.el){HV.el.remove();HV.el=null;HV.id=null}return}
   if(HV.id===id&&HV.el&&th.contains(HV.el))return;HV.id=id;
   blobOf(id).then(b=>{if(!b||HV.id!==id)return;if(HV.url)URL.revokeObjectURL(HV.url);HV.url=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));
     if(HV.el)HV.el.remove();const v=document.createElement('video');v.className='th-v';v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.preload='auto';
     for(const a of ['muted','playsinline','webkit-playsinline','loop','autoplay','disablepictureinpicture','disableremoteplayback'])v.setAttribute(a,'');v.setAttribute('aria-hidden','true');v.tabIndex=-1;
-    v.addEventListener('playing',()=>v.classList.add('on'));v.src=HV.url;
+    v.addEventListener('playing',()=>{if(!HV.ph){v.classList.add('on');th.classList.add('hv-on');heroCycle()}},{once:true});v.src=HV.url;
     const im=th.querySelector('img');if(im)im.after(v);else th.prepend(v);HV.el=v;
     const play=()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};play();
-    if(HV.io)HV.io.disconnect();if('IntersectionObserver' in window){HV.io=new IntersectionObserver(es=>{for(const x of es){if(x.isIntersecting&&!document.hidden)play();else v.pause()}});HV.io.observe(th)}
+    if(HV.io)HV.io.disconnect();if('IntersectionObserver' in window){HV.io=new IntersectionObserver(es=>{for(const x of es){if(x.isIntersecting&&!document.hidden&&!HV.ph)play();else v.pause()}});HV.io.observe(th)}
   }).catch(()=>{})}
-document.addEventListener('visibilitychange',()=>{const v=HV.el;if(!v)return;if(document.hidden)v.pause();else{const p=v.play();if(p&&p.catch)p.catch(()=>{})}});
+// 動画（約2回分）と集合写真を交互にクロスフェード
+const HV_VID=13000,HV_PH=7000;
+function heroCycle(){clearTimeout(HV.t);HV.t=setTimeout(()=>{const th=document.getElementById('th'),v=HV.el;if(!th||!v)return;const im=th.querySelector('img');
+  if(!im||!im.src||im.src.startsWith('data:')){heroCycle();return}
+  HV.ph=1;im.style.animation='none';void im.offsetWidth;im.style.animation='';th.classList.remove('hv-on');v.classList.remove('on');setTimeout(()=>{if(HV.ph)v.pause()},1800);
+  HV.t=setTimeout(()=>{HV.ph=0;try{v.currentTime=0}catch(_){}const p=v.play();if(p&&p.catch)p.catch(()=>{});v.classList.add('on');th.classList.add('hv-on');heroCycle()},HV_PH)},HV_VID)}
+document.addEventListener('visibilitychange',()=>{const v=HV.el;if(!v)return;if(document.hidden)v.pause();else if(!HV.ph){const p=v.play();if(p&&p.catch)p.catch(()=>{})}});
 // もとさん用：動画の設定
 (()=>{const f=document.getElementById('hvf'),m=document.getElementById('hvm'),x=document.getElementById('hvx');if(!f)return;
   const say=t=>{if(m)m.textContent=t};
