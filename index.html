@@ -1118,7 +1118,7 @@ const hms=ms=>{const s=Math.floor(ms/1e3)%86400;return [s/3600|0,(s/60|0)%60,s%6
 function paceOf(a){const w=a.w;if(!w.length||!isFinite(a.goal))return null;const L=w[w.length-1];const rem=a.goal-L.v;
   const rec=w.filter(p=>L.d-p.d<=6*6048e5);const cur=slope(rec);const wl=Math.max(.1,(DL-Date.now())/6048e5);const need=rem/wl;
   const proj=isFinite(cur)?L.v+cur*Math.max(0,(DL-L.d)/6048e5):L.v;const short=a.goal-proj;
-  let st;if(Math.abs(rem)<=.3)st='done';else if(Math.sign(short)!==Math.sign(rem)||Math.abs(short)<=.3)st='on';else{const r=(proj-L.v)/rem;st=r>=.7?'warn':'bad'}
+  let st;if(Math.abs(rem)<=.3||L.v>=a.goal)st='done';else if(Math.sign(short)!==Math.sign(rem)||Math.abs(short)<=.3)st='on';else{const r=(proj-L.v)/rem;st=r>=.7?'warn':'bad'}
   return {L,rem,cur,need,proj,short,st}}
 function cdHome(L){const el=$('#cd');const ms=cdLeft(),d=Math.floor(ms/864e5);if(ms<=0){el.hidden=true;el.innerHTML='';return}el.hidden=false;el.className='cd '+cdLv(d);
   const G={bad:[],warn:[],on:[],done:[]};for(const a of L){const p=paceOf(a);if(p)G[p.st].push([a,p])}
