@@ -1118,7 +1118,7 @@ const hms=ms=>{const s=Math.floor(ms/1e3)%86400;return [s/3600|0,(s/60|0)%60,s%6
 function paceOf(a){const w=a.w;if(!w.length||!isFinite(a.goal))return null;const L=w[w.length-1];const rem=a.goal-L.v;
   const rec=w.filter(p=>L.d-p.d<=6*6048e5);const cur=slope(rec);const wl=Math.max(.1,(DL-Date.now())/6048e5);const need=rem/wl;
   const proj=isFinite(cur)?L.v+cur*Math.max(0,(DL-L.d)/6048e5):L.v;const short=a.goal-proj;
-  let st;if(Math.abs(rem)<=.3||L.v>=a.goal)st='done';else if(Math.sign(short)!==Math.sign(rem)||Math.abs(short)<=.3)st='on';else{const r=(proj-L.v)/rem;st=r>=.7?'warn':'bad'}
+  let st;if(L.v>=a.goal)st='done';else if(Math.sign(short)!==Math.sign(rem)||Math.abs(short)<=.3)st='on';else{const r=(proj-L.v)/rem;st=r>=.7?'warn':'bad'}
   return {L,rem,cur,need,proj,short,st}}
 function cdHome(L){const el=$('#cd');const ms=cdLeft(),d=Math.floor(ms/864e5);if(ms<=0){el.hidden=true;el.innerHTML='';return}el.hidden=false;el.className='cd '+cdLv(d);
   const G={bad:[],warn:[],on:[],done:[]};for(const a of L){const p=paceOf(a);if(p)G[p.st].push([a,p])}
@@ -1127,14 +1127,14 @@ function cdHome(L){const el=$('#cd');const ms=cdLeft(),d=Math.floor(ms/864e5);if
   const el0=Math.min(100,Math.max(0,(Date.now()-DL0)/(DL-DL0)*100));const nb=G.bad.length+G.warn.length;
   el.innerHTML=`<div><div class="cd-k"><i></i>DEADLINE ・ 目標体重 2027.2.28</div><div class="cd-big"><small>あと</small><b data-cdd>${d}</b><small>日</small></div><div class="cd-t" data-cdt>${hms(ms)}</div></div>
    <div class="cd-r"><p class="cd-h">${nb?`このままだと <em>${nb}人</em> が間に合いません。残り約${Math.round(ms/6048e5*2)}回の計測で巻き返そう。`:'全員がこのペースで間に合う見込み。最後まで緩めずに。'}</p>
-   <div class="cd-ch">${ch('bad','このままでは間に合わない','#ff3b55','このペースでは2/28に間に合わない')}${ch('warn','ギリギリ','#ff8a1f','ギリギリ（あと少し上げれば間に合う）')}${ch('on','このペースなら間に合う','#22d3ee','このペースなら2/28に間に合う')}${ch('done','目標達成・圏内','#b6f23a','目標体重を達成・圏内')}</div></div>
+   <div class="cd-ch">${ch('bad','このままでは間に合わない','#ff3b55','このペースでは2/28に間に合わない')}${ch('warn','ギリギリ','#ff8a1f','ギリギリ（あと少し上げれば間に合う）')}${ch('on','このペースなら間に合う','#22d3ee','このペースなら2/28に間に合う')}${ch('done','目標達成','#b6f23a','目標体重を達成（今の体重が目標以上）')}</div></div>
    <div class="cd-bar" role="img" aria-label="期間の${Math.round(el0)}%が経過"><div style="width:${el0}%"></div></div><div class="cd-bl"><span>7/14 スタート</span><span>期間の <b style="color:var(--ink)">${Math.round(el0)}%</b> が経過</span><span>2/28</span></div>`}
 function cdKarte(a){const p=paceOf(a);const ms=cdLeft(),d=Math.floor(ms/864e5);if(!p)return '';
   const dir=p.rem>0?'増':'減';const pc=v=>isFinite(v)?`週 ${v>0?"+":v<0?"−":"±"}${Math.abs(v).toFixed(2)}kg`:"—";
   const V={bad:['このペースでは間に合いません',`2/28の予測は ${f1(p.proj)}kg。目標まで ${Math.abs(p.short).toFixed(1)}kg 足りません。今日から週 ${Math.abs(p.need).toFixed(2)}kg ずつ${dir}やす必要があります。`.replace('減やす','減らす')],
     warn:['ギリギリです。緩めた瞬間に間に合わなくなります',`予測 ${f1(p.proj)}kg で、目標まであと ${Math.abs(p.short).toFixed(1)}kg。ペースを少し上げましょう。`],
     on:['このペースなら間に合います',`予測 ${f1(p.proj)}kg。気を抜かず、このペースを2/28まで続けましょう。`],
-    done:['目標体重に到達・圏内です','2/28まで落とさずに維持しましょう。']}[p.st];
+    done:['目標体重を達成しています','2/28まで落とさずに維持しましょう。']}[p.st];
   const mx=Math.max(Math.abs(p.need)||0,Math.abs(p.cur)||0,.05);const bw=v=>isFinite(v)?Math.min(100,Math.abs(v)/mx*100):0;
   const rev=isFinite(p.cur)&&p.st!=='done'&&Math.sign(p.cur)!==Math.sign(p.rem)&&Math.abs(p.cur)>.02;
   return `<div class="kcd ${p.st}"><div class="kcd-top"><span class="cd-k"><i></i>DEADLINE 2/28</span><span class="kcd-d">あと${d}<small>日</small></span><span class="cd-t" data-cdt>${hms(ms)}</span></div>
