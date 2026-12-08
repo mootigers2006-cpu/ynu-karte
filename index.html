@@ -188,7 +188,7 @@ pre.share{white-space:pre-wrap;background:rgba(6,10,18,.7);border:1px solid var(
 .bnav{display:none}
 @media(max-width:760px){
  .top{padding:8px 12px;gap:6px 10px}.brand small{display:none}.brand svg{width:28px;height:28px}.brand b{font-size:17px}
- .top .status{font-size:11px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 0;min-width:0}.topr{flex:1 1 100%;flex-wrap:nowrap}#rf,#lobpv2{display:none}
+ .top .status{font-size:11px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 0;min-width:0}.topr{flex:1 1 100%;flex-wrap:nowrap}#rf{display:none}#lobpv2{flex:none;padding:4px 9px;font-size:11px;white-space:nowrap}
  .hh{margin:0 0 10px;gap:8px}.hh .ill{display:none}.hh h1{font-size:30px;margin:0 0 2px}.hh p{font-size:13px}
  .band{padding-top:12px;padding-bottom:96px}
  .hero{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding-bottom:12px}.who{gap:12px}.hero h2{font-size:28px}.ph{width:64px;height:64px;font-size:24px}
@@ -630,7 +630,7 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
 </div>
 <header class="top">
   <a class="brand" href="#"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#22d3ee" stroke-width="2"/><path d="M5 21 L11 15 L16 19 L22 10 L29 14" fill="none" stroke="#b6f23a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>横浜国立大学野球部</b><small>選手カルテ・体組成／フィジカル データルーム</small></span></a>
-  <div class="topr"><select id="src" hidden aria-hidden="true"></select><button type="button" id="rf" title="シートを今すぐ読み直す">↻ 最新に更新</button><button type="button" id="lobpv2" hidden title="部員から見たロビーを表示">🔒 ロビー</button><span class="status" id="status">シートに接続しています…</span></div>
+  <div class="topr"><select id="src" hidden aria-hidden="true"></select><button type="button" id="rf" title="シートを今すぐ読み直す">↻ 最新に更新</button><button type="button" id="lobpv2" hidden title="ロビーを表示">🔒 ロビー</button><span class="status" id="status">シートに接続しています…</span></div>
 </header>
 <section id="home" class="band">
   <div class="th" id="th">
@@ -1641,7 +1641,7 @@ function lobRender(msg){if(LOB.done)return;const c=LOB.cfg,box=$('#lobin');
   if(!box.querySelector('input'))box.innerHTML='<input type="password" id="lobpw" placeholder="合言葉" aria-label="合言葉" autocomplete="off"><button type="submit">ENTER ▶</button><div class="lob-msg" id="lobm">チームの合言葉を入力してください</div>'}
 function lobOpen(){if(LOB.done)return;LOB.done=true;S.lobPrev=false;$('#lobx').hidden=true;const l=$('#lobby');document.body.classList.remove('locked');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){l.hidden=true}else{l.classList.add('out');setTimeout(()=>{l.hidden=true},750)}}
-function lobPreview(){S.lobPrev=true;LOB.done=false;const l=$('#lobby');l.hidden=false;l.classList.remove('out');document.body.classList.add('locked');$('#lobin').innerHTML='<input type="password" placeholder="合言葉" aria-label="合言葉" disabled><button type="button" disabled>ENTER ▶</button><div class="lob-msg">（部員から見たロビーのプレビュー）</div>';$('#lobx').hidden=false}
+function lobPreview(){S.lobPrev=true;LOB.done=false;const l=$('#lobby');l.hidden=false;l.classList.remove('out');document.body.classList.add('locked');$('#lobin').innerHTML='<input type="password" placeholder="合言葉" aria-label="合言葉" disabled><button type="button" disabled>ENTER ▶</button><div class="lob-msg">（ロビーのプレビュー）</div>';$('#lobx').hidden=false}
 const lobBad=t=>{const f=$('#lobf');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');const m=$('#lobm');if(m){m.textContent=t;m.className='lob-msg err'}const p=$('#lobpw');if(p)p.select()};
 $('#lobf').addEventListener('submit',async e=>{e.preventDefault();if(S.lobPrev)return;const c=LOB.cfg;if(!c)return;
   const v=($('#lobpw')||{}).value||'';if(!v)return;const b=$('#lobf button[type=submit]');if(b)b.disabled=true;
@@ -1655,7 +1655,7 @@ $('#impf').addEventListener('change',e=>{const f=e.target.files&&e.target.files[
 $('#logout').addEventListener('click',()=>logout());
 
 setTimeout(()=>{if(LOB.cfg===undefined){LOB.cfg=null;lobRender()}},10000);
-function lobSetUI(){const d=$('#lobset');d.hidden=!S.own;$('#lobpv2').hidden=!S.own;if(!S.own)return;$('#lobst').textContent=LOB.cfg&&LOB.cfg.hash?'いまは合言葉が設定されています（入力した合言葉は保存されず、確認用の暗号化した値だけが残ります）。':'いまは合言葉なし（ENTERボタンだけで入れます）。'}
+function lobSetUI(){const d=$('#lobset');d.hidden=!S.own;$('#lobpv2').hidden=false;if(!S.own)return;$('#lobst').textContent=LOB.cfg&&LOB.cfg.hash?'いまは合言葉が設定されています（入力した合言葉は保存されず、確認用の暗号化した値だけが残ります）。':'いまは合言葉なし（ENTERボタンだけで入れます）。'}
 $('#lobsf').addEventListener('submit',async e=>{e.preventDefault();const v=e.target.elements['pw'].value.trim();if(!v||!S.db)return;
   try{const salt=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('');await S.db.doc('config/lobby').set({salt,hash:await sha(salt+':'+pwN(v)),at:new Date().toISOString()});e.target.reset();$('#lobsm').textContent='合言葉を変更しました。部員に新しい合言葉を伝えてください。'}catch(_){$('#lobsm').textContent='保存できませんでした'}});
 $('#lobpv').addEventListener('click',lobPreview);$('#lobpv2').addEventListener('click',lobPreview);$('#lobx').addEventListener('click',()=>lobOpen());
