@@ -759,8 +759,10 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
 .lob-sil{position:absolute;z-index:0;right:4vw;bottom:7vh;height:min(46vh,520px);opacity:.13;filter:brightness(0) invert(1) drop-shadow(0 0 18px #2b5cff);pointer-events:none;user-select:none}
 @media(min-width:900px){.lob-sil{right:12vw;bottom:10vh;height:68vh}}
 
-.th-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;z-index:-2;opacity:0;transition:opacity 1.6s ease;filter:saturate(1.08) contrast(1.06) brightness(.92);pointer-events:none}
+.th-v{position:absolute;left:0;right:0;bottom:0;top:var(--hvt,34%);width:100%;height:calc(100% - var(--hvt,34%));object-fit:cover;object-position:50% 42%;z-index:-2;opacity:0;transition:opacity 1.6s ease;filter:saturate(1.08) contrast(1.06) brightness(.95);pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26%);mask-image:linear-gradient(180deg,transparent 0,#000 26%)}
 .th-v.on{opacity:1}
+.th img{transition:opacity 1.6s ease}.th:has(.th-v.on) img{opacity:.12}
+@media(min-width:700px){.th-v{--hvt:24%}}
 </style>
 </head>
 <body>
