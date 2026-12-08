@@ -1570,7 +1570,7 @@ function bu(id){if(!id)return PIX;if(BL[id])return BL[id];
   return PIX}
 function fillStatic(cacheOnly){document.querySelectorAll('img[data-blob]').forEach(im=>{const id=im.dataset.blob;if(BL[id]){if(im.src!==BL[id])im.src=BL[id];return}
   if(cacheOnly||im.dataset.cacheonly){blobOf(id,true).then(b=>{if(b){BL[id]=BL[id]||URL.createObjectURL(b);im.src=BL[id]}}).catch(()=>{});if(cacheOnly)return}
-  if(!im.dataset.cacheonly)bu(id)})}
+  bu(id)})}
 
 // --- db / assets shims so the existing screens keep working ---
 const DOCH={};
