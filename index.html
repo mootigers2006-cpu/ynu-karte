@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@500;800&family=Anton&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
 /* VOICE: stadium broadcast analytics — energetic, precise, every number lit like a scoreboard
@@ -610,6 +610,37 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
 @media(prefers-reduced-motion:no-preference){.gsy .wd{animation:wfan .8s cubic-bezier(.2,.8,.2,1) both;transform-origin:160px 232px}@keyframes wfan{from{transform:scale(0);opacity:0}}.gsy .wd.hot{animation:wfan .8s cubic-bezier(.2,.8,.2,1) both,whot 1.4s 1s ease-in-out infinite alternate}@keyframes whot{to{filter:drop-shadow(0 0 10px #ffb020) brightness(1.25)}}}
 @media(prefers-reduced-motion:reduce){.gsy .sb{display:none}}
 .gsyt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:4px;text-align:center}.gsyt>div{border-radius:8px;padding:5px 2px;background:rgba(34,211,238,.06)}.gsyt>div.hot{background:rgba(255,176,32,.15);box-shadow:inset 0 0 0 1px rgba(255,176,32,.5)}.gsyt label{display:block;font-size:11px;color:var(--mute)}.gsyt b{font:600 18px "Chakra Petch",sans-serif}.gsyt small{display:block;font-size:10px;color:var(--mute)}
+.fbh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}.fbh b{display:block;font-size:17px}.fbh span{font-size:12px;color:var(--mute)}
+.fbh select{min-height:40px;border-radius:10px;padding:0 10px;background:#0d1422;color:#e8f1ff;border:1px solid var(--rule);font-size:14px}
+.fbs{display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px}
+.fbs::-webkit-scrollbar{display:none}
+@media(min-width:900px){.fbs{grid-auto-columns:calc((100% - 32px)/3);gap:16px}}
+.fbc{scroll-snap-align:start;position:relative;aspect-ratio:1414/2000;overflow:hidden;background:#f5f2ea;color:#111;border-radius:14px;container-type:inline-size;font-family:"Kaisei Tokumin","Shippori Mincho B1",serif;font-weight:800}
+.fbbg{position:absolute;inset:0;width:100%;height:100%}
+.fbt{position:relative;margin:0;font-weight:800;letter-spacing:.06em;text-align:center;font-size:9.2cqw;line-height:1}
+.fbr .fbt{padding-top:10cqw;transform:rotate(-2deg)}
+.fbtb{position:relative;margin:5.5cqw auto 0;width:84cqw;border-collapse:collapse;background:#fff;table-layout:fixed}
+.fbtb th{background:#1c1c1c;color:#fff;font-family:"Shippori Mincho B1",serif;font-weight:500;font-size:3.1cqw;height:6.6cqw;border:1px solid #111}
+.fbtb th:first-child{width:11cqw}.fbtb th:last-child{width:31cqw}.fbtb th{text-align:center}
+.fbtb td{border:.25cqw solid #111;height:8.8cqw;text-align:center;font-size:5.4cqw;white-space:nowrap;overflow:hidden;padding:0 .6cqw}
+.fbtb td.rk{position:relative;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:6.4cqw}.fbtb td.rk b{position:relative}
+.fbtb .fbcr{position:absolute;left:4%;top:12%;width:92%;height:76%}
+.fbtb td.nm i{display:inline-block;width:1.2em}.fbtb td.nm.sm{font-size:4cqw}
+.fbtb td.vl{font-size:4.7cqw;letter-spacing:-.03em;padding:0}
+.fbd{position:absolute;left:0;right:0;bottom:8cqw;text-align:center;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:6cqw;color:#111}
+.fbi .fbbn{position:relative;margin:19cqw auto 0;width:84cqw;height:17cqw;display:grid;place-items:center}
+.fbi .fbbns{position:absolute;inset:0;background:#5d6584;opacity:.85;filter:url(#fbBanner)}
+.fbi .fbt{font-size:8.4cqw}
+.fbps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:3.2cqw;margin:12cqw 4cqw 0}
+.fbp{position:relative;background:rgba(93,101,132,.55);border-radius:4cqw;aspect-ratio:.5;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.fbph{width:100%;background:#4a5578;color:#fff;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:6.6cqw;text-align:center;padding:1.6cqw 0;border-radius:4cqw}
+.fbpi{width:15cqw;height:15cqw;margin-top:2cqw}.fbpi svg{width:100%;height:100%}
+.fbpv{margin-top:3cqw;font-family:"Anton","Bebas Neue",Impact,sans-serif;font-size:11.5cqw;color:#fff;line-height:1;letter-spacing:-.02em;filter:url(#fbGrunge)}
+.fbpu{align-self:flex-end;margin:1cqw 4cqw 0 0;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;color:#fff;font-size:5.2cqw}
+.fbi .fbd{bottom:auto;top:116cqw}
+.fbch{position:absolute;left:50%;top:124cqw;width:11cqw;transform:translateX(-50%)}
+.fbdots{display:flex;justify-content:center;gap:8px;margin:10px 0 4px}.fbdots button{width:9px;height:9px;border-radius:50%;border:0;background:#33405a;padding:0}.fbdots button.on{background:var(--cy)}
+@media(min-width:900px){.fbdots{display:none}}
 </style>
 </head>
 <body>
@@ -642,9 +673,10 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
   </div>
   <div class="cd" id="cd" hidden></div>
   <div class="pwa" id="pwarn" hidden></div>
-  <div class="seg" id="hseg" role="tablist" aria-label="表示の切り替え"><button type="button" role="tab" data-h="p" aria-selected="true">選手<small id="segc"></small></button><button type="button" role="tab" data-h="g" aria-selected="false">学年・強化</button><button type="button" role="tab" data-h="w" aria-selected="false">ペアトレ</button><button type="button" role="tab" data-h="t" aria-selected="false">チーム状況</button></div>
+  <div class="seg" id="hseg" role="tablist" aria-label="表示の切り替え"><button type="button" role="tab" data-h="p" aria-selected="true">選手<small id="segc"></small></button><button type="button" role="tab" data-h="g" aria-selected="false">学年・強化</button><button type="button" role="tab" data-h="w" aria-selected="false">ペアトレ</button><button type="button" role="tab" data-h="t" aria-selected="false">チーム状況</button><button type="button" role="tab" data-h="f" aria-selected="false">速報</button></div>
   <div id="secW" class="hsec" hidden><div id="pw"></div></div>
   <div id="secT" class="hsec" hidden><div class="hl" id="hl"></div></div>
+  <div id="secF" class="hsec" hidden><div id="fb"></div></div>
   <div id="secG" class="hsec" hidden><div class="gs" id="grades"></div></div>
   <div id="secP" class="hsec psec">
   <div class="ctrl"><input id="q" type="search" placeholder="名前で検索" aria-label="名前で検索"><button type="button" id="addb" hidden>＋ 選手を追加</button></div>
@@ -668,7 +700,7 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
   <p class="swipeh">← 左右にスワイプで前後の選手 →</p>
   <div id="main"></div>
 </section>
-<nav class="bnav" id="bnav" aria-label="メニュー"><a href="#" data-b="p"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>選手</a><a href="#g3" data-b="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM1 20c0-4 4-6 8-6s8 2 8 6zm17 0c0-2-.6-3.6-1.8-4.8C20 15.5 23 17 23 20z"/></svg>学年</a><a href="#phys" data-b="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5 1-1 1-2 0-8z"/></svg>強化指定</a><a href="#" data-b="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 20V10h3v10zm6 0V4h3v16zm6 0v-7h3v7z"/></svg>チーム</a><a href="#" data-b="w"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 10h2v4H2zm3-2h3v8H5zm4 3h6v2H9zm7-3h3v8h-3zm4 2h2v4h-2z"/></svg>ペアトレ</a></nav>
+<nav class="bnav" id="bnav" aria-label="メニュー"><a href="#" data-b="p"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>選手</a><a href="#g3" data-b="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM1 20c0-4 4-6 8-6s8 2 8 6zm17 0c0-2-.6-3.6-1.8-4.8C20 15.5 23 17 23 20z"/></svg>学年</a><a href="#phys" data-b="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5 1-1 1-2 0-8z"/></svg>強化指定</a><a href="#" data-b="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 20V10h3v10zm6 0V4h3v16zm6 0v-7h3v7z"/></svg>チーム</a><a href="#" data-b="w"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 10h2v4H2zm3-2h3v8H5zm4 3h6v2H9zm7-3h3v8h-3zm4 2h2v4h-2z"/></svg>ペアトレ</a><a href="#" data-b="f"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 18 2 7l5 4 5-7 5 7 5-4-1 11zm0 2h18v2H3z"/></svg>速報</a></nav>
 <script>
 {
 const COMP='体組成記録';
@@ -1003,7 +1035,7 @@ const phHTML=(a,cls)=>phSrc(a.photo)?`<img class="${cls||''}" src="${phSrc(a.pho
 async function saveP(id,patch){if(!S.db||!S.own)throw new Error('nodb');const cur=S.P[id]||{};const next={...cur,...patch};await S.db.doc('players/'+id).set(next);S.P[id]=next}
 function render(){
   try{const hh=document.querySelector('.top').offsetHeight;if(hh)document.documentElement.style.setProperty('--hh',hh+'px')}catch(_){}
-  try{const cur0=location.hash.slice(1),bk=cur0==='phys'?'ph':/^g[123]$/.test(cur0)?'g':cur0?'':(S.hv==='t'||S.hv==='w'?S.hv:'p');for(const x of document.querySelectorAll('#bnav [data-b]'))x.classList.toggle('on',x.dataset.b===bk)}catch(_){}
+  try{const cur0=location.hash.slice(1),bk=cur0==='phys'?'ph':/^g[123]$/.test(cur0)?'g':cur0?'':(S.hv==='t'||S.hv==='w'||S.hv==='f'?S.hv:'p');for(const x of document.querySelectorAll('#bnav [data-b]'))x.classList.toggle('on',x.dataset.b===bk)}catch(_){}
   const st=$('#status');
   if(S.mainErr){st.textContent=S.mainErr;st.className='status err'}
   else if(S.main){st.textContent=`${S.used||''}（4年生を除く）・最新 ${S.latest||'—'} の記録まで・${S.main.length}人`+(S.at?`（${S.at}更新）`:'')+(S.fErr.some(Boolean)?' ・計測フォームを読めませんでした':S.fr?' ・計測フォーム読み込み済み':'');st.className='status'}
@@ -1020,11 +1052,12 @@ function render(){
   if(S.main){const LD=lastDate(S.main);const wk=L.filter(x=>x.w.some(p=>LD-p.d<7*864e5)).length;$('#thst').innerHTML=`<div><b>${L.length}<small>人</small></b><span>PLAYERS</span></div><div><b>${LD?md(new Date(LD)):'—'}</b><span>LATEST</span></div><div><b>${L.length?Math.round(wk/L.length*100):0}<small>%</small></b><span>今週の記録率</span></div>`}
   if(S.main)cdHome(L);
   pwWarn();
-  S.hv=S.hv||'p';for(const [id,k] of [['#secP','p'],['#secG','g'],['#secT','t'],['#secW','w']])$(id).hidden=S.hv!==k;
+  S.hv=S.hv||'p';for(const [id,k] of [['#secP','p'],['#secG','g'],['#secT','t'],['#secW','w'],['#secF','f']])$(id).hidden=S.hv!==k;
   for(const b of $('#hseg').querySelectorAll('button'))b.setAttribute('aria-selected',b.dataset.h===S.hv);$('#segc').textContent=L.length?L.length+'人':'';
   if(!S.main)return;$('#cnt').textContent=`${vis.length}人`;
   if(S.hv==='t')teamPage(L);
   if(S.hv==='w')pairPage();
+  if(S.hv==='f')fbPage(L);
   $('#grades').innerHTML=[3,2,1].map(g=>{const m=L.filter(x=>num(x.gr)===g);return `<a class="gc" href="#g${g}"><img src="${bu(GPHI[g])}" alt="" loading="lazy"><div class="gco"><b>${g}年生</b><span>${m.length}人・学年のフィードバックを見る ›</span></div></a>`}).join('')+(S.cal?`<a class="gc pcal" href="#phys"><div class="calart" aria-hidden="true">${calArt()}</div><div class="gco"><b>フィジカル強化指定</b><span>${S.cal.P.length}人・毎日の摂取カロリー ›</span></div></a>`:'');
   $('#roster').innerHTML=vis.map(cardHTML).join('')||'<div class="empty">該当する選手がいません</div>';}
 
@@ -1530,7 +1563,7 @@ $('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('c
 $('#pos').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.pos=b.dataset.p;render()}});
 $('#q').addEventListener('input',e=>{S.q=e.target.value;render()});
 $('#hseg').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b){S.hv=b.dataset.h;render()}});
-$('#bnav').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b&&(b.dataset.b==='p'||b.dataset.b==='t'||b.dataset.b==='w')){S.hv=b.dataset.b;if(!location.hash||location.hash==='#'){e.preventDefault();render();scrollTo({top:0})}}});
+$('#bnav').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b&&(b.dataset.b==='p'||b.dataset.b==='t'||b.dataset.b==='w'||b.dataset.b==='f')){S.hv=b.dataset.b;if(!location.hash||location.hash==='#'){e.preventDefault();render();scrollTo({top:0})}}});
 
 {let sx=0,sy=0,st=0;const kv=$('#kv');kv.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();if(e.target.closest('.fig,.scroll,.badges,.tabs,select,input'))st=0},{passive:true});
  kv.addEventListener('touchend',e=>{if(!st)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st<600&&Math.abs(dx)>70&&Math.abs(dy)<Math.abs(dx)*.5)step(dx<0?1:-1,1)},{passive:true});}
@@ -1627,6 +1660,78 @@ async function importFile(file){const m=$('#impm');const say=t=>{m.textContent=t
     for(const id of ids){const im=j.images[id];try{await api('importImg',{id,b64:im.b64,mime:im.mime})}catch(_){ng++}n++;say(`画像を保存中… ${n}/${ids.length}${ng?`（失敗 ${ng}）`:''}`)}
     for(const k in BLW)if(!BL[k])BLW[k]=0;await loadAll();say(`移行が終わりました（データ ${r.n}件・画像 ${ids.length-ng}/${ids.length}枚）。${ng?'失敗した画像は、もう一度同じファイルを選ぶと続きから入ります。':''}`)}
   catch(e){say('移行できませんでした：'+(e.message||e))}}
+
+// ===== 計測フィードバック（火・金の体重計測ごとに自動で作る5枚） =====
+const FBW=['日','月','火','水','木','金','土'];
+const fbSplit=n=>{n=String(n||'').trim();const m=n.split(/[\s　]+/);if(m.length>1)return [m[0],m.slice(1).join('')];const k=n.length<=4?2:3;return n.length>k?[n.slice(0,k),n.slice(k)]:[n,'']};
+const fbName=n=>{const [a,b]=fbSplit(n);return b?`${esc(a)}<i></i>${esc(b)}`:esc(a)};
+function fbDates(L){const c={};for(const a of L)for(const p of a.w){const k=+new Date(p.d.getFullYear(),p.d.getMonth(),p.d.getDate());c[k]=(c[k]||0)+1}
+  const min=Math.max(3,Math.ceil(L.length*.3));return Object.keys(c).filter(k=>c[k]>=min).map(Number).sort((a,b)=>b-a)}
+function fbData(L,D){const day=x=>+new Date(x.getFullYear(),x.getMonth(),x.getDate());const R=[];
+  for(const a of L){const ws=a.w.slice().sort((x,y)=>x.d-y.d);const i=ws.findIndex(p=>day(p.d)===D);if(i<0)continue;
+    const v=ws[i].v,pv=i>0?ws[i-1].v:NaN;const ht=a.ht;const bmi=isFinite(ht)&&ht>100?v/((ht/100)**2):NaN;
+    R.push({name:a.name,v,d:isFinite(pv)?Math.round((v-pv)*10)/10:NaN,bmi:isFinite(bmi)?Math.round(bmi*10)/10:NaN})}
+  return R}
+// competition ranking (1,2,2,4…) on rounded values; groups of 3+ tied at the tail are merged into one row like the manager's sheets
+function fbRank(R,key,fmt,top=10){const L=R.filter(r=>isFinite(r[key])).sort((a,b)=>b[key]-a[key]);const rows=[];let i=0;
+  while(i<L.length&&rows.length<top){const v=L[i][key];let j=i;while(j<L.length&&L[j][key]===v)j++;const rk=i+1;if(rk>top)break;const g=L.slice(i,j);
+    if(g.length>=3&&rows.length+g.length>top)rows.push({rk,html:esc(g.map(x=>fbSplit(x.name)[0]).join('、')),val:fmt(g[0]),small:1});
+    else for(const x of g){if(rows.length>=top)break;rows.push({rk,html:fbName(x.name),val:fmt(x)})}
+    i=j}
+  while(rows.length<top)rows.push(null);return rows}
+const fbSg=d=>d>0?'+'+d.toFixed(1):d<0?'-'+Math.abs(d).toFixed(1):'±0';
+function fbRnd(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+const FB_CROWN=c=>`<svg class="fbcr" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 34 L2 10 L16 22 L30 4 L44 22 L58 10 L56 34 Z" fill="${c}" opacity=".85"/><rect x="4" y="34" width="52" height="5" fill="${c}" opacity=".85"/><circle cx="2" cy="9" r="2.6" fill="${c}"/><circle cx="30" cy="3.5" r="2.6" fill="${c}"/><circle cx="58" cy="9" r="2.6" fill="${c}"/></svg>`;
+function fbBgRank(seed){const r=fbRnd(seed);let s='';
+  const stroke=(x,y,w,h,c,o)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" opacity="${o}" transform="rotate(-38 ${x+w/2} ${y+h/2})" filter="url(#fbRough)"/>`;
+  // brush strokes: top-right navy/gold, bottom-left gold/navy
+  const sets=[[880,-60,700,90,'#16285a',.95],[760,40,620,46,'#c9a35a',.9],[1000,180,520,34,'#16285a',.85],[620,-40,420,30,'#c9a35a',.75],[1120,260,420,60,'#b9bccb',.55],
+    [-160,1660,820,110,'#c9a35a',.9],[-120,1820,760,80,'#16285a',.95],[60,1560,420,36,'#16285a',.8],[-60,1500,380,28,'#c9a35a',.7],[980,1720,600,90,'#16285a',.9],[860,1860,600,60,'#c9a35a',.85],[-40,600,260,26,'#c9a35a',.55],[1220,900,260,22,'#16285a',.5]];
+  for(const a of sets)s+=stroke(...a);
+  for(let i=0;i<120;i++){const zone=r();const x=zone<.45?700+r()*714:zone<.9?r()*700:r()*1414,y=zone<.45?r()*520:zone<.9?1450+r()*550:r()*2000;const c=r()<.6?'#16285a':r()<.6?'#c9a35a':'#9aa0b8';s+=`<circle cx="${x|0}" cy="${y|0}" r="${(1.5+r()**3*16).toFixed(1)}" fill="${c}" opacity="${(.5+r()*.5).toFixed(2)}"/>`}
+  for(let y=0;y<16;y++)for(let x=0;x<3;x++)s+=`<circle cx="${14+x*16}" cy="${1000+y*22}" r="${4.5-y*.22}" fill="#c9a35a" opacity=".55"/>`;
+  s+=`<g transform="translate(1400 120)" fill="none" stroke="#16285a" stroke-width="5"><circle r="170" stroke-width="3" opacity=".5"/>${Array.from({length:12},(_,i)=>{const a=(100+i*7)*Math.PI/180;const x=Math.cos(a)*150,y=Math.sin(a)*150;return `<path d="M${(x-10).toFixed(0)} ${(y-6).toFixed(0)} l20 12" />`}).join('')}</g>`;
+  return `<svg class="fbbg" viewBox="0 0 1414 2000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`}
+function fbBgInk(seed){const r=fbRnd(seed);let s='';
+  const blob=(x,y,rx,ry,c,o)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" opacity="${o}" filter="url(#fbInk)"/>`;
+  const B=[[760,70,150,90,'#1d2a4f',.85],[1330,300,110,80,'#5d6c96',.3],[120,380,200,120,'#56607e',.25],[1340,1020,90,120,'#1d2a4f',.55],[200,1600,240,150,'#6b7fae',.25],[1220,1560,200,130,'#56607e',.22],[700,1990,620,110,'#56607e',.28],[60,1240,90,80,'#1d2a4f',.4],[560,1420,80,50,'#8090b8',.25]];
+  for(const a of B)s+=blob(...a);
+  for(let i=0;i<70;i++){const x=r()*1414,y=r()<.5?r()*600:1300+r()*700;s+=`<circle cx="${x|0}" cy="${y|0}" r="${(1+r()**3*12).toFixed(1)}" fill="#1d2a4f" opacity="${(.4+r()*.5).toFixed(2)}"/>`}
+  for(let i=0;i<4;i++)s+=`<path d="M1330 ${480+i*80} l40 -34 l40 34" fill="none" stroke="#9aa0b8" stroke-width="4" opacity=".6"/>`;
+  for(let i=0;i<4;i++)s+=`<path d="M20 ${1240+i*80} l40 -34 l40 34" fill="none" stroke="#9aa0b8" stroke-width="4" opacity=".5"/>`;
+  return `<svg class="fbbg" viewBox="0 0 1414 2000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`}
+const FB_DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <filter id="fbRough" x="-10%" y="-60%" width="120%" height="220%"><feTurbulence type="fractalNoise" baseFrequency=".012 .09" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="46"/></filter>
+ <filter id="fbInk" x="-40%" y="-40%" width="180%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="4" seed="3"/><feDisplacementMap in="SourceGraphic" scale="120"/><feGaussianBlur stdDeviation="3"/></filter>
+ <filter id="fbGrunge"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="5" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.75" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+ <filter id="fbBanner" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".02 .2" numOctaves="3" seed="11"/><feDisplacementMap in="SourceGraphic" scale="30"/></filter>
+</defs></svg>`;
+const FB_IC={avg:`<svg viewBox="0 0 64 64"><rect x="5" y="5" width="54" height="54" rx="8" fill="#4a5578"/><rect x="11" y="11" width="42" height="42" rx="5" fill="none" stroke="#fff" stroke-width="3"/><path d="M19 25a13 11 0 0 1 26 0z" fill="#fff"/><g stroke="#4a5578" stroke-width="1.6"><path d="M22 21l2 1.5M26 17.5l1 2M32 16v2.4M38 17.5l-1 2M42 21l-2 1.5"/></g><path d="M32 18.5l-2.2 6.5h4.4z" fill="#4a5578"/></svg>`,
+ max:`<svg viewBox="0 0 64 64"><rect x="6" y="40" width="8" height="18" fill="#4a5578"/><rect x="19" y="34" width="8" height="24" fill="#4a5578"/><rect x="32" y="30" width="8" height="28" fill="#4a5578"/><rect x="45" y="24" width="8" height="34" fill="#4a5578"/><path d="M8 32 Q30 28 52 8" fill="none" stroke="#4a5578" stroke-width="4"/><path d="M44 6l12 0-3 12z" fill="#4a5578"/></svg>`,
+ min:`<svg viewBox="0 0 64 64"><path d="M4 14 L22 30 L32 18 L54 40" fill="none" stroke="#4a5578" stroke-width="7" stroke-linejoin="miter"/><path d="M58 30 L58 46 L42 46z" fill="#4a5578"/></svg>`};
+function fbRankCard(title,head,rows,dl,seed){
+  const crown=['#e8d36b','#a6aac4','#c4b27a'];
+  return `<article class="fbc fbr">${fbBgRank(seed)}<h3 class="fbt">${esc(title)}</h3><table class="fbtb"><thead><tr><th>順位</th><th>名前</th><th>${esc(head)}</th></tr></thead><tbody>${rows.map(x=>x?`<tr><td class="rk">${x.rk<=3?FB_CROWN(crown[x.rk-1]):''}<b>${x.rk}</b></td><td class="nm${x.small?' sm':''}">${x.html}</td><td class="vl">${esc(x.val)}</td></tr>`:'<tr><td class="rk"><b>-</b></td><td class="nm">-</td><td class="vl">-</td></tr>').join('')}</tbody></table><div class="fbd">${dl}</div></article>`}
+function fbTeamCard(title,unit,a,mx,mn,dl,seed){
+  const pan=(h,ic,v)=>`<div class="fbp"><div class="fbph">${h}</div><div class="fbpi">${ic}</div><div class="fbpv">${v}</div><div class="fbpu">${unit}</div></div>`;
+  return `<article class="fbc fbi">${fbBgInk(seed)}<div class="fbbn"><span class="fbbns"></span><h3 class="fbt">${esc(title)}</h3></div><div class="fbps">${pan('平均',FB_IC.avg,a)}${pan('最高',FB_IC.max,mx)}${pan('最低',FB_IC.min,mn)}</div><div class="fbd">${dl}</div><div class="fbch" aria-hidden="true"><svg viewBox="0 0 120 110"><path d="M10 10 L60 60 L110 10" fill="none" stroke="#1d2a4f" stroke-width="14"/><path d="M25 55 L60 90 L95 55" fill="none" stroke="#9aa0b8" stroke-width="10"/></svg></div></article>`}
+function fbPage(L){const el=$('#fb');if(!S.main||!L.length){el.innerHTML='<div class="empty">読み込み中…</div>';return}
+  const Ds=fbDates(L);if(!Ds.length){el.innerHTML='<div class="empty">まだ計測データがありません</div>';return}
+  if(!S.fbD||!Ds.includes(S.fbD))S.fbD=Ds[0];const D=S.fbD,dt=new Date(D),dl=`${dt.getMonth()+1}/${dt.getDate()}(${FBW[dt.getDay()]})`;
+  const R=fbData(L,D);const f1=x=>x.toFixed(1);
+  const W=R.map(r=>r.v),Bm=R.map(r=>r.bmi).filter(isFinite);const av=A=>A.reduce((s,x)=>s+x,0)/A.length;
+  const cards=[
+    fbRankCard('体重ランキング','体重(kg)',fbRank(R,'v',x=>f1(x.v)+(isFinite(x.d)?`(${fbSg(x.d)})`:'')),dl,11),
+    fbRankCard('増加量ランキング','増加量(kg)',fbRank(R.filter(r=>r.d>0),'d',x=>fbSg(x.d)),dl,23),
+    fbRankCard('BMIランキング','BMI値',fbRank(R,'bmi',x=>f1(x.bmi)),dl,37),
+    fbTeamCard('チームBMIデータ','BMI',Bm.length?av(Bm).toFixed(2):'—',Bm.length?f1(Math.max(...Bm)):'—',Bm.length?f1(Math.min(...Bm)):'—',dl,41),
+    fbTeamCard('チーム体重データ','kg',W.length?av(W).toFixed(2):'—',W.length?f1(Math.max(...W)):'—',W.length?f1(Math.min(...W)):'—',dl,53)];
+  const opts=Ds.slice(0,24).map(k=>{const d=new Date(k);return `<option value="${k}"${k===D?' selected':''}>${d.getMonth()+1}/${d.getDate()}(${FBW[d.getDay()]})${k===Ds[0]?' 最新':''}</option>`}).join('');
+  el.innerHTML=`${FB_DEFS}<div class="fbh"><div><b>計測フィードバック</b><span>体重管理表に数字が入ると自動で更新されます（4年生を除く・${R.length}人）</span></div><select id="fbsel" aria-label="計測日">${opts}</select></div>
+   <div class="fbs" id="fbs">${cards.join('')}</div><div class="fbdots" id="fbdots">${cards.map((_,i)=>`<button type="button" data-fi="${i}" aria-label="${i+1}枚目"${i===0?' class="on"':''}></button>`).join('')}</div>`;
+  $('#fbsel').onchange=e=>{S.fbD=+e.target.value;fbPage(L)};
+  const sc=$('#fbs');sc.onscroll=()=>{const i=Math.round(sc.scrollLeft/sc.clientWidth);document.querySelectorAll('#fbdots button').forEach((b,j)=>b.classList.toggle('on',j===i))};
+  $('#fbdots').onclick=e=>{const b=e.target.closest('[data-fi]');if(b)sc.scrollTo({left:+b.dataset.fi*sc.clientWidth,behavior:'smooth'})}}
 
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
