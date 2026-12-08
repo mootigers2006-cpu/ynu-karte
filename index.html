@@ -645,6 +645,20 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
 .seg button,.bnav a{position:relative}
 .nb::after{content:"";position:absolute;top:5px;right:8px;width:9px;height:9px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px #060a12}
 .bnav a.nb::after{right:calc(50% - 17px);top:3px}
+.lgs{display:inline-flex;align-items:center;gap:3px;margin:3px 0 0 6px;padding:1px 8px 1px 5px;border-radius:999px;font-size:11px;font-weight:700;color:#ffb4a0;background:rgba(255,84,40,.14);border:1px solid rgba(255,110,60,.45)}
+.lgs.top{color:#fff;background:linear-gradient(90deg,#ff4d2e,#ff9a1f);border-color:#ffc65c;box-shadow:0 0 12px rgba(255,120,40,.6)}
+.lgs b{font-size:10px;background:#fff;color:#e2381c;border-radius:6px;padding:0 4px;margin-right:2px}
+.lgf{display:inline-block}
+@media(prefers-reduced-motion:no-preference){.lgs.top .lgf{animation:lgfl 1s ease-in-out infinite alternate;transform-origin:50% 90%}@keyframes lgfl{from{transform:scale(1) rotate(-6deg)}to{transform:scale(1.25) rotate(6deg)}}}
+#meb{border:1px solid var(--rule);background:rgba(255,255,255,.04);color:#e8f1ff;border-radius:999px;padding:4px 10px;font-size:12px;white-space:nowrap;flex:none}#meb b{color:#ffb020}
+.mep{position:fixed;inset:0;z-index:90;background:rgba(3,6,12,.86);backdrop-filter:blur(6px);display:grid;place-items:center;padding:14px}
+.mepc{width:min(560px,100%);max-height:88vh;display:flex;flex-direction:column;gap:8px;background:#0d1422;border:1px solid var(--rule);border-radius:18px;padding:18px}
+.mept{font-size:19px;font-weight:700}.meps{margin:0;font-size:12px;color:var(--mute)}
+#meq{min-height:42px;border-radius:10px;border:1px solid var(--rule);background:#060a12;color:#e8f1ff;padding:0 12px;font-size:16px}
+.mepl{overflow:auto;display:grid;gap:10px;padding-bottom:4px}.mepgh{font-size:12px;color:var(--cy);margin:0 0 4px;font-weight:700}
+.mepb{display:flex;flex-wrap:wrap;gap:6px}.mepb button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);background:rgba(34,211,238,.06);color:#e8f1ff;font-size:14px}
+.mepx{min-height:40px;border-radius:10px;border:1px solid var(--rule);background:none;color:var(--mute)}
+.accw{overflow-x:auto}.acct{width:100%;border-collapse:collapse;font-size:12px}.acct th,.acct td{padding:6px 6px;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap}.acct th{color:var(--mute);font-weight:500}.acct tr.td td:first-child{color:#b6f23a}.acct small{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -665,7 +679,7 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
 </div>
 <header class="top">
   <a class="brand" href="#"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#22d3ee" stroke-width="2"/><path d="M5 21 L11 15 L16 19 L22 10 L29 14" fill="none" stroke="#b6f23a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>横浜国立大学野球部</b><small>選手カルテ・体組成／フィジカル データルーム</small></span></a>
-  <div class="topr"><select id="src" hidden aria-hidden="true"></select><button type="button" id="rf" title="シートを今すぐ読み直す">↻ 最新に更新</button><button type="button" id="lobpv2" hidden title="ロビーを表示">🔒 ロビー</button><span class="status" id="status">シートに接続しています…</span></div>
+  <div class="topr"><select id="src" hidden aria-hidden="true"></select><button type="button" id="rf" title="シートを今すぐ読み直す">↻ 最新に更新</button><button type="button" id="meb" hidden title="名前を変更"></button><button type="button" id="lobpv2" hidden title="ロビーを表示">🔒 ロビー</button><span class="status" id="status">シートに接続しています…</span></div>
 </header>
 <section id="home" class="band">
   <div class="th" id="th">
@@ -695,7 +709,7 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
   </form>
   <div class="grid" id="roster"><div class="empty">読み込み中…</div></div>
   <details class="hid" id="hidden" hidden><summary></summary><div id="hidl"></div></details>
-  <details class="hid" id="lobset" hidden><summary>ロビーの合言葉・管理（もとさんだけに表示）</summary><form id="lobsf" class="lobs" autocomplete="off"><p class="sub" id="lobst"></p><input type="text" name="pw" placeholder="新しい合言葉" aria-label="新しい合言葉" autocomplete="off"><div class="row"><button type="submit" class="pri">この合言葉にする</button><button type="button" id="lobpv">部員から見たロビーを表示</button></div><div class="status" id="lobsm"></div></form><div class="lobs" id="imp"><p class="sub">移行データの読み込み：Claude版のカルテで保存した「karte-migrate.json」を選ぶと、選手の設定・写真・ロードマップ・ペアトレ記録をこのサイトに移します（何度やっても重複しません）。</p><div class="row"><label class="btn">移行データを選ぶ<input type="file" accept=".json,application/json" id="impf" hidden></label><button type="button" id="logout">この端末からログアウト</button></div><div class="status" id="impm"></div></div></details>
+  <details class="hid" id="lobset" hidden><summary>ロビーの合言葉・管理（もとさんだけに表示）</summary><form id="lobsf" class="lobs" autocomplete="off"><p class="sub" id="lobst"></p><input type="text" name="pw" placeholder="新しい合言葉" aria-label="新しい合言葉" autocomplete="off"><div class="row"><button type="submit" class="pri">この合言葉にする</button><button type="button" id="lobpv">部員から見たロビーを表示</button></div><div class="status" id="lobsm"></div></form><div class="lobs" id="imp"><p class="sub">移行データの読み込み：Claude版のカルテで保存した「karte-migrate.json」を選ぶと、選手の設定・写真・ロードマップ・ペアトレ記録をこのサイトに移します（何度やっても重複しません）。</p><div class="row"><label class="btn">移行データを選ぶ<input type="file" accept=".json,application/json" id="impf" hidden></label><button type="button" id="logout">この端末からログアウト</button></div><div class="status" id="impm"></div></div><div class="lobs" id="acc" hidden><p class="sub"><b>アクセス状況</b></p><div class="accb"></div></div></details>
   </div>
 </section>
 <section id="gv" class="band" hidden><nav class="knav"><a class="back" href="#">← 全選手</a><span class="chips" id="gsw"></span></nav><div id="gmain"></div></section>
@@ -1327,7 +1341,7 @@ function calSpark(p){const w=p.d.slice(-14);if(w.length<2)return '<svg class="sp
   const X=i=>2+i*(196/(w.length-1)),Y=v=>40-(v-lo)/(hi-lo)*36;
   return `<svg class="sp" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true">${isFinite(p.tgt)?`<line x1="0" x2="200" y1="${Y(p.tgt)}" y2="${Y(p.tgt)}" stroke="#ffb020" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>`:''}${w.map((x,i)=>`<rect x="${X(i)-4}" y="${Y(x.v)}" width="8" height="${44-Y(x.v)}" fill="${x.v>=p.tgt?'#b6f23a':'#ff5470'}" opacity=".8"/>`).join('')}</svg>`}
 function cardHTML(a){const w=a.w,l=w[w.length-1],pv=w[w.length-2];measHTML(a,roundsFor(a));const c=S.lastCnt;
-    return `<a class="pc" href="#${hid(a.name)}"><div class="id"><div class="avw">${ring(goalPct(a),64,4,goalPct(a)>=100?'#b6f23a':'#22d3ee','')}${phHTML(a,'av')}</div><div><div class="nm">${esc(a.name)}</div><div class="ps">${esc(a.pos)}・${esc(a.gr)}年${isFinite(a.goal)?`・目標 ${f1(a.goal)}kg`:''}</div>${streak(a)>=2?`<span class="flm">${ico('flame','#ffb020')}${streak(a)}週連続</span>`:''}</div></div>
+    return `<a class="pc" href="#${hid(a.name)}"><div class="id"><div class="avw">${ring(goalPct(a),64,4,goalPct(a)>=100?'#b6f23a':'#22d3ee','')}${phHTML(a,'av')}</div><div><div class="nm">${esc(a.name)}</div><div class="ps">${esc(a.pos)}・${esc(a.gr)}年${isFinite(a.goal)?`・目標 ${f1(a.goal)}kg`:''}</div>${streak(a)>=2?`<span class="flm">${ico('flame','#ffb020')}${streak(a)}週連続</span>`:''}${lgHTML(a)}</div></div>
       <div class="row"><div class="wt num">${l?f1(l.v):'—'}<small>kg</small></div>${pv?`<div class="num dl ${toward(a,pv.v,l.v)}">前回 ${sg(l.v-pv.v)}<small>kg</small></div>`:''}</div>
       ${spark(w.slice(-12),a.goal)}
       <div class="ft">${c&&(c.g+c.b+c.n)?`<span class="ftl">測定</span><span class="bd g" title="改善">▲${c.g}</span><span class="bd n" title="維持">→${c.n}</span><span class="bd b" title="悪化">▼${c.b}</span>`:'<span class="bd n">計測データなし</span>'}</div></a>`}
@@ -1638,17 +1652,18 @@ function useAll(j,fromCache){
   if(!sh.main&&!fromCache)S.mainErr='体重管理表を読めませんでした。少し待って「最新に更新」を押してください。';
   if(j.at)S.at=stamp(new Date(j.at));
   if(typeof j.team==='boolean'&&LOB.cfg)LOB.cfg={...LOB.cfg,hash:j.team?'set':null};
-  render();lobSetUI();fillStatic()}
+  if(j.streaks)S.ST=j.streaks;S.VIS=(j.docs&&j.docs.visits)||S.VIS||{};
+  render();lobSetUI();fillStatic();accRender();meCheck()}
 function loadAll(){if(loading)return loading;
   loading=api('all').then(j=>{lastLoad=Date.now();useAll(j);try{localStorage.setItem('ynu-cache',JSON.stringify(j))}catch(_){}return j})
     .catch(e=>{if(e.code==='auth'){logout();return}if(!S.main){S.mainErr='データを読み込めませんでした。電波の良い所で「最新に更新」を押してください。';render()}throw e})
     .finally(()=>{loading=null});return loading}
 function logout(){AUTH=null;try{localStorage.removeItem('ynu-auth');localStorage.removeItem('ynu-cache')}catch(_){}location.hash='';location.reload()}
 function startApp(){S.own=AUTH&&AUTH.r==='a';S.db=DBX;S.up=ASX;S.assets=S.own?ASX:null;
-  let u=lsG('ynu-uid');if(!u){u='d'+[...crypto.getRandomValues(new Uint8Array(9))].map(x=>x.toString(36).padStart(2,'0')).join('').slice(0,14);lsS('ynu-uid',u)}S.uid=u;
+  let u=lsG('ynu-uid');if(!u){u='d'+[...crypto.getRandomValues(new Uint8Array(9))].map(x=>x.toString(36).padStart(2,'0')).join('').slice(0,14);lsS('ynu-uid',u)}S.uid=u;try{S.me=JSON.parse(lsG('ynu-me')||'null')}catch(_){S.me=null}
   try{const c=JSON.parse(localStorage.getItem('ynu-cache')||'null');if(c)useAll(c,true)}catch(_){}
   lobOpen();lobSetUI();render();fillStatic();loadAll().catch(()=>{});
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-lastLoad>18e4)loadAll().catch(()=>{})});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;meVisit();if(Date.now()-lastLoad>18e4)loadAll().catch(()=>{})});
   setInterval(()=>{if(document.visibilityState==='visible')loadAll().catch(()=>{})},6e5)}
 async function boot(){fillStatic(true);
   if(!API){LOB.cfg=null;lobRender('サイトの設定（config.js）がまだです。');return}
@@ -1752,6 +1767,48 @@ function nbBadge(L){if(!S.main)return;const sig=nbSigs(L);let seen=null;try{seen
   for(const k of ['f','t','w','g']){const a=document.querySelector(`#hseg [data-h="${k}"]`);if(a)a.classList.toggle('nb',on(k));
     const b=document.querySelector(k==='g'?'#bnav a[href="#phys"]':`#bnav [data-b="${k}"]`);if(b)b.classList.toggle('nb',on(k))}}
 
+// ===== 名前えらび・開いた記録・連続ログイン🔥 =====
+S.ST=S.ST||{};S.me=null;
+const lgTop=()=>{let m=0;for(const k in S.ST)if(S.ST[k].cur>m)m=S.ST[k].cur;return m};
+function lgHTML(a){const st=S.ST&&S.ST[a.name];if(!st||st.cur<2)return '';const top=st.cur===lgTop();
+  return `<span class="lgs${top?' top':''}" title="連続ログイン（最長 ${st.best}日）">${top?'<b>1位</b>':''}<span class="lgf" aria-hidden="true">🔥</span>${st.cur}日連続ログイン</span>`}
+function meHead(){const b=$('#meb');if(!b)return;if(S.own||!S.me){b.hidden=!(!S.own&&S.me);return}
+  const st=S.ST[S.me.name];b.hidden=false;b.innerHTML=`<span aria-hidden="true">${st&&st.cur>=1?'🔥':'👤'}</span>${esc(S.me.name)}${st&&st.cur>=1?` <b>${st.cur}日</b>`:''}`}
+let visT=0;
+function meVisit(force){if(S.own||!S.me||!AUTH)return;const now=Date.now();const last=+lsG('ynu-vt')||0;
+  const sameDay=new Date(last).toDateString()===new Date(now).toDateString();if(!force&&sameDay&&now-last<36e5)return;
+  lsS('ynu-vt',String(now));api('visit',{uid:S.uid,name:S.me.name}).then(j=>{if(j&&j.streaks){S.ST=j.streaks;render();meHead()}}).catch(()=>{lsS('ynu-vt','0')})}
+function meCheck(){meHead();if(S.own||!S.main)return;if(!S.me){if(!document.querySelector('.mep'))mePick(true);return}meVisit()}
+function mePick(must){const L=players().slice();const old=document.querySelector('.mep');if(old)old.remove();
+  const o=document.createElement('div');o.className='mep';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  const by={};for(const a of L){const g=String(a.gr||'').replace(/[^\d]/g,'')||'他';(by[g]=by[g]||[]).push(a.name)}
+  const gs=Object.keys(by).sort((x,y)=>(+y||0)-(+x||0));
+  o.innerHTML=`<div class="mepc"><div class="mept">あなたの名前を選んでください</div><p class="meps">自分のカルテに🔥連続ログイン日数がつきます。選んだ名前はこのスマホに保存されます。</p>
+   <input type="search" id="meq" placeholder="名前で検索" aria-label="名前で検索" autocomplete="off">
+   <div class="mepl" id="mepl">${gs.map(g=>`<div class="mepg"><div class="mepgh">${g==='他'?'その他':g+'年'}</div><div class="mepb">${by[g].map(n=>`<button type="button" data-me="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>`).join('')}
+   <div class="mepg"><div class="mepgh">選手以外</div><div class="mepb"><button type="button" data-staff="1">マネージャー・スタッフ</button></div></div></div>
+   ${must?'':'<button type="button" class="mepx" id="mepx">閉じる</button>'}</div>`;
+  document.body.appendChild(o);document.body.style.overflow='hidden';
+  const close=()=>{o.remove();document.body.style.overflow=''};
+  o.querySelector('#meq').oninput=e=>{const q=nk(e.target.value);o.querySelectorAll('[data-me]').forEach(b=>{b.hidden=!!q&&!nk(b.dataset.me).includes(q)})};
+  if(!must)o.querySelector('#mepx').onclick=close;
+  o.addEventListener('click',e=>{const b=e.target.closest('[data-me],[data-staff]');if(!b)return;
+    let name=b.dataset.me;if(b.dataset.staff){name=(prompt('名前を入力してください（例：マネ 山田）')||'').trim().slice(0,30);if(!name)return}
+    if(!confirm(`「${name}」で登録しますか？`))return;
+    S.me={name};lsS('ynu-me',JSON.stringify(S.me));close();meHead();meVisit(true);render()})}
+// もとさんだけ：アクセス状況
+function accHTML(){const V=S.VIS||{};const by={};
+  for(const uid in V){const v=V[uid];if(!v||!v.name||v.role==='admin')continue;const o=by[v.name]=by[v.name]||{name:v.name,last:'',n:0,dev:0};o.n+=v.n||0;o.dev++;if((v.last||'')>o.last)o.last=v.last}
+  const rows=Object.values(by).sort((a,b)=>b.last.localeCompare(a.last));const today=new Date().toDateString();
+  const fmt=s=>{if(!s)return '—';const d=new Date(s);return `${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`};
+  const names=new Set(rows.map(r=>r.name));const never=players().filter(a=>!names.has(a.name)).map(a=>a.name);
+  const todayN=rows.filter(r=>new Date(r.last).toDateString()===today).length;
+  return `<p class="sub">今日開いた人 <b>${todayN}</b>人／これまでに開いた人 <b>${rows.length}</b>人（名前は本人が選んだもの。厳密な本人確認ではありません）</p>
+   <div class="accw"><table class="acct"><thead><tr><th>名前</th><th>最後に開いた</th><th>連続</th><th>日数</th><th>回数</th></tr></thead><tbody>${rows.map(r=>{const st=S.ST[r.name]||{};const td=new Date(r.last).toDateString()===today;
+     return `<tr${td?' class="td"':''}><td>${esc(r.name)}${r.dev>1?`<small>（${r.dev}台）</small>`:''}</td><td>${fmt(r.last)}</td><td>${st.cur?'🔥'+st.cur:'—'}</td><td>${st.total||'—'}</td><td>${r.n}</td></tr>`}).join('')||'<tr><td colspan="5">まだ記録がありません</td></tr>'}</tbody></table></div>
+   ${never.length?`<p class="sub">まだ開いていない選手（${never.length}人）：${never.map(esc).join('、')}</p>`:''}`}
+function accRender(){const el=$('#acc');if(!el)return;el.hidden=!S.own;if(S.own)el.querySelector('.accb').innerHTML=accHTML()}
+
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
 const pwN=v=>String(v||'').normalize('NFKC').replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s　]/g,'');
@@ -1777,6 +1834,8 @@ $('#lobf').addEventListener('submit',async e=>{e.preventDefault();if(S.lobPrev)r
   finally{if(b)b.disabled=false}});
 $('#impf').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f&&S.own)importFile(f)});
 $('#logout').addEventListener('click',()=>logout());
+
+$('#meb').addEventListener('click',()=>mePick(false));
 
 setTimeout(()=>{if(LOB.cfg===undefined){LOB.cfg=null;lobRender()}},10000);
 function lobSetUI(){const d=$('#lobset');d.hidden=!S.own;$('#lobpv2').hidden=false;if(!S.own)return;$('#lobst').textContent=LOB.cfg&&LOB.cfg.hash?'いまは合言葉が設定されています（入力した合言葉は保存されず、確認用の暗号化した値だけが残ります）。':'いまは合言葉なし（ENTERボタンだけで入れます）。'}
