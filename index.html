@@ -642,6 +642,9 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
 .fbch{position:absolute;left:50%;top:124cqw;width:11cqw;transform:translateX(-50%)}
 .fbdots{display:flex;justify-content:center;gap:8px;margin:10px 0 4px}.fbdots button{width:9px;height:9px;border-radius:50%;border:0;background:#33405a;padding:0}.fbdots button.on{background:var(--cy)}
 @media(min-width:900px){.fbdots{display:none}}
+.seg button,.bnav a{position:relative}
+.nb::after{content:"";position:absolute;top:5px;right:8px;width:9px;height:9px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px #060a12}
+.bnav a.nb::after{right:calc(50% - 17px);top:3px}
 </style>
 </head>
 <body>
@@ -1037,6 +1040,7 @@ async function saveP(id,patch){if(!S.db||!S.own)throw new Error('nodb');const cu
 function render(){
   try{const hh=document.querySelector('.top').offsetHeight;if(hh)document.documentElement.style.setProperty('--hh',hh+'px')}catch(_){}
   try{const cur0=location.hash.slice(1),bk=cur0==='phys'?'ph':/^g[123]$/.test(cur0)?'g':cur0?'':(S.hv==='t'||S.hv==='w'||S.hv==='f'?S.hv:'p');for(const x of document.querySelectorAll('#bnav [data-b]'))x.classList.toggle('on',x.dataset.b===bk)}catch(_){}
+  try{nbBadge(players())}catch(_){}
   const st=$('#status');
   if(S.mainErr){st.textContent=S.mainErr;st.className='status err'}
   else if(S.main){st.textContent=`${S.used||''}（4年生を除く）・最新 ${S.latest||'—'} の記録まで・${S.main.length}人`+(S.at?`（${S.at}更新）`:'')+(S.fErr.some(Boolean)?' ・計測フォームを読めませんでした':S.fr?' ・計測フォーム読み込み済み':'');st.className='status'}
@@ -1733,6 +1737,20 @@ function fbPage(L){const el=$('#fb');if(!S.main||!L.length){el.innerHTML='<div c
   $('#fbsel').onchange=e=>{S.fbD=+e.target.value;fbPage(L)};
   const sc=$('#fbs');sc.onscroll=()=>{const i=Math.round(sc.scrollLeft/sc.clientWidth);document.querySelectorAll('#fbdots button').forEach((b,j)=>b.classList.toggle('on',j===i))};
   $('#fbdots').onclick=e=>{const b=e.target.closest('[data-fi]');if(b)sc.scrollTo({left:+b.dataset.fi*sc.clientWidth,behavior:'smooth'})}}
+// ===== 未読の赤い点（端末ごとに既読を覚える） =====
+function nbSigs(L){const s={};try{const D=fbDates(L);if(D.length)s.f=String(D[0])}catch(_){}
+  try{const ld=lastDate(S.main||[]);if(ld)s.t=String(ld)}catch(_){}
+  try{const k=wkOf(new Date()).k;const fb=S.pwFb&&S.pwFb['pfb_'+k];s.w=k+(fb&&fb.at?'|'+fb.at:'')}catch(_){}
+  try{const P=S.cal&&S.cal.P;if(P&&P.length)s.g=P.map(x=>x&&(x.name||x.n||'')).join(',')}catch(_){}
+  return s}
+function nbBadge(L){if(!S.main)return;const sig=nbSigs(L);let seen=null;try{seen=JSON.parse(lsG('ynu-seen')||'null')}catch(_){}
+  if(!seen){lsS('ynu-seen',JSON.stringify(sig));seen=sig}
+  const home=!location.hash||location.hash==='#';let ch=0;
+  for(const k in sig){const view=(home&&S.hv===k)||(k==='g'&&location.hash==='#phys');if(view&&seen[k]!==sig[k]){seen[k]=sig[k];ch=1}}
+  if(ch)lsS('ynu-seen',JSON.stringify(seen));
+  const on=k=>!!sig[k]&&seen[k]!==sig[k];
+  for(const k of ['f','t','w','g']){const a=document.querySelector(`#hseg [data-h="${k}"]`);if(a)a.classList.toggle('nb',on(k));
+    const b=document.querySelector(k==='g'?'#bnav a[href="#phys"]':`#bnav [data-b="${k}"]`);if(b)b.classList.toggle('nb',on(k))}}
 
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
