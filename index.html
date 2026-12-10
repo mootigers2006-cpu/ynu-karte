@@ -1192,6 +1192,21 @@ html.s3lock,html.s3lock body{overflow:hidden!important}
 @media(max-width:600px){.c3ar{grid-template-columns:1fr auto}.c3ar span{grid-column:1/-1;grid-row:2}}
 .c3nol{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute)}
 .c3nol input{width:3.6em;padding:4px 8px;border-radius:8px;border:1px solid var(--rule);background:transparent;color:var(--ink);font:inherit;font-size:13px}
+/* ロック中（未達成）：カードにモザイク */
+.c3lock{display:grid;justify-items:center;gap:10px}
+.c3lkw{position:relative;width:min(210px,56vw);aspect-ratio:5/7;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.9)}
+.c3mz{position:absolute;inset:-6%;filter:blur(7px) saturate(.75) brightness(.8)}
+.c3mz .c3stage{padding:0;perspective:none;height:100%;align-items:center}.c3mz .c3t{--cw:100%;transform:none!important}
+.c3sil{filter:brightness(1.6) contrast(.9)!important;opacity:.8}
+.c3mzg{position:absolute;inset:0;background:
+  repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 14px),repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 1px,transparent 1px 14px),
+  conic-gradient(rgba(255,255,255,.05) 25%,transparent 0 50%,rgba(255,255,255,.05) 0 75%,transparent 0) 0 0/28px 28px}
+.c3lkov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;background:radial-gradient(circle,rgba(3,6,14,.55),rgba(3,6,14,.15) 70%)}
+.c3lkov span{font-size:30px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}
+.c3lkov b{font:600 13px/1 "Chakra Petch",sans-serif;letter-spacing:.32em;color:#e9d7a3;text-shadow:0 2px 6px rgba(0,0,0,.9);padding-left:.32em}
+.c3lkt{display:grid;gap:2px;line-height:1.5;text-align:center}.c3lkt b{font:600 11px/1.2 "Chakra Petch",sans-serif;letter-spacing:.18em;color:#d8c38a}
+.c3lkt span{font-size:12.5px;color:var(--mute)}.c3lkt em{font-style:normal;color:var(--ink);font-weight:700}
+.c3lkt .c3dir{justify-self:center;margin-top:6px}
 </style>
 </head>
 <body>
@@ -2953,15 +2968,22 @@ const V={yaw:0,pitch:24*D2R,dist:135,tgt:new THREE.Vector3(0,0,-48)};let goal=nu
   setTimeout(()=>hint&&hint.classList.add('off'),6500);
   show(!reduce);place();st.raf=requestAnimationFrame(tick)}
 
-// ===== 3Dカード（目標体重を一度でも達成した選手だけ。本人が「3Dカード」か「通常」を選ぶ） =====
+// ===== 3Dカード（目標体重に今届いている選手だけ。本人が「3Dカード」か「通常」を選ぶ） =====
 // もとさん指定（12/10）：達成者だけが選べる／未達成の人には出さない／3Dカードには達成者用の写真を使う（もとさんが登録）。
-// 達成＝2027YNU体重管理表の記録のどれかが目標体重（F列）に届いたこと（増量なら目標以上、減量なら目標以下）。一度届けばずっと有効。
+// 達成＝2027YNU体重管理表の最新の記録が目標体重に届いていること（増量なら以上、減量の選手は以下。もとさん12/10）。
 // 写真：シートの config/c3 {m:{名前:画像ID}}（管理者だけが登録。画像はドライブ）。
 // 本人の選択：deco/{端末ID}-c3 = {name,s:'c3'|'flat'}（既存の GAS fn 'deco' をそのまま使う＝GASの再デプロイ不要）。未選択は3D。
-S.C3={};S.C3N={};
-{const _ad=applyDocs;applyDocs=function(D){_ad(D);const c=D&&D.config&&D.config.c3;S.C3=(c&&c.m)||{};S.C3N=(c&&c.n)||{}}}
+S.C3={};S.C3N={};S.C3D={};
+{const _ad=applyDocs;applyDocs=function(D){_ad(D);const c=D&&D.config&&D.config.c3;S.C3=(c&&c.m)||{};S.C3N=(c&&c.n)||{};S.C3D=(c&&c.d)||{}}}
 const c3Num=n=>{const k=nk(n);for(const x in S.C3N)if(nk(x)===k)return String(S.C3N[x]);return ''};
-function c3Ach(a){const w=a&&a.w;if(!w||!w.length||!isFinite(a.goal))return null;const up=a.goal>=w[0].v;return w.find(p=>up?p.v>=a.goal-1e-9:p.v<=a.goal+1e-9)||null}
+// もとさん 12/10：「今届いている人だけ」＝最新の記録が目標に届いていること（増量は以上、減量は以下）。届かなくなったらロック表示に戻る。
+// 返す日付は、いまも続いている「届いている状態」の最初の記録日
+// 減量が目標の選手（もとさん 12/10：坂本類）。管理者がカルテの3Dカード欄で切り替えられる（config/c3.d {名前:1=減量,0=増量}）。
+// 公開リポジトリに名前を書かないよう、初期値は名前のハッシュ（hid）で持つ
+const C3LOSS0=['a3m5ne9'];
+function c3Loss(a){const k=nk(a.name);for(const x in S.C3D)if(nk(x)===k)return !!S.C3D[x];return C3LOSS0.includes(hid(a.name))}
+function c3Ach(a){const w=a&&a.w;if(!w||!w.length||!isFinite(a.goal))return null;const lo=c3Loss(a);const ok=p=>lo?p.v<=a.goal+1e-9:p.v>=a.goal-1e-9;
+  if(!ok(w[w.length-1]))return null;let i=w.length-1;while(i>0&&ok(w[i-1]))i--;return w[i]}
 const c3Img=n=>{const k=nk(n);for(const x in S.C3)if(nk(x)===k)return S.C3[x];return null};
 function c3Pref(n){let b=null;for(const k in S.DC||{}){if(!k.endsWith('-c3'))continue;const v=S.DC[k];if(v&&v.name===n&&(!b||(v.at||'')>(b.at||'')))b=v}return b&&b.s==='flat'?'flat':'c3'}
 const c3On=a=>!!(c3Ach(a)&&c3Img(a.name)&&c3Pref(a.name)==='c3');
@@ -2987,8 +3009,15 @@ function c3Card(a){const w=a.w,L=w[w.length-1],F=w[0],h=c3Ach(a);const no=c3Num(
    </div>
    <div class="c3gl"></div><div class="c3ed"></div>
   </div></div>`}
-function c3Karte(a){const h=c3Ach(a);if(!h)return '';const img=c3Img(a.name),mine=c3Mine(a),own=S.own;
-  const up=own&&S.assets?`<label class="c3btn">${img?'写真を差し替え':'3Dカードの写真を登録'}<input type="file" accept="image/*" id="c3f" hidden></label>${img?'<button type="button" class="c3btn" id="c3x">写真を外す</button>':''}<label class="c3nol">背番号<input id="c3no" inputmode="numeric" maxlength="3" value="${esc(c3Num(a.name))}"></label>`:'';
+// 未達成の選手：モザイクをかけたカード＋ロック中の表示（もとさん 12/10）。目標が未設定・記録なしの選手には出さない
+function c3Lock(a){const w=a.w,L=w&&w[w.length-1];if(!L||!isFinite(a.goal))return '';const lo=c3Loss(a);const rest=lo?L.v-a.goal:a.goal-L.v;
+  const img=c3Img(a.name);let face=c3Card(a).replace(' id="c3s"','').replace(' id="c3card"','').replace(/ role="img" aria-label="[^"]*"/,'');
+  if(!img)face=face.replace(/<div class="c3pl"><img src="[^"]*"/,'<div class="c3pl"><img src="assets/sil-stance.webp" class="c3sil"');
+  return `<div class="c3box c3lock"><div class="c3lkw" aria-hidden="true"><div class="c3mz">${face}</div><div class="c3mzg"></div><div class="c3lkov"><span>🔒</span><b>LOCKED</b></div></div>
+   <div class="c3lkt"><b>3Dカード</b><span>目標体重 <em>${f1(a.goal)}kg</em> をクリアするとロックが解除されます${rest>0?`・あと <em>${rest.toFixed(1)}kg</em>${lo?' 減らす':''}`:''}</span>${S.own?c3DirBtn(a):''}</div></div>`}
+const c3DirBtn=a=>`<button type="button" class="c3btn c3dir" data-c3dir="${esc(a.name)}">目標：${c3Loss(a)?'減量':'増量'}（切り替え）</button>`;
+function c3Karte(a){const h=c3Ach(a);if(!h)return c3Lock(a);const img=c3Img(a.name),mine=c3Mine(a),own=S.own;
+  const up=own&&S.assets?`<label class="c3btn">${img?'写真を差し替え':'3Dカードの写真を登録'}<input type="file" accept="image/*" id="c3f" hidden></label>${img?'<button type="button" class="c3btn" id="c3x">写真を外す</button>':''}${c3DirBtn(a)}<label class="c3nol">背番号<input id="c3no" inputmode="numeric" maxlength="3" value="${esc(c3Num(a.name))}"></label>`:'';
   const msg=S.c3Msg?`<div class="status">${esc(S.c3Msg)}</div>`:'';
   if(!img){if(!mine&&!own)return '';
     return `<div class="c3box c3wait"><b>🎉 目標体重を達成！3Dカードが解放されました</b><span>${mine?'いま写真を準備しています。届いたら「3Dカード」と「通常」を選べるようになります。':`${md(h.d)}に目標到達。写真を登録すると本人が3Dカードを選べるようになります。`}</span>${up?`<div class="c3row">${up}</div>`:''}${msg}</div>`}
@@ -3031,7 +3060,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-c3]'
 // --- 写真（管理者だけ） ---
 async function c3Blob(file){const bm=await createImageBitmap(file);const z=Math.min(1,1100/Math.max(bm.width,bm.height));const cv=document.createElement('canvas');cv.width=Math.round(bm.width*z);cv.height=Math.round(bm.height*z);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);
   return new Promise(r=>cv.toBlob(b=>r(b),'image/png'))}
-async function c3Save(m,n){const v={m,n:n||S.C3N||{}};await api('set',{p:'config/c3',v});S.C3=m;S.C3N=v.n}
+async function c3Save(m,n,d){const v={m,n:n||S.C3N||{},d:d||S.C3D||{}};await api('set',{p:'config/c3',v});S.C3=m;S.C3N=v.n;S.C3D=v.d}
 const c3NumOf=f=>{const x=f.name.replace(/\.[^.]+$/,'').match(/[_＿\-\s#＃](\d{1,3})$/);return x?x[1]:''};
 async function c3Photo(file,name){const up=await S.assets.upload(await c3Blob(file));const n={...S.C3N};const no=c3NumOf(file);if(no)n[name]=no;await c3Save({...S.C3,[name]:up.id},n);return up.id}
 $('#main').addEventListener('change',async e=>{if(e.target.id!=='c3f'||!S.own)return;const a=players().find(x=>hid(x.name)===location.hash.slice(1));const f=e.target.files[0];if(!a||!f)return;
@@ -3039,13 +3068,15 @@ $('#main').addEventListener('change',async e=>{if(e.target.id!=='c3f'||!S.own)re
 $('#main').addEventListener('change',async e=>{if(e.target.id!=='c3no'||!S.own)return;const a=players().find(x=>hid(x.name)===location.hash.slice(1));if(!a)return;
   const v=String(e.target.value).replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/\D/g,'').slice(0,3);const n={...S.C3N};for(const x in n)if(nk(x)===nk(a.name))delete n[x];if(v)n[a.name]=v;
   try{await c3Save(S.C3,n);S.c3Msg=v?`背番号を${v}にしました`:'背番号を外しました'}catch(_){S.c3Msg='保存できませんでした'}render()});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-c3dir]');if(!b||!S.own)return;e.preventDefault();const name=b.dataset.c3dir;const a=players().find(x=>x.name===name);if(!a)return;
+  const d={...S.C3D};for(const x in d)if(nk(x)===nk(name))delete d[x];d[name]=c3Loss(a)?0:1;try{await c3Save(S.C3,S.C3N,d);S.c3Msg=`${name}の目標を${d[name]?'減量':'増量'}にしました`}catch(_){S.c3Msg='保存できませんでした'}render()});
 document.addEventListener('click',async e=>{if(!e.target.closest('#c3x')||!S.own)return;const a=players().find(x=>hid(x.name)===location.hash.slice(1));if(!a)return;
   const m={...S.C3};for(const x in m)if(nk(x)===nk(a.name))delete m[x];S.c3Msg='';try{await c3Save(m);S.c3Msg='写真を外しました'}catch(_){S.c3Msg='外せませんでした'}render()});
 
 // --- 管理タブ：達成者の一覧・写真の登録状況・まとめて登録（ファイル名に選手名を入れる） ---
 function c3Adm(L){const A=L.map(a=>({a,h:c3Ach(a)})).filter(x=>x.h).sort((x,y)=>y.h.d-x.h.d);const need=A.filter(x=>!c3Img(x.a.name));
   return `<section class="adb c3adm" id="adb-c3"><h3><span aria-hidden="true">🃏</span>3Dカード（目標体重の達成者）<em>${A.length}人</em>${need.length?`<small class="adbad">写真まだ ${need.length}</small>`:''}</h3>
-   <p class="adnt">一度でも目標体重に届いた選手。写真を登録すると本人が「3Dカード／通常」を選べます。新しく達成した人が出ると、ここに「写真まだ」で出ます。</p>
+   <p class="adnt">最新の記録で目標体重に届いている選手（届かなくなるとロックに戻ります）。写真を登録すると本人が「3Dカード／通常」を選べます。新しく達成した人が出ると、ここに「写真まだ」で出ます。</p>
    <div class="adl">${A.map(({a,h})=>{const img=c3Img(a.name);const L2=a.w[a.w.length-1];return `<a class="c3ar${img?'':' nw'}" href="#${hid(a.name)}"><b>${esc(a.name)}</b><span>${h.d.getFullYear()}/${md(h.d)} 達成・目標${f1(a.goal)}kg・最新${L2?f1(L2.v):'—'}kg</span><em>${img?(c3Pref(a.name)==='c3'?'✓ 3Dカード':'✓ 通常を選択中'):'写真まだ'}</em></a>`}).join('')||'<p class="adok">まだいません</p>'}</div>
    ${S.assets?`<div class="c3bulk"><label class="c3btn">写真をまとめて登録<input type="file" accept="image/*" multiple id="c3bf" hidden></label><small>ファイル名に選手名、背番号があれば「_番号」（例：毛利隆仁_1.png）。まだ達成していない選手の写真も先に登録でき、達成した時点で選べるようになります。</small></div><div class="status" id="c3bm"></div>`:''}</section>`}
 {const _a=admPage;admPage=function(L){_a(L);const el=$('#adm');if(!el||!S.own||!S.main)return;el.insertAdjacentHTML('beforeend',c3Adm(L))}}
