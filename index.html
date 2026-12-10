@@ -763,6 +763,42 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
 .th-v.on{opacity:1}
 .th img{transition:opacity 1.6s ease}.th.hv-on img{opacity:.12}
 @media(min-width:700px){.th-v{--hvt:24%}}
+
+.prh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0 0 12px;flex-wrap:wrap}.prh b{display:block;font-size:18px}.prh span{font-size:12px;color:var(--mute)}
+.prwho{display:grid;gap:2px;font-size:11px;color:var(--mute)}.prwho select{min-height:40px;border-radius:10px;padding:0 10px;background:#0d1422;color:#e8f1ff;border:1px solid var(--rule);font-size:14px}
+.prme{position:relative;border:1px solid rgba(34,211,238,.55);background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(34,211,238,.04));border-radius:14px;padding:12px 14px;margin:0 0 16px;font-size:14px;line-height:1.7}
+.prmeh{display:block;font-size:12px;color:var(--cy);font-weight:700;margin-bottom:2px}.prme b{color:#fff;margin-right:4px}.prme .sep{color:var(--mute);margin:0 6px}
+.prsub{font-size:11px;color:var(--mute);margin-top:4px}.prx{position:absolute;right:10px;top:10px;min-height:30px;padding:0 10px;border-radius:999px;font-size:12px}
+.prh3{font-size:14px;margin:18px 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.prh3 small{font-weight:400;font-size:11px;color:var(--mute)}
+.prmap{display:grid;grid-template-columns:72px repeat(var(--n),1fr);gap:4px}
+.prmh{min-height:34px;border:0;background:none;color:var(--mute);font-weight:700;font-size:14px;border-radius:8px}.prmh.on{color:var(--cy)}.prmh small,.prseg small{display:inline;margin-left:4px;font-size:10px;font-weight:400;color:var(--goal)}
+.prml{display:flex;flex-direction:column;justify-content:center;font-size:12px;font-weight:700;line-height:1.2}.prml small{font-weight:400;color:var(--mute);font-size:10px}
+.prmc{position:relative;min-height:54px;border:1px solid var(--rule);border-radius:10px;background:rgba(13,20,34,.8);color:var(--ink);display:grid;place-items:center;gap:0;padding:4px 2px;overflow:hidden;isolation:isolate}
+.prmc::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--cy);opacity:calc(var(--h) * .32)}
+.prmc b{font-size:20px;line-height:1;font-family:Anton,"Zen Kaku Gothic New",sans-serif;font-weight:400}.prmc span{display:flex;gap:4px;font-size:10px}.prmc i{font-style:normal}
+.prmc.on{border-color:rgba(34,211,238,.7)}.prmc.mine{box-shadow:inset 0 0 0 2px #fff}.prmc.none{color:var(--rule);background:none;border-style:dashed}
+.prseg{margin-top:18px}
+.prtl{display:grid;gap:12px;position:relative}
+@media(min-width:900px){.prtl{grid-template-columns:repeat(2,1fr)}}
+.prc{border:1px solid var(--rule);border-radius:14px;padding:12px 14px;background:rgba(13,20,34,.75);scroll-margin-top:calc(var(--hh,64px) + 70px)}
+.prc.mine{border-color:rgba(255,255,255,.5)}
+.prch{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.prt{font-size:20px;font-family:Anton,"Zen Kaku Gothic New",sans-serif;font-weight:400;letter-spacing:.02em;margin-right:8px}.prst{font-size:12px;color:var(--mute)}
+.prtot{text-align:right;line-height:1}.prtot b{font-size:30px;font-family:Anton,sans-serif;font-weight:400;color:var(--cy)}.prtot small{font-size:11px;color:var(--mute);margin-left:2px}.prtot span{display:block;font-size:11px;color:var(--mute);margin-top:4px}
+.prmv{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px;font-size:12px}.prmv .in{color:var(--up)}.prmv .out{color:var(--dn)}
+.prbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:rgba(255,255,255,.05);margin:10px 0 6px;gap:2px}.prbar i{display:block;min-width:0}
+.prleg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--mute)}.prleg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.prmn{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 4px}.prmn span{font-size:12px;border-radius:8px;padding:4px 8px;line-height:1.3}.prmn small{display:block;font-size:10px;opacity:.75}
+.prmn .ok{background:rgba(182,242,58,.12);color:#d6ff86;border:1px solid rgba(182,242,58,.35)}.prmn .ng{background:none;color:#5d6f8c;border:1px dashed var(--rule)}
+.prpos{display:grid;grid-template-columns:64px 1fr;gap:8px;margin-top:10px;align-items:start}
+.prpl{border-left:3px solid var(--c);padding-left:6px;line-height:1.2}.prpl b{display:block;font-size:12px}.prpl span{font-size:18px;font-family:Anton,sans-serif;color:var(--c)}
+.prns{display:flex;flex-wrap:wrap;gap:4px}
+.prn{min-height:32px;padding:2px 9px;border-radius:8px;font-size:13px;border:1px solid var(--rule);background:#0f1829;color:var(--ink);display:inline-flex;align-items:center;gap:4px}
+.prn small{font-size:10px;color:var(--goal)}.prn.lv{border-style:dashed;border-color:rgba(255,176,32,.55)}.prn.new{box-shadow:inset 0 -2px 0 rgba(182,242,58,.6)}
+.prn.me{background:var(--cy);color:#04121a;border-color:var(--cy);font-weight:700}.prn.me small{color:#04121a}
+.prnote{font-size:11px;color:var(--mute);margin:14px 0}
+.prad textarea{width:100%;box-sizing:border-box;font:13px/1.6 ui-monospace,Menlo,monospace;background:#0b1220;color:#e8f1ff;border:1px solid var(--rule);border-radius:10px;padding:10px;margin:8px 0}
+.prad summary{cursor:pointer;font-weight:700}.prad code{font-size:12px;background:rgba(255,255,255,.06);padding:1px 4px;border-radius:4px}
+.prmc.none::before{display:none}.prmc i.z{opacity:.35}
 </style>
 </head>
 <body>
@@ -796,10 +832,11 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
   </div>
   <div class="cd" id="cd" hidden></div>
   <div class="pwa" id="pwarn" hidden></div>
-  <div class="seg" id="hseg" role="tablist" aria-label="表示の切り替え"><button type="button" role="tab" data-h="p" aria-selected="true">選手<small id="segc"></small></button><button type="button" role="tab" data-h="g" aria-selected="false">学年・強化</button><button type="button" role="tab" data-h="w" aria-selected="false">ペアトレ</button><button type="button" role="tab" data-h="t" aria-selected="false">チーム状況</button><button type="button" role="tab" data-h="f" aria-selected="false">速報</button></div>
+  <div class="seg" id="hseg" role="tablist" aria-label="表示の切り替え"><button type="button" role="tab" data-h="p" aria-selected="true">選手<small id="segc"></small></button><button type="button" role="tab" data-h="g" aria-selected="false">学年・強化</button><button type="button" role="tab" data-h="w" aria-selected="false">ペアトレ</button><button type="button" role="tab" data-h="t" aria-selected="false">チーム状況</button><button type="button" role="tab" data-h="f" aria-selected="false">速報</button><button type="button" role="tab" data-h="r" aria-selected="false">練習</button></div>
   <div id="secW" class="hsec" hidden><div id="pw"></div></div>
   <div id="secT" class="hsec" hidden><div class="hl" id="hl"></div></div>
   <div id="secF" class="hsec" hidden><div id="fb"></div></div>
+  <div id="secR" class="hsec" hidden><div id="pr"></div></div>
   <div id="secG" class="hsec" hidden><div class="gs" id="grades"></div></div>
   <div id="secP" class="hsec psec">
   <div class="ctrl"><input id="q" type="search" placeholder="名前で検索" aria-label="名前で検索"><button type="button" id="addb" hidden>＋ 選手を追加</button></div>
@@ -823,7 +860,7 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
   <p class="swipeh">← 左右にスワイプで前後の選手 →</p>
   <div id="main"></div>
 </section>
-<nav class="bnav" id="bnav" aria-label="メニュー"><a href="#" data-b="p"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>選手</a><a href="#g3" data-b="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM1 20c0-4 4-6 8-6s8 2 8 6zm17 0c0-2-.6-3.6-1.8-4.8C20 15.5 23 17 23 20z"/></svg>学年</a><a href="#phys" data-b="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5 1-1 1-2 0-8z"/></svg>強化指定</a><a href="#" data-b="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 20V10h3v10zm6 0V4h3v16zm6 0v-7h3v7z"/></svg>チーム</a><a href="#" data-b="w"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 10h2v4H2zm3-2h3v8H5zm4 3h6v2H9zm7-3h3v8h-3zm4 2h2v4h-2z"/></svg>ペアトレ</a><a href="#" data-b="f"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 18 2 7l5 4 5-7 5 7 5-4-1 11zm0 2h18v2H3z"/></svg>速報</a></nav>
+<nav class="bnav" id="bnav" aria-label="メニュー"><a href="#" data-b="p"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>選手</a><a href="#g3" data-b="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM1 20c0-4 4-6 8-6s8 2 8 6zm17 0c0-2-.6-3.6-1.8-4.8C20 15.5 23 17 23 20z"/></svg>学年</a><a href="#phys" data-b="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5 1-1 1-2 0-8z"/></svg>強化指定</a><a href="#" data-b="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 20V10h3v10zm6 0V4h3v16zm6 0v-7h3v7z"/></svg>チーム</a><a href="#" data-b="w"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 10h2v4H2zm3-2h3v8H5zm4 3h6v2H9zm7-3h3v8h-3zm4 2h2v4h-2z"/></svg>ペアトレ</a><a href="#" data-b="f"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 18 2 7l5 4 5-7 5 7 5-4-1 11zm0 2h18v2H3z"/></svg>速報</a><a href="#" data-b="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3zm-2 7v10h14V9zm2 2h4v3H7zm6 0h4v3h-4zm-6 5h4v2H7z"/></svg>練習</a></nav>
 <script>
 {
 const COMP='体組成記録';
@@ -1158,7 +1195,7 @@ const phHTML=(a,cls)=>phSrc(a.photo)?`<img class="${cls||''}" src="${phSrc(a.pho
 async function saveP(id,patch){if(!S.db||!S.own)throw new Error('nodb');const cur=S.P[id]||{};const next={...cur,...patch};await S.db.doc('players/'+id).set(next);S.P[id]=next}
 function render(){
   try{const hh=document.querySelector('.top').offsetHeight;if(hh)document.documentElement.style.setProperty('--hh',hh+'px')}catch(_){}
-  try{const cur0=location.hash.slice(1),bk=cur0==='phys'?'ph':/^g[123]$/.test(cur0)?'g':cur0?'':(S.hv==='t'||S.hv==='w'||S.hv==='f'?S.hv:'p');for(const x of document.querySelectorAll('#bnav [data-b]'))x.classList.toggle('on',x.dataset.b===bk)}catch(_){}
+  try{const cur0=location.hash.slice(1),bk=cur0==='phys'?'ph':/^g[123]$/.test(cur0)?'g':cur0?'':(S.hv==='t'||S.hv==='w'||S.hv==='f'||S.hv==='r'?S.hv:'p');for(const x of document.querySelectorAll('#bnav [data-b]'))x.classList.toggle('on',x.dataset.b===bk)}catch(_){}
   try{nbBadge(players())}catch(_){}
   const st=$('#status');
   if(S.mainErr){st.textContent=S.mainErr;st.className='status err'}
@@ -1176,12 +1213,13 @@ function render(){
   if(S.main){const LD=lastDate(S.main);const wk=L.filter(x=>x.w.some(p=>LD-p.d<7*864e5)).length;$('#thst').innerHTML=`<div><b>${L.length}<small>人</small></b><span>PLAYERS</span></div><div><b>${LD?md(new Date(LD)):'—'}</b><span>LATEST</span></div><div><b>${L.length?Math.round(wk/L.length*100):0}<small>%</small></b><span>今週の記録率</span></div>`}
   if(S.main)cdHome(L);
   pwWarn();
-  S.hv=S.hv||'p';for(const [id,k] of [['#secP','p'],['#secG','g'],['#secT','t'],['#secW','w'],['#secF','f']])$(id).hidden=S.hv!==k;
+  S.hv=S.hv||'p';for(const [id,k] of [['#secP','p'],['#secG','g'],['#secT','t'],['#secW','w'],['#secF','f'],['#secR','r']])$(id).hidden=S.hv!==k;
   for(const b of $('#hseg').querySelectorAll('button'))b.setAttribute('aria-selected',b.dataset.h===S.hv);$('#segc').textContent=L.length?L.length+'人':'';
   if(!S.main)return;$('#cnt').textContent=`${vis.length}人`;
   if(S.hv==='t'){teamPage(L);try{const h=$('#hl');if(h&&S.main)h.insertAdjacentHTML('afterbegin',ttlBoard())}catch(_){}}
   if(S.hv==='w')pairPage();
   if(S.hv==='f')fbPage(L);
+  if(S.hv==='r')pracPage(L);
   $('#grades').innerHTML=[3,2,1].map(g=>{const m=L.filter(x=>num(x.gr)===g);return `<a class="gc" href="#g${g}"><img src="${bu(GPHI[g])}" alt="" loading="lazy"><div class="gco"><b>${g}年生</b><span>${m.length}人・学年のフィードバックを見る ›</span></div></a>`}).join('')+(S.cal?`<a class="gc pcal" href="#phys"><div class="calart" aria-hidden="true">${calArt()}</div><div class="gco"><b>フィジカル強化指定</b><span>${S.cal.P.length}人・毎日の摂取カロリー ›</span></div></a>`:'');
   $('#roster').innerHTML=vis.map(cardHTML).join('')||'<div class="empty">該当する選手がいません</div>';}
 
@@ -1687,7 +1725,7 @@ $('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('c
 $('#pos').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.pos=b.dataset.p;render()}});
 $('#q').addEventListener('input',e=>{S.q=e.target.value;render()});
 $('#hseg').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b){S.hv=b.dataset.h;render()}});
-$('#bnav').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b&&(b.dataset.b==='p'||b.dataset.b==='t'||b.dataset.b==='w'||b.dataset.b==='f')){S.hv=b.dataset.b;if(!location.hash||location.hash==='#'){e.preventDefault();render();scrollTo({top:0})}}});
+$('#bnav').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b&&(b.dataset.b==='p'||b.dataset.b==='t'||b.dataset.b==='w'||b.dataset.b==='f'||b.dataset.b==='r')){S.hv=b.dataset.b;if(!location.hash||location.hash==='#'){e.preventDefault();render();scrollTo({top:0})}}});
 
 {let sx=0,sy=0,st=0;const kv=$('#kv');kv.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();if(e.target.closest('.fig,.scroll,.badges,.tabs,select,input'))st=0},{passive:true});
  kv.addEventListener('touchend',e=>{if(!st)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st<600&&Math.abs(dx)>70&&Math.abs(dy)<Math.abs(dx)*.5)step(dx<0?1:-1,1)},{passive:true});}
@@ -1737,7 +1775,7 @@ function applyDocs(D){D=D||{};
   S.PL=D.pairlog||{};S.RM=D.roadmaps||{};
   const st=D.static||{};if(st.themes&&st.themes.m)THEMES=st.themes.m;if(st.spr&&st.spr.m){SPR=st.spr.m;SPRID=st.spr.id||''}
   if(st.gs&&st.gs.m){GS=st.gs.m;mkGSI()}
-  S.heroVid=C.herovid&&C.herovid.id||null;setTimeout(()=>{try{heroVid()}catch(_){}},0);
+  S.TT=C.tt||null;S.heroVid=C.herovid&&C.herovid.id||null;setTimeout(()=>{try{heroVid()}catch(_){}},0);
   if(C.heroimg&&C.heroimg.id){const h=document.querySelector('#th img');if(h&&h.dataset.blob!==C.heroimg.id){h.dataset.blob=C.heroimg.id}}}
 const docSet=(p,v)=>{const [c,id]=p.split('/');const map={players:'P',pairlog:'PL',roadmaps:'RM'}[c];
   if(map){const o={...(S[map]||{})};if(v==null)delete o[id];else o[id]=v;S[map]=o}
@@ -1956,6 +1994,117 @@ function ttlBoard(){const M=titlesAll();const L=players();const by={king:[],oni:
       :`<div class="ttlb-l">${X.map(({a,t})=>`<a href="#${hid(a.name)}" class="ttlb-p"><b>${esc(a.name)}</b><small>${esc(t.desc)}</small></a>`).join('')}</div>`;
     return `<div class="ttlb-s"><div class="ttlb-h ${TTL_DEF[k].c}"><span aria-hidden="true">${TTL_DEF[k].ic}</span>${h}<small>${sub}</small></div>${body}</div>`};
   return `<section class="card ttlb"><div class="ct">🎖 称号</div>${sec('king','増量王','直近の計測で増加量1位')}${sec('oni','トレーニングの鬼','最新週のペアトレ実施日数1位')}${sec('login','ログイン称号','連続ログイン 3・7・14・30日')}${sec('pb','自己ベスト更新','最新の計測で自己ベストを更新')}${sec('top','チームトップ','計測項目でチーム1位の記録')}</section>`}
+
+// ===== 練習時間割（火・水・金。月木オフ、土日は全員） =====
+// データはシートの config/tt（{txt,at}）。管理者がページ下の「時間割を編集」で書き換える。
+const PR_POS=['投手','捕手','内野手','外野手','スタッフ'];
+const PR_PL=['投手','捕手','内野手','外野手'];
+const PR_C={投手:'#22d3ee',捕手:'#ffb020',内野手:'#b6f23a',外野手:'#c084fc',スタッフ:'#8296b3'};
+const PR_AB={投手:'投',捕手:'捕',内野手:'内',外野手:'外',スタッフ:'ス'};
+const PR_AT={'午前':'','3限後':'15:00','4限後':'16:10','5限後':'17:45'};
+const PR_DAYS=['火','水','金'];
+const prW=x=>String(x||'').split(/[\s　、,]+/).map(s=>s.trim()).filter(Boolean);
+// text format:  @ 2026年度 秋学期 | 2027-03-31 / # 火 / ## 3限後 15:00 / 投手: A B / 5限早退: C
+function prParse(txt){const T={term:'',until:'',days:{}};let d=null,s=null;
+  for(let ln of String(txt||'').split(/\r?\n/)){ln=ln.trim();if(!ln)continue;
+    let m;
+    if((m=/^@\s*(.*)$/.exec(ln))){const [a,b]=m[1].split('|');T.term=(a||'').trim();T.until=(b||'').trim();continue}
+    if((m=/^#\s*([^#].*)$/.exec(ln))){const k=m[1].trim().replace(/曜日?$/,'');d=T.days[k]=T.days[k]||[];s=null;continue}
+    if((m=/^##\s*(\S+)\s*(\d{1,2}:\d{2})?/.exec(ln))){if(!d)continue;s={t:m[1],at:m[2]||PR_AT[m[1]]||'',g:{}};d.push(s);continue}
+    if((m=/^([^:：]+)[:：](.*)$/.exec(ln))&&s){const pos=m[1].trim();const [main,...rest]=m[2].split(/[\/／]/);const c={m:prW(main),e:[],el:''};
+      for(const r of rest){const k=/^\s*(\d)\s*限\s*早退\s*[:：]?(.*)$/.exec(r);if(k){c.el=k[1];c.e=c.e.concat(prW(k[2]))}else c.m=c.m.concat(prW(r))}
+      s.g[pos]=c}}
+  return T}
+function prText(){return (S.TT&&S.TT.txt)||''}
+// leave time for "N限早退" = start of the "(N-1)限後" slot, if the day has one
+function prLeave(day,el){if(!el)return {at:'',lb:''};const s=day.find(x=>x.t===(+el-1)+'限後');const at=s&&s.at||PR_AT[(+el-1)+'限後']||'';
+  return {at,lb:at?`${at}に抜ける（${el}限）`:`${el}限の前に抜ける`}}
+// phases of a day: morning (all → after early leave), afternoon cumulative by arrival time
+function prPhases(day){const P=[];const am=day.filter(s=>!s.at),pm=day.filter(s=>s.at).sort((a,b)=>a.at.localeCompare(b.at));
+  for(const s of am){const all=[],stay=[];let el='';
+    for(const pos of PR_POS){const c=s.g[pos];if(!c)continue;for(const n of c.m){all.push({n,pos});stay.push({n,pos})}for(const n of c.e){all.push({n,pos,lv:1});el=el||c.el}}
+    if(!all.length)continue;
+    P.push({k:s.t+'a',t:s.t,sub:el?'はじめ（全員）':'',at:'',mem:all,inn:all,out:[]});
+    if(el)P.push({k:s.t+'b',t:s.t,sub:`${el}限の人が抜けた後`,at:'',mem:stay,inn:[],out:all.filter(x=>x.lv)})}
+  let cur=[];
+  for(const s of pm){const inn=[];const out=[];
+    cur=cur.filter(x=>{if(x.lat&&x.lat<=s.at){out.push(x);return false}return true});
+    for(const pos of PR_POS){const c=s.g[pos];if(!c)continue;const lv=prLeave(day,c.el);
+      for(const n of c.m)inn.push({n,pos,from:s.t});for(const n of c.e)inn.push({n,pos,from:s.t,lat:lv.at||'99',lb:lv.lb})}
+    if(!inn.length&&!out.length)continue;cur=cur.concat(inn);
+    P.push({first:!P.some(x=>x.at),k:s.t,t:s.at+'〜',sub:s.t+'の人が合流',at:s.at,mem:cur.slice(),inn,out})}
+  return P}
+const prCnt=mem=>{const c={};for(const p of PR_POS)c[p]=0;for(const x of mem)c[x.pos]=(c[x.pos]||0)+1;c.pl=PR_PL.reduce((a,p)=>a+c[p],0);return c};
+function prMenus(c){const P=c.投手,C=c.捕手,I=c.内野手,O=c.外野手,N=c.pl;const r=[];
+  const add=(ok,t,why)=>r.push({ok,t,why});
+  add(P>=1&&C>=1,'ブルペン',P>=1&&C>=1?`最大${Math.min(P,C)}組`:'投手と捕手が必要');
+  add(I>=4,'内野ノック',I>=4?`内野${I}人`:`内野が${4-I}人足りない`);
+  add(O>=3,'外野ノック',O>=3?`外野${O}人`:`外野が${3-O}人足りない`);
+  add(I>=4&&O>=3&&C>=1,'シートノック',I>=4&&O>=3&&C>=1?'内4・外3・捕1そろう':'内4・外3・捕1が必要');
+  add(P>=1&&C>=1&&N>=9,'シート打撃・実戦',P>=1&&C>=1&&N>=9?`選手${N}人`:'投・捕＋9人以上が目安');
+  add(N>=6,'フリー打撃',N>=6?'投げ手＋打者＋守備':'6人以上が目安');
+  return r}
+// who am I in this table (surname or given name written in the table)
+function prMine(full,names){const k=nk(full);if(!k)return null;const given=names.filter(n=>n.length<k.length&&k.endsWith(n));if(given.length)return given[0];
+  const sur=names.filter(n=>k.startsWith(n));return sur.sort((a,b)=>b.length-a.length)[0]||null}
+function prAllNames(T){const s=new Set();for(const d in T.days)for(const sl of T.days[d])for(const p in sl.g){for(const n of sl.g[p].m)s.add(n);for(const n of sl.g[p].e)s.add(n)}return [...s]}
+const prToday=()=>{const j=new Date(Date.now()+9*36e5).getUTCDay();return '日月火水木金土'[j]};
+function prDefDay(T){const td=prToday();if(T.days[td])return td;const o='日月火水木金土';const i=o.indexOf(td);for(let k=1;k<8;k++){const d=o[(i+k)%7];if(T.days[d])return d}return Object.keys(T.days)[0]}
+function prBar(c,max){return `<div class="prbar" role="img" aria-label="${PR_POS.map(p=>p+c[p]+'人').join('、')}">${PR_POS.map(p=>c[p]?`<i style="flex:${c[p]};background:${PR_C[p]}" title="${p} ${c[p]}人"></i>`:'').join('')}<i style="flex:${Math.max(0,max-(c.pl+c.スタッフ))};background:transparent"></i></div>`}
+function prChip(x,me,ph){const mine=me&&x.n===me;const cls=['prn',mine?'me':'',x.lat||x.lv?'lv':'',ph.inn.includes(x)&&ph.at&&!ph.first?'new':''].join(' ');
+  const tag=x.lb?`<small>${esc(x.lb.replace(/（.*$/,''))}</small>`:x.lv?'<small>抜ける</small>':'';
+  return `<button type="button" class="${cls}" data-prn="${esc(x.n)}">${esc(x.n)}${tag}</button>`}
+function pracPage(L){const el=$('#pr');if(!el)return;const tx0=$('#prtx');if(tx0&&document.activeElement===tx0)return;const T=prParse(prText());S.pr=S.pr||{};
+  const days=PR_DAYS.filter(d=>T.days[d]&&T.days[d].length);const own=S.own;
+  if(!days.length){el.innerHTML=`<div class="empty">練習時間割はまだ登録されていません。${own?'下の「時間割を編集」から入れてください。':''}</div>${own?prEditor(T):''}`;prBind(el,T);return}
+  const day=S.pr.d&&T.days[S.pr.d]?S.pr.d:prDefDay(T);S.pr.d=day;
+  const names=prAllNames(T);let me=S.pr.who||null;if(!me&&S.me&&S.me.name)me=prMine(S.me.name,names);
+  const td=prToday();const until=T.until?new Date(T.until+'T23:59:59+09:00'):null;const old=until&&Date.now()>until;
+  // my week
+  let myw='';if(me){const parts=[];for(const d of PR_DAYS){const D=T.days[d];if(!D)continue;for(const s of D)for(const p in s.g){const c=s.g[p];
+      if(c.m.includes(me))parts.push(`<b>${d}</b> ${esc(s.t)}${s.at?`（${s.at}〜）`:''}`);if(c.e.includes(me)){const lv=s.at?prLeave(D,c.el).lb:`${c.el}限の前に抜ける`;parts.push(`<b>${d}</b> ${esc(s.t)}${s.at?`（${s.at}〜）`:''}・${esc(lv)}`)}}}
+    myw=`<div class="prme"><span class="prmeh">${S.pr.who?'🔎 '+esc(me)+' さん':'あなた（'+esc(me)+'）'}の練習時間</span><div>${parts.join('<span class="sep">／</span>')||'時間割に見つかりません'}</div>${S.pr.who?'<button type="button" class="prx" data-prwho="">解除</button>':''}<div class="prsub">土日は全員参加・月木はオフ</div></div>`}
+  // week map
+  const PH={};let mx=1;for(const d of days){PH[d]=prPhases(T.days[d]);for(const p of PH[d])mx=Math.max(mx,p.mem.length)}
+  const rows=[['午前a','午前','はじめ'],['午前b','午前','早退後'],['3限後','15:00〜',''],['4限後','16:10〜',''],['5限後','17:45〜','']];
+  const map=`<div class="prmap" style="--n:${days.length}"><div></div>${days.map(d=>`<button type="button" class="prmh${d===day?' on':''}" data-prd="${d}">${d}${d===td?'<small>今日</small>':''}</button>`).join('')}
+    ${rows.map(([k,a,b])=>`<div class="prml">${a}${b?`<small>${b}</small>`:''}</div>${days.map(d=>{const p=PH[d].find(x=>x.k===k);if(!p)return `<div class="prmc none">—</div>`;const c=prCnt(p.mem);
+      const mine=me&&p.mem.some(x=>x.n===me);return `<button type="button" class="prmc${d===day?' on':''}${mine?' mine':''}" data-prd="${d}" data-prk="${esc(k)}" style="--h:${(c.pl/mx).toFixed(2)}"><b>${c.pl}</b><span>${PR_PL.map(q=>`<i style="color:${PR_C[q]}"${c[q]?'':' class="z"'}>${PR_AB[q]}${c[q]}</i>`).join('')}</span></button>`}).join('')}`).join('')}</div>`;
+  // selected day timeline
+  const ph=PH[day]||[];
+  const cards=ph.map(p=>{const c=prCnt(p.mem);const mine=me&&p.mem.some(x=>x.n===me);
+    const pos=PR_POS.map(q=>{const m=p.mem.filter(x=>x.pos===q);if(!m.length)return '';return `<div class="prpos"><div class="prpl" style="--c:${PR_C[q]}"><b>${q}</b><span>${m.length}</span></div><div class="prns">${m.map(x=>prChip(x,me,p)).join('')}</div></div>`}).join('');
+    const mv=[];if(p.at&&p.inn.length&&p !==ph.find(x=>x.at))mv.push(`<span class="in">＋${p.inn.length}人 合流</span>`);if(p.out.length)mv.push(`<span class="out">−${p.out.length}人（${esc(p.out.slice(0,6).map(x=>x.n).join('・'))}${p.out.length>6?' ほか':''}）が抜けた</span>`);
+    const mn=prMenus(c);
+    return `<section class="prc${mine?' mine':''}" id="pr-${esc(p.k)}"><div class="prch"><div><b class="prt">${esc(p.t)}</b>${p.sub?`<span class="prst">${esc(p.sub)}</span>`:''}</div><div class="prtot"><b>${c.pl}</b><small>選手</small>${c.スタッフ?`<span>＋スタッフ${c.スタッフ}</span>`:''}</div></div>
+      ${mv.length?`<div class="prmv">${mv.join('')}</div>`:''}
+      ${prBar(c,mx)}<div class="prleg">${PR_POS.map(q=>c[q]?`<span><i style="background:${PR_C[q]}"></i>${q} ${c[q]}</span>`:'').join('')}</div>
+      <div class="prmn" aria-label="人数から組める練習の目安">${mn.map(x=>`<span class="${x.ok?'ok':'ng'}" title="${esc(x.why)}">${x.ok?'✓':'×'} ${esc(x.t)}<small>${esc(x.why)}</small></span>`).join('')}</div>
+      ${pos}</section>`}).join('');
+  el.innerHTML=`<div class="prh"><div><b>練習時間割</b><span>${esc(T.term||'')}${T.until?`・${esc(T.until.replace(/-/g,'/'))}まで`:''}</span></div>
+     <label class="prwho">名前で探す<select id="prwho"><option value="">${S.me&&S.me.name?'自分':'—'}</option>${names.slice().sort((a,b)=>a.localeCompare(b,'ja')).map(n=>`<option${S.pr.who===n?' selected':''}>${esc(n)}</option>`).join('')}</select></label></div>
+    ${old?`<div class="status err">この時間割は${esc(T.until)}までのものです。新しい学期の時間割に更新してください。</div>`:''}
+    ${myw}
+    <h3 class="prh3">週の人数マップ<small>選手の人数（スタッフ除く）・押すとその日に切り替え</small></h3>${map}
+    <div class="seg prseg" role="tablist" aria-label="曜日">${days.map(d=>`<button type="button" role="tab" data-prd="${d}" aria-selected="${d===day}">${d}曜日${d===td?'<small>今日</small>':''}</button>`).join('')}</div>
+    <h3 class="prh3">${day}曜日の流れ<small>午後は時間がたつほど人が合流します。名前を押すとその人の1週間を表示</small></h3>
+    <div class="prtl">${cards}</div>
+    <p class="prnote">「組める練習」は人数だけから出した目安です（内野4・外野3・捕手1 など）。2限早退の時刻は授業によって違います。</p>
+    ${own?prEditor(T):''}`;
+  prBind(el,T)}
+function prEditor(T){return `<details class="adm prad"${S.pr&&S.pr.ed?' open':''}><summary>時間割を編集（管理者のみ）</summary>
+  <p class="sub">書き方：<code>@ 期間 | 終わりの日</code>、<code># 火</code>、<code>## 3限後 15:00</code>、<code>投手: 名前 名前 / 5限早退: 名前</code>。名前はスペース区切り。学期が変わったら全部書きかえて保存。</p>
+  <textarea id="prtx" rows="16" spellcheck="false">${esc(S.pr&&S.pr.draft!=null?S.pr.draft:prText())}</textarea><div class="row"><button type="button" id="prsv">保存</button><span class="status" id="prm"></span></div></details>`}
+function prBind(el,T){
+  el.onclick=e=>{const d=e.target.closest('[data-prd]');if(d){S.pr.d=d.dataset.prd;const k=d.dataset.prk;pracPage();if(k){const c=document.getElementById('pr-'+k);if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}return}
+    const n=e.target.closest('[data-prn]');if(n){S.pr.who=n.dataset.prn;pracPage();const m=el.querySelector('.prme');if(m)m.scrollIntoView({behavior:'smooth',block:'center'});return}
+    const w=e.target.closest('[data-prwho]');if(w){S.pr.who=null;pracPage();return}
+    if(e.target.id==='prsv')prSave()};
+  const dt=el.querySelector('.prad');if(dt)dt.ontoggle=()=>{S.pr.ed=dt.open};const tx=el.querySelector('#prtx');if(tx)tx.oninput=()=>{S.pr.draft=tx.value};
+  const s=el.querySelector('#prwho');if(s)s.onchange=()=>{S.pr.who=s.value||null;pracPage()}}
+async function prSave(){const m=$('#prm');const t=$('#prtx').value;const T=prParse(t);const nd=Object.keys(T.days).length;
+  if(!nd){m.textContent='曜日（# 火 など）が読み取れません';return}
+  m.textContent='保存中…';try{const v={txt:t,at:new Date().toISOString()};await S.db.doc('config/tt').set(v);S.TT=v;S.pr.draft=null;pracPage();const m2=$('#prm');if(m2)m2.textContent='保存しました'}catch(e){m.textContent='保存できませんでした：'+(e.message||e)}}
 
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
