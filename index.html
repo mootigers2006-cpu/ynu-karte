@@ -841,10 +841,19 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
 .dc-c{--mot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M6 50Q30 22 62 40L86 24L80 50L86 76L62 60Q30 78 6 50z' fill='%23fff'/%3E%3Ccircle cx='22' cy='46' r='3.5' fill='%23c8000f'/%3E%3Cpath d='M34 38q6 12 0 24M46 36q6 14 0 28' stroke='%23c8000f' stroke-width='2.5' fill='none' opacity='.6'/%3E%3C/svg%3E")}
 .dc-h{--mot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M4 70Q30 20 96 14Q70 26 64 34Q84 32 92 36Q70 42 62 48Q78 50 84 56Q62 58 50 64Q60 70 64 78Q40 70 4 70z' fill='%23ffd200'/%3E%3C/svg%3E")}
 .dc-vivant{--mot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='72' cy='26' r='10' fill='%23f3e2b8'/%3E%3Cpath d='M0 70Q26 48 52 64T100 58V100H0z' fill='%23c58a4a'/%3E%3Cpath d='M0 84Q30 66 62 80T100 76V100H0z' fill='%238a5426'/%3E%3C/svg%3E")}
-/* カルテの選択欄 */
-.dck{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--rule)}
-.dckh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.dckh>b{font-size:15px}.dckh span{font-size:12.5px;color:var(--mute)}.dckh span b{color:#ffb020;font-size:15px}
-.dcks{margin:4px 0 0;font-size:12px;color:var(--mute)}
+/* カルテの選択欄（ふだんは1行にたたむ） */
+.dck{margin:10px 0;border-radius:12px;background:var(--panel);border:1px solid var(--rule)}
+.dck>summary{display:flex;align-items:center;gap:8px;padding:7px 10px;cursor:pointer;list-style:none;font-size:12.5px;color:var(--mute)}
+.dck>summary::-webkit-details-marker{display:none}
+.dcsw{position:relative;flex:none;width:26px;height:18px;border-radius:5px;border:1px solid var(--rule);background:var(--panel2)}
+.dcsw.dc{border-width:2px}.dcsw.dc::before{--msz:auto 120%}.dcsw.dc::after{display:none}
+.dcst b{color:var(--ink);font-weight:700}
+.dcsn{margin-left:auto;font-size:11.5px;white-space:nowrap}
+.dcsb{flex:none;margin-left:auto;padding:2px 10px;border-radius:999px;border:1px solid var(--rule);color:var(--ink);font-size:12px}
+.dck[open]>summary{border-bottom:1px solid var(--rule)}
+.dck>.dckl,.dck>.dcks,.dck>.status{margin-left:12px;margin-right:12px}.dck>.dckl{margin-bottom:12px}
+@media(max-width:600px){.dcsn{display:none}}
+.dcks{margin-top:8px;font-size:12px;color:var(--mute)}
 .dckl{display:grid;gap:10px;margin-top:10px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 @media(max-width:600px){.dckl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dco{display:grid;gap:6px;padding:8px;border-radius:12px;background:transparent;border:1px solid var(--rule);color:inherit;font:inherit;text-align:left;cursor:pointer}
@@ -2272,13 +2281,15 @@ const decoCls=a=>{const id=decoOf(a.name);return id&&id!=='none'?' dc dc-'+id:''
 const dcMine=a=>!S.own&&S.me&&S.me.name===a.name;
 function decoKarte(a){const mine=dcMine(a);if(!mine&&!S.own)return '';
   const n=dcDays(a.name),cur=decoOf(a.name);const nx=DECO.find(d=>d.need>n);
-  return `<section class="dck" id="deco"><div class="dckh"><b>🎨 カードの飾り</b><span>ログイン <b class="num">${n}</b>日${nx?`・次の解放まであと <b class="num">${nx.need-n}</b>日`:'・すべて解放済み'}</span></div>
+  const cd=DECO.find(d=>d.id===cur)||DECO[0];
+  return `<details class="dck" id="deco"${S.dcOpen?' open':''}><summary><span class="dcsw${cur!=='none'?' dc dc-'+cur:''}" aria-hidden="true"></span><span class="dcst">カードの飾り：<b>${esc(cd.lab)}</b></span><span class="dcsn">ログイン${n}日${nx?`・次まであと${nx.need-n}日`:''}</span><span class="dcsb">${S.dcOpen?'閉じる':'変更'}</span></summary>
    ${mine?'':'<p class="dcks">管理者プレビュー（選べるのは本人だけです）</p>'}
    <div class="dckl">${DECO.map(d=>{const lk=n<d.need,on=cur===d.id;
      return `<button type="button" class="dco${lk?' lk':''}${on?' on':''}" data-dco="${d.id}"${lk||!mine?' aria-disabled="true"':''} aria-pressed="${on}">
       <span class="dcm${d.id!=='none'?' dc dc-'+d.id:''}"><span class="dcmn">${esc(a.name)}</span><span class="dcmb"></span><span class="dcmb s"></span>${lk?'<span class="dck-l" aria-hidden="true">🔒</span>':''}</span>
-      <span class="dcol"><b>${esc(d.lab)}</b><small>${esc(d.desc)}</small><small>${lk?`🔒 あと${d.need-n}日`:on?'✓ 使用中':d.need?`${d.need}日で解放`:'最初から'}</small></span></button>`}).join('')}</div>
-   <div class="status" id="dcm"></div></section>`}
+      <span class="dcol"><b>${esc(d.lab)}</b><small>${lk?`🔒 あと${d.need-n}日`:on?'✓ 使用中':d.need?`${d.need}日で解放`:'最初から'}</small></span></button>`}).join('')}</div>
+   <div class="status" id="dcm"></div></details>`}
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.id==='deco'){S.dcOpen=d.open;const b=d.querySelector('.dcsb');if(b)b.textContent=d.open?'閉じる':'変更'}},true);
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-dco]');if(!b)return;e.preventDefault();
   const a=S.me&&{name:S.me.name};const m=$('#dcm');
   if(!a||!dcMine(a)){if(m)m.textContent='飾りを選べるのは本人だけです';return}
