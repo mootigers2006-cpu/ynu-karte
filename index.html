@@ -801,6 +801,34 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
 .prmc.none::before{display:none}.prmc i.z{opacity:.35}
 .prbu{grid-column:1/-1;font-size:15px;font-weight:700;margin:8px 0 -2px;padding-left:10px;border-left:4px solid var(--cy)}.prbu small{font-weight:400;font-size:11px;color:var(--mute);margin-left:8px}
 .prmg{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--cy);margin:6px 0 0;border-bottom:1px solid var(--rule);padding-bottom:2px}
+.bdy{--bc:#ffb020;position:relative;margin:0 0 16px;border:1px solid color-mix(in srgb,var(--bc) 45%,transparent);border-radius:16px;overflow:hidden;background:linear-gradient(120deg,color-mix(in srgb,var(--bc) 13%,#0b0f18),#0b0f18 65%);padding:14px 18px}
+.bdy.soon{--bc:#ff8a3d}
+.bdy.party{--bc:#ff5ca8;background:radial-gradient(120% 140% at 0% 0%,rgba(255,92,168,.28),transparent 60%),radial-gradient(120% 140% at 100% 100%,rgba(255,176,32,.22),transparent 60%),#0b0f18;border-color:rgba(255,140,190,.6);box-shadow:0 0 24px rgba(255,92,168,.18)}
+.bdin{position:relative;z-index:1}
+.bdk{font-size:11px;letter-spacing:.14em;font-weight:800;color:var(--bc);margin-bottom:6px}
+.bdh{font-size:17px;font-weight:800;line-height:1.4}
+.bdy.party .bdh{font-size:20px}
+.bdh a{color:inherit;text-decoration:none;border-bottom:1px dashed color-mix(in srgb,var(--bc) 70%,transparent)}
+.bds{margin:4px 0 0;font-size:12.5px;color:var(--mute)}
+.bdrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.bdavs{display:flex;gap:6px;flex-wrap:wrap}
+.bdy.party .bdavs{margin:10px 0 4px}
+.bdav{display:block;border-radius:50%;box-shadow:0 0 0 2px var(--bc);line-height:0}
+.bdav .av{width:48px;height:48px}
+.bdy.party .bdav .av{width:64px;height:64px}
+.bdcnt{text-align:right;white-space:nowrap;color:var(--bc)}
+.bdcnt b{font-size:38px;font-weight:900;line-height:1;margin:0 2px;font-variant-numeric:tabular-nums}
+.bdcnt small{font-size:12px;color:var(--mute)}
+.bdaf,.bdnx{margin-top:10px;padding-top:8px;border-top:1px dashed var(--rule);font-size:12px;color:var(--mute)}
+.bdaf span{color:var(--ink);opacity:.8}
+.bdad{margin-top:12px;position:relative;z-index:1}
+.bdad textarea{width:100%;box-sizing:border-box;font:13px/1.6 ui-monospace,monospace;background:#070b13;color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px}
+.bdtag{display:inline-flex;align-items:center;margin:3px 0 0 6px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(90deg,#ff5ca8,#ffb020)}
+.bdcf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bdcf i{position:absolute;top:-12px;width:7px;height:11px;border-radius:2px;opacity:.55;animation:bdfall 4s linear infinite}
+@keyframes bdfall{from{transform:translateY(-10px) rotate(var(--r))}to{transform:translateY(260px) rotate(calc(var(--r) + 540deg))}}
+@media(max-width:560px){.bdrow{grid-template-columns:auto 1fr}.bdcnt{grid-column:1/-1;text-align:left}.bdh{font-size:16px}.bdy.party .bdh{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.bdcf{display:none}}
 </style>
 </head>
 <body>
@@ -833,6 +861,7 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
    <div class="th-st" id="thst"></div>
   </div>
   <div class="cd" id="cd" hidden></div>
+  <div class="bdy" id="bd" hidden></div>
   <div class="pwa" id="pwarn" hidden></div>
   <div class="seg" id="hseg" role="tablist" aria-label="表示の切り替え"><button type="button" role="tab" data-h="p" aria-selected="true">選手<small id="segc"></small></button><button type="button" role="tab" data-h="g" aria-selected="false">学年・強化</button><button type="button" role="tab" data-h="w" aria-selected="false">ペアトレ</button><button type="button" role="tab" data-h="t" aria-selected="false">チーム状況</button><button type="button" role="tab" data-h="f" aria-selected="false">速報</button><button type="button" role="tab" data-h="r" aria-selected="false">練習</button></div>
   <div id="secW" class="hsec" hidden><div id="pw"></div></div>
@@ -1214,6 +1243,7 @@ function render(){
   if(a){const j=$('#jump');j.innerHTML=L.map(x=>`<option value="${hid(x.name)}"${x===a?' selected':''}>${esc(x.name)}（${esc(x.pos)}）</option>`).join('');karte(a);return}
   if(S.main){const LD=lastDate(S.main);const wk=L.filter(x=>x.w.some(p=>LD-p.d<7*864e5)).length;$('#thst').innerHTML=`<div><b>${L.length}<small>人</small></b><span>PLAYERS</span></div><div><b>${LD?md(new Date(LD)):'—'}</b><span>LATEST</span></div><div><b>${L.length?Math.round(wk/L.length*100):0}<small>%</small></b><span>今週の記録率</span></div>`}
   if(S.main)cdHome(L);
+  if(S.main)try{bdHome(L)}catch(_){}
   pwWarn();
   S.hv=S.hv||'p';for(const [id,k] of [['#secP','p'],['#secG','g'],['#secT','t'],['#secW','w'],['#secF','f'],['#secR','r']])$(id).hidden=S.hv!==k;
   for(const b of $('#hseg').querySelectorAll('button'))b.setAttribute('aria-selected',b.dataset.h===S.hv);$('#segc').textContent=L.length?L.length+'人':'';
@@ -1486,7 +1516,7 @@ function calSpark(p){const w=p.d.slice(-14);if(w.length<2)return '<svg class="sp
   const X=i=>2+i*(196/(w.length-1)),Y=v=>40-(v-lo)/(hi-lo)*36;
   return `<svg class="sp" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true">${isFinite(p.tgt)?`<line x1="0" x2="200" y1="${Y(p.tgt)}" y2="${Y(p.tgt)}" stroke="#ffb020" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>`:''}${w.map((x,i)=>`<rect x="${X(i)-4}" y="${Y(x.v)}" width="8" height="${44-Y(x.v)}" fill="${x.v>=p.tgt?'#b6f23a':'#ff5470'}" opacity=".8"/>`).join('')}</svg>`}
 function cardHTML(a){const w=a.w,l=w[w.length-1],pv=w[w.length-2];measHTML(a,roundsFor(a));const c=S.lastCnt;
-    return `<a class="pc" href="#${hid(a.name)}"><div class="id"><div class="avw">${ring(goalPct(a),64,4,goalPct(a)>=100?'#b6f23a':'#22d3ee','')}${phHTML(a,'av')}</div><div><div class="nm">${esc(a.name)}</div><div class="ps">${esc(a.pos)}・${esc(a.gr)}年${isFinite(a.goal)?`・目標 ${f1(a.goal)}kg`:''}</div>${streak(a)>=2?`<span class="flm">${ico('flame','#ffb020')}${streak(a)}週連続</span>`:''}${lgHTML(a)}${ttlChips(a,2)}</div></div>
+    return `<a class="pc" href="#${hid(a.name)}"><div class="id"><div class="avw">${ring(goalPct(a),64,4,goalPct(a)>=100?'#b6f23a':'#22d3ee','')}${phHTML(a,'av')}</div><div><div class="nm">${esc(a.name)}</div><div class="ps">${esc(a.pos)}・${esc(a.gr)}年${isFinite(a.goal)?`・目標 ${f1(a.goal)}kg`:''}</div>${streak(a)>=2?`<span class="flm">${ico('flame','#ffb020')}${streak(a)}週連続</span>`:''}${lgHTML(a)}${bdTag(a)}${ttlChips(a,2)}</div></div>
       <div class="row"><div class="wt num">${l?f1(l.v):'—'}<small>kg</small></div>${pv?`<div class="num dl ${toward(a,pv.v,l.v)}">前回 ${sg(l.v-pv.v)}<small>kg</small></div>`:''}</div>
       ${spark(w.slice(-12),a.goal)}
       <div class="ft">${c&&(c.g+c.b+c.n)?`<span class="ftl">測定</span><span class="bd g" title="改善">▲${c.g}</span><span class="bd n" title="維持">→${c.n}</span><span class="bd b" title="悪化">▼${c.b}</span>`:'<span class="bd n">計測データなし</span>'}</div></a>`}
@@ -1777,7 +1807,7 @@ function applyDocs(D){D=D||{};
   S.PL=D.pairlog||{};S.RM=D.roadmaps||{};
   const st=D.static||{};if(st.themes&&st.themes.m)THEMES=st.themes.m;if(st.spr&&st.spr.m){SPR=st.spr.m;SPRID=st.spr.id||''}
   if(st.gs&&st.gs.m){GS=st.gs.m;mkGSI()}
-  S.TT=C.tt||null;S.heroVid=C.herovid&&C.herovid.id||null;setTimeout(()=>{try{heroVid()}catch(_){}},0);
+  S.TT=C.tt||null;S.BD=C.bday||null;S.heroVid=C.herovid&&C.herovid.id||null;setTimeout(()=>{try{heroVid()}catch(_){}},0);
   if(C.heroimg&&C.heroimg.id){const h=document.querySelector('#th img');if(h&&h.dataset.blob!==C.heroimg.id){h.dataset.blob=C.heroimg.id}}}
 const docSet=(p,v)=>{const [c,id]=p.split('/');const map={players:'P',pairlog:'PL',roadmaps:'RM'}[c];
   if(map){const o={...(S[map]||{})};if(v==null)delete o[id];else o[id]=v;S[map]=o}
@@ -2106,6 +2136,66 @@ function prBind(el,T){
 async function prSave(){const m=$('#prm');const t=$('#prtx').value;const T=prParse(t);const nd=Object.keys(T.days).length;
   if(!nd){m.textContent='曜日（# 火 など）が読み取れません';return}
   m.textContent='保存中…';try{const v={txt:t,at:new Date().toISOString()};await S.db.doc('config/tt').set(v);S.TT=v;S.pr.draft=null;pracPage();const m2=$('#prm');if(m2)m2.textContent='保存しました'}catch(e){m.textContent='保存できませんでした：'+(e.message||e)}}
+
+// ===== 誕生日カウントダウン（ホーム） =====
+// データはシートの config/bday（{txt,at}）。1行に「名前 月/日」。生まれ年は保存しない。
+// 管理者がホームの「誕生日を編集」で一覧を貼る。bdInfo() は今後の「今日のまとめ」でも使う。
+const BD_WD='日月火水木金土';
+const bdJst=()=>{const t=new Date(Date.now()+9*36e5);return new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()))};
+function bdParse(txt){const out=[],bad=[];
+  for(let ln of String(txt||'').split(/\r?\n/)){ln=ln.normalize('NFKC').trim();if(!ln||ln.startsWith('#')||!/\d/.test(ln))continue;
+    const m=/^(.*?)[\s,\t:：]*(?:(\d{4})\s*[\/\-.年]\s*)?(\d{1,2})\s*[\/\-.月]\s*(\d{1,2})\s*日?\s*$/.exec(ln);
+    if(!m||!m[1].trim()){if(!/^\S+$/.test(ln))bad.push(ln);continue}
+    const mo=+m[3],d=+m[4];if(mo<1||mo>12||d<1||d>[31,29,31,30,31,30,31,31,30,31,30,31][mo-1]){bad.push(ln);continue}
+    out.push({name:m[1].replace(/[\s　,，、\t]+$/,'').trim(),m:mo,d})}
+  return {list:out,bad}}
+// 次に来る日（今日を含む）と残り日数
+function bdNext(m,d,base){const y=base.getUTCFullYear();const mk=yy=>{const leap=(yy%4===0&&yy%100!==0)||yy%400===0;const dd=m===2&&d===29&&!leap?28:d;return new Date(Date.UTC(yy,m-1,dd))};
+  let t=mk(y);if(t<base)t=mk(y+1);return {date:t,days:Math.round((t-base)/864e5)}}
+function bdInfo(){const T=S.BD&&S.BD.txt;if(!T)return null;const {list}=bdParse(T);const L=players();const base=bdJst();
+  const rows=[];for(const e of list){const a=L.find(x=>nk(x.name)===nk(e.name))||null;rows.push({a,name:a?a.name:e.name,m:e.m,d:e.d,...bdNext(e.m,e.d,base)})}
+  rows.sort((x,y)=>x.days-y.days||x.name.localeCompare(y.name,'ja'));
+  const today=rows.filter(r=>r.days===0);const rest=rows.filter(r=>r.days>0);const nd=rest.length?rest[0].days:null;
+  return {rows,today,next:rest.filter(r=>r.days===nd),after:rest.filter(r=>r.days!==nd).slice(0,3),n:rows.length}}
+const bdIsToday=a=>{const I=S._bdI;return !!(I&&I.today.some(r=>r.name===a.name))};
+const bdTag=a=>bdIsToday(a)?'<span class="bdtag">🎂 今日が誕生日</span>':'';
+const bdDate=r=>`${r.m}/${r.d}（${BD_WD[r.date.getUTCDay()]}）`;
+const bdAv=r=>r.a?`<a class="bdav" href="#${hid(r.name)}">${phHTML(r.a,'av')}</a>`:`<span class="bdav"><div class="av">${esc([...r.name][0]||'')}</div></span>`;
+const bdNm=r=>r.a?`<a href="#${hid(r.name)}">${esc(r.name)}</a>`:esc(r.name);
+function bdConf(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return '';const C=['#ffb020','#22d3ee','#b6f23a','#ff5470','#c084fc','#fff'];let h='';
+  for(let i=0;i<26;i++)h+=`<i style="left:${(i*37)%100}%;background:${C[i%C.length]};animation-delay:${(i%9)*.35}s;animation-duration:${3+(i%5)*.6}s;--r:${(i*47)%360}deg"></i>`;return `<div class="bdcf" aria-hidden="true">${h}</div>`}
+function bdHome(L){const el=$('#bd');if(!el)return;const tx0=$('#bdtx');if(tx0&&document.activeElement===tx0)return;
+  const I=bdInfo();S._bdI=I;const own=S.own;S.bd=S.bd||{};
+  if(!I||!I.n){el.hidden=!own;el.className='bdy';el.innerHTML=own?`<div class="bdin"><div class="bdk">🎂 BIRTHDAY</div><div class="bdh">誕生日がまだ登録されていません</div><p class="bds">下の「誕生日を編集」で入れると、ホームに「次の誕生日まであと○日」が出ます（管理者だけに見えています）。</p></div>${bdEditor()}`:'';bdBind(el);return}
+  el.hidden=false;let h='';
+  if(I.today.length){const me=S.me&&I.today.find(r=>nk(r.name.replace(/[（(].*$/,''))===nk(S.me.name));
+    el.className='bdy party';
+    h=`${bdConf()}<div class="bdin"><div class="bdk">🎉 HAPPY BIRTHDAY ・ ${I.today[0].m}/${I.today[0].d}</div>
+      <div class="bdh">${me?`${esc(me.name)}さん、お誕生日おめでとう！`:`今日は ${I.today.map(bdNm).join('・')} の誕生日！`}</div>
+      <div class="bdavs">${I.today.map(bdAv).join('')}</div>
+      <p class="bds">${me?'チームのみんなからのお祝いが届くはず。いい1年に！':'会ったら「おめでとう」を伝えよう。'}</p>
+      ${I.next.length?`<div class="bdnx">次は ${I.next.map(r=>esc(r.name)).join('・')}（${bdDate(I.next[0])}・あと${I.next[0].days}日）</div>`:''}</div>`}
+  else if(I.next.length){const r0=I.next[0];const soon=r0.days<=7;el.className='bdy'+(soon?' soon':'');
+    h=`<div class="bdin"><div class="bdk">🎂 NEXT BIRTHDAY</div>
+      <div class="bdrow"><div class="bdavs">${I.next.map(bdAv).join('')}</div>
+      <div class="bdwho"><div class="bdh">${I.next.map(bdNm).join('・')}</div><div class="bds">${bdDate(r0)}${r0.days===1?' ・ 明日！':''}</div></div>
+      <div class="bdcnt"><small>あと</small><b>${r0.days}</b><small>日</small></div></div>
+      ${I.after.length?`<div class="bdaf">その次：${I.after.map(r=>`${esc(r.name)} <span>${r.m}/${r.d}</span>`).join('　')}</div>`:''}</div>`}
+  el.innerHTML=h+(own?bdEditor(I):'');bdBind(el)}
+function bdEditor(I){const L=players();const T=(S.BD&&S.BD.txt)||'';const P=bdParse(T);
+  const reg=new Set(P.list.map(e=>nk(e.name)));const miss=L.filter(a=>!reg.has(nk(a.name))).map(a=>a.name);
+  const unk=P.list.filter(e=>!L.some(a=>nk(a.name)===nk(e.name))).map(e=>e.name);
+  const draft=S.bd.draft!=null?S.bd.draft:(T||L.map(a=>a.name+' ').join('\n'));
+  return `<details class="adm bdad"${S.bd.ed?' open':''}><summary>誕生日を編集（管理者のみ）</summary>
+   <p class="sub">1行に「名前 月/日」（例：<code>安藤晴 3/15</code>）。<code>3月15日</code> や <code>2006/3/15</code> でもOK（生まれ年は保存しません）。選手の名前は体重管理表と同じフルネーム（スタッフは「名前（役職） 月/日」のように自由に）。日付のない行は無視します。</p>
+   ${T?`<p class="sub">登録 <b>${P.list.length}</b>人${miss.length?`／未登録 ${miss.length}人：${miss.map(esc).join('、')}`:'／全員登録済み'}${unk.length?`<br><span style="color:var(--goal)">体重管理表にない名前（写真なしで表示）：${unk.map(esc).join('、')}</span>`:''}${P.bad.length?`<br><span style="color:var(--dn)">読めない行：${P.bad.map(esc).join('／')}</span>`:''}</p>`:''}
+   <textarea id="bdtx" rows="12" spellcheck="false">${esc(draft)}</textarea><div class="row"><button type="button" id="bdsv">保存</button><span class="status" id="bdm"></span></div></details>`}
+function bdBind(el){const dt=el.querySelector('.bdad');if(dt)dt.ontoggle=()=>{S.bd.ed=dt.open};const tx=el.querySelector('#bdtx');if(tx)tx.oninput=()=>{S.bd.draft=tx.value};
+  const b=el.querySelector('#bdsv');if(b)b.onclick=bdSave}
+async function bdSave(){const m=$('#bdm');const P=bdParse($('#bdtx').value);
+  if(!P.list.length){m.textContent='「名前 月/日」の行が1つもありません';return}
+  const txt=P.list.map(e=>`${e.name} ${e.m}/${e.d}`).join('\n');
+  m.textContent='保存中…';try{const v={txt,at:new Date().toISOString()};await S.db.doc('config/bday').set(v);S.BD=v;S.bd.draft=null;bdHome(players());const m2=$('#bdm');if(m2)m2.textContent=`保存しました（${P.list.length}人）`+(P.bad.length?`・読めない行 ${P.bad.length}`:'')}catch(e){m.textContent='保存できませんでした：'+(e.message||e)}}
 
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
