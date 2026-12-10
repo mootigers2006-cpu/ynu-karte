@@ -851,6 +851,9 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
 .dc-sw{--mot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke-linecap='round'%3E%3Cpath d='M18 92L74 10' stroke='%234aa8ff' stroke-width='11' opacity='.45'/%3E%3Cpath d='M18 92L74 10' stroke='%23e8f4ff' stroke-width='4'/%3E%3Cpath d='M84 92L30 12' stroke='%23ff3b3b' stroke-width='11' opacity='.45'/%3E%3Cpath d='M84 92L30 12' stroke='%23fff0f0' stroke-width='4'/%3E%3C/g%3E%3Cg stroke='%239aa3ad' stroke-width='7' stroke-linecap='butt'%3E%3Cpath d='M12 100.5L19.5 89.5'/%3E%3Cpath d='M90 100.5L82.5 89.5'/%3E%3C/g%3E%3C/svg%3E")}
 .dc-hp{--mot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M58 4L34 46h16L36 96l34-56H54L70 4z' fill='%23f2c14e'/%3E%3Cg fill='none' stroke='%23e9e2cf' stroke-width='3.5'%3E%3Ccircle cx='22' cy='70' r='11'/%3E%3Ccircle cx='50' cy='70' r='11'/%3E%3Cpath d='M33 69q3-4 6 0M11 68l-8-4M61 68l8-4'/%3E%3C/g%3E%3C/svg%3E")}
 .dc-secret{--mot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M34 34q0-20 18-20t18 18q0 12-14 18q-6 3-6 12v4' fill='none' stroke='%23f5d77a' stroke-width='10' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='84' r='6.5' fill='%23f5d77a'/%3E%3C/svg%3E")}
+/* ミッキー風（最初から使える）：赤×黒×黄、白い水玉、丸い耳のシルエット */
+.dc-mk{--bg1:#d7141f;--bg2:#6e0008;--pat:radial-gradient(circle,rgba(255,255,255,.16) 0 3px,transparent 3.5px) 0 0/22px 22px;--bd:linear-gradient(135deg,#ffcc00,#111 50%,#ffcc00);--band:linear-gradient(90deg,#111 0 70%,#ffcc00 70%);--mo:.75;--mpos:right 4% center;--msz:auto 88%;--mmask:linear-gradient(90deg,transparent 32%,#000 62%)}
+.dc-mk{--mot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23111'%3E%3Ccircle cx='50' cy='58' r='26'/%3E%3Ccircle cx='24' cy='28' r='16'/%3E%3Ccircle cx='76' cy='28' r='16'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Cellipse cx='40' cy='90' rx='5' ry='7'/%3E%3Cellipse cx='60' cy='90' rx='5' ry='7'/%3E%3C/g%3E%3C/svg%3E")}
 /* カルテの選択欄（ふだんは1行にたたむ） */
 .dck{margin:10px 0;border-radius:12px;background:var(--panel);border:1px solid var(--rule)}
 .dck>summary{display:flex;align-items:center;gap:8px;padding:7px 10px;cursor:pointer;list-style:none;font-size:12.5px;color:var(--mute)}
@@ -2264,11 +2267,12 @@ async function prSave(){const m=$('#prm');const t=$('#prtx').value;const T=prPar
 // デザインを差し替えるときは DECO の一覧と deco.css の .dc-<id> だけ直せばOK。
 // need = 解放に必要な「ログインした日数（累計）」。連続が途切れても一度解放した飾りは消えない。
 // 保存はシートの非表示タブ deco/{端末ID} = {name,s,at}（GAS fn 'deco'）。表示側でも日数を確かめる。
-// 解放（もとさん指定 12/10）：7日＝セ・リーグ6球団、10日＝パ・リーグ6球団、30日＝VIVANT、50日＝スター・ウォーズ、70日＝ハリー・ポッター、100日＝シークレット
+// 解放（もとさん指定 12/10）：0日＝標準・ミッキー、7日＝セ・リーグ6球団、10日＝パ・リーグ6球団、30日＝VIVANT、50日＝スター・ウォーズ、70日＝ハリー・ポッター、100日＝シークレット
 // どれも色・柄・自作のモチーフで表現（公式ロゴ・キャラクター画像は使わない。サイトのコードは公開リポジトリのため）
 // シークレットは本人の希望でデザインを作る：.dc-secret の代わりに SECRET[名前]='クラス名' で個別デザインを当てられる
 const DECO=[
   {id:'none', lab:'標準',             need:0,   desc:'いつものカード'},
+  {id:'mk',   lab:'ミッキー',          need:0,   desc:'最初から使える'},
   {id:'g',    lab:'ジャイアンツ',      need:7,   desc:'セ・リーグ'},
   {id:'t',    lab:'タイガース',        need:7,   desc:'セ・リーグ'},
   {id:'db',   lab:'ベイスターズ',      need:7,   desc:'セ・リーグ'},
