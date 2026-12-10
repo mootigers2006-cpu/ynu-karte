@@ -1132,6 +1132,66 @@ html.s3lock,html.s3lock body{overflow:hidden!important}
 @media (max-width:600px){.s3v{left:10px;right:10px;max-width:none;justify-content:center;flex-wrap:nowrap;bottom:calc(24px + env(safe-area-inset-bottom))}.s3v button{padding:6px 9px;font-size:11px}
  .s3lg{max-width:none;left:10px;right:10px;text-align:center;white-space:nowrap;font-size:10.5px;padding:3px 8px;bottom:calc(64px + env(safe-area-inset-bottom))}
  .s3st{left:10px;right:10px;max-width:none;bottom:calc(98px + env(safe-area-inset-bottom))}}
+/* ===== 3Dカード（目標体重の達成者だけ） ===== */
+.c3box{margin:12px 0;padding:14px 12px 12px;border-radius:16px;background:radial-gradient(ellipse at 50% 30%,rgba(233,207,134,.12),transparent 65%),var(--panel);border:1px solid var(--rule)}
+.c3wait{display:grid;gap:6px;font-size:13px;color:var(--mute)}.c3wait b{color:#e9cf86;font-size:14.5px}
+.c3row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:10px}
+.c3hint{font-size:12px;color:var(--mute);width:100%;text-align:center}
+.c3now{font-size:12.5px;color:var(--mute)}.c3now b{color:var(--ink)}
+.c3seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.c3seg button{padding:6px 16px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.c3seg button[aria-pressed="true"]{background:#e9cf86;color:#1a1408;font-weight:700}
+.c3btn{display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer}
+.c3gy{display:block;margin:8px auto 0}.c3gy[hidden]{display:none}
+.c3box>.status:empty{display:none}
+.c3stage{perspective:1000px;display:flex;justify-content:center;padding:8px 0 4px;touch-action:pan-y}
+.c3t{--cw:min(300px,78vw);width:var(--cw);aspect-ratio:5/7;position:relative;transform-style:preserve-3d;transition:transform .12s ease-out;will-change:transform;border-radius:14px}
+.c3t.idle{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.c3f{position:absolute;inset:0;border-radius:14px;overflow:hidden;transform-style:preserve-3d;color:#f2f4f8;background:#05080f;box-shadow:0 40px 70px -28px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.6)}
+/* 背景：紺の深い地＋選手の後ろから差す光＋斜めの光の筋＋細い走査線 */
+.c3bg{position:absolute;inset:0;background:
+  radial-gradient(60% 46% at 54% 44%,rgba(64,120,255,.55),rgba(30,60,160,.18) 55%,transparent 75%),
+  radial-gradient(120% 60% at 50% 110%,rgba(10,20,50,.9),transparent 60%),
+  linear-gradient(165deg,#0d1b3d 0%,#081128 45%,#03060e 100%)}
+.c3bg::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:screen}
+.c3rays{position:absolute;inset:-20%;background:
+  linear-gradient(115deg,transparent 38%,rgba(150,190,255,.16) 41%,transparent 44%),
+  linear-gradient(115deg,transparent 47%,rgba(150,190,255,.10) 48.5%,transparent 50%),
+  linear-gradient(115deg,transparent 56%,rgba(220,235,255,.14) 57%,transparent 58.5%),
+  linear-gradient(115deg,transparent 64%,rgba(120,170,255,.08) 66%,transparent 70%);
+  transform:translateX(calc((var(--px,50) - 50)*.25%))}
+.c3no{position:absolute;right:-4%;top:7%;font:400 clamp(150px,52vw,190px)/.82 Anton,Impact,sans-serif;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.5px rgba(190,210,255,.28);background:linear-gradient(180deg,rgba(120,160,255,.22),rgba(120,160,255,0) 80%);-webkit-background-clip:text;background-clip:text;transform:translateZ(14px) skewX(-6deg);pointer-events:none}
+.c3no.c3mono{font-size:clamp(96px,32vw,118px);right:-2%;top:12%;opacity:.7}
+.c3pl{position:absolute;left:0;right:0;bottom:23%;top:9%;display:flex;justify-content:center;align-items:flex-end;transform:translateZ(46px)}
+.c3pl img{max-width:96%;max-height:100%;object-fit:contain;filter:drop-shadow(0 0 1px rgba(200,220,255,.55)) drop-shadow(0 14px 18px rgba(0,0,0,.75)) contrast(1.05) saturate(.95)}
+.c3hd{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:13px 14px;transform:translateZ(28px)}
+.c3pos{display:grid;line-height:1.15}.c3pos b{font:600 13px/1 "Chakra Petch",sans-serif;letter-spacing:.22em;color:#dfe8ff}.c3pos span{font-size:10px;color:#9fb0cf;margin-top:4px;letter-spacing:.06em}
+.c3em{width:30px;height:auto;opacity:.95;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.c3pt{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 11px;background:linear-gradient(180deg,transparent,rgba(3,6,14,.82) 30%,#03060e 70%);transform:translateZ(30px)}
+.c3ach{display:flex;gap:8px;align-items:center;font:600 9.5px/1 "Chakra Petch",sans-serif;letter-spacing:.16em;color:#d8c38a}
+.c3ach span{padding:3px 6px;border:1px solid rgba(216,195,138,.6);color:#e9d7a3}
+.c3nm{margin-top:6px;font:800 25px/1.15 "Shippori Mincho B1","Hiragino Mincho ProN",serif;letter-spacing:.14em;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.c3st{display:grid;grid-template-columns:repeat(3,1fr);margin-top:7px;border-top:1px solid rgba(216,195,138,.45);border-bottom:1px solid rgba(255,255,255,.08)}
+.c3st div{padding:5px 2px 4px;text-align:center}.c3st div+div{border-left:1px solid rgba(255,255,255,.08)}
+.c3st small{display:block;font:600 8.5px/1 "Chakra Petch",sans-serif;letter-spacing:.14em;color:#8ea0c2}
+.c3st b{display:block;margin-top:3px;font:400 19px/1 Anton,Impact,sans-serif;letter-spacing:.04em;color:#f4f6fb}
+.c3st div:last-child b{color:#e9d7a3}
+.c3tm{margin-top:6px;font:500 7.5px/1 "Chakra Petch",sans-serif;letter-spacing:.2em;color:#6d7ea0;text-align:center}
+/* 枠：細い銀の二重線 */
+.c3fr{position:absolute;inset:0;border-radius:14px;pointer-events:none;box-shadow:inset 0 0 0 1.5px rgba(210,220,240,.55),inset 0 0 0 5px rgba(5,8,15,.9),inset 0 0 0 6px rgba(216,195,138,.45);transform:translateZ(50px)}
+/* 光：角度に合わせて白い照り返しだけ（虹色はなし） */
+.c3gl,.c3ed{position:absolute;inset:0;border-radius:14px;pointer-events:none}
+.c3gl{background:linear-gradient(115deg,transparent calc(var(--px,50)*1% - 28%),rgba(255,255,255,.16) calc(var(--px,50)*1% - 6%),rgba(255,255,255,.04) calc(var(--px,50)*1% + 8%),transparent calc(var(--px,50)*1% + 24%));mix-blend-mode:screen;transform:translateZ(52px)}
+.c3ed{box-shadow:0 0 30px rgba(90,140,255,calc(var(--g,0)*.35))}
+@media (prefers-reduced-motion: reduce){.c3t{transition:none}}
+/* 管理タブ */
+.c3ar{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;padding:8px 10px;border-radius:10px;border:1px solid var(--rule);color:inherit;text-decoration:none;font-size:13px}
+.c3ar span{font-size:12px;color:var(--mute)}.c3ar em{font-style:normal;font-size:12px;color:#b6f23a;white-space:nowrap}
+.c3ar.nw{border-color:#ffb020}.c3ar.nw em{color:#ffb020;font-weight:700}
+.c3bulk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.c3bulk small{font-size:11.5px;color:var(--mute)}
+@media(max-width:600px){.c3ar{grid-template-columns:1fr auto}.c3ar span{grid-column:1/-1;grid-row:2}}
+.c3nol{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute)}
+.c3nol input{width:3.6em;padding:4px 8px;border-radius:8px;border:1px solid var(--rule);background:transparent;color:var(--ink);font:inherit;font-size:13px}
 </style>
 </head>
 <body>
@@ -1985,7 +2045,7 @@ function karte(a){
     <div class="goal"><div class="gr">${gr}<div class="gi"><div class="gp num">${isFinite(prog)?`<span data-n="${Math.max(0,Math.round(prog))}" data-dp="0">${Math.max(0,Math.round(prog))}</span><small>%</small>`:'—'}</div><div class="gl">目標達成</div></div></div>
       <div class="gt">${isFinite(a.goal)?`<b>目標 <span class="num">${f1(a.goal)}kg</span></b>${L?(Math.abs(a.goal-L.v)<.05?'<span class="up">目標ちょうど</span>':`<span>あと <span class="num gnum">${Math.abs(a.goal-L.v).toFixed(1)}kg</span> ${a.goal>L.v?'増やす':'減らす'}</span>`):''}`:'<b>目標体重 未設定</b>'}${F?`<span class="flag">${md(F.d)} の ${f1(F.v)}kg から</span>`:''}</div></div>
    </div>
-   ${themeHTML(a)}${ttlKarte(a)}${decoKarte(a)}
+   ${c3Karte(a)}${themeHTML(a)}${ttlKarte(a)}${decoKarte(a)}
    <div class="stats">${stats.map(v=>`<div><label>${v[0]}</label><div class="v">${v[1]}</div><div class="d">${v[2]}</div></div>`).join('')}</div>
    ${bd.length?`<div class="badges">${bd.map(b=>`<span class="badge" style="--c:${b[2]}">${ico(b[0],b[2])}${esc(b[1])}</span>`).join('')}</div>`:''}
    ${advKarte(a,fb)}
@@ -2482,7 +2542,7 @@ S.DC=S.DC||{};
 const dcDays=n=>{const st=S.ST&&S.ST[n];return st?(st.total||0):0};
 // その選手がいま選んでいる飾り（同じ名前で複数の端末があれば新しい方。解放条件を満たさないものは標準）
 const dcSp=name=>{const id=S.DADM&&S.DADM[name];return id&&DECO_SP.find(x=>x.id===id)?id:null};
-function decoOf(name){const sp=dcSp(name);if(sp)return sp;let b=null;for(const k in S.DC){const v=S.DC[k];if(v&&v.name===name&&(!b||(v.at||'')>(b.at||'')))b=v}
+function decoOf(name){const sp=dcSp(name);if(sp)return sp;let b=null;for(const k in S.DC){if(k.endsWith('-c3'))continue;const v=S.DC[k];if(v&&v.name===name&&(!b||(v.at||'')>(b.at||'')))b=v}
   const d=b&&DECO.find(x=>x.id===b.s);return d&&dcDays(name)>=d.need?d.id:'none'}
 const decoCls=a=>{const id=decoOf(a.name);if(id==='secret'&&SECRET[a.name])return ' dc '+SECRET[a.name];return id&&id!=='none'?' dc dc-'+id:''};
 const dcMine=a=>!S.own&&S.me&&S.me.name===a.name;
@@ -2892,6 +2952,108 @@ const V={yaw:0,pitch:24*D2R,dist:135,tgt:new THREE.Vector3(0,0,-48)};let goal=nu
   const vw=ov.querySelector('.s3v');vw.onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=VIEWS[b.dataset.v];let y=g.yaw;while(y-V.yaw>Math.PI)y-=2*Math.PI;while(V.yaw-y>Math.PI)y+=2*Math.PI;V.tgt.set(0,0,-48);goal={...g,yaw:y};idle=performance.now()+8000;if(hint)hint.classList.add('off')};
   setTimeout(()=>hint&&hint.classList.add('off'),6500);
   show(!reduce);place();st.raf=requestAnimationFrame(tick)}
+
+// ===== 3Dカード（目標体重を一度でも達成した選手だけ。本人が「3Dカード」か「通常」を選ぶ） =====
+// もとさん指定（12/10）：達成者だけが選べる／未達成の人には出さない／3Dカードには達成者用の写真を使う（もとさんが登録）。
+// 達成＝2027YNU体重管理表の記録のどれかが目標体重（F列）に届いたこと（増量なら目標以上、減量なら目標以下）。一度届けばずっと有効。
+// 写真：シートの config/c3 {m:{名前:画像ID}}（管理者だけが登録。画像はドライブ）。
+// 本人の選択：deco/{端末ID}-c3 = {name,s:'c3'|'flat'}（既存の GAS fn 'deco' をそのまま使う＝GASの再デプロイ不要）。未選択は3D。
+S.C3={};S.C3N={};
+{const _ad=applyDocs;applyDocs=function(D){_ad(D);const c=D&&D.config&&D.config.c3;S.C3=(c&&c.m)||{};S.C3N=(c&&c.n)||{}}}
+const c3Num=n=>{const k=nk(n);for(const x in S.C3N)if(nk(x)===k)return String(S.C3N[x]);return ''};
+function c3Ach(a){const w=a&&a.w;if(!w||!w.length||!isFinite(a.goal))return null;const up=a.goal>=w[0].v;return w.find(p=>up?p.v>=a.goal-1e-9:p.v<=a.goal+1e-9)||null}
+const c3Img=n=>{const k=nk(n);for(const x in S.C3)if(nk(x)===k)return S.C3[x];return null};
+function c3Pref(n){let b=null;for(const k in S.DC||{}){if(!k.endsWith('-c3'))continue;const v=S.DC[k];if(v&&v.name===n&&(!b||(v.at||'')>(b.at||'')))b=v}return b&&b.s==='flat'?'flat':'c3'}
+const c3On=a=>!!(c3Ach(a)&&c3Img(a.name)&&c3Pref(a.name)==='c3');
+const c3Mine=a=>!S.own&&S.me&&S.me.name===a.name;
+
+const c3Sg=v=>(v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(1);
+// 見た目（もとさん 12/10）：子どもっぽいトレカではなく、プロ野球ゲームの選手カードのような大人っぽい見た目。
+// 切り抜いた選手写真（背景が透明のPNG）＋紺の光の背景＋大きな背番号＋明朝の名前。飾り（deco）は当てない。
+const C3POS={'投手':'PITCHER','捕手':'CATCHER','内野手':'INFIELDER','外野手':'OUTFIELDER'};
+function c3Card(a){const w=a.w,L=w[w.length-1],F=w[0],h=c3Ach(a);const no=c3Num(a.name);const d=h?`${h.d.getFullYear()}.${h.d.getMonth()+1}.${h.d.getDate()}`:'';
+  return `<div class="c3stage" id="c3s"><div class="c3t" id="c3card" role="img" aria-label="${esc(a.name)}の3Dカード">
+   <div class="c3f"><div class="c3bg"></div><div class="c3rays"></div>
+    ${no?`<div class="c3no">${esc(no)}</div>`:'<div class="c3no c3mono">YNU</div>'}
+    <div class="c3pl"><img src="${bu(c3Img(a.name))}" alt="" draggable="false"></div>
+    <div class="c3hd"><div class="c3pos"><b>${esc(C3POS[a.pos]||a.pos)}</b><span>${esc(a.pos)}・${esc(a.gr)}年${no?`・#${esc(no)}`:''}</span></div><img class="c3em" src="assets/emblem-s.webp" alt=""></div>
+    <div class="c3pt">
+     <div class="c3ach"><span>GOAL ACHIEVED</span>${d}</div>
+     <div class="c3nm">${esc(a.name)}</div>
+     <div class="c3st"><div><small>WEIGHT</small><b>${L?f1(L.v):'—'}</b></div><div><small>SINCE ${F?md(F.d):''}</small><b>${L&&F?c3Sg(L.v-F.v):'—'}</b></div><div><small>GOAL</small><b>${f1(a.goal)}</b></div></div>
+     <div class="c3tm">YOKOHAMA NATIONAL UNIVERSITY BASEBALL CLUB</div>
+    </div>
+    <div class="c3fr"></div>
+   </div>
+   <div class="c3gl"></div><div class="c3ed"></div>
+  </div></div>`}
+function c3Karte(a){const h=c3Ach(a);if(!h)return '';const img=c3Img(a.name),mine=c3Mine(a),own=S.own;
+  const up=own&&S.assets?`<label class="c3btn">${img?'写真を差し替え':'3Dカードの写真を登録'}<input type="file" accept="image/*" id="c3f" hidden></label>${img?'<button type="button" class="c3btn" id="c3x">写真を外す</button>':''}<label class="c3nol">背番号<input id="c3no" inputmode="numeric" maxlength="3" value="${esc(c3Num(a.name))}"></label>`:'';
+  const msg=S.c3Msg?`<div class="status">${esc(S.c3Msg)}</div>`:'';
+  if(!img){if(!mine&&!own)return '';
+    return `<div class="c3box c3wait"><b>🎉 目標体重を達成！3Dカードが解放されました</b><span>${mine?'いま写真を準備しています。届いたら「3Dカード」と「通常」を選べるようになります。':`${md(h.d)}に目標到達。写真を登録すると本人が3Dカードを選べるようになります。`}</span>${up?`<div class="c3row">${up}</div>`:''}${msg}</div>`}
+  const on=c3Pref(a.name)==='c3';
+  const seg=mine?`<div class="c3seg" role="group" aria-label="カードの種類"><button type="button" data-c3="c3" aria-pressed="${on}">3Dカード</button><button type="button" data-c3="flat" aria-pressed="${!on}">通常</button></div>`:own?`<span class="c3now">本人の選択：<b>${on?'3Dカード':'通常'}</b></span>`:'';
+  if(!on&&!mine&&!own)return '';
+  return `<div class="c3box">${on?c3Card(a):''}<div class="c3row">${on?'<span class="c3hint" id="c3hint">PCはカードの上でマウスを動かす／スマホは傾ける</span>':'<span class="c3hint">目標体重の達成者だけが選べる3Dカード</span>'}${seg}${up}</div>
+   ${on?'<button type="button" class="c3btn c3gy" id="c3gy" hidden>📱 傾きで動かす</button>':''}<div class="status" id="c3m"></div>${msg}</div>`}
+
+// --- 傾き・光（カードが画面にあるときだけ動かす） ---
+const C3M={auto:true,t0:0,raf:0,ori:false,rm:matchMedia('(prefers-reduced-motion: reduce)')};
+function c3Set(el,rx,ry,px,py,g){el.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;el.style.setProperty('--px',px.toFixed(1));el.style.setProperty('--py',py.toFixed(1));el.style.setProperty('--g',g.toFixed(2))}
+function c3Loop(t){C3M.raf=0;const el=document.getElementById('c3card');if(!el)return;
+  if(C3M.auto&&!C3M.rm.matches&&!document.hidden){const s=(t-C3M.t0)/1000;const ry=Math.sin(s*.9)*14,rx=Math.cos(s*.7)*7;c3Set(el,rx,ry,50+ry*2.6,50-rx*4,.3)}
+  C3M.raf=requestAnimationFrame(c3Loop)}
+function c3Wire(){const el=document.getElementById('c3card');if(!el)return;if(el.dataset.w)return;el.dataset.w=1;
+  const st=document.getElementById('c3s');C3M.auto=!C3M.ori;C3M.t0=performance.now();if(C3M.rm.matches)c3Set(el,-4,10,62,38,.3);
+  st.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;C3M.auto=false;el.classList.remove('idle');const r=el.getBoundingClientRect();
+    const nx=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),ny=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));c3Set(el,(.5-ny)*28,(nx-.5)*34,nx*100,ny*100,Math.hypot(nx-.5,ny-.5)*1.6)});
+  st.addEventListener('pointerleave',()=>{if(C3M.ori)return;el.classList.add('idle');c3Set(el,0,0,50,50,0);setTimeout(()=>{C3M.auto=true;C3M.t0=performance.now()},1400)});
+  const gy=document.getElementById('c3gy');
+  if(!C3M.ori&&matchMedia('(pointer: coarse)').matches&&window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'&&gy){gy.hidden=false;
+    gy.onclick=()=>DeviceOrientationEvent.requestPermission().then(s=>{if(s==='granted'){c3OriOn();gy.hidden=true}}).catch(()=>{gy.hidden=true})}
+  if(!C3M.raf)C3M.raf=requestAnimationFrame(c3Loop)}
+function c3Ori(e){if(e.beta==null)return;const el=document.getElementById('c3card');if(!el)return;C3M.ori=true;C3M.auto=false;
+  const b=Math.max(-30,Math.min(30,e.beta-45)),g=Math.max(-30,Math.min(30,e.gamma));c3Set(el,-b*.8,g*.9,50+g*1.6,50+b*1.6,Math.hypot(g,b)/40)}
+let c3OriSet=false;function c3OriOn(){if(c3OriSet)return;c3OriSet=true;addEventListener('deviceorientation',c3Ori)}
+if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=='function'&&matchMedia('(pointer: coarse)').matches)c3OriOn();
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{c3Wire()}catch(_){}return r}}
+
+// --- 本人の選択 ---
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-c3]');if(!b)return;e.preventDefault();
+  const a=S.me&&players().find(x=>x.name===S.me.name);const m=()=>$('#c3m');
+  if(!a||!c3Mine(a)){if(m())m().textContent='選べるのは本人だけです';return}
+  if(!c3Ach(a)||!c3Img(a.name))return;const s=b.dataset.c3;if(c3Pref(a.name)===s)return;
+  const k=S.uid+'-c3',old=S.DC[k];S.DC={...S.DC,[k]:{name:a.name,s,at:new Date().toISOString()}};render();
+  try{await api('deco',{uid:k,name:a.name,s});if(m())m().textContent=s==='c3'?'3Dカードにしました':'通常のカードにしました'}
+  catch(_){const o={...S.DC};if(old)o[k]=old;else delete o[k];S.DC=o;render();if(m())m().textContent='保存できませんでした。時間をおいてもう一度お試しください'}});
+
+// --- 写真（管理者だけ） ---
+async function c3Blob(file){const bm=await createImageBitmap(file);const z=Math.min(1,1100/Math.max(bm.width,bm.height));const cv=document.createElement('canvas');cv.width=Math.round(bm.width*z);cv.height=Math.round(bm.height*z);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);
+  return new Promise(r=>cv.toBlob(b=>r(b),'image/png'))}
+async function c3Save(m,n){const v={m,n:n||S.C3N||{}};await api('set',{p:'config/c3',v});S.C3=m;S.C3N=v.n}
+const c3NumOf=f=>{const x=f.name.replace(/\.[^.]+$/,'').match(/[_＿\-\s#＃](\d{1,3})$/);return x?x[1]:''};
+async function c3Photo(file,name){const up=await S.assets.upload(await c3Blob(file));const n={...S.C3N};const no=c3NumOf(file);if(no)n[name]=no;await c3Save({...S.C3,[name]:up.id},n);return up.id}
+$('#main').addEventListener('change',async e=>{if(e.target.id!=='c3f'||!S.own)return;const a=players().find(x=>hid(x.name)===location.hash.slice(1));const f=e.target.files[0];if(!a||!f)return;
+  S.c3Msg='写真をアップロード中…';render();try{await c3Photo(f,a.name);S.c3Msg='3Dカードの写真を登録しました'}catch(_){S.c3Msg='写真を保存できませんでした'}render()});
+$('#main').addEventListener('change',async e=>{if(e.target.id!=='c3no'||!S.own)return;const a=players().find(x=>hid(x.name)===location.hash.slice(1));if(!a)return;
+  const v=String(e.target.value).replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/\D/g,'').slice(0,3);const n={...S.C3N};for(const x in n)if(nk(x)===nk(a.name))delete n[x];if(v)n[a.name]=v;
+  try{await c3Save(S.C3,n);S.c3Msg=v?`背番号を${v}にしました`:'背番号を外しました'}catch(_){S.c3Msg='保存できませんでした'}render()});
+document.addEventListener('click',async e=>{if(!e.target.closest('#c3x')||!S.own)return;const a=players().find(x=>hid(x.name)===location.hash.slice(1));if(!a)return;
+  const m={...S.C3};for(const x in m)if(nk(x)===nk(a.name))delete m[x];S.c3Msg='';try{await c3Save(m);S.c3Msg='写真を外しました'}catch(_){S.c3Msg='外せませんでした'}render()});
+
+// --- 管理タブ：達成者の一覧・写真の登録状況・まとめて登録（ファイル名に選手名を入れる） ---
+function c3Adm(L){const A=L.map(a=>({a,h:c3Ach(a)})).filter(x=>x.h).sort((x,y)=>y.h.d-x.h.d);const need=A.filter(x=>!c3Img(x.a.name));
+  return `<section class="adb c3adm" id="adb-c3"><h3><span aria-hidden="true">🃏</span>3Dカード（目標体重の達成者）<em>${A.length}人</em>${need.length?`<small class="adbad">写真まだ ${need.length}</small>`:''}</h3>
+   <p class="adnt">一度でも目標体重に届いた選手。写真を登録すると本人が「3Dカード／通常」を選べます。新しく達成した人が出ると、ここに「写真まだ」で出ます。</p>
+   <div class="adl">${A.map(({a,h})=>{const img=c3Img(a.name);const L2=a.w[a.w.length-1];return `<a class="c3ar${img?'':' nw'}" href="#${hid(a.name)}"><b>${esc(a.name)}</b><span>${h.d.getFullYear()}/${md(h.d)} 達成・目標${f1(a.goal)}kg・最新${L2?f1(L2.v):'—'}kg</span><em>${img?(c3Pref(a.name)==='c3'?'✓ 3Dカード':'✓ 通常を選択中'):'写真まだ'}</em></a>`}).join('')||'<p class="adok">まだいません</p>'}</div>
+   ${S.assets?`<div class="c3bulk"><label class="c3btn">写真をまとめて登録<input type="file" accept="image/*" multiple id="c3bf" hidden></label><small>ファイル名に選手名、背番号があれば「_番号」（例：毛利隆仁_1.png）。まだ達成していない選手の写真も先に登録でき、達成した時点で選べるようになります。</small></div><div class="status" id="c3bm"></div>`:''}</section>`}
+{const _a=admPage;admPage=function(L){_a(L);const el=$('#adm');if(!el||!S.own||!S.main)return;el.insertAdjacentHTML('beforeend',c3Adm(L))}}
+document.addEventListener('change',async e=>{if(e.target.id!=='c3bf'||!S.own||!S.assets)return;const fs=[...e.target.files];const L=players(true);const st=()=>$('#c3bm');
+  let m={...S.C3},nn={...S.C3N},ok=[],ng=[];for(const f of fs){const n=nk(f.name.replace(/\.[^.]+$/,''));const a=L.find(x=>n.includes(nk(x.name)));if(!a){ng.push(f.name);continue}
+    if(st())st().textContent=`アップロード中… ${a.name}`;try{const up=await S.assets.upload(await c3Blob(f));m[a.name]=up.id;const no=c3NumOf(f);if(no)nn[a.name]=no;ok.push(a.name)}catch(_){ng.push(f.name)}}
+  try{if(ok.length)await c3Save(m,nn)}catch(_){ng.push('（保存に失敗）');ok=[]}
+  render();const s2=$('#c3bm');if(s2)s2.textContent=(ok.length?`登録しました：${ok.join('、')}`:'')+(ng.length?`　登録できなかったファイル：${ng.join('、')}`:'')});
 
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
