@@ -14,7 +14,7 @@
 <script src="config.js"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@500;800&family=Anton&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@500;800&family=Anton&family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
 /* VOICE: stadium broadcast analytics — energetic, precise, every number lit like a scoreboard
@@ -801,34 +801,6 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
 .prmc.none::before{display:none}.prmc i.z{opacity:.35}
 .prbu{grid-column:1/-1;font-size:15px;font-weight:700;margin:8px 0 -2px;padding-left:10px;border-left:4px solid var(--cy)}.prbu small{font-weight:400;font-size:11px;color:var(--mute);margin-left:8px}
 .prmg{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--cy);margin:6px 0 0;border-bottom:1px solid var(--rule);padding-bottom:2px}
-.bdy{--bc:#ffb020;position:relative;margin:0 0 16px;border:1px solid color-mix(in srgb,var(--bc) 45%,transparent);border-radius:16px;overflow:hidden;background:linear-gradient(120deg,color-mix(in srgb,var(--bc) 13%,#0b0f18),#0b0f18 65%);padding:14px 18px}
-.bdy.soon{--bc:#ff8a3d}
-.bdy.party{--bc:#ff5ca8;background:radial-gradient(120% 140% at 0% 0%,rgba(255,92,168,.28),transparent 60%),radial-gradient(120% 140% at 100% 100%,rgba(255,176,32,.22),transparent 60%),#0b0f18;border-color:rgba(255,140,190,.6);box-shadow:0 0 24px rgba(255,92,168,.18)}
-.bdin{position:relative;z-index:1}
-.bdk{font-size:11px;letter-spacing:.14em;font-weight:800;color:var(--bc);margin-bottom:6px}
-.bdh{font-size:17px;font-weight:800;line-height:1.4}
-.bdy.party .bdh{font-size:20px}
-.bdh a{color:inherit;text-decoration:none;border-bottom:1px dashed color-mix(in srgb,var(--bc) 70%,transparent)}
-.bds{margin:4px 0 0;font-size:12.5px;color:var(--mute)}
-.bdrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
-.bdavs{display:flex;gap:6px;flex-wrap:wrap}
-.bdy.party .bdavs{margin:10px 0 4px}
-.bdav{display:block;border-radius:50%;box-shadow:0 0 0 2px var(--bc);line-height:0}
-.bdav .av{width:48px;height:48px}
-.bdy.party .bdav .av{width:64px;height:64px}
-.bdcnt{text-align:right;white-space:nowrap;color:var(--bc)}
-.bdcnt b{font-size:38px;font-weight:900;line-height:1;margin:0 2px;font-variant-numeric:tabular-nums}
-.bdcnt small{font-size:12px;color:var(--mute)}
-.bdaf,.bdnx{margin-top:10px;padding-top:8px;border-top:1px dashed var(--rule);font-size:12px;color:var(--mute)}
-.bdaf span{color:var(--ink);opacity:.8}
-.bdad{margin-top:12px;position:relative;z-index:1}
-.bdad textarea{width:100%;box-sizing:border-box;font:13px/1.6 ui-monospace,monospace;background:#070b13;color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px}
-.bdtag{display:inline-flex;align-items:center;margin:3px 0 0 6px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(90deg,#ff5ca8,#ffb020)}
-.bdcf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.bdcf i{position:absolute;top:-12px;width:7px;height:11px;border-radius:2px;opacity:.55;animation:bdfall 4s linear infinite}
-@keyframes bdfall{from{transform:translateY(-10px) rotate(var(--r))}to{transform:translateY(260px) rotate(calc(var(--r) + 540deg))}}
-@media(max-width:560px){.bdrow{grid-template-columns:auto 1fr}.bdcnt{grid-column:1/-1;text-align:left}.bdh{font-size:16px}.bdy.party .bdh{font-size:18px}}
-@media(prefers-reduced-motion:reduce){.bdcf{display:none}}
 /* ===== カードの飾り（.dc-<id> の色と模様を差し替えればOK）=====
    --c1 主色 / --c2 副色 / --c3 差し色 / --wm 透かし文字 / --pat 模様 */
 .dc{--c1:#22d3ee;--c2:#0d1422;--c3:#fff;--wm:"";--pat:linear-gradient(transparent,transparent);--base:#0b111c;
@@ -879,6 +851,79 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
 .dco.lk .dcm>.dck-l{display:grid}
 .dck-l{display:none;position:absolute;inset:0;z-index:3;place-items:center;font-size:22px;background:rgba(6,10,18,.62);border-radius:8px}
 .dco.lk .dcol b{color:var(--mute)}
+/* ===== 誕生日カード（パステル・お祝い） ===== */
+.bdy{--bc:#ff5c93;--ink2:#5b2a4c;position:relative;margin:0 0 16px;border-radius:22px;overflow:hidden;color:var(--ink2);padding:34px 18px 16px;
+ background:radial-gradient(circle at 12px 12px,rgba(255,255,255,.55) 2.5px,transparent 3px) 0 0/26px 26px,linear-gradient(135deg,#ffd9e8 0%,#ffeccc 48%,#e3dcff 100%);
+ box-shadow:0 6px 22px rgba(255,111,168,.25),inset 0 0 0 2px rgba(255,255,255,.6);font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif}
+.bdy.party{padding-top:40px;background:radial-gradient(circle at 12px 12px,rgba(255,255,255,.6) 2.5px,transparent 3px) 0 0/24px 24px,linear-gradient(135deg,#ffc2dc 0%,#ffe0a8 40%,#c9f0ff 75%,#d9ccff 100%);box-shadow:0 0 0 3px #fff,0 8px 30px rgba(255,92,147,.45)}
+.bdin{position:relative;z-index:2}
+.bdk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:"Mochiy Pop One","Zen Maru Gothic",sans-serif;font-size:14px;color:var(--bc);margin-bottom:8px}
+.bdsoon{font-size:11px;color:#fff;background:#ff5c93;padding:2px 9px;border-radius:999px;box-shadow:0 2px 0 #d63b74;animation:bdpop 1.6s ease-in-out infinite}
+.bdh{word-break:keep-all;overflow-wrap:anywhere;font-family:"Mochiy Pop One","Zen Maru Gothic",sans-serif;font-size:18px;line-height:1.45;color:var(--ink2)}
+.bdh a{color:inherit;text-decoration:none;background:linear-gradient(transparent 62%,rgba(255,111,168,.35) 62%)}
+.bds{margin:4px 0 0;font-size:13px;font-weight:700;color:#9a5a84}
+.bdrow{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+.bdavs{display:flex;gap:10px;flex-wrap:wrap;padding-top:14px}
+.bdav{position:relative;display:block;line-height:0;border-radius:50%;margin:3px}
+.bdav .av{position:static!important;inset:auto!important;width:52px!important;height:52px!important;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 6px #ff8fbf,0 4px 12px rgba(255,92,147,.35)!important;background:#fff;color:#ff5c93;font-family:"Mochiy Pop One",sans-serif}
+.bdhat{position:absolute;z-index:2;left:50%;top:-20px;width:26px;height:28px;transform:translateX(-30%) rotate(14deg);transform-origin:50% 100%;
+ background:repeating-linear-gradient(-45deg,#ff6fa8 0 5px,#fff 5px 9px,#7fd7ff 9px 14px,#fff 14px 18px);clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 1px 0 rgba(0,0,0,.15))}
+.bdhat::after{content:"";position:absolute;left:50%;top:-1px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#ffd84d}
+.bdcnt{position:relative;display:grid;place-items:center;align-content:center;width:84px;height:84px;border-radius:50%;color:#fff;background:#ff5c93;transform:rotate(-8deg);
+ box-shadow:0 0 0 4px #fff,0 0 0 7px #ff5c93,0 8px 16px rgba(214,59,116,.35);font-family:"Mochiy Pop One",sans-serif;line-height:1}
+.bdcnt::before{content:"";position:absolute;inset:6px;border-radius:50%;border:2px dashed rgba(255,255,255,.7)}
+.bdcnt b{font-size:34px;font-weight:400}
+.bdcnt small{font-size:11px}
+.bdy.soon .bdcnt{animation:bdwig 2.4s ease-in-out infinite}
+.bdaf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;padding-top:10px;border-top:2px dotted rgba(255,111,168,.45);font-size:12px}
+.bdafh{font-family:"Mochiy Pop One",sans-serif;color:#c25a8f;margin-right:2px}
+.bdchip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.75);font-weight:700;color:var(--ink2);box-shadow:0 1px 0 rgba(214,59,116,.18)}
+.bdchip b{color:#ff5c93;font-family:"Mochiy Pop One",sans-serif;font-weight:400}
+/* 三角旗 */
+.bdflag{position:absolute;z-index:1;left:-6px;right:-6px;top:0;height:28px;display:flex;justify-content:space-between;pointer-events:none}
+.bdflag::before{content:"";position:absolute;left:0;right:0;top:3px;height:14px;border-bottom:2px solid rgba(91,42,76,.35);border-radius:0 0 50% 50%/0 0 100% 100%}
+.bdflag i{position:relative;top:6px;width:22px;height:24px;background:var(--c);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;animation:bdsway 3s ease-in-out infinite;animation-delay:calc(var(--i) * -.23s)}
+/* 風船 */
+.bdbl{position:absolute;z-index:1;right:10px;top:26px;width:86px;height:110px;pointer-events:none;opacity:.9}
+.bdbl.l{right:auto;left:6px;top:auto;bottom:-30px;transform:scale(.8);opacity:.75}
+.bdbl i{position:absolute;bottom:0;width:30px;height:36px;border-radius:50% 50% 48% 48%/55% 55% 45% 45%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75) 0 4px,transparent 5px),var(--c);animation:bdbob 3.4s ease-in-out infinite;animation-delay:calc(var(--i) * -1.1s)}
+.bdbl i::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:46px;background:rgba(91,42,76,.35)}
+.bdbl i:nth-child(1){left:0;bottom:44px}.bdbl i:nth-child(2){left:26px;bottom:58px;width:34px;height:40px}.bdbl i:nth-child(3){left:54px;bottom:40px}
+.bdy:not(.party) .bdbl{opacity:.35;right:96px}
+/* 当日 */
+.bdhb{display:flex;flex-wrap:wrap;justify-content:center;gap:1px;margin:2px 0 6px;font-family:"Mochiy Pop One",sans-serif;font-size:clamp(26px,7vw,40px);line-height:1.1}
+.bdhb span{display:inline-block;color:var(--c);-webkit-text-stroke:1.5px #fff;paint-order:stroke;text-shadow:0 3px 0 rgba(91,42,76,.18);animation:bdjump 1.6s ease-in-out infinite;animation-delay:calc(var(--i) * .08s)}
+.bdhb .sp{width:.35em}
+.bdy.party .bdk{justify-content:center;color:#c2457c}
+.bdy.party .bdavs{justify-content:center;gap:18px;padding-top:20px;margin:4px 0 8px}
+.bdy.party .bdav .av{width:72px!important;height:72px!important}
+.bdy.party .bdav{animation:bdpop 1.8s ease-in-out infinite}
+.bdy.party .bdav:nth-child(2){animation-delay:-.6s}
+.bdy.party .bdh{text-align:center;font-size:20px}
+.bdy.party .bds{text-align:center}
+.bdy.party .bdaf{justify-content:center}
+.bdcf{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.bdcf i{position:absolute;top:-14px;width:7px;height:12px;border-radius:2px;animation:bdfall 4s linear infinite}
+/* 管理欄（明るいカードの中） */
+.bdy .bdad{margin-top:14px;padding-top:10px;border-top:2px dotted rgba(255,111,168,.45);color:var(--ink2);font-family:"Zen Kaku Gothic New",sans-serif}
+.bdy .bdad summary{font-weight:700;cursor:pointer}
+.bdy .bdad .sub{color:#7a4a6a}
+.bdy .bdad code{background:rgba(255,255,255,.7);padding:0 4px;border-radius:4px}
+.bdad textarea{width:100%;box-sizing:border-box;font:13px/1.6 ui-monospace,monospace;background:#fff;color:#3a2033;border:2px solid #ffc2dc;border-radius:12px;padding:8px}
+.bdy .bdad button{background:#ff5c93;color:#fff;border:0;border-radius:999px;padding:6px 18px;font-weight:700}
+.bdy .bdad .status{color:#9a5a84}
+/* 選手カードの🎂 */
+.bdtag{display:inline-flex;align-items:center;margin:3px 0 0 6px;padding:1px 9px;border-radius:999px;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(90deg,#ff6fa8,#ffb84d);box-shadow:0 0 10px rgba(255,111,168,.5)}
+@keyframes bdfall{from{transform:translateY(-10px) rotate(var(--r))}to{transform:translateY(420px) rotate(calc(var(--r) + 600deg))}}
+@keyframes bdsway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes bdbob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+@keyframes bdjump{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-8px)}}
+@keyframes bdpop{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes bdwig{0%,80%,100%{transform:rotate(-8deg)}85%{transform:rotate(4deg) scale(1.06)}90%{transform:rotate(-12deg)}95%{transform:rotate(-4deg)}}
+@media(max-width:560px){.bdy{padding:32px 14px 14px}.bdrow{gap:10px}.bdav .av{width:44px!important;height:44px!important}.bdcnt{width:70px;height:70px}.bdcnt b{font-size:28px}.bdh{font-size:16px}
+ .bdy.party .bdh{font-size:17px}.bdy:not(.party) .bdbl{display:none}.bdbl{transform:scale(.75);transform-origin:100% 0;right:0}.bdbl.l{display:none}}
+@media(prefers-reduced-motion:reduce){.bdcf{display:none}.bdy *,.bdy *::after{animation:none!important}}
+.bdy .bdad .sub span[style]{color:#c2457c!important}
 </style>
 </head>
 <body>
@@ -2187,66 +2232,6 @@ async function prSave(){const m=$('#prm');const t=$('#prtx').value;const T=prPar
   if(!nd){m.textContent='曜日（# 火 など）が読み取れません';return}
   m.textContent='保存中…';try{const v={txt:t,at:new Date().toISOString()};await S.db.doc('config/tt').set(v);S.TT=v;S.pr.draft=null;pracPage();const m2=$('#prm');if(m2)m2.textContent='保存しました'}catch(e){m.textContent='保存できませんでした：'+(e.message||e)}}
 
-// ===== 誕生日カウントダウン（ホーム） =====
-// データはシートの config/bday（{txt,at}）。1行に「名前 月/日」。生まれ年は保存しない。
-// 管理者がホームの「誕生日を編集」で一覧を貼る。bdInfo() は今後の「今日のまとめ」でも使う。
-const BD_WD='日月火水木金土';
-const bdJst=()=>{const t=new Date(Date.now()+9*36e5);return new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()))};
-function bdParse(txt){const out=[],bad=[];
-  for(let ln of String(txt||'').split(/\r?\n/)){ln=ln.normalize('NFKC').trim();if(!ln||ln.startsWith('#')||!/\d/.test(ln))continue;
-    const m=/^(.*?)[\s,\t:：]*(?:(\d{4})\s*[\/\-.年]\s*)?(\d{1,2})\s*[\/\-.月]\s*(\d{1,2})\s*日?\s*$/.exec(ln);
-    if(!m||!m[1].trim()){if(!/^\S+$/.test(ln))bad.push(ln);continue}
-    const mo=+m[3],d=+m[4];if(mo<1||mo>12||d<1||d>[31,29,31,30,31,30,31,31,30,31,30,31][mo-1]){bad.push(ln);continue}
-    out.push({name:m[1].replace(/[\s　,，、\t]+$/,'').trim(),m:mo,d})}
-  return {list:out,bad}}
-// 次に来る日（今日を含む）と残り日数
-function bdNext(m,d,base){const y=base.getUTCFullYear();const mk=yy=>{const leap=(yy%4===0&&yy%100!==0)||yy%400===0;const dd=m===2&&d===29&&!leap?28:d;return new Date(Date.UTC(yy,m-1,dd))};
-  let t=mk(y);if(t<base)t=mk(y+1);return {date:t,days:Math.round((t-base)/864e5)}}
-function bdInfo(){const T=S.BD&&S.BD.txt;if(!T)return null;const {list}=bdParse(T);const L=players();const base=bdJst();
-  const rows=[];for(const e of list){const a=L.find(x=>nk(x.name)===nk(e.name))||null;rows.push({a,name:a?a.name:e.name,m:e.m,d:e.d,...bdNext(e.m,e.d,base)})}
-  rows.sort((x,y)=>x.days-y.days||x.name.localeCompare(y.name,'ja'));
-  const today=rows.filter(r=>r.days===0);const rest=rows.filter(r=>r.days>0);const nd=rest.length?rest[0].days:null;
-  return {rows,today,next:rest.filter(r=>r.days===nd),after:rest.filter(r=>r.days!==nd).slice(0,3),n:rows.length}}
-const bdIsToday=a=>{const I=S._bdI;return !!(I&&I.today.some(r=>r.name===a.name))};
-const bdTag=a=>bdIsToday(a)?'<span class="bdtag">🎂 今日が誕生日</span>':'';
-const bdDate=r=>`${r.m}/${r.d}（${BD_WD[r.date.getUTCDay()]}）`;
-const bdAv=r=>r.a?`<a class="bdav" href="#${hid(r.name)}">${phHTML(r.a,'av')}</a>`:`<span class="bdav"><div class="av">${esc([...r.name][0]||'')}</div></span>`;
-const bdNm=r=>r.a?`<a href="#${hid(r.name)}">${esc(r.name)}</a>`:esc(r.name);
-function bdConf(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return '';const C=['#ffb020','#22d3ee','#b6f23a','#ff5470','#c084fc','#fff'];let h='';
-  for(let i=0;i<26;i++)h+=`<i style="left:${(i*37)%100}%;background:${C[i%C.length]};animation-delay:${(i%9)*.35}s;animation-duration:${3+(i%5)*.6}s;--r:${(i*47)%360}deg"></i>`;return `<div class="bdcf" aria-hidden="true">${h}</div>`}
-function bdHome(L){const el=$('#bd');if(!el)return;const tx0=$('#bdtx');if(tx0&&document.activeElement===tx0)return;
-  const I=bdInfo();S._bdI=I;const own=S.own;S.bd=S.bd||{};
-  if(!I||!I.n){el.hidden=!own;el.className='bdy';el.innerHTML=own?`<div class="bdin"><div class="bdk">🎂 BIRTHDAY</div><div class="bdh">誕生日がまだ登録されていません</div><p class="bds">下の「誕生日を編集」で入れると、ホームに「次の誕生日まであと○日」が出ます（管理者だけに見えています）。</p></div>${bdEditor()}`:'';bdBind(el);return}
-  el.hidden=false;let h='';
-  if(I.today.length){const me=S.me&&I.today.find(r=>nk(r.name.replace(/[（(].*$/,''))===nk(S.me.name));
-    el.className='bdy party';
-    h=`${bdConf()}<div class="bdin"><div class="bdk">🎉 HAPPY BIRTHDAY ・ ${I.today[0].m}/${I.today[0].d}</div>
-      <div class="bdh">${me?`${esc(me.name)}さん、お誕生日おめでとう！`:`今日は ${I.today.map(bdNm).join('・')} の誕生日！`}</div>
-      <div class="bdavs">${I.today.map(bdAv).join('')}</div>
-      <p class="bds">${me?'チームのみんなからのお祝いが届くはず。いい1年に！':'会ったら「おめでとう」を伝えよう。'}</p>
-      ${I.next.length?`<div class="bdnx">次は ${I.next.map(r=>esc(r.name)).join('・')}（${bdDate(I.next[0])}・あと${I.next[0].days}日）</div>`:''}</div>`}
-  else if(I.next.length){const r0=I.next[0];const soon=r0.days<=7;el.className='bdy'+(soon?' soon':'');
-    h=`<div class="bdin"><div class="bdk">🎂 NEXT BIRTHDAY</div>
-      <div class="bdrow"><div class="bdavs">${I.next.map(bdAv).join('')}</div>
-      <div class="bdwho"><div class="bdh">${I.next.map(bdNm).join('・')}</div><div class="bds">${bdDate(r0)}${r0.days===1?' ・ 明日！':''}</div></div>
-      <div class="bdcnt"><small>あと</small><b>${r0.days}</b><small>日</small></div></div>
-      ${I.after.length?`<div class="bdaf">その次：${I.after.map(r=>`${esc(r.name)} <span>${r.m}/${r.d}</span>`).join('　')}</div>`:''}</div>`}
-  el.innerHTML=h+(own?bdEditor(I):'');bdBind(el)}
-function bdEditor(I){const L=players();const T=(S.BD&&S.BD.txt)||'';const P=bdParse(T);
-  const reg=new Set(P.list.map(e=>nk(e.name)));const miss=L.filter(a=>!reg.has(nk(a.name))).map(a=>a.name);
-  const unk=P.list.filter(e=>!L.some(a=>nk(a.name)===nk(e.name))).map(e=>e.name);
-  const draft=S.bd.draft!=null?S.bd.draft:(T||L.map(a=>a.name+' ').join('\n'));
-  return `<details class="adm bdad"${S.bd.ed?' open':''}><summary>誕生日を編集（管理者のみ）</summary>
-   <p class="sub">1行に「名前 月/日」（例：<code>安藤晴 3/15</code>）。<code>3月15日</code> や <code>2006/3/15</code> でもOK（生まれ年は保存しません）。選手の名前は体重管理表と同じフルネーム（スタッフは「名前（役職） 月/日」のように自由に）。日付のない行は無視します。</p>
-   ${T?`<p class="sub">登録 <b>${P.list.length}</b>人${miss.length?`／未登録 ${miss.length}人：${miss.map(esc).join('、')}`:'／全員登録済み'}${unk.length?`<br><span style="color:var(--goal)">体重管理表にない名前（写真なしで表示）：${unk.map(esc).join('、')}</span>`:''}${P.bad.length?`<br><span style="color:var(--dn)">読めない行：${P.bad.map(esc).join('／')}</span>`:''}</p>`:''}
-   <textarea id="bdtx" rows="12" spellcheck="false">${esc(draft)}</textarea><div class="row"><button type="button" id="bdsv">保存</button><span class="status" id="bdm"></span></div></details>`}
-function bdBind(el){const dt=el.querySelector('.bdad');if(dt)dt.ontoggle=()=>{S.bd.ed=dt.open};const tx=el.querySelector('#bdtx');if(tx)tx.oninput=()=>{S.bd.draft=tx.value};
-  const b=el.querySelector('#bdsv');if(b)b.onclick=bdSave}
-async function bdSave(){const m=$('#bdm');const P=bdParse($('#bdtx').value);
-  if(!P.list.length){m.textContent='「名前 月/日」の行が1つもありません';return}
-  const txt=P.list.map(e=>`${e.name} ${e.m}/${e.d}`).join('\n');
-  m.textContent='保存中…';try{const v={txt,at:new Date().toISOString()};await S.db.doc('config/bday').set(v);S.BD=v;S.bd.draft=null;bdHome(players());const m2=$('#bdm');if(m2)m2.textContent=`保存しました（${P.list.length}人）`+(P.bad.length?`・読めない行 ${P.bad.length}`:'')}catch(e){m.textContent='保存できませんでした：'+(e.message||e)}}
-
 // ===== カードの飾り（ログイン日数で解放） =====
 // デザインを差し替えるときは DECO の一覧と deco.css の .dc-<id> だけ直せばOK。
 // need = 解放に必要な「ログインした日数（累計）」。連続が途切れても一度解放した飾りは消えない。
@@ -2294,6 +2279,72 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-dco]
   const old=S.DC[S.uid];S.DC={...S.DC,[S.uid]:{name:a.name,s:d.id,at:new Date().toISOString()}};render();
   try{await api('deco',{uid:S.uid,name:a.name,s:d.id});const m2=$('#dcm');if(m2)m2.textContent=`「${d.lab}」にしました`}
   catch(err){const o={...S.DC};if(old)o[S.uid]=old;else delete o[S.uid];S.DC=o;render();const m2=$('#dcm');if(m2)m2.textContent='保存できませんでした。時間をおいてもう一度お試しください'}});
+
+// ===== 誕生日カウントダウン（ホーム） =====
+// データはシートの config/bday（{txt,at}）。1行に「名前 月/日」。生まれ年は保存しない。
+// 管理者がホームの「誕生日を編集」で一覧を貼る。bdInfo() は今後の「今日のまとめ」でも使う。
+const BD_WD='日月火水木金土';
+const bdJst=()=>{const t=new Date(Date.now()+9*36e5);return new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()))};
+function bdParse(txt){const out=[],bad=[];
+  for(let ln of String(txt||'').split(/\r?\n/)){ln=ln.normalize('NFKC').trim();if(!ln||ln.startsWith('#')||!/\d/.test(ln))continue;
+    const m=/^(.*?)[\s,\t:：]*(?:(\d{4})\s*[\/\-.年]\s*)?(\d{1,2})\s*[\/\-.月]\s*(\d{1,2})\s*日?\s*$/.exec(ln);
+    if(!m||!m[1].trim()){if(!/^\S+$/.test(ln))bad.push(ln);continue}
+    const mo=+m[3],d=+m[4];if(mo<1||mo>12||d<1||d>[31,29,31,30,31,30,31,31,30,31,30,31][mo-1]){bad.push(ln);continue}
+    out.push({name:m[1].replace(/[\s　,，、\t]+$/,'').trim(),m:mo,d})}
+  return {list:out,bad}}
+// 次に来る日（今日を含む）と残り日数
+function bdNext(m,d,base){const y=base.getUTCFullYear();const mk=yy=>{const leap=(yy%4===0&&yy%100!==0)||yy%400===0;const dd=m===2&&d===29&&!leap?28:d;return new Date(Date.UTC(yy,m-1,dd))};
+  let t=mk(y);if(t<base)t=mk(y+1);return {date:t,days:Math.round((t-base)/864e5)}}
+function bdInfo(){const T=S.BD&&S.BD.txt;if(!T)return null;const {list}=bdParse(T);const L=players();const base=bdJst();
+  const rows=[];for(const e of list){const a=L.find(x=>nk(x.name)===nk(e.name))||null;rows.push({a,name:a?a.name:e.name,m:e.m,d:e.d,...bdNext(e.m,e.d,base)})}
+  rows.sort((x,y)=>x.days-y.days||x.name.localeCompare(y.name,'ja'));
+  const today=rows.filter(r=>r.days===0);const rest=rows.filter(r=>r.days>0);const nd=rest.length?rest[0].days:null;
+  return {rows,today,next:rest.filter(r=>r.days===nd),after:rest.filter(r=>r.days!==nd).slice(0,3),n:rows.length}}
+const bdIsToday=a=>{const I=S._bdI;return !!(I&&I.today.some(r=>r.name===a.name))};
+const bdTag=a=>bdIsToday(a)?'<span class="bdtag">🎂 今日が誕生日</span>':'';
+const bdDate=r=>`${r.m}/${r.d}（${BD_WD[r.date.getUTCDay()]}）`;
+const bdHat='<i class="bdhat" aria-hidden="true"></i>';
+const bdAv=r=>r.a?`<a class="bdav" href="#${hid(r.name)}">${bdHat}${phHTML(r.a,'av')}</a>`:`<span class="bdav">${bdHat}<div class="av">${esc([...r.name][0]||'')}</div></span>`;
+const bdNm=r=>r.a?`<a href="#${hid(r.name)}">${esc(r.name)}</a>`:esc(r.name);
+const BD_C=['#ff6fa8','#ffb84d','#7fd7ff','#a98bff','#7be0a6','#ff8a6b'];
+const bdFlags=n=>`<div class="bdflag" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i style="--c:${BD_C[i%BD_C.length]};--i:${i}"></i>`).join('')}</div>`;
+const bdBalloons=k=>`<div class="bdbl${k?' '+k:''}" aria-hidden="true">${[0,1,2].map(i=>`<i style="--c:${BD_C[[0,3,2][i]]};--i:${i}"></i>`).join('')}</div>`;
+function bdConf(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return '';let h='';
+  for(let i=0;i<34;i++)h+=`<i style="left:${(i*29+7)%100}%;background:${BD_C[i%BD_C.length]};animation-delay:-${(i%11)*.45}s;animation-duration:${3.2+(i%5)*.7}s;--r:${(i*47)%360}deg;${i%3===0?'border-radius:50%;width:8px;height:8px;':''}"></i>`;return `<div class="bdcf" aria-hidden="true">${h}</div>`}
+const bdHB=()=>`<div class="bdhb" aria-label="HAPPY BIRTHDAY">${[...'HAPPY BIRTHDAY'].map((c,i)=>c===' '?'<span class="sp"></span>':`<span style="--c:${BD_C[i%BD_C.length]};--i:${i}">${c}</span>`).join('')}</div>`;
+function bdHome(L){const el=$('#bd');if(!el)return;const tx0=$('#bdtx');if(tx0&&document.activeElement===tx0)return;
+  const I=bdInfo();S._bdI=I;const own=S.own;S.bd=S.bd||{};
+  if(!I||!I.n){el.hidden=!own;el.className='bdy';el.innerHTML=own?`${bdFlags(14)}<div class="bdin"><div class="bdk">🎂 おたんじょうび</div><div class="bdh">誕生日がまだ登録されていません</div><p class="bds">下の「誕生日を編集」で入れると、ホームに「次の誕生日まであと○日」が出ます（管理者だけに見えています）。</p>${bdEditor()}</div>`:'';bdBind(el);return}
+  el.hidden=false;let h='';
+  if(I.today.length){const me=S.me&&I.today.find(r=>nk(r.name.replace(/[（(].*$/,''))===nk(S.me.name));
+    el.className='bdy party';
+    h=`${bdConf()}${bdFlags(18)}${bdBalloons('l')}${bdBalloons()}<div class="bdin">
+      <div class="bdk">🎉 ${I.today[0].m}月${I.today[0].d}日 は 🎉</div>${bdHB()}
+      <div class="bdavs">${I.today.map(bdAv).join('')}</div>
+      <div class="bdh">${me?`${esc(me.name)}さん、お誕生日おめでとう！`:`${I.today.map(bdNm).join('・')} の誕生日！`}</div>
+      <p class="bds">${me?'チームのみんなでお祝いするよ。最高の1年に！ 🎂':'会ったら「おめでとう！」って伝えよう 🎁'}</p>
+      ${I.next.length?`<div class="bdaf"><span class="bdafh">つぎは</span><span class="bdchip">🎈 ${I.next.map(r=>esc(r.name)).join('・')} <b>${I.next[0].m}/${I.next[0].d}</b></span></div>`:''}</div>`}
+  else if(I.next.length){const r0=I.next[0];const soon=r0.days<=7;el.className='bdy'+(soon?' soon':'');
+    h=`${bdFlags(16)}${bdBalloons()}<div class="bdin"><div class="bdk">🎂 つぎのお誕生日${soon?'<span class="bdsoon">もうすぐ！</span>':''}</div>
+      <div class="bdrow"><div class="bdavs">${I.next.map(bdAv).join('')}</div>
+      <div class="bdwho"><div class="bdh">${I.next.map(bdNm).join('・')}</div><div class="bds">${bdDate(r0)}${r0.days===1?' ・ 明日だよ！':''}</div></div>
+      <div class="bdcnt"><small>あと</small><b>${r0.days}</b><small>日</small></div></div>
+      ${I.after.length?`<div class="bdaf"><span class="bdafh">その次</span>${I.after.map(r=>`<span class="bdchip">🎈 ${esc(r.name)} <b>${r.m}/${r.d}</b></span>`).join('')}</div>`:''}</div>`}
+  el.innerHTML=h;if(own){el.querySelector('.bdin').insertAdjacentHTML('beforeend',bdEditor(I))}bdBind(el)}
+function bdEditor(I){const L=players();const T=(S.BD&&S.BD.txt)||'';const P=bdParse(T);
+  const reg=new Set(P.list.map(e=>nk(e.name)));const miss=L.filter(a=>!reg.has(nk(a.name))).map(a=>a.name);
+  const unk=P.list.filter(e=>!L.some(a=>nk(a.name)===nk(e.name))).map(e=>e.name);
+  const draft=S.bd.draft!=null?S.bd.draft:(T||L.map(a=>a.name+' ').join('\n'));
+  return `<details class="adm bdad"${S.bd.ed?' open':''}><summary>誕生日を編集（管理者のみ）</summary>
+   <p class="sub">1行に「名前 月/日」（例：<code>安藤晴 3/15</code>）。<code>3月15日</code> や <code>2006/3/15</code> でもOK（生まれ年は保存しません）。選手の名前は体重管理表と同じフルネーム（スタッフは「名前（役職） 月/日」のように自由に）。日付のない行は無視します。</p>
+   ${T?`<p class="sub">登録 <b>${P.list.length}</b>人${miss.length?`／未登録 ${miss.length}人：${miss.map(esc).join('、')}`:'／全員登録済み'}${unk.length?`<br><span style="color:var(--goal)">体重管理表にない名前（写真なしで表示）：${unk.map(esc).join('、')}</span>`:''}${P.bad.length?`<br><span style="color:var(--dn)">読めない行：${P.bad.map(esc).join('／')}</span>`:''}</p>`:''}
+   <textarea id="bdtx" rows="12" spellcheck="false">${esc(draft)}</textarea><div class="row"><button type="button" id="bdsv">保存</button><span class="status" id="bdm"></span></div></details>`}
+function bdBind(el){const dt=el.querySelector('.bdad');if(dt)dt.ontoggle=()=>{S.bd.ed=dt.open};const tx=el.querySelector('#bdtx');if(tx)tx.oninput=()=>{S.bd.draft=tx.value};
+  const b=el.querySelector('#bdsv');if(b)b.onclick=bdSave}
+async function bdSave(){const m=$('#bdm');const P=bdParse($('#bdtx').value);
+  if(!P.list.length){m.textContent='「名前 月/日」の行が1つもありません';return}
+  const txt=P.list.map(e=>`${e.name} ${e.m}/${e.d}`).join('\n');
+  m.textContent='保存中…';try{const v={txt,at:new Date().toISOString()};await S.db.doc('config/bday').set(v);S.BD=v;S.bd.draft=null;bdHome(players());const m2=$('#bdm');if(m2)m2.textContent=`保存しました（${P.list.length}人）`+(P.bad.length?`・読めない行 ${P.bad.length}`:'')}catch(e){m.textContent='保存できませんでした：'+(e.message||e)}}
 
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
