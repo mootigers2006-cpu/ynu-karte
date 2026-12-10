@@ -859,7 +859,8 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
 .dco.lk .dcm{filter:saturate(.35)}
 .dco.lk .dcm>.dck-l{display:grid}
 .dck-l{display:none;position:absolute;inset:0;z-index:3;place-items:center;font-size:22px;background:rgba(6,10,18,.62);border-radius:8px}
-.dco.lk .dcol b{color:var(--mute)}/* ===== 誕生日カード（パステル・お祝い） ===== */
+.dco.lk .dcol b{color:var(--mute)}
+/* ===== 誕生日カード（パステル・お祝い） ===== */
 .bdy{--bc:#ff5c93;--ink2:#5b2a4c;position:relative;margin:0 0 16px;border-radius:22px;overflow:hidden;color:var(--ink2);padding:34px 18px 16px;
  background:radial-gradient(circle at 12px 12px,rgba(255,255,255,.55) 2.5px,transparent 3px) 0 0/26px 26px,linear-gradient(135deg,#ffd9e8 0%,#ffeccc 48%,#e3dcff 100%);
  box-shadow:0 6px 22px rgba(255,111,168,.25),inset 0 0 0 2px rgba(255,255,255,.6);font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif}
@@ -2287,6 +2288,72 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-dco]
   const old=S.DC[S.uid];S.DC={...S.DC,[S.uid]:{name:a.name,s:d.id,at:new Date().toISOString()}};render();
   try{await api('deco',{uid:S.uid,name:a.name,s:d.id});const m2=$('#dcm');if(m2)m2.textContent=`「${d.lab}」にしました`}
   catch(err){const o={...S.DC};if(old)o[S.uid]=old;else delete o[S.uid];S.DC=o;render();const m2=$('#dcm');if(m2)m2.textContent='保存できませんでした。時間をおいてもう一度お試しください'}});
+
+// ===== 誕生日カウントダウン（ホーム） =====
+// データはシートの config/bday（{txt,at}）。1行に「名前 月/日」。生まれ年は保存しない。
+// 管理者がホームの「誕生日を編集」で一覧を貼る。bdInfo() は今後の「今日のまとめ」でも使う。
+const BD_WD='日月火水木金土';
+const bdJst=()=>{const t=new Date(Date.now()+9*36e5);return new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()))};
+function bdParse(txt){const out=[],bad=[];
+  for(let ln of String(txt||'').split(/\r?\n/)){ln=ln.normalize('NFKC').trim();if(!ln||ln.startsWith('#')||!/\d/.test(ln))continue;
+    const m=/^(.*?)[\s,\t:：]*(?:(\d{4})\s*[\/\-.年]\s*)?(\d{1,2})\s*[\/\-.月]\s*(\d{1,2})\s*日?\s*$/.exec(ln);
+    if(!m||!m[1].trim()){if(!/^\S+$/.test(ln))bad.push(ln);continue}
+    const mo=+m[3],d=+m[4];if(mo<1||mo>12||d<1||d>[31,29,31,30,31,30,31,31,30,31,30,31][mo-1]){bad.push(ln);continue}
+    out.push({name:m[1].replace(/[\s　,，、\t]+$/,'').trim(),m:mo,d})}
+  return {list:out,bad}}
+// 次に来る日（今日を含む）と残り日数
+function bdNext(m,d,base){const y=base.getUTCFullYear();const mk=yy=>{const leap=(yy%4===0&&yy%100!==0)||yy%400===0;const dd=m===2&&d===29&&!leap?28:d;return new Date(Date.UTC(yy,m-1,dd))};
+  let t=mk(y);if(t<base)t=mk(y+1);return {date:t,days:Math.round((t-base)/864e5)}}
+function bdInfo(){const T=S.BD&&S.BD.txt;if(!T)return null;const {list}=bdParse(T);const L=players();const base=bdJst();
+  const rows=[];for(const e of list){const a=L.find(x=>nk(x.name)===nk(e.name))||null;rows.push({a,name:a?a.name:e.name,m:e.m,d:e.d,...bdNext(e.m,e.d,base)})}
+  rows.sort((x,y)=>x.days-y.days||x.name.localeCompare(y.name,'ja'));
+  const today=rows.filter(r=>r.days===0);const rest=rows.filter(r=>r.days>0);const nd=rest.length?rest[0].days:null;
+  return {rows,today,next:rest.filter(r=>r.days===nd),after:rest.filter(r=>r.days!==nd).slice(0,3),n:rows.length}}
+const bdIsToday=a=>{const I=S._bdI;return !!(I&&I.today.some(r=>r.name===a.name))};
+const bdTag=a=>bdIsToday(a)?'<span class="bdtag">🎂 今日が誕生日</span>':'';
+const bdDate=r=>`${r.m}/${r.d}（${BD_WD[r.date.getUTCDay()]}）`;
+const bdHat='<i class="bdhat" aria-hidden="true"></i>';
+const bdAv=r=>r.a?`<a class="bdav" href="#${hid(r.name)}">${bdHat}${phHTML(r.a,'av')}</a>`:`<span class="bdav">${bdHat}<div class="av">${esc([...r.name][0]||'')}</div></span>`;
+const bdNm=r=>r.a?`<a href="#${hid(r.name)}">${esc(r.name)}</a>`:esc(r.name);
+const BD_C=['#ff6fa8','#ffb84d','#7fd7ff','#a98bff','#7be0a6','#ff8a6b'];
+const bdFlags=n=>`<div class="bdflag" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i style="--c:${BD_C[i%BD_C.length]};--i:${i}"></i>`).join('')}</div>`;
+const bdBalloons=k=>`<div class="bdbl${k?' '+k:''}" aria-hidden="true">${[0,1,2].map(i=>`<i style="--c:${BD_C[[0,3,2][i]]};--i:${i}"></i>`).join('')}</div>`;
+function bdConf(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return '';let h='';
+  for(let i=0;i<34;i++)h+=`<i style="left:${(i*29+7)%100}%;background:${BD_C[i%BD_C.length]};animation-delay:-${(i%11)*.45}s;animation-duration:${3.2+(i%5)*.7}s;--r:${(i*47)%360}deg;${i%3===0?'border-radius:50%;width:8px;height:8px;':''}"></i>`;return `<div class="bdcf" aria-hidden="true">${h}</div>`}
+const bdHB=()=>`<div class="bdhb" aria-label="HAPPY BIRTHDAY">${[...'HAPPY BIRTHDAY'].map((c,i)=>c===' '?'<span class="sp"></span>':`<span style="--c:${BD_C[i%BD_C.length]};--i:${i}">${c}</span>`).join('')}</div>`;
+function bdHome(L){const el=$('#bd');if(!el)return;const tx0=$('#bdtx');if(tx0&&document.activeElement===tx0)return;
+  const I=bdInfo();S._bdI=I;const own=S.own;S.bd=S.bd||{};
+  if(!I||!I.n){el.hidden=!own;el.className='bdy';el.innerHTML=own?`${bdFlags(14)}<div class="bdin"><div class="bdk">🎂 おたんじょうび</div><div class="bdh">誕生日がまだ登録されていません</div><p class="bds">下の「誕生日を編集」で入れると、ホームに「次の誕生日まであと○日」が出ます（管理者だけに見えています）。</p>${bdEditor()}</div>`:'';bdBind(el);return}
+  el.hidden=false;let h='';
+  if(I.today.length){const me=S.me&&I.today.find(r=>nk(r.name.replace(/[（(].*$/,''))===nk(S.me.name));
+    el.className='bdy party';
+    h=`${bdConf()}${bdFlags(18)}${bdBalloons('l')}${bdBalloons()}<div class="bdin">
+      <div class="bdk">🎉 ${I.today[0].m}月${I.today[0].d}日 は 🎉</div>${bdHB()}
+      <div class="bdavs">${I.today.map(bdAv).join('')}</div>
+      <div class="bdh">${me?`${esc(me.name)}さん、お誕生日おめでとう！`:`${I.today.map(bdNm).join('・')} の誕生日！`}</div>
+      <p class="bds">${me?'チームのみんなでお祝いするよ。最高の1年に！ 🎂':'会ったら「おめでとう！」って伝えよう 🎁'}</p>
+      ${I.next.length?`<div class="bdaf"><span class="bdafh">つぎは</span><span class="bdchip">🎈 ${I.next.map(r=>esc(r.name)).join('・')} <b>${I.next[0].m}/${I.next[0].d}</b></span></div>`:''}</div>`}
+  else if(I.next.length){const r0=I.next[0];const soon=r0.days<=7;el.className='bdy'+(soon?' soon':'');
+    h=`${bdFlags(16)}${bdBalloons()}<div class="bdin"><div class="bdk">🎂 つぎのお誕生日${soon?'<span class="bdsoon">もうすぐ！</span>':''}</div>
+      <div class="bdrow"><div class="bdavs">${I.next.map(bdAv).join('')}</div>
+      <div class="bdwho"><div class="bdh">${I.next.map(bdNm).join('・')}</div><div class="bds">${bdDate(r0)}${r0.days===1?' ・ 明日だよ！':''}</div></div>
+      <div class="bdcnt"><small>あと</small><b>${r0.days}</b><small>日</small></div></div>
+      ${I.after.length?`<div class="bdaf"><span class="bdafh">その次</span>${I.after.map(r=>`<span class="bdchip">🎈 ${esc(r.name)} <b>${r.m}/${r.d}</b></span>`).join('')}</div>`:''}</div>`}
+  el.innerHTML=h;if(own){el.querySelector('.bdin').insertAdjacentHTML('beforeend',bdEditor(I))}bdBind(el)}
+function bdEditor(I){const L=players();const T=(S.BD&&S.BD.txt)||'';const P=bdParse(T);
+  const reg=new Set(P.list.map(e=>nk(e.name)));const miss=L.filter(a=>!reg.has(nk(a.name))).map(a=>a.name);
+  const unk=P.list.filter(e=>!L.some(a=>nk(a.name)===nk(e.name))).map(e=>e.name);
+  const draft=S.bd.draft!=null?S.bd.draft:(T||L.map(a=>a.name+' ').join('\n'));
+  return `<details class="adm bdad"${S.bd.ed?' open':''}><summary>誕生日を編集（管理者のみ）</summary>
+   <p class="sub">1行に「名前 月/日」（例：<code>安藤晴 3/15</code>）。<code>3月15日</code> や <code>2006/3/15</code> でもOK（生まれ年は保存しません）。選手の名前は体重管理表と同じフルネーム（スタッフは「名前（役職） 月/日」のように自由に）。日付のない行は無視します。</p>
+   ${T?`<p class="sub">登録 <b>${P.list.length}</b>人${miss.length?`／未登録 ${miss.length}人：${miss.map(esc).join('、')}`:'／全員登録済み'}${unk.length?`<br><span style="color:var(--goal)">体重管理表にない名前（写真なしで表示）：${unk.map(esc).join('、')}</span>`:''}${P.bad.length?`<br><span style="color:var(--dn)">読めない行：${P.bad.map(esc).join('／')}</span>`:''}</p>`:''}
+   <textarea id="bdtx" rows="12" spellcheck="false">${esc(draft)}</textarea><div class="row"><button type="button" id="bdsv">保存</button><span class="status" id="bdm"></span></div></details>`}
+function bdBind(el){const dt=el.querySelector('.bdad');if(dt)dt.ontoggle=()=>{S.bd.ed=dt.open};const tx=el.querySelector('#bdtx');if(tx)tx.oninput=()=>{S.bd.draft=tx.value};
+  const b=el.querySelector('#bdsv');if(b)b.onclick=bdSave}
+async function bdSave(){const m=$('#bdm');const P=bdParse($('#bdtx').value);
+  if(!P.list.length){m.textContent='「名前 月/日」の行が1つもありません';return}
+  const txt=P.list.map(e=>`${e.name} ${e.m}/${e.d}`).join('\n');
+  m.textContent='保存中…';try{const v={txt,at:new Date().toISOString()};await S.db.doc('config/bday').set(v);S.BD=v;S.bd.draft=null;bdHome(players());const m2=$('#bdm');if(m2)m2.textContent=`保存しました（${P.list.length}人）`+(P.bad.length?`・読めない行 ${P.bad.length}`:'')}catch(e){m.textContent='保存できませんでした：'+(e.message||e)}}
 
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
