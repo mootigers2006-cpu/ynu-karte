@@ -1098,6 +1098,32 @@ html[data-ssn=ny] .ssn-crn.r{transform:scaleX(-1)}
 @media(min-width:900px){.advp{bottom:24px}}
 @keyframes advIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.advp{animation:none}.advp.out{transition:none}}
+/* ===== 3D球場 ===== */
+.s3b{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 4px;padding:10px 12px;border-radius:14px;border:1px solid rgba(233,207,134,.55);background:linear-gradient(135deg,#0d2a63,#081631);color:#fff;text-align:left;cursor:pointer;font:inherit;box-shadow:0 6px 18px -8px rgba(0,0,0,.6)}
+.s3b b{display:block;font-size:14px;color:#f3dc9a}.s3b small{display:block;font-size:11px;color:#b7c6dd}
+.s3bi{flex:none;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 50% 78%,#2f8f46 0 38%,transparent 39%),conic-gradient(from 225deg at 50% 78%,#2a6fd6 0 90deg,transparent 0) ,#0a1426;box-shadow:0 0 0 2px #e9cf86 inset}
+.s3b:focus-visible{outline:3px solid #e9cf86;outline-offset:2px}
+html.s3lock,html.s3lock body{overflow:hidden!important}
+.s3o{position:fixed;inset:0;z-index:9999;background:#0a1426;color:#e8edf6;font-family:inherit}
+.s3gl{position:absolute;inset:0}.s3gl canvas{display:block;touch-action:none}
+.s3top{position:absolute;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+.s3top>*{pointer-events:auto}
+.s3tt{flex:1;min-width:0}.s3tt b{display:block;font-size:17px;color:#f3dc9a}.s3tt small{font-size:11.5px;color:#9fb0c8}
+.s3x{width:44px;height:44px;border-radius:50%;border:1px solid #2c3d61;background:rgba(16,30,56,.9);color:#fff;font-size:18px;cursor:pointer}
+.s3bx{display:flex;gap:5px;flex-wrap:wrap}
+.s3f{width:100%}
+.s3bx button{background:rgba(16,30,56,.85);color:#dfe7f3;border:1px solid #2c3d61;border-radius:99px;padding:7px 12px;font-size:12.5px;cursor:pointer;touch-action:manipulation;font-family:inherit}
+.s3bx button.on{background:#e9cf86;color:#1a1408;border-color:#e9cf86;font-weight:700}
+.s3v{position:absolute;right:10px;bottom:calc(30px + env(safe-area-inset-bottom));justify-content:flex-end;max-width:60%}
+.s3v button{font-size:11.5px;padding:6px 10px;opacity:.9}
+.s3lg{position:absolute;left:10px;bottom:calc(30px + env(safe-area-inset-bottom));background:rgba(8,16,32,.8);border:1px solid #2c3d61;border-radius:12px;padding:6px 9px;font-size:11px;line-height:1.9;max-width:44%}
+.s3lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 3px 0 2px;vertical-align:-1px}
+.s3n{position:absolute;left:0;right:0;bottom:calc(6px + env(safe-area-inset-bottom));margin:0;text-align:center;font-size:10.5px;color:#7f92ae;pointer-events:none}
+.s3h{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);width:min(320px,86vw);background:rgba(8,16,32,.8);border:1px solid #e9cf86;border-radius:16px;padding:14px 18px;font-size:13.5px;line-height:1.7;text-align:center;pointer-events:none;transition:opacity .6s}
+.s3h.off{opacity:0}.s3h .hd{font-size:30px;display:inline-block;animation:s3sw 1.6s ease-in-out infinite}
+@keyframes s3sw{0%,100%{transform:translateX(-26px) rotate(-8deg)}50%{transform:translateX(26px) rotate(8deg)}}
+.s3ld{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:14px;color:#cfd9ea;text-align:center;width:80vw}
+@media (prefers-reduced-motion:reduce){.s3h .hd{animation:none}}
 </style>
 </head>
 <body>
@@ -1870,7 +1896,7 @@ function gsSpray(sp){const tot=sp.d.reduce((a,b)=>a+b,0);if(!tot)return '';const
 function gsSprayHTML(a){const sp=GS.sp&&Object.entries(GS.sp).find(([n])=>nz(n)===nz(a.name));if(!sp)return '';const o=sp[1];const tot=o.d.reduce((x,y)=>x+y,0);if(!tot)return '';
   const L=o.d[0]+o.d[1],C=o.d[2],Rr=o.d[3]+o.d[4];const left=o.s==='左';const pull=left?Rr:L,oppo=left?L:Rr;const tt=o.t.reduce((x,y)=>x+y,0)||1;
   const bar=(segs,t)=>`<div class="gsbar">${(()=>{let x=0;return segs.map((s,i)=>{const w=s[1]/t*100;const h=`<i style="left:${x}%;width:${w}%;background:${s[2]};animation-delay:${.2+i*.12}s"></i>`;x+=w;return h}).join('')})()}</div><div class="gslg">${segs.map(s=>`<span><b style="background:${s[2]}"></b>${s[0]} <span class="num">${Math.round(s[1]/t*100)}%</span></span>`).join('')}</div>`;
-  return `<div class="gsrow gsyr"><div class="gsil"><div class="ct gst">打球方向 <small>前に飛んだ${tot}打球・${left?'左打ち':'右打ち'}</small></div>${gsSpray(o)}</div>
+  return `<div class="gsrow gsyr"><div class="gsil"><div class="ct gst">打球方向 <small>前に飛んだ${tot}打球・${left?'左打ち':'右打ち'}</small></div>${gsSpray(o)}${s3dBtn(a)}</div>
    <div><div class="ct gst">引っ張り・流し</div>${bar([['引っ張り',pull,'#ff5470'],['センター',C,'#22d3ee'],['流し',oppo,'#b6f23a']],tot)}
    <div class="ct gst">打球の種類</div>${bar([['ゴロ',o.t[0],'#c8a27a'],['ライナー',o.t[1],'#ffb020'],['フライ',o.t[2],'#a78bfa']],tt)}
    <p class="hint">色が濃いほど、よく飛ぶ方向です。光っているのが一番多いゾーンです。</p></div></div>`}
@@ -2704,6 +2730,165 @@ function advPop(m){if(lsG('ynu-advp')===m.v.k||document.querySelector('.advp'))r
   el.innerHTML=`<div class="advpi">💡</div><div class="advpt"><b>今週のワンポイント</b><span>${esc(m.v.t)}</span></div><a class="advpg" href="#${hid(m.a.name)}">カルテ</a><button type="button" class="advpx" aria-label="閉じる">×</button>`;
   const close=()=>{el.classList.add('out');setTimeout(()=>el.remove(),260)};el.querySelector('.advpx').onclick=close;el.querySelector('.advpg').addEventListener('click',close);
   document.body.appendChild(el);setTimeout(close,12000)}
+
+// ===== 3D球場（横浜スタジアム風）で打球を見る =====
+// データはシートの static/gsb {m:{名前:'4文字×打球数'}}（方向0-4・種類0ゴロ1ライナー2フライ・結果0アウト1単打2二塁打3三塁打4本塁打5失策6邪飛7犠打・第一捕球者0-9）。
+// three.js（assets/three.module.min.js、r170）は開いたときだけ読み込む。CSVに飛距離が無いので落下点は種類・結果・捕球者から推定。
+S.GSB=null;
+{const _ad=applyDocs;applyDocs=function(D){_ad(D);const st=D&&D.static;S.GSB=st&&st.gsb&&st.gsb.m||null}}
+const s3dOf=name=>{if(!S.GSB)return null;const k=Object.keys(S.GSB).find(n=>nz(n)===nz(name));if(!k)return null;const s=S.GSB[k],o=[];for(let i=0;i+3<s.length;i+=4)o.push([+s[i],+s[i+1],+s[i+2],+s[i+3]]);return o.length?o:null};
+const s3dBtn=a=>s3dOf(a.name)?`<button type="button" class="s3b" data-s3d="${esc(a.name)}"><span class="s3bi" aria-hidden="true"></span><span><b>3D球場で見る</b><small>横浜スタジアムで打球を再現・指で回せます</small></span></button>`:'';
+let S3=null;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s3d]');if(b){e.preventDefault();s3dOpen(b.dataset.s3d)}});
+async function s3dOpen(name){const balls=s3dOf(name);if(!balls||S3)return;const a=(S.P&&Object.values(S.P).find(p=>p&&nz(p.name)===nz(name)))||{};
+  const sp=GS.sp&&Object.entries(GS.sp).find(([n])=>nz(n)===nz(name));const side=sp?sp[1].s:'';
+  const ov=document.createElement('div');ov.className='s3o';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',name+'の打球（3D球場）');
+  ov.innerHTML=`<div class="s3gl"></div><div class="s3top"><div class="s3tt"><b>${esc(name)}</b><small>${side?esc(side)+'打・':''}前に飛んだ${balls.length}打球</small></div><button type="button" class="s3x" aria-label="閉じる">✕</button>
+   <div class="s3bx s3f"><button data-f="all" class="on">全部</button><button data-f="hit">安打だけ</button><button data-f="0">ゴロ</button><button data-f="1">ライナー</button><button data-f="2">フライ</button></div></div>
+   <div class="s3lg"><i style="background:#ffd34d"></i>単打 <i style="background:#ff8a3d"></i>長打 <i style="background:#ff3b5c"></i>本塁打 <i style="background:#bfd0e6"></i>アウト <i style="background:#6fd3ff"></i>失策</div>
+   <div class="s3bx s3v"><button data-v="back">ホーム後ろ</button><button data-v="top">真上</button><button data-v="side">三塁側</button><button data-v="cf">センター</button></div>
+   <div class="s3h"><span class="hd" aria-hidden="true">👆</span><br><b>指でなぞると球場が回ります</b><br>2本指で拡大・移動／2回タップで元の位置</div>
+   <div class="s3ld">球場を準備中…</div><p class="s3n">落下点は打球の種類・結果・捕った野手からの推定です</p>`;
+  document.body.appendChild(ov);document.documentElement.classList.add('s3lock');
+  const st={alive:true,raf:0,off:[]};S3=st;
+  const close=()=>{st.alive=false;cancelAnimationFrame(st.raf);st.off.forEach(f=>f());try{st.r&&(st.r.dispose(),st.r.forceContextLoss())}catch(_){}ov.remove();document.documentElement.classList.remove('s3lock');S3=null;if(location.hash==='#3d')history.back()};
+  ov.querySelector('.s3x').onclick=close;
+  const onKey=e=>{if(e.key==='Escape')close()};addEventListener('keydown',onKey);st.off.push(()=>removeEventListener('keydown',onKey));
+  history.pushState(null,'','#3d');const onPop=()=>{if(S3===st&&location.hash!=='#3d'){st.alive=false;close()}};addEventListener('popstate',onPop);st.off.push(()=>removeEventListener('popstate',onPop));
+  if(!matchMedia('(pointer:coarse)').matches&&!('ontouchstart' in window))ov.querySelector('.s3h').innerHTML='<span class="hd" aria-hidden="true">🖱️</span><br><b>ドラッグで球場が回ります</b><br>ホイールで拡大縮小・ダブルクリックで元の位置';
+  let THREE;try{THREE=await import('./assets/three.module.min.js')}catch(err){ov.querySelector('.s3ld').textContent='3Dの読み込みに失敗しました。通信状態を確かめてもう一度開いてください。';return}
+  if(!st.alive)return;
+  let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true})}catch(err){ov.querySelector('.s3ld').textContent='この端末では3D表示が使えません。';return}
+  st.r=renderer;ov.querySelector('.s3ld').remove();
+  const box=ov.querySelector('.s3gl');const W=()=>box.clientWidth,H=()=>box.clientHeight;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(W(),H());box.appendChild(renderer.domElement);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0x0a1426);
+  const cam=new THREE.PerspectiveCamera(48,W()/H(),.5,1000);
+  scene.add(new THREE.HemisphereLight(0xcfe3ff,0x1b2a18,1.1));
+  const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(-60,120,60);scene.add(sun);
+  let board=()=>{};
+const D2R=Math.PI/180;
+// 横浜スタジアムの寸法：両翼94.2m・左右中間111.4m・中堅117.7m・フェンス約5m
+const R=t=>92.79+26.32*Math.cos(2*t)-1.41*Math.cos(4*t);
+const P=(d,t,y=0)=>new THREE.Vector3(d*Math.sin(t),y,-d*Math.cos(t));
+const mat=c=>new THREE.MeshLambertMaterial({color:c});
+function sector(rf,a0,a1,y,c,n=80){const s=new THREE.Shape();s.moveTo(0,0);for(let i=0;i<=n;i++){const t=a0+(a1-a0)*i/n,r=rf(t);s.lineTo(r*Math.sin(t),r*Math.cos(t))}
+  const g=new THREE.ShapeGeometry(s);const m=new THREE.Mesh(g,mat(c));m.rotation.x=-Math.PI/2;m.position.y=y;scene.add(m);return m}
+// 地面（全面人工芝・土はマウンドと塁まわりだけ）
+{const s=new THREE.Shape();for(let i=0;i<=240;i++){const t=-Math.PI+2*Math.PI*i/240,r=Math.abs(t)<=45*D2R?R(t):20+(R(45*D2R)-20)*Math.pow((Math.PI-Math.abs(t))/(Math.PI*3/4),1.35);const x=r*Math.sin(t),y=r*Math.cos(t);i?s.lineTo(x,y):s.moveTo(x,y)}
+ const m=new THREE.Mesh(new THREE.ShapeGeometry(s),mat(0x2f8f46));m.rotation.x=-Math.PI/2;m.position.y=-.02;scene.add(m)}
+{const m=new THREE.Mesh(new THREE.CircleGeometry(600,48),mat(0x0b1018));m.rotation.x=-Math.PI/2;m.position.y=-.3;scene.add(m)}
+// 芝の刈り模様（外野は扇の縞）
+for(let i=0;i<18;i++){if(i%2)continue;const a=-45+i*5;sector(t=>R(t)-.3,a*D2R,(a+5)*D2R,.01,0x2a8240,8)}
+// 内野の芝目（ダイヤモンドの縞）
+{const g=new THREE.PlaneGeometry(27.4,27.4);const m=new THREE.Mesh(g,mat(0x33974b));m.rotation.x=-Math.PI/2;m.rotation.z=Math.PI/4;const c=P(27.4/Math.SQRT2,0);m.position.set(c.x,.03,c.z);scene.add(m)}
+const disc=(p,r,c,y=.05)=>{const m=new THREE.Mesh(new THREE.CircleGeometry(r,32),mat(c));m.rotation.x=-Math.PI/2;m.position.set(p.x,y,p.z);scene.add(m);return m};
+// 走路（ベースライン）は土色の細い帯
+for(const[p,q] of[[P(0,0),P(27.4,45*D2R)],[P(27.4,45*D2R),P(27.4*Math.SQRT2,0)],[P(27.4*Math.SQRT2,0),P(27.4,-45*D2R)],[P(27.4,-45*D2R),P(0,0)]]){const L=p.distanceTo(q);const m=new THREE.Mesh(new THREE.BoxGeometry(1.6,.02,L),mat(0xa8744a));m.rotation.y=-Math.atan2(q.x-p.x,-(q.z-p.z));m.position.set((p.x+q.x)/2,.05,(p.z+q.z)/2);scene.add(m)}
+disc(P(18.4,0),2.8,0xa8744a,.06);disc(P(0,0),4.2,0xa8744a,.06);
+const base=p=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.6,.12,.6),mat(0xffffff));m.position.set(p.x,.1,p.z);m.rotation.y=Math.PI/4;scene.add(m)};
+[P(27.4,45*D2R),P(27.4*Math.SQRT2,0),P(27.4,-45*D2R)].forEach(p=>{disc(p,2.2,0xa8744a,.06);base(p)});
+{const m=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.1,5),mat(0xffffff));m.position.set(0,.1,0);scene.add(m)}
+{const m=new THREE.Mesh(new THREE.CylinderGeometry(1.3,2.8,.4,24),mat(0xa8744a));const p=P(18.4,0);m.position.set(p.x,.2,p.z);scene.add(m)}
+// ファウルライン・ポール
+for(const s of[-1,1]){const t=s*45*D2R,len=R(t);const m=new THREE.Mesh(new THREE.BoxGeometry(.18,.02,len),mat(0xffffff));const c=P(len/2,t,.08);m.position.copy(c);m.rotation.y=-t;scene.add(m)
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,22,8),new THREE.MeshBasicMaterial({color:0xffe14d}));const pp=P(len+.4,t,11);pole.position.copy(pp);scene.add(pole)}
+// すり鉢状のスタンド（青い座席）。スタンドの内側の線：フェアはフェンス、ファウル側はホーム後ろ約20mまで回り込む
+const rin=t=>{const a=Math.abs(t);return a<=45*D2R?R(t):20+(R(45*D2R)-20)*Math.pow((Math.PI-a)/(Math.PI*3/4),1.35)};
+function band(r0,r1,h0,h1,ta,tb,col,N=160){const pos=[],idx=[];for(let i=0;i<=N;i++){const t=ta+(tb-ta)*i/N,ri=rin(t);const p=P(ri+r0,t,h0),q=P(ri+r1,t,h1);pos.push(p.x,p.y,p.z,q.x,q.y,q.z);if(i){const k=(i-1)*2;idx.push(k,k+1,k+2,k+1,k+3,k+2)}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:col,side:THREE.DoubleSide}));scene.add(m);return m}
+// フェンス（フェアは高さ5mの青い壁、ファウル側は低い壁）
+{const N=240,pos=[],idx=[];for(let i=0;i<=N;i++){const t=-Math.PI+2*Math.PI*i/N,h=Math.abs(t)<=45*D2R?5:1.4;const p=P(rin(t),t);pos.push(p.x,0,p.z,p.x,h,p.z);if(i){const k=(i-1)*2;idx.push(k,k+2,k+1,k+1,k+2,k+3)}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();scene.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0x0b3a8c,side:THREE.DoubleSide})));
+ const top=[];for(let i=0;i<=120;i++){const t=-45*D2R+90*D2R*i/120;top.push(P(R(t),t,5.05))}scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(top),new THREE.LineBasicMaterial({color:0xffd54a})))}
+// 1階・2階スタンド（段ごとに色を変えて座席の列に見せる）
+for(let k=0;k<12;k++)band(1+k*2.6,1+(k+1)*2.6,(k<1?5:3)+k*1.55,(k<1?5:3)+(k+1)*1.55,-Math.PI,Math.PI,k%2?0x1f5fc4:0x2a6fd6);
+band(32.2,34,21.6,24,-Math.PI,Math.PI,0x0d2350);  // 通路
+for(let k=0;k<7;k++)band(34+k*2.4,34+(k+1)*2.4,24+k*1.9,24+(k+1)*1.9,-Math.PI,Math.PI,k%2?0x1a55b5:0x2466c8);
+// ウイング席（外野の左右の上段）
+for(const s of[-1,1])for(let k=0;k<5;k++)band(50.8+k*2.2,50.8+(k+1)*2.2,37.3+k*1.9,37.3+(k+1)*1.9,s>0?14*D2R:-44*D2R,s>0?44*D2R:-14*D2R,k%2?0x1a55b5:0x2a6fd6,60);
+// 外周の屋根のふち
+band(50.8,52,37.3,38,-Math.PI,Math.PI,0xdfe6f0);
+// センター後方の大型ビジョン（文字は打者の成績）
+const sbc=document.createElement('canvas');sbc.width=1024;sbc.height=320;const sbx=sbc.getContext('2d');const sbt=new THREE.CanvasTexture(sbc);
+{const p=P(R(0)+46,0,46);const m=new THREE.Mesh(new THREE.BoxGeometry(46,16,1.5),[mat(0x0c1424),mat(0x0c1424),mat(0x0c1424),mat(0x0c1424),new THREE.MeshBasicMaterial({map:sbt}),mat(0x0c1424)]);m.position.copy(p);scene.add(m);
+ const leg=new THREE.Mesh(new THREE.BoxGeometry(30,10,4),mat(0x16233c));leg.position.set(p.x,36,p.z-1);scene.add(leg)}
+board=(l1,l2)=>{sbx.fillStyle='#03060d';sbx.fillRect(0,0,1024,320);sbx.fillStyle='#0b1a33';for(let y=0;y<320;y+=6)sbx.fillRect(0,y,1024,2);
+  sbx.textAlign='center';sbx.fillStyle='#ffe58a';sbx.font='bold 96px sans-serif';sbx.fillText(l1,512,140);sbx.fillStyle='#bfe0ff';sbx.font='bold 60px sans-serif';sbx.fillText(l2,512,250);sbt.needsUpdate=true};
+// 照明塔6基（頭がY字の逆三角形）
+for(const t of[-150,150,-75,75,-28,28]){const r=rin(t*D2R)+56,p=P(r,t*D2R);const pole=new THREE.Mesh(new THREE.CylinderGeometry(.8,1.3,52,8),mat(0x7a8496));pole.position.set(p.x,26,p.z);scene.add(pole);
+  const head=new THREE.Group();head.position.set(p.x,56,p.z);head.lookAt(0,0,-45);scene.add(head);
+  const sh=new THREE.Shape();sh.moveTo(-9,6);sh.lineTo(9,6);sh.lineTo(0,-6);sh.lineTo(-9,6);
+  const tri=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshBasicMaterial({color:0xfff7dc,side:THREE.DoubleSide}));head.add(tri);
+  const glow=new THREE.Mesh(new THREE.CircleGeometry(14,24),new THREE.MeshBasicMaterial({color:0xfff2c0,transparent:true,opacity:.12,side:THREE.DoubleSide,depthWrite:false}));glow.position.z=-.5;head.add(glow)}
+// 遠くの街明かり
+{const g=new THREE.BufferGeometry(),pos=[];for(let i=0;i<700;i++){const t=Math.random()*Math.PI*2,r=230+Math.random()*120;pos.push(r*Math.sin(t),Math.random()*Math.random()*45,-40-r*Math.cos(t))}
+ g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xffd9a0,size:1.4,sizeAttenuation:true})))}
+scene.fog=new THREE.Fog(0x0a1426,260,520);
+
+
+  const COL={h:0xffd34d,x:0xff8a3d,hr:0xff3b5c,o:0xbfd0e6,e:0x6fd3ff};
+  let seed=1;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const KIND=['o','h','x','x','hr','e','o','o'];
+  function ball(b){const[dir,ty,c,fp]=b;const k=KIND[c]||'o';let t=(-45+dir*18+4+rnd()*10)*D2R;
+    const foul=c===6;if(foul)t=(t<0?-1:1)*(47+rnd()*8)*D2R;const Rf=R(t);let d;
+    if(c===7)d=6+rnd()*8;
+    else if(c===4)d=Rf+6+rnd()*14;
+    else if(c===3)d=Rf*(.86+rnd()*.08);
+    else if(c===2)d=Rf*(.74+rnd()*.14);
+    else if(c===1)d=ty===0?40+rnd()*16:46+rnd()*20;
+    else if(fp>=7)d=58+rnd()*24;else if(fp>=1&&fp<=6)d=fp===1?14+rnd()*4:fp===2?3+rnd()*4:24+rnd()*12;
+    else d=ty===0?28+rnd()*10:ty===2?60+rnd()*22:42+rnd()*14;
+    if(foul)d=Math.min(d,fp===2||fp===0?12+rnd()*15:20+rnd()*25);
+    const peak=ty===2?Math.max(8,d*.38):ty===1?2+d*.07:.6;const ye=c===4?Math.min(38,5+(d-Rf)*.62):0;
+    return{t,d,ty,k,peak,ye,c}}
+  function curve(o){const N=40,pts=[];for(let i=0;i<=N;i++){const u=i/N;let y;if(o.ty===0)y=Math.abs(Math.sin(u*Math.PI*3))*(1-u)*1.2+.3;else y=1+4*o.peak*u*(1-u)+o.ye*u*u;pts.push(P(o.d*u,o.t,y))}return pts}
+  const group=new THREE.Group();scene.add(group);const sph=new THREE.SphereGeometry(.75,12,10);let flying=[];
+  const nHit=balls.filter(b=>b[2]>=1&&b[2]<=4).length;
+  const dirs=[0,0,0,0,0];balls.forEach(b=>dirs[b[0]]++);const pull=side==='左'?dirs[3]+dirs[4]:dirs[0]+dirs[1];
+  board(name,'打球 '+balls.length+'本　安打 '+nHit+'本'+(side?'　引っ張り '+Math.round(pull/balls.length*100)+'%':''));
+  function show(filt,animate){group.clear();flying=[];seed=7;
+    const list=balls.map(ball).filter(o=>filt==='all'||(filt==='hit'?['h','x','hr'].includes(o.k):o.ty===+filt));
+    list.forEach((o,i)=>{const pts=curve(o);const c=COL[o.k];const strong=o.k!=='o';
+      const g=new THREE.BufferGeometry().setFromPoints(pts);g.setDrawRange(0,animate?0:pts.length);
+      group.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:c,transparent:true,opacity:strong?.95:.35})));
+      const m=new THREE.Mesh(sph,new THREE.MeshBasicMaterial({color:c}));m.position.copy(pts[animate?0:pts.length-1]);if(!strong)m.scale.setScalar(.7);group.add(m);
+      if(o.k==='hr'){const r=new THREE.Mesh(new THREE.RingGeometry(1.2,1.8,24),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));r.rotation.x=-Math.PI/2;const e=pts[pts.length-1];r.position.set(e.x,e.y+.1,e.z);group.add(r)}
+      if(animate)flying.push({pts,g,m,start:performance.now()+i*Math.min(90,6000/list.length),dur:o.ty===2?1500:o.ty===1?800:900})})}
+const V={yaw:0,pitch:24*D2R,dist:150,tgt:new THREE.Vector3(0,0,-48)};let goal=null,idle=0;
+  const VIEWS={back:{yaw:0,pitch:24*D2R,dist:150},top:{yaw:0,pitch:80*D2R,dist:200},cf:{yaw:Math.PI,pitch:40*D2R,dist:125},side:{yaw:-70*D2R,pitch:30*D2R,dist:165}};
+  function place(){const f=cam.aspect<1?1.2:1;const fv=cam.aspect<1?68:48;if(cam.fov!==fv){cam.fov=fv;cam.updateProjectionMatrix()}cam.position.set(V.tgt.x+f*V.dist*Math.cos(V.pitch)*Math.sin(V.yaw),f*V.dist*Math.sin(V.pitch),V.tgt.z+f*V.dist*Math.cos(V.pitch)*Math.cos(V.yaw));cam.lookAt(V.tgt)}
+  const el=renderer.domElement;const ptrs=new Map();let g0=null,vel={y:0,p:0},lastTap=0;
+  const hint=ov.querySelector('.s3h');const touched=()=>{goal=null;idle=performance.now()+6000;if(hint)hint.classList.add('off')};
+  function gstate(){const a=[...ptrs.values()];if(a.length===1)return{n:1,x:a[0].x,y:a[0].y};const[p,q]=a;return{n:2,x:(p.x+q.x)/2,y:(p.y+q.y)/2,d:Math.hypot(p.x-q.x,p.y-q.y)}}
+  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});g0=gstate();vel={y:0,p:0};touched();
+    const now=performance.now();if(ptrs.size===1&&now-lastTap<300){goal={...VIEWS.back,yaw:0};V.tgt.set(0,0,-48)}lastTap=now});
+  el.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});const g=gstate();if(!g0||g.n!==g0.n){g0=g;return}
+    const dx=g.x-g0.x,dy=g.y-g0.y;
+    if(g.n===1){vel={y:-dx*.006,p:dy*.004};V.yaw+=vel.y;V.pitch=Math.max(24*D2R,Math.min(85*D2R,V.pitch+vel.p))}
+    else{V.dist=Math.max(35,Math.min(300,V.dist*g0.d/g.d));
+      // 2本指でずらすと球場ごと移動
+      const k=V.dist*.0022,c=Math.cos(V.yaw),s=Math.sin(V.yaw);V.tgt.x+=(-dx*c-dy*s)*k;V.tgt.z+=(dx*s-dy*c)*k;
+      V.tgt.x=Math.max(-90,Math.min(90,V.tgt.x));V.tgt.z=Math.max(-130,Math.min(20,V.tgt.z))}
+    g0=g;touched()});
+  const up=e=>{ptrs.delete(e.pointerId);g0=ptrs.size?gstate():null};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  el.addEventListener('wheel',e=>{e.preventDefault();V.dist=Math.max(35,Math.min(300,V.dist*(1+e.deltaY*.001)));touched()},{passive:false});
+  
+  let autoRot=!reduce;
+  function tick(t){if(!st.alive)return;st.raf=requestAnimationFrame(tick);
+    if(goal){for(const k of['yaw','pitch','dist'])V[k]+=(goal[k]-V[k])*.06;if(Math.abs(goal.yaw-V.yaw)<.002&&Math.abs(goal.dist-V.dist)<.3)goal=null}
+    else if(!ptrs.size&&(Math.abs(vel.y)>.0005||Math.abs(vel.p)>.0005)){V.yaw+=vel.y;V.pitch=Math.max(24*D2R,Math.min(85*D2R,V.pitch+vel.p));vel.y*=.9;vel.p*=.85}
+    else if(autoRot&&!ptrs.size&&t>idle)V.yaw+=.0012;
+    place();
+    for(const f of flying){const u=Math.min(1,Math.max(0,(t-f.start)/f.dur));if(u<=0)continue;const n=Math.round(u*(f.pts.length-1));f.g.setDrawRange(0,n+1);f.m.position.copy(f.pts[n])}
+    renderer.render(scene,cam)}
+  const onRs=()=>{cam.aspect=W()/H();cam.updateProjectionMatrix();renderer.setSize(W(),H())};addEventListener('resize',onRs);st.off.push(()=>removeEventListener('resize',onRs));
+  const pick=(bx,b)=>bx.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  const fl=ov.querySelector('.s3f');let filt='all';fl.onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(fl,b);filt=b.dataset.f;show(filt,!reduce)};
+  const vw=ov.querySelector('.s3v');vw.onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=VIEWS[b.dataset.v];let y=g.yaw;while(y-V.yaw>Math.PI)y-=2*Math.PI;while(V.yaw-y>Math.PI)y+=2*Math.PI;V.tgt.set(0,0,-48);goal={...g,yaw:y};idle=performance.now()+8000;if(hint)hint.classList.add('off')};
+  setTimeout(()=>hint&&hint.classList.add('off'),6500);
+  show('all',!reduce);place();st.raf=requestAnimationFrame(tick)}
 
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
