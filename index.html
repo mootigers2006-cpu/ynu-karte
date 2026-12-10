@@ -2045,7 +2045,7 @@ function prMenus(c){const P=c.投手,C=c.捕手,I=c.内野手,O=c.外野手,N=c.
   add(N>=6,'フリー打撃',N>=6?'投げ手＋打者＋守備':'6人以上が目安');
   return r}
 // who am I in this table (surname or given name written in the table)
-function prMine(full,names){const k=nk(full);if(!k)return null;const given=names.filter(n=>n.length<k.length&&k.endsWith(n));if(given.length)return given[0];
+function prMine(full,names){const k=nk(full);if(!k)return null;const ex=names.find(x=>nk(x)===k);if(ex)return ex;const given=names.filter(n=>n.length<k.length&&k.endsWith(n));if(given.length)return given[0];
   const sur=names.filter(n=>k.startsWith(n));return sur.sort((a,b)=>b.length-a.length)[0]||null}
 function prAllNames(T){const s=new Set();for(const d in T.days)for(const sl of T.days[d])for(const p in sl.g){for(const n of sl.g[p].m)s.add(n);for(const n of sl.g[p].e)s.add(n)}return [...s]}
 const prToday=()=>{const j=new Date(Date.now()+9*36e5).getUTCDay();return '日月火水木金土'[j]};
