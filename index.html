@@ -987,6 +987,11 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
 .adsp{width:72px;height:28px;flex:none}
 .adv summary{list-style:none;cursor:pointer}.adv summary::-webkit-details-marker{display:none}.adv summary h3::after{content:'開く ▾';margin-left:auto;font-size:12px;color:var(--mute);font-weight:400}.adv[open] summary h3::after{content:'閉じる ▴'}
 @media (max-width:640px){.adks{grid-template-columns:repeat(2,1fr)}.adl{grid-template-columns:1fr}.adgr{grid-template-columns:78px 1fr 56px}}
+.pc.pme{border-color:#f3c64b;box-shadow:0 0 0 1px #f3c64b inset,0 4px 18px rgba(243,198,75,.18)}
+.pc.pme::after{background:linear-gradient(90deg,#f3c64b,transparent)}
+.pnt{position:absolute;top:6px;right:8px;z-index:3;font-size:11px;line-height:1;border-radius:999px}
+.pnt.me{padding:3px 8px;background:#f3c64b;color:#1a1400;font-weight:700;letter-spacing:.05em}
+.pnk{display:inline-block;white-space:nowrap;margin-top:6px;padding:5px 11px;border-radius:999px;font-size:12px;border:1px solid #f3c64b;color:#f3c64b}
 </style>
 </head>
 <body>
@@ -1413,7 +1418,7 @@ function render(){
   if(S.hv==='r')pracPage(L);
   if(S.hv==='a')admPage(L);
   $('#grades').innerHTML=[3,2,1].map(g=>{const m=L.filter(x=>num(x.gr)===g);return `<a class="gc" href="#g${g}"><img src="${bu(GPHI[g])}" alt="" loading="lazy"><div class="gco"><b>${g}年生</b><span>${m.length}人・学年のフィードバックを見る ›</span></div></a>`}).join('')+(S.cal?`<a class="gc pcal" href="#phys"><div class="calart" aria-hidden="true">${calArt()}</div><div class="gco"><b>フィジカル強化指定</b><span>${S.cal.P.length}人・毎日の摂取カロリー ›</span></div></a>`:'');
-  $('#roster').innerHTML=vis.map(cardHTML).join('')||'<div class="empty">該当する選手がいません</div>';}
+  $('#roster').innerHTML=pinSort(vis).map(cardHTML).join('')||'<div class="empty">該当する選手がいません</div>';}
 
 // ===== target-weight deadline countdown (2027/2/28) =====
 const DL=new Date('2027-02-28T23:59:59+09:00'),DL0=new Date('2026-07-14T00:00:00+09:00');
@@ -1676,7 +1681,7 @@ function calSpark(p){const w=p.d.slice(-14);if(w.length<2)return '<svg class="sp
   const X=i=>2+i*(196/(w.length-1)),Y=v=>40-(v-lo)/(hi-lo)*36;
   return `<svg class="sp" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true">${isFinite(p.tgt)?`<line x1="0" x2="200" y1="${Y(p.tgt)}" y2="${Y(p.tgt)}" stroke="#ffb020" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>`:''}${w.map((x,i)=>`<rect x="${X(i)-4}" y="${Y(x.v)}" width="8" height="${44-Y(x.v)}" fill="${x.v>=p.tgt?'#b6f23a':'#ff5470'}" opacity=".8"/>`).join('')}</svg>`}
 function cardHTML(a){const w=a.w,l=w[w.length-1],pv=w[w.length-2];measHTML(a,roundsFor(a));const c=S.lastCnt;
-    return `<a class="pc${decoCls(a)}" href="#${hid(a.name)}"><div class="id"><div class="avw">${ring(goalPct(a),64,4,goalPct(a)>=100?'#b6f23a':'#22d3ee','')}${phHTML(a,'av')}</div><div><div class="nm">${esc(a.name)}</div><div class="ps">${esc(a.pos)}・${esc(a.gr)}年${isFinite(a.goal)?`・目標 ${f1(a.goal)}kg`:''}</div>${streak(a)>=2?`<span class="flm">${ico('flame','#ffb020')}${streak(a)}週連続</span>`:''}${lgHTML(a)}${bdTag(a)}${ttlChips(a,2)}</div></div>
+    return `<a class="pc${decoCls(a)}${pinCls(a)}" href="#${hid(a.name)}">${pinTag(a)}<div class="id"><div class="avw">${ring(goalPct(a),64,4,goalPct(a)>=100?'#b6f23a':'#22d3ee','')}${phHTML(a,'av')}</div><div><div class="nm">${esc(a.name)}</div><div class="ps">${esc(a.pos)}・${esc(a.gr)}年${isFinite(a.goal)?`・目標 ${f1(a.goal)}kg`:''}</div>${streak(a)>=2?`<span class="flm">${ico('flame','#ffb020')}${streak(a)}週連続</span>`:''}${lgHTML(a)}${bdTag(a)}${ttlChips(a,2)}</div></div>
       <div class="row"><div class="wt num">${l?f1(l.v):'—'}<small>kg</small></div>${pv?`<div class="num dl ${toward(a,pv.v,l.v)}">前回 ${sg(l.v-pv.v)}<small>kg</small></div>`:''}</div>
       ${spark(w.slice(-12),a.goal)}
       <div class="ft">${c&&(c.g+c.b+c.n)?`<span class="ftl">測定</span><span class="bd g" title="改善">▲${c.g}</span><span class="bd n" title="維持">→${c.n}</span><span class="bd b" title="悪化">▼${c.b}</span>`:'<span class="bd n">計測データなし</span>'}</div></a>`}
@@ -1834,7 +1839,7 @@ function karte(a){
   const useIx=anim;
   $('#main').innerHTML=`<article class="sheet${anim&&!useIx?' anim':''}">
    <div class="hero${S.ed?' ed':''}">
-    <div class="who">${phHTML(a,'ph')}<div><div class="tags"><span>${esc(a.pos)}</span><span>${esc(a.gr)}年</span>${isFinite(a.ht)?`<span class="num">${a.ht}cm</span>`:''}${a.added?'<span>アプリで追加</span>':''}</div><h2>${esc(a.name)}</h2>${S.own?`<button type="button" class="editt" id="edt">${S.ed?'閉じる':'写真・編集'}</button>`:''}
+    <div class="who">${phHTML(a,'ph')}<div><div class="tags"><span>${esc(a.pos)}</span><span>${esc(a.gr)}年</span>${isFinite(a.ht)?`<span class="num">${a.ht}cm</span>`:''}${a.added?'<span>アプリで追加</span>':''}</div><h2>${esc(a.name)}</h2>${pinBtn(a)}${S.own?`<button type="button" class="editt" id="edt">${S.ed?'閉じる':'写真・編集'}</button>`:''}
       ${S.own?`<div class="acts">${S.assets?`<label class="btn">写真を変更<input type="file" accept="image/*" id="phf" hidden></label>`:''}${a.photo&&S.assets?`<button type="button" id="phd">写真を外す</button>`:''}${S.conf===key?`<button type="button" class="warn" id="hy">一覧から外す（シートは消えません）</button><button type="button" id="hn">やめる</button>`:`<button type="button" id="hx">一覧から外す</button>`}</div>`:''}${S.msg?`<div class="status">${esc(S.msg)}</div>`:''}</div></div>
     <div class="goal"><div class="gr">${gr}<div class="gi"><div class="gp num">${isFinite(prog)?`<span data-n="${Math.max(0,Math.round(prog))}" data-dp="0">${Math.max(0,Math.round(prog))}</span><small>%</small>`:'—'}</div><div class="gl">目標達成</div></div></div>
       <div class="gt">${isFinite(a.goal)?`<b>目標 <span class="num">${f1(a.goal)}kg</span></b>${L?(Math.abs(a.goal-L.v)<.05?'<span class="up">目標ちょうど</span>':`<span>あと <span class="num gnum">${Math.abs(a.goal-L.v).toFixed(1)}kg</span> ${a.goal>L.v?'増やす':'減らす'}</span>`):''}`:'<b>目標体重 未設定</b>'}${F?`<span class="flag">${md(F.d)} の ${f1(F.v)}kg から</span>`:''}</div></div>
@@ -2494,6 +2499,13 @@ function admPage(L){const el=$('#adm');if(!el)return;if(!S.own){el.innerHTML='';
     ${D.vis.length?`<div class="adl">${D.vis.map(it=>admRow(it,false)).join('')}</div>`:'<p class="adok">✓ 全員が最近開いています</p>'}</details>`}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-adgo]');if(g){e.preventDefault();const t=$('#adb-'+g.dataset.adgo);if(t){if(t.tagName==='DETAILS')t.open=true;t.scrollIntoView({behavior:'smooth',block:'start'})}return}
   const c=e.target.closest('#adcp');if(c&&S.admD){const t=admCopyText(S.admD);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{c.textContent='コピーしました ✓';setTimeout(()=>c.textContent='名前をコピー（LINE用）',1800)}).catch(()=>prompt('コピーしてください',t));return}});
+
+// ===== ピン止め：自分のカルテ（名前えらび ynu-me）を選手一覧の先頭に固定（もとさん12/10：ほかの選手のピン止めは不要） =====
+const isMe=a=>!!(S.me&&nk(S.me.name)===nk(a.name));
+function pinSort(vis){const me=vis.filter(isMe);return me.length?[...me,...vis.filter(a=>!isMe(a))]:vis}
+const pinCls=a=>isMe(a)?' pme':'';
+const pinTag=a=>isMe(a)?'<span class="pnt me">あなた</span>':'';
+const pinBtn=a=>isMe(a)?'<span class="pnk me">⭐ あなたのカルテ</span>':'';
 
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
