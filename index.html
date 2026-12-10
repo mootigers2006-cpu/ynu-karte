@@ -1124,6 +1124,14 @@ html.s3lock,html.s3lock body{overflow:hidden!important}
 @keyframes s3sw{0%,100%{transform:translateX(-26px) rotate(-8deg)}50%{transform:translateX(26px) rotate(8deg)}}
 .s3ld{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:14px;color:#cfd9ea;text-align:center;width:80vw}
 @media (prefers-reduced-motion:reduce){.s3h .hd{animation:none}}
+.s3k,.s3l{width:100%}.s3k button,.s3l button{font-size:11.5px;padding:6px 10px}
+.s3st{position:absolute;right:10px;top:auto;bottom:calc(78px + env(safe-area-inset-bottom));background:rgba(8,16,32,.86);border:1px solid #2c3d61;border-radius:12px;padding:7px 10px;font-size:11.5px;max-width:min(330px,calc(100vw - 20px))}
+.s3st summary{cursor:pointer;color:#f3dc9a;font-weight:700;list-style:none}.s3st summary::-webkit-details-marker{display:none}
+.s3st table{border-collapse:collapse;margin-top:5px;width:100%}.s3st th,.s3st td{padding:2px 5px;text-align:right;border-bottom:1px solid #22324f;white-space:nowrap}.s3st th:first-child,.s3st td:first-child{text-align:left}.s3st th{color:#9fb0c8;font-weight:500}
+.s3st p{margin:5px 0 0;color:#cfd9ea}
+@media (max-width:600px){.s3v{left:10px;right:10px;max-width:none;justify-content:center;flex-wrap:nowrap;bottom:calc(24px + env(safe-area-inset-bottom))}.s3v button{padding:6px 9px;font-size:11px}
+ .s3lg{max-width:none;left:10px;right:10px;text-align:center;white-space:nowrap;font-size:10.5px;padding:3px 8px;bottom:calc(64px + env(safe-area-inset-bottom))}
+ .s3st{left:10px;right:10px;max-width:none;bottom:calc(98px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -1896,7 +1904,7 @@ function gsSpray(sp){const tot=sp.d.reduce((a,b)=>a+b,0);if(!tot)return '';const
 function gsSprayHTML(a){const sp=GS.sp&&Object.entries(GS.sp).find(([n])=>nz(n)===nz(a.name));if(!sp)return '';const o=sp[1];const tot=o.d.reduce((x,y)=>x+y,0);if(!tot)return '';
   const L=o.d[0]+o.d[1],C=o.d[2],Rr=o.d[3]+o.d[4];const left=o.s==='左';const pull=left?Rr:L,oppo=left?L:Rr;const tt=o.t.reduce((x,y)=>x+y,0)||1;
   const bar=(segs,t)=>`<div class="gsbar">${(()=>{let x=0;return segs.map((s,i)=>{const w=s[1]/t*100;const h=`<i style="left:${x}%;width:${w}%;background:${s[2]};animation-delay:${.2+i*.12}s"></i>`;x+=w;return h}).join('')})()}</div><div class="gslg">${segs.map(s=>`<span><b style="background:${s[2]}"></b>${s[0]} <span class="num">${Math.round(s[1]/t*100)}%</span></span>`).join('')}</div>`;
-  return `<div class="gsrow gsyr"><div class="gsil"><div class="ct gst">打球方向 <small>前に飛んだ${tot}打球・${left?'左打ち':'右打ち'}</small></div>${gsSpray(o)}${s3dBtn(a)}</div>
+  return `<div class="gsrow gsyr"><div class="gsil"><div class="ct gst">打球方向 <small>前に飛んだ${tot}打球・${left?'左打ち':'右打ち'}</small></div>${gsSpray(o)}${s3dBtn(a,'b')}</div>
    <div><div class="ct gst">引っ張り・流し</div>${bar([['引っ張り',pull,'#ff5470'],['センター',C,'#22d3ee'],['流し',oppo,'#b6f23a']],tot)}
    <div class="ct gst">打球の種類</div>${bar([['ゴロ',o.t[0],'#c8a27a'],['ライナー',o.t[1],'#ffb020'],['フライ',o.t[2],'#a78bfa']],tt)}
    <p class="hint">色が濃いほど、よく飛ぶ方向です。光っているのが一番多いゾーンです。</p></div></div>`}
@@ -1913,7 +1921,7 @@ function gameHTML(a){const s=gsOf(a);const ks=Object.keys(GS.g||{}).sort();const
     else{const few=t.OUTS<30;
       out.push(`<section class="gss"><h4>${ico('flame','#ffb020')} 投手成績${few?'<span class="few">投球回が少ないので参考値</span>':''}</h4>
         <div class="gsms">${gsMeter('9回あたり失点',t.ra,2,9,'#ff5470',0,'少ないほど良い')}${gsMeter('WHIP',t.whip,2,3,'#a78bfa',0,'1回あたり出した走者')}${gsMeter('奪三振率',t.k9,2,12,'#22d3ee',0,'9回あたりの三振')}${gsMeter('与四死球率',t.bb9,2,9,'#ffb020',0,'9回あたりの四死球')}</div>
-        <div class="gsrow"><div class="gsil">${gsPitch(t)}</div>
+        <div class="gsrow"><div class="gsil">${gsPitch(t)}${s3dBtn(a,'p')}</div>
         <div>${gsCnt([['登板',t.g],['投球回',Math.floor(t.OUTS/3),t.OUTS%3?`${t.OUTS%3}/3`:''],['球数',t.NP],['対戦打者',t.BF],['奪三振',t.K],['与四死球',t.BB],['被安打',t.H],['失点',t.R]])}
         <div class="ct gst">対戦打者100人あたりの結果 <small>1マス＝1%</small></div>${gsWaffle([['奪三振',t.K,'#22d3ee'],['打ち取り',t.BF-t.K-t.H-t.BB,'#b6f23a'],['被安打',t.H,'#ffb020'],['与四死球',t.BB,'#ff5470']],t.BF)}</div></div></section>`)}}
   return out.join('')+`<p class="hint">${per}の試合データ（オープン戦・練習試合・紅白戦をふくむ全${ks.length}試合）から集計。自責点の記録がないため、投手は失点で計算しています。</p>`}
@@ -2731,25 +2739,36 @@ function advPop(m){if(lsG('ynu-advp')===m.v.k||document.querySelector('.advp'))r
   const close=()=>{el.classList.add('out');setTimeout(()=>el.remove(),260)};el.querySelector('.advpx').onclick=close;el.querySelector('.advpg').addEventListener('click',close);
   document.body.appendChild(el);setTimeout(close,12000)}
 
-// ===== 3D球場（横浜スタジアム風）で打球を見る =====
-// データはシートの static/gsb {m:{名前:'4文字×打球数'}}（方向0-4・種類0ゴロ1ライナー2フライ・結果0アウト1単打2二塁打3三塁打4本塁打5失策6邪飛7犠打・第一捕球者0-9）。
+// ===== 3D球場で打球を見る（打者：打った打球／投手：打たれた打球） =====
+// データはシートの static/gsb {m:{名前:'4桁×打球数'}}（方向0-4・種類0ゴロ1ライナー2フライ・結果0アウト1単打2二塁打3三塁打4本塁打5失策6邪飛7犠打・第一捕球者0-9）
+// と static/gsbp {m:{名前:'R|L'+'6桁×打球数'}}（4桁＋打者の左右0右1左＋球種 S3PK の番号）。集計は project-files の karte/gamestats/sb.py。
 // three.js（assets/three.module.min.js、r170）は開いたときだけ読み込む。CSVに飛距離が無いので落下点は種類・結果・捕球者から推定。
-S.GSB=null;
-{const _ad=applyDocs;applyDocs=function(D){_ad(D);const st=D&&D.static;S.GSB=st&&st.gsb&&st.gsb.m||null}}
-const s3dOf=name=>{if(!S.GSB)return null;const k=Object.keys(S.GSB).find(n=>nz(n)===nz(name));if(!k)return null;const s=S.GSB[k],o=[];for(let i=0;i+3<s.length;i+=4)o.push([+s[i],+s[i+1],+s[i+2],+s[i+3]]);return o.length?o:null};
-const s3dBtn=a=>s3dOf(a.name)?`<button type="button" class="s3b" data-s3d="${esc(a.name)}"><span class="s3bi" aria-hidden="true"></span><span><b>3D球場で見る</b><small>横浜スタジアムで打球を再現・指で回せます</small></span></button>`:'';
+S.GSB=null;S.GSBP=null;
+{const _ad=applyDocs;applyDocs=function(D){_ad(D);const st=D&&D.static;S.GSB=st&&st.gsb&&st.gsb.m||null;S.GSBP=st&&st.gsbp&&st.gsbp.m||null}}
+const S3PK=['ストレート','スライダー','カーブ','カットボール','チェンジアップ','ツーシーム','フォーク','その他'];
+function s3dOf(name,mode){const M=mode==='p'?S.GSBP:S.GSB;if(!M)return null;const k=Object.keys(M).find(n=>nz(n)===nz(name));if(!k)return null;
+  let s=M[k],hand='';if(mode==='p'){hand=s[0]==='L'?'左':'右';s=s.slice(1)}const w=mode==='p'?6:4,o=[];
+  for(let i=0;i+w-1<s.length;i+=w){const r=[+s[i],+s[i+1],+s[i+2],+s[i+3]];if(mode==='p')r.push(s[i+4]==='1'?'左':'右',S3PK[+s[i+5]]||'その他');o.push(r)}
+  return o.length?{b:o,hand}:null}
+const s3dBtn=(a,mode)=>s3dOf(a.name,mode)?`<button type="button" class="s3b" data-s3d="${esc(a.name)}" data-s3m="${mode||'b'}"><span class="s3bi" aria-hidden="true"></span><span><b>3D球場で見る</b><small>${mode==='p'?'打たれた打球を球種・左右別に':'打球を1本ずつ再現'}・指で回せます</small></span></button>`:'';
 let S3=null;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-s3d]');if(b){e.preventDefault();s3dOpen(b.dataset.s3d)}});
-async function s3dOpen(name){const balls=s3dOf(name);if(!balls||S3)return;const a=(S.P&&Object.values(S.P).find(p=>p&&nz(p.name)===nz(name)))||{};
-  const sp=GS.sp&&Object.entries(GS.sp).find(([n])=>nz(n)===nz(name));const side=sp?sp[1].s:'';
-  const ov=document.createElement('div');ov.className='s3o';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',name+'の打球（3D球場）');
-  ov.innerHTML=`<div class="s3gl"></div><div class="s3top"><div class="s3tt"><b>${esc(name)}</b><small>${side?esc(side)+'打・':''}前に飛んだ${balls.length}打球</small></div><button type="button" class="s3x" aria-label="閉じる">✕</button>
-   <div class="s3bx s3f"><button data-f="all" class="on">全部</button><button data-f="hit">安打だけ</button><button data-f="0">ゴロ</button><button data-f="1">ライナー</button><button data-f="2">フライ</button></div></div>
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s3d]');if(b){e.preventDefault();s3dOpen(b.dataset.s3d,b.dataset.s3m)}});
+async function s3dOpen(name,mode){const P3=mode==='p';const D3=s3dOf(name,mode);if(!D3||S3)return;const balls=D3.b;
+  const sp=!P3&&GS.sp&&Object.entries(GS.sp).find(([n])=>nz(n)===nz(name));const side=P3?D3.hand:(sp?sp[1].s:'');
+  const isH=c=>c>=1&&c<=4;const nHit=balls.filter(b=>isH(b[2])).length;
+  const pks=P3?S3PK.filter(k=>balls.some(b=>b[5]===k)):[];
+  const ov=document.createElement('div');ov.className='s3o';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',name+(P3?'の被打球':'の打球')+'（3D球場）');
+  ov.innerHTML=`<div class="s3gl"></div><div class="s3top"><div class="s3tt"><b>${esc(name)}</b><small>${P3?`${side}投・打たれた${balls.length}打球（安打${nHit}）`:`${side?esc(side)+'打・':''}前に飛んだ${balls.length}打球（安打${nHit}）`}</small></div><button type="button" class="s3x" aria-label="閉じる">✕</button>
+   <div class="s3bx s3f"><button data-f="all" class="on">全部</button><button data-f="hit">安打だけ</button><button data-f="0">ゴロ</button><button data-f="1">ライナー</button><button data-f="2">フライ</button></div>
+   ${P3?`<div class="s3bx s3k"><button data-k="all" class="on">全球種</button>${pks.map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div><div class="s3bx s3l"><button data-l="all" class="on">左右とも</button><button data-l="右">右打者</button><button data-l="左">左打者</button></div>`:''}</div>
+   ${P3?`<details class="s3st"><summary>球種ごとの被安打率 ▾</summary><table><tr><th>球種</th><th>打球</th><th>安打</th><th>安打率</th><th>ゴロ率</th></tr>${pks.map(k=>{const L=balls.filter(b=>b[5]===k),h=L.filter(b=>isH(b[2])).length,g=L.filter(b=>b[1]===0).length;return `<tr><td>${k}</td><td>${L.length}</td><td>${h}</td><td>${Math.round(h/L.length*100)}%</td><td>${Math.round(g/L.length*100)}%</td></tr>`}).join('')}</table>
+     <p>${['右','左'].map(s=>{const L=balls.filter(b=>b[4]===s),h=L.filter(b=>isH(b[2])).length;return `${s}打者 ${L.length}本・安打${h}（${L.length?Math.round(h/L.length*100):0}%）`}).join('<br>')}</p></details>`:''}
    <div class="s3lg"><i style="background:#ffd34d"></i>単打 <i style="background:#ff8a3d"></i>長打 <i style="background:#ff3b5c"></i>本塁打 <i style="background:#bfd0e6"></i>アウト <i style="background:#6fd3ff"></i>失策</div>
    <div class="s3bx s3v"><button data-v="back">ホーム後ろ</button><button data-v="top">真上</button><button data-v="side">三塁側</button><button data-v="cf">センター</button></div>
    <div class="s3h"><span class="hd" aria-hidden="true">👆</span><br><b>指でなぞると球場が回ります</b><br>2本指で拡大・移動／2回タップで元の位置</div>
    <div class="s3ld">球場を準備中…</div><p class="s3n">落下点は打球の種類・結果・捕った野手からの推定です</p>`;
   document.body.appendChild(ov);document.documentElement.classList.add('s3lock');
+  if(P3&&innerWidth>=700)ov.querySelector('.s3st').open=true;
   const st={alive:true,raf:0,off:[]};S3=st;
   const close=()=>{st.alive=false;cancelAnimationFrame(st.raf);st.off.forEach(f=>f());try{st.r&&(st.r.dispose(),st.r.forceContextLoss())}catch(_){}ov.remove();document.documentElement.classList.remove('s3lock');S3=null;if(location.hash==='#3d')history.back()};
   ov.querySelector('.s3x').onclick=close;
@@ -2763,69 +2782,55 @@ async function s3dOpen(name){const balls=s3dOf(name);if(!balls||S3)return;const 
   const box=ov.querySelector('.s3gl');const W=()=>box.clientWidth,H=()=>box.clientHeight;
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(W(),H());box.appendChild(renderer.domElement);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const scene=new THREE.Scene();scene.background=new THREE.Color(0x0a1426);
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0x0a1426);scene.fog=new THREE.Fog(0x0a1426,180,420);
   const cam=new THREE.PerspectiveCamera(48,W()/H(),.5,1000);
   scene.add(new THREE.HemisphereLight(0xcfe3ff,0x1b2a18,1.1));
   const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(-60,120,60);scene.add(sun);
-  let board=()=>{};
 const D2R=Math.PI/180;
-// 横浜スタジアムの寸法：両翼94.2m・左右中間111.4m・中堅117.7m・フェンス約5m
-const R=t=>92.79+26.32*Math.cos(2*t)-1.41*Math.cos(4*t);
+const R=t=>92+18*Math.cos(2*t);             // フェンスまでの距離（m）
 const P=(d,t,y=0)=>new THREE.Vector3(d*Math.sin(t),y,-d*Math.cos(t));
 const mat=c=>new THREE.MeshLambertMaterial({color:c});
 function sector(rf,a0,a1,y,c,n=80){const s=new THREE.Shape();s.moveTo(0,0);for(let i=0;i<=n;i++){const t=a0+(a1-a0)*i/n,r=rf(t);s.lineTo(r*Math.sin(t),r*Math.cos(t))}
   const g=new THREE.ShapeGeometry(s);const m=new THREE.Mesh(g,mat(c));m.rotation.x=-Math.PI/2;m.position.y=y;scene.add(m);return m}
-// 地面（全面人工芝・土はマウンドと塁まわりだけ）
-{const s=new THREE.Shape();for(let i=0;i<=240;i++){const t=-Math.PI+2*Math.PI*i/240,r=Math.abs(t)<=45*D2R?R(t):20+(R(45*D2R)-20)*Math.pow((Math.PI-Math.abs(t))/(Math.PI*3/4),1.35);const x=r*Math.sin(t),y=r*Math.cos(t);i?s.lineTo(x,y):s.moveTo(x,y)}
- const m=new THREE.Mesh(new THREE.ShapeGeometry(s),mat(0x2f8f46));m.rotation.x=-Math.PI/2;m.position.y=-.02;scene.add(m)}
-{const m=new THREE.Mesh(new THREE.CircleGeometry(600,48),mat(0x0b1018));m.rotation.x=-Math.PI/2;m.position.y=-.3;scene.add(m)}
-// 芝の刈り模様（外野は扇の縞）
-for(let i=0;i<18;i++){if(i%2)continue;const a=-45+i*5;sector(t=>R(t)-.3,a*D2R,(a+5)*D2R,.01,0x2a8240,8)}
-// 内野の芝目（ダイヤモンドの縞）
-{const g=new THREE.PlaneGeometry(27.4,27.4);const m=new THREE.Mesh(g,mat(0x33974b));m.rotation.x=-Math.PI/2;m.rotation.z=Math.PI/4;const c=P(27.4/Math.SQRT2,0);m.position.set(c.x,.03,c.z);scene.add(m)}
+// 地面
+const ground=new THREE.Mesh(new THREE.CircleGeometry(400,64),mat(0x101c14));ground.rotation.x=-Math.PI/2;ground.position.y=-.05;scene.add(ground);
+sector(t=>R(t)+6,-50*D2R,50*D2R,0,0x8a6a45);              // ウォーニングトラック
+sector(R,-50*D2R,50*D2R,.01,0x2f7a3a);                     // 外野の芝
+// 芝の刈り模様
+for(let i=0;i<12;i++){const a=-45+i*7.5;if(i%2)sector(t=>R(t)-.3,a*D2R,(a+7.5)*D2R,.02,0x2a6d34,10)}
+// 内野の土
+const dirt=new THREE.Mesh(new THREE.CircleGeometry(29,64,Math.PI/4+Math.PI/2*0, Math.PI),mat(0xb98a58));
+{const s=new THREE.Shape();s.moveTo(0,0);for(let i=0;i<=60;i++){const t=-45*D2R+90*D2R*i/60;const c=new THREE.Vector2(0,18.4);const v=new THREE.Vector2(Math.sin(t),Math.cos(t));
+  // 投手板を中心とした半径29mの円と方向tの交点
+  const b=v.dot(c),r=b+Math.sqrt(b*b-c.lengthSq()+29*29);s.lineTo(r*v.x,r*v.y)}
+ const m=new THREE.Mesh(new THREE.ShapeGeometry(s),mat(0xb98a58));m.rotation.x=-Math.PI/2;m.position.y=.03;scene.add(m)}
+{const g=new THREE.PlaneGeometry(27.4-3,27.4-3);const m=new THREE.Mesh(g,mat(0x3a8a45));m.rotation.x=-Math.PI/2;m.rotation.z=Math.PI/4;const c=P(27.4/Math.SQRT2,0);m.position.set(c.x,.04,c.z);scene.add(m)}
 const disc=(p,r,c,y=.05)=>{const m=new THREE.Mesh(new THREE.CircleGeometry(r,32),mat(c));m.rotation.x=-Math.PI/2;m.position.set(p.x,y,p.z);scene.add(m);return m};
-// 走路（ベースライン）は土色の細い帯
-for(const[p,q] of[[P(0,0),P(27.4,45*D2R)],[P(27.4,45*D2R),P(27.4*Math.SQRT2,0)],[P(27.4*Math.SQRT2,0),P(27.4,-45*D2R)],[P(27.4,-45*D2R),P(0,0)]]){const L=p.distanceTo(q);const m=new THREE.Mesh(new THREE.BoxGeometry(1.6,.02,L),mat(0xa8744a));m.rotation.y=-Math.atan2(q.x-p.x,-(q.z-p.z));m.position.set((p.x+q.x)/2,.05,(p.z+q.z)/2);scene.add(m)}
-disc(P(18.4,0),2.8,0xa8744a,.06);disc(P(0,0),4.2,0xa8744a,.06);
+disc(P(18.4,0),2.7,0xb98a58,.06);disc(P(0,0),4,0xb98a58,.06);
 const base=p=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.6,.12,.6),mat(0xffffff));m.position.set(p.x,.1,p.z);m.rotation.y=Math.PI/4;scene.add(m)};
-[P(27.4,45*D2R),P(27.4*Math.SQRT2,0),P(27.4,-45*D2R)].forEach(p=>{disc(p,2.2,0xa8744a,.06);base(p)});
+[P(27.4,45*D2R),P(27.4*Math.SQRT2,0),P(27.4,-45*D2R)].forEach(p=>{disc(p,2,0xb98a58,.06);base(p)});
 {const m=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.1,5),mat(0xffffff));m.position.set(0,.1,0);scene.add(m)}
-{const m=new THREE.Mesh(new THREE.CylinderGeometry(1.3,2.8,.4,24),mat(0xa8744a));const p=P(18.4,0);m.position.set(p.x,.2,p.z);scene.add(m)}
-// ファウルライン・ポール
+{const m=new THREE.Mesh(new THREE.CylinderGeometry(1.3,2.7,.4,24),mat(0xc29462));const p=P(18.4,0);m.position.set(p.x,.2,p.z);scene.add(m)}
+// ファウルライン
 for(const s of[-1,1]){const t=s*45*D2R,len=R(t);const m=new THREE.Mesh(new THREE.BoxGeometry(.18,.02,len),mat(0xffffff));const c=P(len/2,t,.08);m.position.copy(c);m.rotation.y=-t;scene.add(m)
-  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,22,8),new THREE.MeshBasicMaterial({color:0xffe14d}));const pp=P(len+.4,t,11);pole.position.copy(pp);scene.add(pole)}
-// すり鉢状のスタンド（青い座席）。スタンドの内側の線：フェアはフェンス、ファウル側はホーム後ろ約20mまで回り込む
-const rin=t=>{const a=Math.abs(t);return a<=45*D2R?R(t):20+(R(45*D2R)-20)*Math.pow((Math.PI-a)/(Math.PI*3/4),1.35)};
-function band(r0,r1,h0,h1,ta,tb,col,N=160){const pos=[],idx=[];for(let i=0;i<=N;i++){const t=ta+(tb-ta)*i/N,ri=rin(t);const p=P(ri+r0,t,h0),q=P(ri+r1,t,h1);pos.push(p.x,p.y,p.z,q.x,q.y,q.z);if(i){const k=(i-1)*2;idx.push(k,k+1,k+2,k+1,k+3,k+2)}}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:col,side:THREE.DoubleSide}));scene.add(m);return m}
-// フェンス（フェアは高さ5mの青い壁、ファウル側は低い壁）
-{const N=240,pos=[],idx=[];for(let i=0;i<=N;i++){const t=-Math.PI+2*Math.PI*i/N,h=Math.abs(t)<=45*D2R?5:1.4;const p=P(rin(t),t);pos.push(p.x,0,p.z,p.x,h,p.z);if(i){const k=(i-1)*2;idx.push(k,k+2,k+1,k+1,k+2,k+3)}}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();scene.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0x0b3a8c,side:THREE.DoubleSide})));
- const top=[];for(let i=0;i<=120;i++){const t=-45*D2R+90*D2R*i/120;top.push(P(R(t),t,5.05))}scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(top),new THREE.LineBasicMaterial({color:0xffd54a})))}
-// 1階・2階スタンド（段ごとに色を変えて座席の列に見せる）
-for(let k=0;k<12;k++)band(1+k*2.6,1+(k+1)*2.6,(k<1?5:3)+k*1.55,(k<1?5:3)+(k+1)*1.55,-Math.PI,Math.PI,k%2?0x1f5fc4:0x2a6fd6);
-band(32.2,34,21.6,24,-Math.PI,Math.PI,0x0d2350);  // 通路
-for(let k=0;k<7;k++)band(34+k*2.4,34+(k+1)*2.4,24+k*1.9,24+(k+1)*1.9,-Math.PI,Math.PI,k%2?0x1a55b5:0x2466c8);
-// ウイング席（外野の左右の上段）
-for(const s of[-1,1])for(let k=0;k<5;k++)band(50.8+k*2.2,50.8+(k+1)*2.2,37.3+k*1.9,37.3+(k+1)*1.9,s>0?14*D2R:-44*D2R,s>0?44*D2R:-14*D2R,k%2?0x1a55b5:0x2a6fd6,60);
-// 外周の屋根のふち
-band(50.8,52,37.3,38,-Math.PI,Math.PI,0xdfe6f0);
-// センター後方の大型ビジョン（文字は打者の成績）
-const sbc=document.createElement('canvas');sbc.width=1024;sbc.height=320;const sbx=sbc.getContext('2d');const sbt=new THREE.CanvasTexture(sbc);
-{const p=P(R(0)+46,0,46);const m=new THREE.Mesh(new THREE.BoxGeometry(46,16,1.5),[mat(0x0c1424),mat(0x0c1424),mat(0x0c1424),mat(0x0c1424),new THREE.MeshBasicMaterial({map:sbt}),mat(0x0c1424)]);m.position.copy(p);scene.add(m);
- const leg=new THREE.Mesh(new THREE.BoxGeometry(30,10,4),mat(0x16233c));leg.position.set(p.x,36,p.z-1);scene.add(leg)}
-board=(l1,l2)=>{sbx.fillStyle='#03060d';sbx.fillRect(0,0,1024,320);sbx.fillStyle='#0b1a33';for(let y=0;y<320;y+=6)sbx.fillRect(0,y,1024,2);
-  sbx.textAlign='center';sbx.fillStyle='#ffe58a';sbx.font='bold 96px sans-serif';sbx.fillText(l1,512,140);sbx.fillStyle='#bfe0ff';sbx.font='bold 60px sans-serif';sbx.fillText(l2,512,250);sbt.needsUpdate=true};
-// 照明塔6基（頭がY字の逆三角形）
-for(const t of[-150,150,-75,75,-28,28]){const r=rin(t*D2R)+56,p=P(r,t*D2R);const pole=new THREE.Mesh(new THREE.CylinderGeometry(.8,1.3,52,8),mat(0x7a8496));pole.position.set(p.x,26,p.z);scene.add(pole);
-  const head=new THREE.Group();head.position.set(p.x,56,p.z);head.lookAt(0,0,-45);scene.add(head);
-  const sh=new THREE.Shape();sh.moveTo(-9,6);sh.lineTo(9,6);sh.lineTo(0,-6);sh.lineTo(-9,6);
-  const tri=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshBasicMaterial({color:0xfff7dc,side:THREE.DoubleSide}));head.add(tri);
-  const glow=new THREE.Mesh(new THREE.CircleGeometry(14,24),new THREE.MeshBasicMaterial({color:0xfff2c0,transparent:true,opacity:.12,side:THREE.DoubleSide,depthWrite:false}));glow.position.z=-.5;head.add(glow)}
-// 遠くの街明かり
-{const g=new THREE.BufferGeometry(),pos=[];for(let i=0;i<700;i++){const t=Math.random()*Math.PI*2,r=230+Math.random()*120;pos.push(r*Math.sin(t),Math.random()*Math.random()*45,-40-r*Math.cos(t))}
- g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xffd9a0,size:1.4,sizeAttenuation:true})))}
-scene.fog=new THREE.Fog(0x0a1426,260,520);
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,16,8),new THREE.MeshBasicMaterial({color:0xffe14d}));const pp=P(len,t,8);pole.position.copy(pp);scene.add(pole)}
+// フェンス
+{const pts=[],N=120;for(let i=0;i<=N;i++){const t=-45*D2R+90*D2R*i/N;pts.push(P(R(t),t))}
+ const pos=[],idx=[];pts.forEach((p,i)=>{pos.push(p.x,0,p.z,p.x,3.2,p.z);if(i){const a=(i-1)*2;idx.push(a,a+2,a+1,a+1,a+2,a+3)}});
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+ scene.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0x0f3b2a,side:THREE.DoubleSide})));
+ const top=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(p=>p.clone().setY(3.25))),new THREE.LineBasicMaterial({color:0xffd54a}));scene.add(top)
+ // 外野スタンド（段々）
+ for(let k=0;k<7;k++){const r0=k*5+8,h=3.5+k*2.2;const pos=[],idx=[];const M=80;
+  for(let i=0;i<=M;i++){const t=-52*D2R+104*D2R*i/M;const a=P(R(Math.max(-45*D2R,Math.min(45*D2R,t)))+r0,t),b=P(R(Math.max(-45*D2R,Math.min(45*D2R,t)))+r0+5,t);pos.push(a.x,h,a.z,b.x,h,b.z);if(i){const q=(i-1)*2;idx.push(q,q+1,q+2,q+1,q+3,q+2)}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+  scene.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:k%2?0x24426e:0x2d5287,side:THREE.DoubleSide})))}
+}
+// 内野スタンド（バックネット側）
+for(let k=0;k<5;k++){const g=new THREE.RingGeometry(24+k*3.6,27.6+k*3.6,48,1,(90+56)*D2R,(360-112)*D2R);const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:k%2?0x24426e:0x2d5287,side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;m.position.y=1+k*1.7;scene.add(m)}
+// 照明塔
+for(const[d,t] of[[150,-60],[150,60],[60,-125],[60,125]]){const p=P(d,t*D2R);const pole=new THREE.Mesh(new THREE.CylinderGeometry(.6,.9,40,8),mat(0x56627a));pole.position.set(p.x,20,p.z);scene.add(pole);
+  const l=new THREE.Mesh(new THREE.BoxGeometry(8,4,1),new THREE.MeshBasicMaterial({color:0xfff6d8}));l.position.set(p.x,41,p.z);l.lookAt(0,0,-40);scene.add(l)}
 
 
   const COL={h:0xffd34d,x:0xff8a3d,hr:0xff3b5c,o:0xbfd0e6,e:0x6fd3ff};
@@ -2841,24 +2846,22 @@ scene.fog=new THREE.Fog(0x0a1426,260,520);
     else if(fp>=7)d=58+rnd()*24;else if(fp>=1&&fp<=6)d=fp===1?14+rnd()*4:fp===2?3+rnd()*4:24+rnd()*12;
     else d=ty===0?28+rnd()*10:ty===2?60+rnd()*22:42+rnd()*14;
     if(foul)d=Math.min(d,fp===2||fp===0?12+rnd()*15:20+rnd()*25);
-    const peak=ty===2?Math.max(8,d*.38):ty===1?2+d*.07:.6;const ye=c===4?Math.min(38,5+(d-Rf)*.62):0;
-    return{t,d,ty,k,peak,ye,c}}
+    const peak=ty===2?Math.max(8,d*.38):ty===1?2+d*.07:.6;const ye=c===4?Math.min(16,3+(d-Rf)*.5):0;
+    return{t,d,ty,k,peak,ye,c,pk:b[5],lr:b[4]}}
   function curve(o){const N=40,pts=[];for(let i=0;i<=N;i++){const u=i/N;let y;if(o.ty===0)y=Math.abs(Math.sin(u*Math.PI*3))*(1-u)*1.2+.3;else y=1+4*o.peak*u*(1-u)+o.ye*u*u;pts.push(P(o.d*u,o.t,y))}return pts}
   const group=new THREE.Group();scene.add(group);const sph=new THREE.SphereGeometry(.75,12,10);let flying=[];
-  const nHit=balls.filter(b=>b[2]>=1&&b[2]<=4).length;
-  const dirs=[0,0,0,0,0];balls.forEach(b=>dirs[b[0]]++);const pull=side==='左'?dirs[3]+dirs[4]:dirs[0]+dirs[1];
-  board(name,'打球 '+balls.length+'本　安打 '+nHit+'本'+(side?'　引っ張り '+Math.round(pull/balls.length*100)+'%':''));
-  function show(filt,animate){group.clear();flying=[];seed=7;
-    const list=balls.map(ball).filter(o=>filt==='all'||(filt==='hit'?['h','x','hr'].includes(o.k):o.ty===+filt));
+  const F={f:'all',k:'all',l:'all'};
+  function show(animate){group.clear();flying=[];seed=7;
+    const list=balls.map(ball).filter(o=>(F.f==='all'||(F.f==='hit'?['h','x','hr'].includes(o.k):o.ty===+F.f))&&(F.k==='all'||o.pk===F.k)&&(F.l==='all'||o.lr===F.l));
     list.forEach((o,i)=>{const pts=curve(o);const c=COL[o.k];const strong=o.k!=='o';
       const g=new THREE.BufferGeometry().setFromPoints(pts);g.setDrawRange(0,animate?0:pts.length);
       group.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:c,transparent:true,opacity:strong?.95:.35})));
       const m=new THREE.Mesh(sph,new THREE.MeshBasicMaterial({color:c}));m.position.copy(pts[animate?0:pts.length-1]);if(!strong)m.scale.setScalar(.7);group.add(m);
       if(o.k==='hr'){const r=new THREE.Mesh(new THREE.RingGeometry(1.2,1.8,24),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));r.rotation.x=-Math.PI/2;const e=pts[pts.length-1];r.position.set(e.x,e.y+.1,e.z);group.add(r)}
       if(animate)flying.push({pts,g,m,start:performance.now()+i*Math.min(90,6000/list.length),dur:o.ty===2?1500:o.ty===1?800:900})})}
-const V={yaw:0,pitch:24*D2R,dist:150,tgt:new THREE.Vector3(0,0,-48)};let goal=null,idle=0;
-  const VIEWS={back:{yaw:0,pitch:24*D2R,dist:150},top:{yaw:0,pitch:80*D2R,dist:200},cf:{yaw:Math.PI,pitch:40*D2R,dist:125},side:{yaw:-70*D2R,pitch:30*D2R,dist:165}};
-  function place(){const f=cam.aspect<1?1.2:1;const fv=cam.aspect<1?68:48;if(cam.fov!==fv){cam.fov=fv;cam.updateProjectionMatrix()}cam.position.set(V.tgt.x+f*V.dist*Math.cos(V.pitch)*Math.sin(V.yaw),f*V.dist*Math.sin(V.pitch),V.tgt.z+f*V.dist*Math.cos(V.pitch)*Math.cos(V.yaw));cam.lookAt(V.tgt)}
+const V={yaw:0,pitch:24*D2R,dist:135,tgt:new THREE.Vector3(0,0,-48)};let goal=null,idle=0;
+  const VIEWS={back:{yaw:0,pitch:24*D2R,dist:135},top:{yaw:0,pitch:80*D2R,dist:175},cf:{yaw:Math.PI,pitch:22*D2R,dist:120},side:{yaw:-70*D2R,pitch:26*D2R,dist:150}};
+  function place(){const f=cam.aspect<1?1.02:1;const fv=cam.aspect<1?68:48;if(cam.fov!==fv){cam.fov=fv;cam.updateProjectionMatrix()}cam.position.set(V.tgt.x+f*V.dist*Math.cos(V.pitch)*Math.sin(V.yaw),f*V.dist*Math.sin(V.pitch),V.tgt.z+f*V.dist*Math.cos(V.pitch)*Math.cos(V.yaw));cam.lookAt(V.tgt)}
   const el=renderer.domElement;const ptrs=new Map();let g0=null,vel={y:0,p:0},lastTap=0;
   const hint=ov.querySelector('.s3h');const touched=()=>{goal=null;idle=performance.now()+6000;if(hint)hint.classList.add('off')};
   function gstate(){const a=[...ptrs.values()];if(a.length===1)return{n:1,x:a[0].x,y:a[0].y};const[p,q]=a;return{n:2,x:(p.x+q.x)/2,y:(p.y+q.y)/2,d:Math.hypot(p.x-q.x,p.y-q.y)}}
@@ -2866,7 +2869,7 @@ const V={yaw:0,pitch:24*D2R,dist:150,tgt:new THREE.Vector3(0,0,-48)};let goal=nu
     const now=performance.now();if(ptrs.size===1&&now-lastTap<300){goal={...VIEWS.back,yaw:0};V.tgt.set(0,0,-48)}lastTap=now});
   el.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});const g=gstate();if(!g0||g.n!==g0.n){g0=g;return}
     const dx=g.x-g0.x,dy=g.y-g0.y;
-    if(g.n===1){vel={y:-dx*.006,p:dy*.004};V.yaw+=vel.y;V.pitch=Math.max(24*D2R,Math.min(85*D2R,V.pitch+vel.p))}
+    if(g.n===1){vel={y:-dx*.006,p:dy*.004};V.yaw+=vel.y;V.pitch=Math.max(12*D2R,Math.min(85*D2R,V.pitch+vel.p))}
     else{V.dist=Math.max(35,Math.min(300,V.dist*g0.d/g.d));
       // 2本指でずらすと球場ごと移動
       const k=V.dist*.0022,c=Math.cos(V.yaw),s=Math.sin(V.yaw);V.tgt.x+=(-dx*c-dy*s)*k;V.tgt.z+=(dx*s-dy*c)*k;
@@ -2878,17 +2881,17 @@ const V={yaw:0,pitch:24*D2R,dist:150,tgt:new THREE.Vector3(0,0,-48)};let goal=nu
   let autoRot=!reduce;
   function tick(t){if(!st.alive)return;st.raf=requestAnimationFrame(tick);
     if(goal){for(const k of['yaw','pitch','dist'])V[k]+=(goal[k]-V[k])*.06;if(Math.abs(goal.yaw-V.yaw)<.002&&Math.abs(goal.dist-V.dist)<.3)goal=null}
-    else if(!ptrs.size&&(Math.abs(vel.y)>.0005||Math.abs(vel.p)>.0005)){V.yaw+=vel.y;V.pitch=Math.max(24*D2R,Math.min(85*D2R,V.pitch+vel.p));vel.y*=.9;vel.p*=.85}
+    else if(!ptrs.size&&(Math.abs(vel.y)>.0005||Math.abs(vel.p)>.0005)){V.yaw+=vel.y;V.pitch=Math.max(12*D2R,Math.min(85*D2R,V.pitch+vel.p));vel.y*=.9;vel.p*=.85}
     else if(autoRot&&!ptrs.size&&t>idle)V.yaw+=.0012;
     place();
     for(const f of flying){const u=Math.min(1,Math.max(0,(t-f.start)/f.dur));if(u<=0)continue;const n=Math.round(u*(f.pts.length-1));f.g.setDrawRange(0,n+1);f.m.position.copy(f.pts[n])}
     renderer.render(scene,cam)}
   const onRs=()=>{cam.aspect=W()/H();cam.updateProjectionMatrix();renderer.setSize(W(),H())};addEventListener('resize',onRs);st.off.push(()=>removeEventListener('resize',onRs));
   const pick=(bx,b)=>bx.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
-  const fl=ov.querySelector('.s3f');let filt='all';fl.onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(fl,b);filt=b.dataset.f;show(filt,!reduce)};
+  for(const[sel,key,attr]of[['.s3f','f','f'],['.s3k','k','k'],['.s3l','l','l']]){const bx=ov.querySelector(sel);if(!bx)continue;bx.onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(bx,b);F[key]=b.dataset[attr];show(!reduce)}}
   const vw=ov.querySelector('.s3v');vw.onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=VIEWS[b.dataset.v];let y=g.yaw;while(y-V.yaw>Math.PI)y-=2*Math.PI;while(V.yaw-y>Math.PI)y+=2*Math.PI;V.tgt.set(0,0,-48);goal={...g,yaw:y};idle=performance.now()+8000;if(hint)hint.classList.add('off')};
   setTimeout(()=>hint&&hint.classList.add('off'),6500);
-  show('all',!reduce);place();st.raf=requestAnimationFrame(tick)}
+  show(!reduce);place();st.raf=requestAnimationFrame(tick)}
 
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
