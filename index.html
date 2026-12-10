@@ -1084,6 +1084,20 @@ html[data-ssn=ny] .ssn-crn.r{transform:scaleX(-1)}
 @media(prefers-reduced-motion:reduce){.ssn-santa{animation:none;left:auto;right:6%}.ssn-daruma,.ssn-kite{animation:none}}
 /* 管理欄の季節プレビュー */
 #ssnad .row button[aria-pressed=true]{outline:2px solid var(--cy)}
+.insight.adv .il{font-size:13px}
+.insight.adv>p{font-weight:600}
+.pc.pme .advd{position:absolute;top:4px;left:6px;z-index:4;width:10px;height:10px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px #060a12}
+.advp{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:10px;width:min(520px,calc(100vw - 24px));padding:10px 8px 10px 12px;border-radius:14px;background:rgba(12,20,36,.96);border:1px solid rgba(34,211,238,.45);box-shadow:0 8px 28px rgba(0,0,0,.45);color:#e8eef8;animation:advIn .3s ease-out}
+.advp.out{opacity:0;transform:translate(-50%,10px);transition:.25s}
+.advpi{font-size:20px;flex:none}
+.advpt{flex:1;min-width:0;font-size:13px;line-height:1.5}
+.advpt b{display:block;font-size:11px;color:var(--cy,#22d3ee);letter-spacing:.04em}
+.advpt span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.advpg{flex:none;padding:6px 10px;border-radius:999px;border:1px solid rgba(34,211,238,.55);color:var(--cy,#22d3ee);font-size:12px;text-decoration:none;white-space:nowrap}
+.advpx{flex:none;width:32px;height:32px;border:0;background:none;color:#9fb0c8;font-size:20px;line-height:1;cursor:pointer}
+@media(min-width:900px){.advp{bottom:24px}}
+@keyframes advIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.advp{animation:none}.advp.out{transition:none}}
 </style>
 </head>
 <body>
@@ -1484,6 +1498,7 @@ function render(){
   try{const hh=document.querySelector('.top').offsetHeight;if(hh)document.documentElement.style.setProperty('--hh',hh+'px')}catch(_){}
   try{const cur0=location.hash.slice(1),bk=cur0==='phys'?'ph':/^g[123]$/.test(cur0)?'g':cur0?'':(S.hv==='t'||S.hv==='w'||S.hv==='f'||S.hv==='r'?S.hv:'p');for(const x of document.querySelectorAll('#bnav [data-b]'))x.classList.toggle('on',x.dataset.b===bk)}catch(_){}
   try{nbBadge(players())}catch(_){}
+  setTimeout(()=>{try{advBadge()}catch(_){}},0);
   const st=$('#status');
   if(S.mainErr){st.textContent=S.mainErr;st.className='status err'}
   else if(S.main){st.textContent=`${S.used||''}（4年生を除く）・最新 ${S.latest||'—'} の記録まで・${S.main.length}人`+(S.at?`（${S.at}更新）`:'')+(S.fErr.some(Boolean)?' ・計測フォームを読めませんでした':S.fr?' ・計測フォーム読み込み済み':'');st.className='status'}
@@ -1939,7 +1954,7 @@ function karte(a){
    ${themeHTML(a)}${ttlKarte(a)}${decoKarte(a)}
    <div class="stats">${stats.map(v=>`<div><label>${v[0]}</label><div class="v">${v[1]}</div><div class="d">${v[2]}</div></div>`).join('')}</div>
    ${bd.length?`<div class="badges">${bd.map(b=>`<span class="badge" style="--c:${b[2]}">${ico(b[0],b[2])}${esc(b[1])}</span>`).join('')}</div>`:''}
-   <div class="insight"><div class="il">${ico('star','#22d3ee')} 今週のひとこと</div><p>${esc(fb[0]||'')}</p>${fb.length>1?`<details><summary>ほかのコメント（${fb.length-1}件）</summary>${fb.slice(1).map(t=>`<p>${esc(t)}</p>`).join('')}</details>`:''}</div>
+   ${advKarte(a,fb)}
    <div class="tabs" role="tablist">${TABS.map(([id,t])=>`<button type="button" role="tab" data-tab="${id}" aria-selected="${T===id}">${t}${id==='m'&&cnt&&cnt.g?` <span class="bd g">▲${cnt.g}</span>`:''}</button>`).join('')}</div>
    <div class="tp">${body}</div>
   </article>`;
@@ -2635,6 +2650,60 @@ function ssnAdm(){const w=document.getElementById('ssnad');if(!w)return;let o='a
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#ssnad button[data-ssn]');if(!b)return;
  try{b.dataset.ssn==='auto'?localStorage.removeItem('ynu-ssn'):localStorage.setItem('ynu-ssn',b.dataset.ssn)}catch(_){}SSN.day=null;ssnApply();ssnAdm()});
 ssnApply();setInterval(ssnApply,5*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ssnApply()});
+
+// ===== 週1のワンポイントアドバイス（もとさん12/10：情報過多にしない・短い一言・ポップアップは週の初回だけ） =====
+// 週の区切り＝水曜0時。前日（火曜）までの記録だけで作るので、1週間は同じ一言・誰が見ても同じ。
+// 体重アドバイスは全員、カロリーに触れるのはフィジカル強化指定（目標カロリータブ）の選手だけ。医療的な判断はしない。
+const ADV={drop:-.5,up:.4,flat:.8,calGap:150,stopMiss:2,dead:new Date(2027,1,28)};
+function advWeek(now){const t=new Date(now||Date.now());t.setHours(0,0,0,0);const wed=new Date(t);wed.setDate(t.getDate()-((t.getDay()-3+7)%7));
+  const cut=new Date(wed);cut.setDate(wed.getDate()-1);return {cut,k:`${cut.getFullYear()}${String(cut.getMonth()+1).padStart(2,'0')}${String(cut.getDate()).padStart(2,'0')}`}}
+const advJun=d=>`${d.getMonth()+1}月${d.getDate()<=10?'上旬':d.getDate()<=20?'中旬':'下旬'}`;
+const advKg=v=>Math.abs(v).toFixed(1);const gkg=v=>String(+(+v).toFixed(1));
+function advTeamDates(L,cut){const c={};let n=0;for(const a of L){const w=a.w.filter(p=>p.d<=cut);if(!w.length)continue;n++;for(const p of w)c[+p.d]=(c[+p.d]||0)+1}
+  return Object.keys(c).filter(k=>c[k]>=n*.3).map(Number).sort((x,y)=>x-y).map(t=>new Date(t))}
+function advFor(a,L,now){const {cut,k}=advWeek(now);const ix=(+k.slice(6))%3;const pick=arr=>arr[ix%arr.length];
+  const w=a.w.filter(p=>p.d<=cut);const TD=advTeamDates(L||[a],cut);
+  if(!w.length)return {k,kind:'stop',t:'まだ体重の記録がありません。次の計測日に1回入れてみよう。'};
+  const last=w[w.length-1],miss=TD.filter(d=>d>last.d);
+  if(miss.length>=ADV.stopMiss)return {k,kind:'stop',t:`${md(miss[0])}から記録がありません。次の計測日に1回入れてみよう。`};
+  // カロリー（強化指定のみ）：直近7日（火曜まで）の平均が目標より少ないとき
+  const cp=S.cal&&S.cal.P&&S.cal.P.find(p=>nk(p.name)===nk(a.name));
+  if(cp&&isFinite(cp.tgt)){const from=new Date(cut);from.setDate(cut.getDate()-6);const ds=cp.d.filter(x=>x.d>=from&&x.d<=cut);
+    if(ds.length>=3){const av=ds.reduce((s,x)=>s+x.v,0)/ds.length,gap=cp.tgt-av;
+      if(gap>=ADV.calGap){const g=Math.round(gap/50)*50,tip=gap<=250?pick(['朝に牛乳1杯（約130kcal）足すだけで近づきます。','練習後にバナナ1本と牛乳1杯で届きます。','夜にヨーグルト1個と牛乳1杯で近づきます。'])
+          :gap<=500?pick(['練習後におにぎり1個（約200kcal）と牛乳1杯で近づきます。','夜におにぎり2個（約400kcal）を足すと届きます。','朝ごはんにご飯をもう1杯（約250kcal）足してみよう。'])
+          :pick(['補食を1日1回増やそう。おにぎり2個で約400kcalです。','朝・練習後・夜に少しずつ足すのが近道。まずは練習後のおにぎりから。','ご飯をおかわり1杯（約250kcal）＋補食1回で近づきます。']);
+        return {k,kind:'cal',t:`直近7日の平均${Math.round(av).toLocaleString()}kcalで、目標まであと${g.toLocaleString()}kcal。${tip}`}}}}
+  const avg=ps=>ps.reduce((s,p)=>s+p.v,0)/ps.length;
+  const rec=w.slice(-2),cur=avg(rec);const old=w.filter(p=>p.d<=new Date(+last.d-13*864e5)).slice(-2);
+  const goal=a.goal,rem=isFinite(goal)?goal-cur:NaN;
+  if(isFinite(rem)&&rem<=0)return {k,kind:'goal',t:pick([`目標の${gkg(goal)}kgに届いています。体重はキープして、中身（筋肉）を増やしていこう。`,`目標${gkg(goal)}kgを達成中。食べる量を落とさずにキープしよう。`])};
+  if(isFinite(rem)&&rem<=.5)return {k,kind:'near',t:`目標の${gkg(goal)}kgまであと${advKg(rem)}kg。もうひと押し、補食1回を続けよう。`};
+  if(!old.length)return {k,kind:'new',t:'記録が増えてきたら、ここに毎週ひとことが出ます。まずは計測日に欠かさず入れよう。'};
+  const dl=cur-avg(old),wk=Math.max(1,Math.round((avg(rec.map(p=>({v:+p.d})))-avg(old.map(p=>({v:+p.d}))))/6048e5));
+  if(dl>=ADV.up){let t=`${wk}週間で+${advKg(dl)}kg、いいペース。`;const sl=slope(w.filter(p=>last.d-p.d<=6*6048e5));
+    if(isFinite(rem)&&isFinite(sl)&&sl>.05){const eta=new Date(+cut+rem/sl*6048e5);t+=eta<=ADV.dead?`このまま行けば${advJun(eta)}に目標の${gkg(goal)}kgに届きます。`:`目標の${gkg(goal)}kgまであと${advKg(rem)}kg、このペースを続けよう。`}
+    else t+='この調子で続けよう。';return {k,kind:'up',t}}
+  if(dl<=ADV.drop)return {k,kind:'down',t:`${wk}週間で−${advKg(dl)}kg。${pick(['練習量が多い週は1食多めを意識しよう。','練習後30分以内に補食（おにぎり・牛乳）を入れよう。','寝る前におにぎり1個を足して戻していこう。'])}`};
+  const l3=w.slice(-3);const flat=l3.length>=3&&Math.max(...l3.map(p=>p.v))-Math.min(...l3.map(p=>p.v))<=ADV.flat;
+  if(isFinite(rem)&&rem>0){const c=Math.round(avg(l3));
+    return {k,kind:'flat',t:`${flat?`${l3.length}回続けて${c}kg前後で止まっています。`:`ここ${wk}週間はほぼ横ばい（${sg(dl)}kg）。`}${pick(['夜に補食（おにぎり1個、約200kcal）を足すと動き出しやすいです。','朝ごはんに1品（卵・牛乳など）足すと動き出しやすいです。','練習後の補食を毎日の習慣にすると動き出しやすいです。'])}`}}
+  return {k,kind:'keep',t:`ここ${wk}週間は${sg(dl)}kg。今の食事量をキープしよう。`}}
+const advMine=()=>{if(!S.me||!S.main)return null;const L=players();const a=L.find(x=>nk(x.name)===nk(S.me.name));return a?{a,v:advFor(a,L)}:null};
+const advKarte=(a,fb)=>{let v=null;try{v=advFor(a,players())}catch(_){}const more=(fb||[]).filter(Boolean);
+  const isMe=S.me&&nk(S.me.name)===nk(a.name);if(isMe&&v)lsS('ynu-advk',v.k);
+  return `<div class="insight adv"><div class="il">💡 今週のワンポイント</div><p>${esc(v?v.t:(more[0]||''))}</p>${more.length?`<details><summary>くわしく見る（${more.length}件）</summary>${more.map(t=>`<p>${esc(t)}</p>`).join('')}</details>`:''}</div>`};
+// 未読：自分の新しいアドバイスをまだ自分のカルテで見ていない週は、選手タブと自分のカードに赤い点
+function advBadge(){const m=advMine();if(m&&location.hash.slice(1)===hid(m.a.name))lsS('ynu-advk',m.v.k);const on=!!(m&&lsG('ynu-advk')!==m.v.k);
+  const b=document.querySelector('#bnav [data-b="p"]');if(b)b.classList.toggle('nb',on);
+  document.querySelectorAll('.pc.pme').forEach(c=>{let d=c.querySelector('.advd');if(on&&!d){d=document.createElement('span');d.className='advd';d.setAttribute('aria-label','新しいアドバイス');c.appendChild(d)}else if(!on&&d)d.remove()});
+  if(m&&on)advPop(m)}
+// ポップアップ：新しいアドバイスが出た週の最初の1回だけ。下に小さく出て、×かカルテを開くと消える（12秒で自動で消える）
+function advPop(m){if(lsG('ynu-advp')===m.v.k||document.querySelector('.advp'))return;if(location.hash.slice(1)===hid(m.a.name))return;
+  lsS('ynu-advp',m.v.k);const el=document.createElement('div');el.className='advp';el.setAttribute('role','status');
+  el.innerHTML=`<div class="advpi">💡</div><div class="advpt"><b>今週のワンポイント</b><span>${esc(m.v.t)}</span></div><a class="advpg" href="#${hid(m.a.name)}">カルテ</a><button type="button" class="advpx" aria-label="閉じる">×</button>`;
+  const close=()=>{el.classList.add('out');setTimeout(()=>el.remove(),260)};el.querySelector('.advpx').onclick=close;el.querySelector('.advpg').addEventListener('click',close);
+  document.body.appendChild(el);setTimeout(close,12000)}
 
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
