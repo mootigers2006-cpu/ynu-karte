@@ -854,7 +854,14 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
 /* ミッキー風（最初から使える）：赤×黒×黄、白い水玉、丸い耳のシルエット */
 .dc-mk{--bg1:#d7141f;--bg2:#6e0008;--pat:radial-gradient(circle,rgba(255,255,255,.16) 0 3px,transparent 3.5px) 0 0/22px 22px;--bd:linear-gradient(135deg,#ffcc00,#111 50%,#ffcc00);--band:linear-gradient(90deg,#111 0 70%,#ffcc00 70%);--mo:.75;--mpos:right 4% center;--msz:auto 88%;--mmask:linear-gradient(90deg,transparent 32%,#000 62%)}
 .dc-mk{--mot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23111'%3E%3Ccircle cx='50' cy='58' r='26'/%3E%3Ccircle cx='24' cy='28' r='16'/%3E%3Ccircle cx='76' cy='28' r='16'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Cellipse cx='40' cy='90' rx='5' ry='7'/%3E%3Cellipse cx='60' cy='90' rx='5' ry='7'/%3E%3C/g%3E%3C/svg%3E")}
+/* ワンピース風（管理者だけが設定できる特別デザイン）：大海原と麦わら帽子、赤と黄 */
+.dc-op{--bg1:#0f5fb8;--bg2:#062048;--pat:radial-gradient(90% 60% at 0 0,rgba(255,255,255,.12),transparent 60%);--bd:linear-gradient(135deg,#f2c94c,#d62828 50%,#f2c94c);--band:linear-gradient(90deg,#d62828 0 65%,#f2c94c 65%);--mo:.85;--mpos:right 4% center;--msz:auto 92%;--mmask:linear-gradient(90deg,transparent 30%,#000 60%)}
+.dc-op{--mot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 84q12-8 25 0t25 0t25 0t25 0V100H0z' fill='%231e88e5' opacity='.8'/%3E%3Cpath d='M0 92q12-8 25 0t25 0t25 0t25 0V100H0z' fill='%230d47a1'/%3E%3Cellipse cx='50' cy='54' rx='46' ry='13' fill='%23f2c94c'/%3E%3Cpath d='M24 52q0-30 26-30t26 30z' fill='%23f2c94c'/%3E%3Cpath d='M24.6 44q25 8 50.8 0l.6 8q-26 8-52 0z' fill='%23d62828'/%3E%3Cg stroke='%23b8901f' stroke-width='1.4' opacity='.7' fill='none'%3E%3Cpath d='M30 34q20-6 40 0M8 56q42 10 84 0'/%3E%3C/g%3E%3C/svg%3E")}
 /* カルテの選択欄（ふだんは1行にたたむ） */
+.dcadm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 12px 0;font-size:12px;color:var(--mute)}
+.dcadm button{padding:3px 10px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.dcadm button.on{border-color:#ffb020;color:#ffb020}
+.dcsp{margin:10px 12px 12px;font-size:12.5px;color:var(--mute)}
 .dck{margin:10px 0;border-radius:12px;background:var(--panel);border:1px solid var(--rule)}
 .dck>summary{display:flex;align-items:center;gap:8px;padding:7px 10px;cursor:pointer;list-style:none;font-size:12.5px;color:var(--mute)}
 .dck>summary::-webkit-details-marker{display:none}
@@ -2291,24 +2298,32 @@ const DECO=[
   {id:'secret',lab:'シークレット',     need:100, desc:'あなたの希望でデザインします'}
 ];
 const SECRET={};
+// 特別デザイン：管理者（もとさん）だけが選手ごとに設定できる。シートの config/decoadm {m:{名前:id}}。本人の選択より優先
+const DECO_SP=[
+  {id:'op', lab:'ワンピース'},
+  {id:'mk', lab:'ミッキー'}
+];
+S.DADM={};
 S.DC=S.DC||{};
-{const _ad=applyDocs;applyDocs=function(D){_ad(D);S.DC=(D&&D.deco)||{}}}
+{const _ad=applyDocs;applyDocs=function(D){_ad(D);S.DC=(D&&D.deco)||{};const c=D&&D.config&&D.config.decoadm;S.DADM=(c&&c.m)||{}}}
 const dcDays=n=>{const st=S.ST&&S.ST[n];return st?(st.total||0):0};
 // その選手がいま選んでいる飾り（同じ名前で複数の端末があれば新しい方。解放条件を満たさないものは標準）
-function decoOf(name){let b=null;for(const k in S.DC){const v=S.DC[k];if(v&&v.name===name&&(!b||(v.at||'')>(b.at||'')))b=v}
+const dcSp=name=>{const id=S.DADM&&S.DADM[name];return id&&DECO_SP.find(x=>x.id===id)?id:null};
+function decoOf(name){const sp=dcSp(name);if(sp)return sp;let b=null;for(const k in S.DC){const v=S.DC[k];if(v&&v.name===name&&(!b||(v.at||'')>(b.at||'')))b=v}
   const d=b&&DECO.find(x=>x.id===b.s);return d&&dcDays(name)>=d.need?d.id:'none'}
 const decoCls=a=>{const id=decoOf(a.name);if(id==='secret'&&SECRET[a.name])return ' dc '+SECRET[a.name];return id&&id!=='none'?' dc dc-'+id:''};
 const dcMine=a=>!S.own&&S.me&&S.me.name===a.name;
 function decoKarte(a){const mine=dcMine(a);if(!mine&&!S.own)return '';
   const n=dcDays(a.name),cur=decoOf(a.name);const nx=DECO.find(d=>d.need>n);
-  const cd=DECO.find(d=>d.id===cur)||DECO[0];
-  return `<details class="dck" id="deco"${S.dcOpen?' open':''}><summary><span class="dcsw${cur!=='none'?' dc dc-'+cur:''}" aria-hidden="true"></span><span class="dcst">カードの飾り：<b>${esc(cd.lab)}</b></span><span class="dcsn">ログイン${n}日${nx?`・次まであと${nx.need-n}日`:''}</span><span class="dcsb">${S.dcOpen?'閉じる':'変更'}</span></summary>
-   ${mine?'':'<p class="dcks">管理者プレビュー（選べるのは本人だけです）</p>'}
-   <div class="dckl">${DECO.map(d=>{const lk=n<d.need,on=cur===d.id;
+  const cd=DECO.concat(DECO_SP).find(d=>d.id===cur)||DECO[0];const sp=dcSp(a.name);
+  return `<details class="dck" id="deco"${S.dcOpen?' open':''}><summary><span class="dcsw${cur!=='none'?' dc dc-'+cur:''}" aria-hidden="true"></span><span class="dcst">カードの飾り：<b>${esc(cd.lab)}</b>${sp?'（特別）':''}</span><span class="dcsn">ログイン${n}日${nx?`・次まであと${nx.need-n}日`:''}</span><span class="dcsb">${S.dcOpen?'閉じる':'変更'}</span></summary>
+   ${S.own?`<div class="dcadm" data-dspn="${esc(a.name)}"><b>特別デザイン（管理者だけ）</b>${[{id:'',lab:'なし'},...DECO_SP].map(d=>`<button type="button" data-dsp="${d.id}" class="${(sp||'')===d.id?'on':''}">${esc(d.lab)}</button>`).join('')}</div>`:''}
+   ${mine?'':'<p class="dcks">下の一覧はプレビューです（選べるのは本人だけ）</p>'}
+   ${sp&&mine?'<p class="dcsp">管理者が設定した特別デザインです。変更は管理者だけができます。</p>':`<div class="dckl">${DECO.map(d=>{const lk=n<d.need,on=cur===d.id;
      return `<button type="button" class="dco${lk?' lk':''}${on?' on':''}" data-dco="${d.id}"${lk||!mine?' aria-disabled="true"':''} aria-pressed="${on}">
       <span class="dcm${d.id!=='none'?' dc dc-'+d.id:''}"><span class="dcmn">${esc(a.name)}</span><span class="dcmb"></span><span class="dcmb s"></span>${lk?'<span class="dck-l" aria-hidden="true">🔒</span>':''}</span>
       <span class="dcol"><b>${d.id==='secret'&&lk?'？？？':esc(d.lab)}</b><small>${lk?`🔒 あと${d.need-n}日`:on?'✓ 使用中':d.need?`${d.need}日で解放`:'最初から'}</small></span></button>`}).join('')}</div>
-   <div class="status" id="dcm"></div></details>`}
+   </div>`}<div class="status" id="dcm"></div></details>`}
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.id==='deco'){S.dcOpen=d.open;const b=d.querySelector('.dcsb');if(b)b.textContent=d.open?'閉じる':'変更'}},true);
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-dco]');if(!b)return;e.preventDefault();
   const a=S.me&&{name:S.me.name};const m=$('#dcm');
@@ -2319,6 +2334,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-dco]
   const old=S.DC[S.uid];S.DC={...S.DC,[S.uid]:{name:a.name,s:d.id,at:new Date().toISOString()}};render();
   try{await api('deco',{uid:S.uid,name:a.name,s:d.id});const m2=$('#dcm');if(m2)m2.textContent=`「${d.lab}」にしました`}
   catch(err){const o={...S.DC};if(old)o[S.uid]=old;else delete o[S.uid];S.DC=o;render();const m2=$('#dcm');if(m2)m2.textContent='保存できませんでした。時間をおいてもう一度お試しください'}});
+
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-dsp]');if(!b||!S.own)return;e.preventDefault();
+  const name=b.closest('[data-dspn]').dataset.dspn;const id=b.dataset.dsp;const old=S.DADM||{};const m={...old};if(id)m[name]=id;else delete m[name];
+  S.DADM=m;render();try{await api('set',{p:'config/decoadm',v:{m}});const x=$('#dcm');if(x)x.textContent=id?'特別デザインを設定しました':'特別デザインを外しました'}
+  catch(_){S.DADM=old;render();const x=$('#dcm');if(x)x.textContent='保存できませんでした'}});
 
 // ===== 誕生日カウントダウン（ホーム） =====
 // データはシートの config/bday（{txt,at}）。1行に「名前 月/日」。生まれ年は保存しない。
