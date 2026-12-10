@@ -962,6 +962,31 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
  .bdy.party .bdh{font-size:17px}.bdy:not(.party) .bdbl{display:none}.bdbl{transform:scale(.75);transform-origin:100% 0;right:0}.bdbl.l{display:none}}
 @media(prefers-reduced-motion:reduce){.bdcf{display:none}.bdy *,.bdy *::after{animation:none!important}}
 .bdy .bdad .sub span[style]{color:#c2457c!important}
+
+/* ===== 管理者ダッシュボード ===== */
+#hseg [data-h="a"][aria-selected="false"]{color:var(--goal)}
+.adh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px}.adh b{display:block;font-size:18px}.adh span{font-size:12px;color:var(--mute)}
+#adcp{min-height:36px;padding:0 14px;border-radius:999px;font-size:13px}
+.adks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 8px}
+.adk{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-top:3px solid var(--c);border-radius:12px;padding:10px 12px;background:var(--panel)}
+.adk b{display:block;font-size:28px;line-height:1.1;color:var(--c);font-variant-numeric:tabular-nums}.adk b small{font-size:13px;margin-left:2px;color:var(--mute)}.adk span{font-size:12px;color:var(--mute)}
+.adlg{font-size:11px;color:var(--mute);margin:0 0 14px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}.adlg .adr{display:inline-flex;padding:0;border:0;background:none;min-height:0}
+.adb{border:1px solid var(--rule);border-radius:14px;background:rgba(13,20,34,.7);padding:12px 14px;margin:0 0 14px;scroll-margin-top:calc(var(--hh,60px) + 10px)}
+.adb h3{font-size:15px;margin:0 0 4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.adb h3 em{font-style:normal;font-size:13px;color:var(--mute);font-weight:400}
+.adbad{font-size:11px;font-weight:700;color:#fff;background:var(--dn);border-radius:999px;padding:1px 8px}
+.adnt{font-size:12px;color:var(--mute);margin:0 0 10px;line-height:1.6}.adnt b{color:var(--ink)}
+.adok{font-size:13px;color:var(--up);margin:4px 0}
+.adl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.adr{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px;border-radius:10px;border:1px solid var(--rule);background:var(--panel2);text-decoration:none;color:var(--ink);position:relative}
+.adr.bad{border-color:rgba(255,84,112,.55);background:linear-gradient(90deg,rgba(255,84,112,.13),var(--panel2) 60%)}
+.adr.warn{border-color:rgba(255,176,32,.4)}
+.adlv{width:10px;height:10px;border-radius:50%;flex:none;background:var(--goal)}.adr.bad .adlv{background:var(--dn);box-shadow:0 0 0 3px rgba(255,84,112,.25)}
+.adav{width:40px;height:40px;border-radius:50%;flex:none;object-fit:cover;background:#1d2a40;display:grid;place-items:center;font-weight:700}
+.adn{flex:1;min-width:0;display:grid;gap:1px}.adn b{font-size:14px}.adn small{font-size:11px;color:var(--mute);margin-left:0}.adn span{font-size:12px;color:#c9d6ea;line-height:1.5}
+.adn .dn,.adt .dn{color:var(--dn)}.adt .up{color:var(--up)}
+.adsp{width:72px;height:28px;flex:none}
+.adv summary{list-style:none;cursor:pointer}.adv summary::-webkit-details-marker{display:none}.adv summary h3::after{content:'開く ▾';margin-left:auto;font-size:12px;color:var(--mute);font-weight:400}.adv[open] summary h3::after{content:'閉じる ▴'}
+@media (max-width:640px){.adks{grid-template-columns:repeat(2,1fr)}.adl{grid-template-columns:1fr}.adgr{grid-template-columns:78px 1fr 56px}}
 </style>
 </head>
 <body>
@@ -996,11 +1021,12 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
   <div class="cd" id="cd" hidden></div>
   <div class="bdy" id="bd" hidden></div>
   <div class="pwa" id="pwarn" hidden></div>
-  <div class="seg" id="hseg" role="tablist" aria-label="表示の切り替え"><button type="button" role="tab" data-h="p" aria-selected="true">選手<small id="segc"></small></button><button type="button" role="tab" data-h="g" aria-selected="false">学年・強化</button><button type="button" role="tab" data-h="w" aria-selected="false">ペアトレ</button><button type="button" role="tab" data-h="t" aria-selected="false">チーム状況</button><button type="button" role="tab" data-h="f" aria-selected="false">速報</button><button type="button" role="tab" data-h="r" aria-selected="false">練習</button></div>
+  <div class="seg" id="hseg" role="tablist" aria-label="表示の切り替え"><button type="button" role="tab" data-h="p" aria-selected="true">選手<small id="segc"></small></button><button type="button" role="tab" data-h="g" aria-selected="false">学年・強化</button><button type="button" role="tab" data-h="w" aria-selected="false">ペアトレ</button><button type="button" role="tab" data-h="t" aria-selected="false">チーム状況</button><button type="button" role="tab" data-h="f" aria-selected="false">速報</button><button type="button" role="tab" data-h="r" aria-selected="false">練習</button><button type="button" role="tab" data-h="a" aria-selected="false" hidden>管理</button></div>
   <div id="secW" class="hsec" hidden><div id="pw"></div></div>
   <div id="secT" class="hsec" hidden><div class="hl" id="hl"></div></div>
   <div id="secF" class="hsec" hidden><div id="fb"></div></div>
   <div id="secR" class="hsec" hidden><div id="pr"></div></div>
+  <div id="secA" class="hsec" hidden><div id="adm"></div></div>
   <div id="secG" class="hsec" hidden><div class="gs" id="grades"></div></div>
   <div id="secP" class="hsec psec">
   <div class="ctrl"><input id="q" type="search" placeholder="名前で検索" aria-label="名前で検索"><button type="button" id="addb" hidden>＋ 選手を追加</button></div>
@@ -1378,13 +1404,14 @@ function render(){
   if(S.main)cdHome(L);
   if(S.main)try{bdHome(L)}catch(_){}
   pwWarn();
-  S.hv=S.hv||'p';for(const [id,k] of [['#secP','p'],['#secG','g'],['#secT','t'],['#secW','w'],['#secF','f'],['#secR','r']])$(id).hidden=S.hv!==k;
+  S.hv=S.hv||'p';for(const [id,k] of [['#secP','p'],['#secG','g'],['#secT','t'],['#secW','w'],['#secF','f'],['#secR','r'],['#secA','a']])$(id).hidden=S.hv!==k;
   for(const b of $('#hseg').querySelectorAll('button'))b.setAttribute('aria-selected',b.dataset.h===S.hv);$('#segc').textContent=L.length?L.length+'人':'';
   if(!S.main)return;$('#cnt').textContent=`${vis.length}人`;
   if(S.hv==='t'){teamPage(L);try{const h=$('#hl');if(h&&S.main)h.insertAdjacentHTML('afterbegin',ttlBoard())}catch(_){}}
   if(S.hv==='w')pairPage();
   if(S.hv==='f')fbPage(L);
   if(S.hv==='r')pracPage(L);
+  if(S.hv==='a')admPage(L);
   $('#grades').innerHTML=[3,2,1].map(g=>{const m=L.filter(x=>num(x.gr)===g);return `<a class="gc" href="#g${g}"><img src="${bu(GPHI[g])}" alt="" loading="lazy"><div class="gco"><b>${g}年生</b><span>${m.length}人・学年のフィードバックを見る ›</span></div></a>`}).join('')+(S.cal?`<a class="gc pcal" href="#phys"><div class="calart" aria-hidden="true">${calArt()}</div><div class="gco"><b>フィジカル強化指定</b><span>${S.cal.P.length}人・毎日の摂取カロリー ›</span></div></a>`:'');
   $('#roster').innerHTML=vis.map(cardHTML).join('')||'<div class="empty">該当する選手がいません</div>';}
 
@@ -2406,6 +2433,67 @@ async function bdSave(){const m=$('#bdm');const P=bdParse($('#bdtx').value);
   if(!P.list.length){m.textContent='「名前 月/日」の行が1つもありません';return}
   const txt=P.list.map(e=>`${e.name} ${e.m}/${e.d}`).join('\n');
   m.textContent='保存中…';try{const v={txt,at:new Date().toISOString()};await S.db.doc('config/bday').set(v);S.BD=v;S.bd.draft=null;bdHome(players());const m2=$('#bdm');if(m2)m2.textContent=`保存しました（${P.list.length}人）`+(P.bad.length?`・読めない行 ${P.bad.length}`:'')}catch(e){m.textContent='保存できませんでした：'+(e.message||e)}}
+
+// ===== 管理者ダッシュボード（もとさんだけ・ホームのタブ「管理」） =====
+// 気にかけたい選手をまとめて出す：体重の記録が止まっている／体重が落ちている／サイトを開いていない／カロリー未記入（強化指定）
+// 判定はすべて表示側の計算だけ（シートには何も書かない）。しきい値は ADM の数字で変えられる。
+const ADM={stopWarn:1,stopBad:2,dropWarn:-.7,dropBad:-1.2,visitDays:7,calDays:3};
+{const _r=render;render=function(){const b=document.querySelector('#hseg [data-h="a"]');if(b)b.hidden=!S.own;if(S.hv==='a'&&!S.own)S.hv='p';return _r.apply(this,arguments)}}
+const admDay=d=>+new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const admSg=v=>!isFinite(v)?'—':(v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(1);
+function admSpark(w){const p=w.slice(-8);if(p.length<2)return '';const vs=p.map(x=>x.v);const lo=Math.min(...vs)-.3,hi=Math.max(...vs)+.3;
+  const X=i=>3+i*(94/(p.length-1)),Y=v=>27-(v-lo)/(hi-lo)*24;const dn=p[p.length-1].v<p[p.length-2].v;
+  return `<svg class="adsp" viewBox="0 0 100 30" aria-hidden="true"><polyline points="${p.map((x,i)=>X(i).toFixed(1)+','+Y(x.v).toFixed(1)).join(' ')}" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round"/><circle cx="${X(p.length-1)}" cy="${Y(p[p.length-1].v)}" r="3.2" fill="${dn?'#ff5470':'#b6f23a'}"/></svg>`}
+function admData(L){
+  const T=fbDates(L).slice().sort((a,b)=>a-b);const LD=T.length?T[T.length-1]:0;
+  const stop=[],drop=[],vis=[],cal=[];
+  for(const a of L){const w=a.w.slice().sort((x,y)=>x.d-y.d);
+    if(!w.length){stop.push({a,w,lv:'bad',miss:T.length,txt:'体重の記録がまだありません'});continue}
+    const last=w[w.length-1];const miss=T.filter(t=>t>admDay(last.d)).length;
+    if(miss>=ADM.stopWarn)stop.push({a,w,lv:miss>=ADM.stopBad?'bad':'warn',miss,txt:`最後の記録 ${md(last.d)}（${f1(last.v)}kg）・それ以降の計測 ${miss}回分なし`});
+    // 週2回の計測は±1kgほど上下するので、1回の減少では判断しない：直近2回の平均と、2週間以上前の2回の平均を比べる
+    if(w.length<4)continue;const avg=x=>x.reduce((t,p)=>t+p.v,0)/x.length;const now2=w.slice(-2);
+    const bi=w.map((p,i)=>i).filter(i=>last.d-w[i].d>=14*864e5).pop();if(bi==null||bi<1)continue;const bef=w.slice(bi-1,bi+1);
+    const dd=avg(now2)-avg(bef);const need=!isFinite(a.goal)||last.v<a.goal;
+    if(need&&dd<=ADM.dropWarn)drop.push({a,w,lv:dd<=ADM.dropBad?'bad':'warn',d1:dd,
+      txt:`直近2回の平均 ${f1(avg(now2))}kg ← ${md(bef[0].d)}・${md(bef[1].d)}の平均 ${f1(avg(bef))}kg（<b class="dn">${admSg(dd)}kg</b>）`})}
+  // サイトを開いていない（名前は本人が選んだもの）
+  const V=S.VIS||{};const lastBy={};for(const k in V){const v=V[k];if(!v||!v.name||v.role==='admin')continue;if((v.last||'')>(lastBy[v.name]||''))lastBy[v.name]=v.last}
+  const now=Date.now();
+  for(const a of L){const l=lastBy[a.name];if(!l){vis.push({a,lv:'bad',days:1e9,txt:'まだ一度も開いていません'});continue}
+    const days=Math.floor((now-new Date(l))/864e5);if(days>=ADM.visitDays)vis.push({a,lv:days>=14?'bad':'warn',days,txt:`最後に開いたのは ${md(new Date(l))}（${days}日前）`})}
+  // カロリー未記入（フィジカル強化指定）：今日を除く直近の日付で記入がない日
+  if(S.cal){const td=admDay(new Date());const ds=S.cal.dates.map(admDay).filter(d=>d<td).sort((a,b)=>a-b).slice(-ADM.calDays);
+    for(const p of S.cal.P){const got=new Set(p.d.map(x=>admDay(x.d)));const ms=ds.filter(d=>!got.has(d));if(!ms.length)continue;
+      const a=L.find(x=>nk(x.name)===nk(p.name))||{name:p.name,pos:'',gr:'',w:[]};
+      cal.push({a,lv:ms.length>=2?'bad':'warn',n:ms.length,txt:`直近${ds.length}日のうち ${ms.length}日 未記入（${ms.map(d=>md(new Date(d))).join('・')}）`})}}
+  const so=(x,y)=>(x.lv===y.lv?0:x.lv==='bad'?-1:1);
+  stop.sort((x,y)=>so(x,y)||y.miss-x.miss);drop.sort((x,y)=>x.d1-y.d1);vis.sort((x,y)=>y.days-x.days);cal.sort((x,y)=>y.n-x.n);
+  return {LD,T,stop,drop,vis,cal}}
+function admRow(it,sp){const a=it.a;const h=a.w&&a.w.length!==undefined&&S.main&&players().some(x=>x.name===a.name);
+  return `<${h?`a href="#${hid(a.name)}"`:'div'} class="adr ${it.lv}">${phHTML(a,'adav')}<div class="adn"><b>${esc(a.name)}</b><small>${esc([a.gr?String(a.gr).replace(/[^\d]/g,'')+'年':'',a.pos].filter(Boolean).join('・'))}</small><span>${it.txt}</span></div>${sp&&a.w?admSpark(a.w.slice().sort((x,y)=>x.d-y.d)):''}<i class="adlv" aria-label="${it.lv==='bad'?'要対応':'注意'}"></i></${h?'a':'div'}>`}
+function admBox(key,ic,title,note,items,sp,extra){const nb=items.filter(x=>x.lv==='bad').length;
+  return `<section class="adb" id="adb-${key}"><h3><span aria-hidden="true">${ic}</span>${title}<em>${items.length}人</em>${nb?`<small class="adbad">要対応 ${nb}</small>`:''}</h3><p class="adnt">${note}</p>
+   ${items.length?`<div class="adl">${items.map(it=>admRow(it,sp)).join('')}</div>`:'<p class="adok">✓ 該当する選手はいません</p>'}${extra||''}</section>`}
+function admCopyText(D){const nm=x=>x.a.name;const ln=[];
+  if(D.stop.length)ln.push(`【体重の記録が止まっている】${D.stop.map(nm).join('、')}`);
+  if(D.drop.length)ln.push(`【体重が落ちている】${D.drop.map(x=>`${nm(x)}(${admSg(x.d1)})`).join('、')}`);
+  if(D.cal.length)ln.push(`【カロリー未記入】${D.cal.map(nm).join('、')}`);
+  return ln.join('\n')||'気になる選手はいません'}
+function admPage(L){const el=$('#adm');if(!el)return;if(!S.own){el.innerHTML='';return}
+  if(!S.main){el.innerHTML='<p class="sub">読み込み中…</p>';return}
+  const D=admData(L);S.admD=D;
+  const k=(id,n,lab,c)=>`<a href="#" class="adk" data-adgo="${id}" style="--c:${c}"><b>${n}<small>人</small></b><span>${lab}</span></a>`;
+  el.innerHTML=`<div class="adh"><div><b>管理者ダッシュボード</b><span>もとさんだけに表示・最新の計測 ${D.LD?md(new Date(D.LD)):'—'}・部員には見えません</span></div><button type="button" id="adcp">名前をコピー（LINE用）</button></div>
+   <div class="adks">${k('stop',D.stop.length,'記録が止まっている','#ff5470')}${k('drop',D.drop.length,'体重が落ちている','#ff8a1f')}${k('cal',D.cal.length,'カロリー未記入',S.cal?'#ffb020':'#8296b3')}${k('vis',D.vis.length,`${ADM.visitDays}日以上 開いていない`,'#22d3ee')}</div>
+   <p class="adlg"><span class="adr bad"><i class="adlv"></i></span>要対応　<span class="adr warn"><i class="adlv"></i></span>注意　・名前を押すとその選手のカルテへ</p>
+   ${admBox('stop','📝','体重の記録が止まっている',`チームの計測日（3割以上が記録した日）のうち、最後の記録より後の分がない選手。${ADM.stopBad}回以上なしで要対応。`,D.stop,true)}
+   ${admBox('drop','📉','体重が落ちている',`直近2回の平均が、2週間以上前の2回の平均より${Math.abs(ADM.dropWarn)}kg以上減った選手（1回ごとの上下は無視）。${Math.abs(ADM.dropBad)}kg以上減で要対応。目標体重に届いている選手は除く。`,D.drop,true)}
+   ${S.cal?admBox('cal','🍚','カロリー未記入（フィジカル強化指定）',`今日を除く直近${ADM.calDays}日で摂取カロリーの記入がない日がある選手。2日以上で要対応。`,D.cal,false):''}
+   <details class="adb adv"><summary><h3><span aria-hidden="true">📱</span>${ADM.visitDays}日以上サイトを開いていない<em>${D.vis.length}人</em></h3></summary><p class="adnt">名前は本人が選んだもの（厳密な本人確認ではありません）。詳しくは右上の「📊 アクセス状況」。</p>
+    ${D.vis.length?`<div class="adl">${D.vis.map(it=>admRow(it,false)).join('')}</div>`:'<p class="adok">✓ 全員が最近開いています</p>'}</details>`}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-adgo]');if(g){e.preventDefault();const t=$('#adb-'+g.dataset.adgo);if(t){if(t.tagName==='DETAILS')t.open=true;t.scrollIntoView({behavior:'smooth',block:'start'})}return}
+  const c=e.target.closest('#adcp');if(c&&S.admD){const t=admCopyText(S.admD);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{c.textContent='コピーしました ✓';setTimeout(()=>c.textContent='名前をコピー（LINE用）',1800)}).catch(()=>prompt('コピーしてください',t));return}});
 
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
