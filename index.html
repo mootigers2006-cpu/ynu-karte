@@ -992,6 +992,80 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
 .pnt{position:absolute;top:6px;right:8px;z-index:3;font-size:11px;line-height:1;border-radius:999px}
 .pnt.me{padding:3px 8px;background:#f3c64b;color:#1a1400;font-weight:700;letter-spacing:.05em}
 .pnk{display:inline-block;white-space:nowrap;margin-top:6px;padding:5px 11px;border-radius:999px;font-size:12px;border:1px solid #f3c64b;color:#f3c64b}
+
+/* ===== 季節デザイン（クリスマス 12/18〜25・正月 12/30〜1/3、JST、web_season.js が html[data-ssn] を付ける） ===== */
+#ssnfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ssn-b{position:absolute;z-index:3;pointer-events:none;text-align:center}
+.ssn-snow{position:absolute;inset:0;pointer-events:none;
+ background-image:radial-gradient(2.4px 2.4px at 20px 30px,#fff 60%,transparent),radial-gradient(1.8px 1.8px at 90px 120px,rgba(255,255,255,.85) 60%,transparent),radial-gradient(3px 3px at 150px 60px,rgba(255,255,255,.9) 60%,transparent),radial-gradient(1.6px 1.6px at 60px 170px,rgba(255,255,255,.7) 60%,transparent),radial-gradient(2.2px 2.2px at 180px 190px,#fff 60%,transparent);
+ background-size:200px 220px;animation:ssnSnow 14s linear infinite;opacity:.75}
+.ssn-snow.s2{background-size:300px 320px;animation-duration:22s;opacity:.45;filter:blur(.6px)}
+.ssn-snow.s3{background-size:140px 160px;animation-duration:10s;opacity:.35}
+@keyframes ssnSnow{from{background-position:0 0,0 0,0 0,0 0,0 0}to{background-position:40px 220px,-30px 220px,20px 220px,-10px 220px,30px 220px}}
+.ssn-snow.s2{animation-name:ssnSnow2}@keyframes ssnSnow2{to{background-position:-40px 320px,30px 320px,-20px 320px,10px 320px,-30px 320px}}
+.ssn-snow.s3{animation-name:ssnSnow3}@keyframes ssnSnow3{to{background-position:20px 160px,-20px 160px,10px 160px,-10px 160px,20px 160px}}
+
+/* ---- クリスマス ---- */
+html[data-ssn=xmas]{--bg:#06110d;--panel:#0b1b16;--panel2:#10251d;--rule:#1e3a2e;--mute:#8fae9f;--cy:#ff4d5e;--teal:#ff4d5e;--tealbg:rgba(255,77,94,.12)}
+html[data-ssn=xmas] body{background-color:#06110d;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Cg fill=%22none%22 stroke=%22%23ffffff%22 stroke-opacity=%22.07%22 stroke-width=%221.4%22 stroke-linecap=%22round%22%3E%3Cg transform=%22translate(28 30)%22%3E%3Cpath d=%22M0-12V12M-10.4-6 10.4 6M-10.4 6 10.4-6M-3-9 0-6 3-9M-3 9 0 6 3 9%22/%3E%3C/g%3E%3Cg transform=%22translate(88 86) scale(.7)%22%3E%3Cpath d=%22M0-12V12M-10.4-6 10.4 6M-10.4 6 10.4-6M-3-9 0-6 3-9M-3 9 0 6 3 9%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),radial-gradient(120% 60% at 50% -10%,rgba(255,77,94,.10),transparent 60%),radial-gradient(90% 50% at 50% 110%,rgba(46,160,90,.12),transparent 70%);background-size:240px 240px,100% 100%,100% 100%;background-attachment:fixed}
+html[data-ssn=xmas] .top{background:rgba(6,17,13,.9)}
+html[data-ssn=xmas] .top::after{content:"";position:absolute;left:0;right:0;bottom:-15px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 90 18%22%3E%3Cpath d=%22M0 3Q22 13 45 3T90 3%22 fill=%22none%22 stroke=%22%231d5a3a%22 stroke-width=%222%22/%3E%3Cg%3E%3Crect x=%2213%22 y=%226.5%22 width=%224%22 height=%223%22 fill=%22%236b7a70%22/%3E%3Cellipse cx=%2215%22 cy=%2212.5%22 rx=%223.2%22 ry=%224.4%22 fill=%22%23ff3b4e%22/%3E%3Crect x=%2243%22 y=%222.5%22 width=%224%22 height=%223%22 fill=%22%236b7a70%22/%3E%3Cellipse cx=%2245%22 cy=%228.5%22 rx=%223.2%22 ry=%224.4%22 fill=%22%23ffc83d%22/%3E%3Crect x=%2273%22 y=%226.5%22 width=%224%22 height=%223%22 fill=%22%236b7a70%22/%3E%3Cellipse cx=%2275%22 cy=%2212.5%22 rx=%223.2%22 ry=%224.4%22 fill=%22%233ddc84%22/%3E%3C/g%3E%3C/svg%3E") 0 0/90px 18px repeat-x;pointer-events:none;filter:drop-shadow(0 0 4px rgba(255,210,87,.45));animation:ssnTw 2.4s ease-in-out infinite alternate}
+@keyframes ssnTw{from{filter:drop-shadow(0 0 2px rgba(255,210,87,.25)) brightness(.85)}to{filter:drop-shadow(0 0 7px rgba(255,210,87,.7)) brightness(1.15)}}
+html[data-ssn=xmas] .bnav{background:rgba(6,17,13,.95);border-top:2px solid #b3192a;box-shadow:0 -1px 0 #e8b64c inset}
+html[data-ssn=xmas] .th{border-color:rgba(255,77,94,.4)}
+html[data-ssn=xmas] .th::before{background:linear-gradient(180deg,rgba(6,17,13,.9) 0%,rgba(6,17,13,.5) 24%,rgba(6,17,13,0) 40%,rgba(6,17,13,0) 72%,rgba(6,17,13,.78) 88%,#06110d 100%),radial-gradient(120% 90% at 50% 120%,rgba(255,77,94,.22),transparent 60%)}
+html[data-ssn=xmas] .th-grid{display:none}
+html[data-ssn=xmas] .th-k{color:#ffd257}
+html[data-ssn=xmas] .th-tl b{color:#ffd257}
+html[data-ssn=xmas] .th-dot{background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+html[data-ssn=xmas] .th h1{background:linear-gradient(180deg,#fff 35%,#ffd9a8);-webkit-background-clip:text;background-clip:text}
+html[data-ssn=xmas] .pc{border-color:#24463a}
+html[data-ssn=xmas] .pc::after{background:linear-gradient(90deg,#e0283b,#ffd257 45%,#2aa35c 70%,transparent)}
+html[data-ssn=xmas] .pc:not([class*=" dc-"])::before{content:"";position:absolute;left:6px;top:4px;width:30px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 32%22%3E%3Cpath d=%22M20 18C14 6 6 4 1 9c3 0 4 2 3 4 3-1 5 1 4 4 3-1 5 1 4 4 3-2 6-1 8-3z%22 fill=%22%231f8a4c%22 stroke=%22%230e5a2f%22 stroke-width=%221%22/%3E%3Cpath d=%22M20 18C26 6 34 4 39 9c-3 0-4 2-3 4-3-1-5 1-4 4-3-1-5 1-4 4-3-2-6-1-8-3z%22 fill=%22%232aa35c%22 stroke=%22%230e5a2f%22 stroke-width=%221%22/%3E%3Ccircle cx=%2216%22 cy=%2221%22 r=%224%22 fill=%22%23e0283b%22/%3E%3Ccircle cx=%2224%22 cy=%2221%22 r=%224%22 fill=%22%23e0283b%22/%3E%3Ccircle cx=%2220%22 cy=%2226%22 r=%224%22 fill=%22%23c81d2f%22/%3E%3Ccircle cx=%2215%22 cy=%2220%22 r=%221.2%22 fill=%22%23fff%22 opacity=%22.7%22/%3E%3Ccircle cx=%2223%22 cy=%2220%22 r=%221.2%22 fill=%22%23fff%22 opacity=%22.7%22/%3E%3C/svg%3E") center/contain no-repeat;z-index:2;pointer-events:none;transform:rotate(-14deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+html[data-ssn=xmas] .ssn-b{top:12px;right:max(3vw,14px);color:#fff}
+html[data-ssn=xmas] .ssn-b b{display:block;font:400 clamp(30px,4vw,54px)/1 "Great Vibes",cursive;color:#ffe3a3;text-shadow:0 0 18px rgba(255,180,60,.55),0 2px 8px rgba(0,0,0,.6);transform:rotate(-6deg)}
+html[data-ssn=xmas] .ssn-b small{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:3px 10px 3px 6px;border-radius:999px;background:linear-gradient(90deg,#b3192a,#e0283b);font:700 12px "Zen Kaku Gothic New",sans-serif;letter-spacing:.06em;box-shadow:0 2px 10px rgba(0,0,0,.4);border:1px solid #ffd257}
+html[data-ssn=xmas] .ssn-b small::before{content:"";width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 1.5l3 6.9 7.5.7-5.7 5 1.7 7.4L12 17.6l-6.5 3.9 1.7-7.4-5.7-5 7.5-.7z%22 fill=%22%23ffd257%22/%3E%3C/svg%3E") center/contain no-repeat}
+html[data-ssn=xmas] .ssn-tree{position:absolute;right:-20px;bottom:40px;width:160px;height:200px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 150%22%3E%3Cpath d=%22M60 14 26 64h16L16 102h20L6 140h108L84 102h20L78 64h16z%22 fill=%22%23ffffff%22 opacity=%22.06%22/%3E%3C/svg%3E") center/contain no-repeat;z-index:0;pointer-events:none}
+
+/* ---- 正月 ---- */
+html[data-ssn=ny]{--bg:#1a0b10;--panel:#220f15;--panel2:#2b141b;--rule:#4a2530;--mute:#c2a3a9;--ink:#fff4ee;--cy:#e8b64c;--teal:#e8b64c;--tealbg:rgba(232,182,76,.13);--up:#f3d27a}
+html[data-ssn=ny] body{background-color:#1a0b10;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2240%22 viewBox=%220 0 80 40%22%3E%3Cdefs%3E%3Cg id=%22w%22%3E%3Ccircle r=%2238%22 fill=%22%231a0b10%22/%3E%3Ccircle r=%2238%22 fill=%22none%22 stroke=%22%23e8b64c%22 stroke-opacity=%22.10%22 stroke-width=%221.2%22/%3E%3Ccircle r=%2230%22 fill=%22none%22 stroke=%22%23e8b64c%22 stroke-opacity=%22.10%22 stroke-width=%221.2%22/%3E%3Ccircle r=%2222%22 fill=%22none%22 stroke=%22%23e8b64c%22 stroke-opacity=%22.10%22 stroke-width=%221.2%22/%3E%3Ccircle r=%2214%22 fill=%22none%22 stroke=%22%23e8b64c%22 stroke-opacity=%22.10%22 stroke-width=%221.2%22/%3E%3Ccircle r=%226%22 fill=%22none%22 stroke=%22%23e8b64c%22 stroke-opacity=%22.10%22 stroke-width=%221.2%22/%3E%3C/g%3E%3C/defs%3E%3Cuse href=%22%23w%22 x=%220%22 y=%220%22/%3E%3Cuse href=%22%23w%22 x=%2280%22 y=%220%22/%3E%3Cuse href=%22%23w%22 x=%2240%22 y=%2220%22/%3E%3Cuse href=%22%23w%22 x=%220%22 y=%2240%22/%3E%3Cuse href=%22%23w%22 x=%2280%22 y=%2240%22/%3E%3Cuse href=%22%23w%22 x=%2240%22 y=%2260%22/%3E%3C/svg%3E"),radial-gradient(100% 60% at 50% 0%,rgba(214,38,47,.18),transparent 65%);background-size:80px 40px,100% 100%;background-attachment:fixed}
+html[data-ssn=ny] .top{background:rgba(26,11,16,.92)}
+html[data-ssn=ny] .top::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 60 8%22%3E%3Cpath d=%22M0 2.2H60%22 stroke=%22%23d6262f%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M0 4.4H60%22 stroke=%22%23f3d27a%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M0 6.4H60%22 stroke=%22%23ffffff%22 stroke-width=%221%22 stroke-opacity=%22.8%22/%3E%3C/svg%3E") 0 0/60px 8px repeat-x;pointer-events:none}
+html[data-ssn=ny] .bnav{background:rgba(26,11,16,.96);border-top:2px solid #d6262f;box-shadow:0 -1px 0 #e8b64c inset}
+html[data-ssn=ny] .th{border-color:rgba(232,182,76,.45)}
+html[data-ssn=ny] .th::before{background:linear-gradient(180deg,rgba(26,11,16,.9) 0%,rgba(26,11,16,.45) 24%,rgba(26,11,16,0) 40%,rgba(26,11,16,0) 70%,rgba(26,11,16,.8) 88%,#1a0b10 100%),radial-gradient(70% 60% at 50% 112%,rgba(255,120,40,.55),rgba(214,38,47,.25) 45%,transparent 70%)}
+html[data-ssn=ny] .th-grid{display:none}
+html[data-ssn=ny] .th-sweep{background:linear-gradient(105deg,transparent 40%,rgba(255,215,120,.22) 49%,rgba(255,255,255,.18) 50%,transparent 58%)}
+html[data-ssn=ny] .th-k{color:#f3d27a}
+html[data-ssn=ny] .th-tl b{color:#f3d27a}
+html[data-ssn=ny] .th-dot{background:#d6262f;box-shadow:0 0 10px #ff5a3c}
+html[data-ssn=ny] .th h1{font-family:"Shippori Mincho B1","Zen Kaku Gothic New",serif;font-weight:800;letter-spacing:.06em;background:linear-gradient(180deg,#fff7e0 20%,#f3d27a 60%,#c8902c);-webkit-background-clip:text;background-clip:text}
+html[data-ssn=ny] .pc{border-color:#5a2c36;background:linear-gradient(160deg,#2e1520,#200e14)}
+html[data-ssn=ny] .pc::after{height:3px;background:linear-gradient(90deg,#d6262f 0 33%,#f3d27a 33% 66%,#fff 66%);opacity:.9}
+html[data-ssn=ny] .pc:not([class*=" dc-"])::before{content:"";position:absolute;left:5px;top:5px;width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-20 -20 40 40%22%3E%3Cg fill=%22%23f0607a%22 stroke=%22%23c23a55%22 stroke-width=%22.8%22%3E%3Ccircle cx=%220%22 cy=%22-9%22 r=%227.6%22 transform=%22rotate(0)%22/%3E%3Ccircle cx=%220%22 cy=%22-9%22 r=%227.6%22 transform=%22rotate(72)%22/%3E%3Ccircle cx=%220%22 cy=%22-9%22 r=%227.6%22 transform=%22rotate(144)%22/%3E%3Ccircle cx=%220%22 cy=%22-9%22 r=%227.6%22 transform=%22rotate(216)%22/%3E%3Ccircle cx=%220%22 cy=%22-9%22 r=%227.6%22 transform=%22rotate(288)%22/%3E%3C/g%3E%3Ccircle r=%225%22 fill=%22%23ffd36b%22/%3E%3Cg stroke=%22%23b8860b%22 stroke-width=%22.9%22%3E%3Cline x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-7%22 transform=%22rotate(18)%22/%3E%3Cline x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-7%22 transform=%22rotate(54)%22/%3E%3Cline x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-7%22 transform=%22rotate(90)%22/%3E%3Cline x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-7%22 transform=%22rotate(126)%22/%3E%3Cline x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-7%22 transform=%22rotate(162)%22/%3E%3Cline x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-7%22 transform=%22rotate(198)%22/%3E%3Cline x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-7%22 transform=%22rotate(234)%22/%3E%3Cline x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-7%22 transform=%22rotate(270)%22/%3E%3Cline x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-7%22 transform=%22rotate(306)%22/%3E%3Cline x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-7%22 transform=%22rotate(342)%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;z-index:2;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+html[data-ssn=ny] .ssn-b{top:12px;right:max(3vw,14px);display:flex;flex-direction:row-reverse;align-items:flex-start;gap:8px}
+html[data-ssn=ny] .ssn-b b{writing-mode:vertical-rl;font:800 clamp(24px,3.6vw,44px)/1.05 "Shippori Mincho B1",serif;letter-spacing:.12em;padding:12px 8px;color:#fff7e0;background:linear-gradient(180deg,#c81d2a,#8f1019);border:2px solid #e8b64c;box-shadow:0 0 0 3px rgba(26,11,16,.6),0 6px 20px rgba(0,0,0,.5);border-radius:4px}
+html[data-ssn=ny] .ssn-b small{writing-mode:vertical-rl;font:500 12px/1.4 "Shippori Mincho B1",serif;letter-spacing:.18em;color:#f3d27a;text-shadow:0 1px 4px rgba(0,0,0,.8);padding-top:4px}
+html[data-ssn=ny] .ssn-b i{position:absolute;left:-14px;bottom:-12px;width:30px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-20 -20 40 40%22%3E%3Cg fill=%22%23fff4f0%22 stroke=%22%23e8b64c%22 stroke-width=%22.8%22%3E%3Ccircle cx=%220%22 cy=%22-9%22 r=%227.6%22 transform=%22rotate(0)%22/%3E%3Ccircle cx=%220%22 cy=%22-9%22 r=%227.6%22 transform=%22rotate(72)%22/%3E%3Ccircle cx=%220%22 cy=%22-9%22 r=%227.6%22 transform=%22rotate(144)%22/%3E%3Ccircle cx=%220%22 cy=%22-9%22 r=%227.6%22 transform=%22rotate(216)%22/%3E%3Ccircle cx=%220%22 cy=%22-9%22 r=%227.6%22 transform=%22rotate(288)%22/%3E%3C/g%3E%3Ccircle r=%224.5%22 fill=%22%23e8b64c%22/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+html[data-ssn=ny] .ssn-sun{position:absolute;left:50%;bottom:-38%;width:70%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,200,90,.35),rgba(255,120,40,.18) 40%,transparent 68%);z-index:-1;pointer-events:none;mix-blend-mode:screen}
+html[data-ssn=ny] .ssn-ume{position:absolute;width:26px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-20 -20 40 40%22%3E%3Cg fill=%22%23f0607a%22 stroke=%22%23c23a55%22 stroke-width=%22.8%22%3E%3Ccircle cx=%220%22 cy=%22-9%22 r=%227.6%22 transform=%22rotate(0)%22/%3E%3Ccircle cx=%220%22 cy=%22-9%22 r=%227.6%22 transform=%22rotate(72)%22/%3E%3Ccircle cx=%220%22 cy=%22-9%22 r=%227.6%22 transform=%22rotate(144)%22/%3E%3Ccircle cx=%220%22 cy=%22-9%22 r=%227.6%22 transform=%22rotate(216)%22/%3E%3Ccircle cx=%220%22 cy=%22-9%22 r=%227.6%22 transform=%22rotate(288)%22/%3E%3C/g%3E%3Ccircle r=%225%22 fill=%22%23ffd36b%22/%3E%3Cg stroke=%22%23b8860b%22 stroke-width=%22.9%22%3E%3Cline x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-7%22 transform=%22rotate(18)%22/%3E%3Cline x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-7%22 transform=%22rotate(54)%22/%3E%3Cline x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-7%22 transform=%22rotate(90)%22/%3E%3Cline x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-7%22 transform=%22rotate(126)%22/%3E%3Cline x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-7%22 transform=%22rotate(162)%22/%3E%3Cline x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-7%22 transform=%22rotate(198)%22/%3E%3Cline x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-7%22 transform=%22rotate(234)%22/%3E%3Cline x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-7%22 transform=%22rotate(270)%22/%3E%3Cline x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-7%22 transform=%22rotate(306)%22/%3E%3Cline x1=%220%22 y1=%220%22 x2=%220%22 y2=%22-7%22 transform=%22rotate(342)%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:.55;animation:ssnPetal 16s linear infinite}
+@keyframes ssnPetal{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(110vh) rotate(540deg)}}
+html[data-ssn=ny] .seg button[aria-selected=true],html[data-ssn=ny] .chips button[aria-pressed=true]{color:#2a0d12}
+@media(max-width:600px){
+ html[data-ssn] .ssn-b{top:150px;left:14px;right:14px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;text-align:left}
+ html[data-ssn] .ssn-b>*{flex:none;white-space:nowrap}
+ html[data-ssn=xmas] .ssn-b b{font-size:31px;transform:rotate(-4deg)}
+ html[data-ssn=xmas] .ssn-b small{margin-top:4px}
+ html[data-ssn=ny] .ssn-b b,html[data-ssn=ny] .ssn-b small{writing-mode:horizontal-tb}
+ html[data-ssn=ny] .ssn-b b{font-size:22px;padding:6px 12px;letter-spacing:.14em}
+ html[data-ssn=ny] .ssn-b small{font-size:12px;padding:0;letter-spacing:.1em}
+ html[data-ssn=ny] .ssn-b i{left:auto;right:auto;bottom:auto;position:relative;flex:none;order:-1;width:24px;height:24px}
+ .ssn-tree{display:none}}
+@media(prefers-reduced-motion:reduce){.ssn-snow,.ssn-ume,html[data-ssn] .top::after{animation:none!important}}
+/* 管理欄の季節プレビュー */
+#ssnad .row button[aria-pressed=true]{outline:2px solid var(--cy)}
 </style>
 </head>
 <body>
@@ -1046,7 +1120,7 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
   </form>
   <div class="grid" id="roster"><div class="empty">読み込み中…</div></div>
   <details class="hid" id="hidden" hidden><summary></summary><div id="hidl"></div></details>
-  <details class="hid" id="lobset" hidden><summary>ロビーの合言葉・管理（もとさんだけに表示）</summary><form id="lobsf" class="lobs" autocomplete="off"><p class="sub" id="lobst"></p><input type="text" name="pw" placeholder="新しい合言葉" aria-label="新しい合言葉" autocomplete="off"><div class="row"><button type="submit" class="pri">この合言葉にする</button><button type="button" id="lobpv">部員から見たロビーを表示</button></div><div class="status" id="lobsm"></div></form><div class="adm" id="hvd"><p class="sub"><b>ホームの背景動画</b>：選ぶとホーム上部の集合写真の上で、音なしでくり返し再生されます（4MBまで）。</p><div class="row"><label class="btn">動画を選ぶ<input type="file" accept="video/mp4,video/*" id="hvf" hidden></label><button type="button" id="hvx">動画を外す</button></div><div class="status" id="hvm"></div></div><div class="adm" id="imp"><p class="sub">移行データの読み込み：Claude版のカルテで保存した「karte-migrate.json」を選ぶと、選手の設定・写真・ロードマップ・ペアトレ記録をこのサイトに移します（何度やっても重複しません）。</p><div class="row"><label class="btn">移行データを選ぶ<input type="file" accept=".json,application/json" id="impf" hidden></label><button type="button" id="logout">この端末からログアウト</button></div><div class="status" id="impm"></div></div><div class="adm" id="acc" hidden><p class="sub"><b>アクセス状況</b></p><div class="accb"></div></div></details>
+  <details class="hid" id="lobset" hidden><summary>ロビーの合言葉・管理（もとさんだけに表示）</summary><form id="lobsf" class="lobs" autocomplete="off"><p class="sub" id="lobst"></p><input type="text" name="pw" placeholder="新しい合言葉" aria-label="新しい合言葉" autocomplete="off"><div class="row"><button type="submit" class="pri">この合言葉にする</button><button type="button" id="lobpv">部員から見たロビーを表示</button></div><div class="status" id="lobsm"></div></form><div class="adm" id="hvd"><p class="sub"><b>ホームの背景動画</b>：選ぶとホーム上部の集合写真の上で、音なしでくり返し再生されます（4MBまで）。</p><div class="row"><label class="btn">動画を選ぶ<input type="file" accept="video/mp4,video/*" id="hvf" hidden></label><button type="button" id="hvx">動画を外す</button></div><div class="status" id="hvm"></div></div><div class="adm" id="ssnad"><p class="sub"><b>季節デザインの確認</b>：ふだんは日付で自動（クリスマス12/18〜25・正月12/30〜1/3）。ここで選ぶとこの端末だけ見た目を切り替えて確認できます。</p><div class="row"><button type="button" data-ssn="auto">自動</button><button type="button" data-ssn="xmas">クリスマス</button><button type="button" data-ssn="ny">正月</button><button type="button" data-ssn="off">いつもの</button></div></div><div class="adm" id="imp"><p class="sub">移行データの読み込み：Claude版のカルテで保存した「karte-migrate.json」を選ぶと、選手の設定・写真・ロードマップ・ペアトレ記録をこのサイトに移します（何度やっても重複しません）。</p><div class="row"><label class="btn">移行データを選ぶ<input type="file" accept=".json,application/json" id="impf" hidden></label><button type="button" id="logout">この端末からログアウト</button></div><div class="status" id="impm"></div></div><div class="adm" id="acc" hidden><p class="sub"><b>アクセス状況</b></p><div class="accb"></div></div></details>
   </div>
 </section>
 <section id="gv" class="band" hidden><nav class="knav"><a class="back" href="#">← 全選手</a><span class="chips" id="gsw"></span></nav><div id="gmain"></div></section>
@@ -2506,6 +2580,43 @@ function pinSort(vis){const me=vis.filter(isMe);return me.length?[...me,...vis.f
 const pinCls=a=>isMe(a)?' pme':'';
 const pinTag=a=>isMe(a)?'<span class="pnt me">あなた</span>':'';
 const pinBtn=a=>isMe(a)?'<span class="pnk me">⭐ あなたのカルテ</span>':'';
+
+// ===== 季節デザイン（クリスマス 12/18〜12/25・正月 12/30〜1/3、日本時間で自動切替。期間外はいつものデザイン）
+// 管理者は管理欄「季節デザインの確認」でこの端末だけ切り替えて確認できる（localStorage ynu-ssn）。?season=xmas|ny|off&sd=MMDD でも確認可。
+const SSN={cur:null,day:null};
+function ssnJst(){const q=new URLSearchParams(location.search).get('sd');const j=new Date(Date.now()+9*3600e3);let y=j.getUTCFullYear(),m=j.getUTCMonth()+1,d=j.getUTCDate();if(q&&/^\d{4}$/.test(q)){const qm=+q.slice(0,2);if(qm<m)y++;m=qm;d=+q.slice(2)}return{y,m,d}}
+function ssnAuto(t){if(t.m===12&&t.d>=18&&t.d<=25)return'xmas';if((t.m===12&&t.d>=30)||(t.m===1&&t.d<=3))return'ny';return null}
+function ssnPick(){const t=ssnJst();let o=new URLSearchParams(location.search).get('season');if(!o){try{o=localStorage.getItem('ynu-ssn')}catch(_){}}
+ let k=ssnAuto(t);if(o==='xmas'||o==='ny')k=o;else if(o==='off')k=null;
+ // 期間外に確認するときは代表の日付で表示
+ if(k==='xmas'&&!(t.m===12&&t.d>=18&&t.d<=25)){t.m=12;t.d=20}
+ if(k==='ny'&&!((t.m===12&&t.d>=30)||(t.m===1&&t.d<=3))){t.m=1;t.d=1;t.y++}
+ return{k,t}}
+function ssnBadge(k,t){
+ if(k==='xmas'){const n=25-t.d;return`<b>Merry Christmas</b><small>${n>0?`クリスマスまで あと${n}日`:'今日はクリスマス'}</small>`}
+ const ny=t.m===1?t.y:t.y+1;
+ if(t.m===12)return`<b>よいお年を</b><small>${ny}年まで あと${32-t.d}日</small><i></i>`;
+ return`<b>謹賀新年</b><small>${ny} 今年もよろしく</small><i></i>`}
+function ssnApply(){const{k,t}=ssnPick();const key=k?k+t.m+'-'+t.d:'';if(key===SSN.day)return;SSN.cur=k;SSN.day=key;
+ const R=document.documentElement;document.querySelectorAll('.ssn-x').forEach(e=>e.remove());
+ const mt=document.querySelector('meta[name="theme-color"]');
+ if(!k){delete R.dataset.ssn;if(mt)mt.content='#060a12';return}
+ R.dataset.ssn=k;if(mt)mt.content=k==='xmas'?'#06110d':'#1a0b10';
+ if(k==='xmas'&&!document.getElementById('ssnfont')){const l=document.createElement('link');l.id='ssnfont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap';document.head.appendChild(l)}
+ const fx=document.createElement('div');fx.id='ssnfx';fx.className='ssn-x';fx.setAttribute('aria-hidden','true');
+ fx.innerHTML=k==='xmas'?'<div class="ssn-snow s2"></div><div class="ssn-snow"></div>':Array.from({length:7},(_,i)=>`<span class="ssn-ume" style="left:${(i*37+9)%100}%;animation-delay:${-i*2.3}s;animation-duration:${14+i%3*4}s;transform:scale(${.6+i%3*.25})"></span>`).join('');
+ document.body.appendChild(fx);
+ const th=document.getElementById('th');
+ if(th){const b=document.createElement('div');b.className='ssn-b ssn-x';b.setAttribute('aria-label',k==='xmas'?'メリークリスマス':'お正月');b.innerHTML=ssnBadge(k,t);th.appendChild(b);
+  const e=document.createElement('div');e.className='ssn-x';e.setAttribute('aria-hidden','true');
+  e.innerHTML=k==='xmas'?'<div class="ssn-snow s3" style="z-index:1"></div><div class="ssn-snow" style="z-index:1"></div><div class="ssn-tree"></div>':'<div class="ssn-sun"></div>';
+  e.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:'+(k==='xmas'?1:-1);th.appendChild(e)}
+ ssnAdm()}
+function ssnAdm(){const w=document.getElementById('ssnad');if(!w)return;let o='auto';try{o=localStorage.getItem('ynu-ssn')||'auto'}catch(_){}
+ w.querySelectorAll('button[data-ssn]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ssn===o)))}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#ssnad button[data-ssn]');if(!b)return;
+ try{b.dataset.ssn==='auto'?localStorage.removeItem('ynu-ssn'):localStorage.setItem('ynu-ssn',b.dataset.ssn)}catch(_){}SSN.day=null;ssnApply();ssnAdm()});
+ssnApply();setInterval(ssnApply,5*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ssnApply()});
 
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
