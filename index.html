@@ -2078,11 +2078,9 @@ function pracPage(L){const el=$('#pr');if(!el)return;const tx0=$('#prtx');if(tx0
   const cards=ph.map((p,i)=>{const bt=!i||(p.at&&!ph[i-1].at)?`<div class="prbu">${p.at?'午後の部<small>授業が終わった人から順に合流</small>':'午前の部<small>8:00から・午後の部とは別の練習</small>'}</div>`:'';const c=prCnt(p.mem);const mine=me&&p.mem.some(x=>x.n===me);
     const pos=PR_POS.map(q=>{const m=p.mem.filter(x=>x.pos===q);if(!m.length)return '';return `<div class="prpos"><div class="prpl" style="--c:${PR_C[q]}"><b>${q}</b><span>${m.length}</span></div><div class="prns">${m.map(x=>prChip(x,me,p)).join('')}</div></div>`}).join('');
     const mv=[];if(p.at&&p.inn.length&&p !==ph.find(x=>x.at))mv.push(`<span class="in">＋${p.inn.length}人 合流</span>`);if(p.out.length)mv.push(`<span class="out">−${p.out.length}人（${esc(p.out.slice(0,6).map(x=>x.n).join('・'))}${p.out.length>6?' ほか':''}）が抜けた</span>`);
-    const mn=prMenus(c);
-    return bt+`<section class="prc${mine?' mine':''}" id="pr-${esc(p.k)}"><div class="prch"><div><b class="prt">${esc(p.t)}</b>${p.sub?`<span class="prst">${esc(p.sub)}</span>`:''}</div><div class="prtot"><b>${c.pl}</b><small>選手</small>${c.スタッフ?`<span>＋スタッフ${c.スタッフ}</span>`:''}</div></div>
+        return bt+`<section class="prc${mine?' mine':''}" id="pr-${esc(p.k)}"><div class="prch"><div><b class="prt">${esc(p.t)}</b>${p.sub?`<span class="prst">${esc(p.sub)}</span>`:''}</div><div class="prtot"><b>${c.pl}</b><small>選手</small>${c.スタッフ?`<span>＋スタッフ${c.スタッフ}</span>`:''}</div></div>
       ${mv.length?`<div class="prmv">${mv.join('')}</div>`:''}
-      ${prBar(c,mx)}<div class="prleg">${PR_POS.map(q=>c[q]?`<span><i style="background:${PR_C[q]}"></i>${q} ${c[q]}</span>`:'').join('')}</div>
-      <div class="prmn" aria-label="人数から組める練習の目安">${mn.map(x=>`<span class="${x.ok?'ok':'ng'}" title="${esc(x.why)}">${x.ok?'✓':'×'} ${esc(x.t)}<small>${esc(x.why)}</small></span>`).join('')}</div>
+      ${prBar(c,mx)}
       ${pos}</section>`}).join('');
   el.innerHTML=`<div class="prh"><div><b>練習時間割</b><span>${esc(T.term||'')}${T.until?`・${esc(T.until.replace(/-/g,'/'))}まで`:''}</span></div>
      <label class="prwho">名前で探す<select id="prwho"><option value="">${S.me&&S.me.name?'自分':'—'}</option>${names.slice().sort((a,b)=>a.localeCompare(b,'ja')).map(n=>`<option${S.pr.who===n?' selected':''}>${esc(n)}</option>`).join('')}</select></label></div>
@@ -2092,7 +2090,7 @@ function pracPage(L){const el=$('#pr');if(!el)return;const tx0=$('#prtx');if(tx0
     <div class="seg prseg" role="tablist" aria-label="曜日">${days.map(d=>`<button type="button" role="tab" data-prd="${d}" aria-selected="${d===day}">${d}曜日${d===td?'<small>今日</small>':''}</button>`).join('')}</div>
     <h3 class="prh3">${day}曜日の流れ<small>午後は時間がたつほど人が合流します。名前を押すとその人の1週間を表示</small></h3>
     <div class="prtl">${cards}</div>
-    <p class="prnote">「組める練習」は人数だけから出した目安です（内野4・外野3・捕手1 など）。午前は8:00から、2限早退の人は10:00ごろに抜けます。</p>
+    <p class="prnote">午前の部は8:00から、2限早退の人は10:00ごろに抜けます。点線の名前は途中で抜ける人です。</p>
     ${own?prEditor(T):''}`;
   prBind(el,T)}
 function prEditor(T){return `<details class="adm prad"${S.pr&&S.pr.ed?' open':''}><summary>時間割を編集（管理者のみ）</summary>
