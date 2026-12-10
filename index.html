@@ -2003,6 +2003,7 @@ const PR_C={投手:'#22d3ee',捕手:'#ffb020',内野手:'#b6f23a',外野手:'#c0
 const PR_AB={投手:'投',捕手:'捕',内野手:'内',外野手:'外',スタッフ:'ス'};
 const PR_AT={'午前':'','3限後':'15:00','4限後':'16:10','5限後':'17:45'};
 const PR_DAYS=['火','水','金'];
+const PR_AM='8:00',PR_ELT={'2':'10:00ごろ'};
 const prW=x=>String(x||'').split(/[\s　、,]+/).map(s=>s.trim()).filter(Boolean);
 // text format:  @ 2026年度 秋学期 | 2027-03-31 / # 火 / ## 3限後 15:00 / 投手: A B / 5限早退: C
 function prParse(txt){const T={term:'',until:'',days:{}};let d=null,s=null;
@@ -2017,15 +2018,15 @@ function prParse(txt){const T={term:'',until:'',days:{}};let d=null,s=null;
   return T}
 function prText(){return (S.TT&&S.TT.txt)||''}
 // leave time for "N限早退" = start of the "(N-1)限後" slot, if the day has one
-function prLeave(day,el){if(!el)return {at:'',lb:''};const s=day.find(x=>x.t===(+el-1)+'限後');const at=s&&s.at||PR_AT[(+el-1)+'限後']||'';
+function prLeave(day,el){if(!el)return {at:'',lb:''};if(PR_ELT[el])return {at:'',lb:`${PR_ELT[el]}に抜ける（${el}限）`};const s=day.find(x=>x.t===(+el-1)+'限後');const at=s&&s.at||PR_AT[(+el-1)+'限後']||'';
   return {at,lb:at?`${at}に抜ける（${el}限）`:`${el}限の前に抜ける`}}
 // phases of a day: morning (all → after early leave), afternoon cumulative by arrival time
 function prPhases(day){const P=[];const am=day.filter(s=>!s.at),pm=day.filter(s=>s.at).sort((a,b)=>a.at.localeCompare(b.at));
   for(const s of am){const all=[],stay=[];let el='';
-    for(const pos of PR_POS){const c=s.g[pos];if(!c)continue;for(const n of c.m){all.push({n,pos});stay.push({n,pos})}for(const n of c.e){all.push({n,pos,lv:1});el=el||c.el}}
+    for(const pos of PR_POS){const c=s.g[pos];if(!c)continue;for(const n of c.m){all.push({n,pos});stay.push({n,pos})}for(const n of c.e){all.push({n,pos,lv:1,lb:prLeave(day,c.el).lb});el=el||c.el}}
     if(!all.length)continue;
-    P.push({k:s.t+'a',t:s.t,sub:el?'はじめ（全員）':'',at:'',mem:all,inn:all,out:[]});
-    if(el)P.push({k:s.t+'b',t:s.t,sub:`${el}限の人が抜けた後`,at:'',mem:stay,inn:[],out:all.filter(x=>x.lv)})}
+    P.push({k:s.t+'a',t:PR_AM+'〜',sub:s.t+(el?'・全員':''),at:'',mem:all,inn:all,out:[]});
+    if(el)P.push({k:s.t+'b',t:(PR_ELT[el]||'')+'〜',sub:`${s.t}・${el}限の人が抜けた後`,at:'',mem:stay,inn:[],out:all.filter(x=>x.lv)})}
   let cur=[];
   for(const s of pm){const inn=[];const out=[];
     cur=cur.filter(x=>{if(x.lat&&x.lat<=s.at){out.push(x);return false}return true});
@@ -2052,7 +2053,7 @@ const prToday=()=>{const j=new Date(Date.now()+9*36e5).getUTCDay();return '日�
 function prDefDay(T){const td=prToday();if(T.days[td])return td;const o='日月火水木金土';const i=o.indexOf(td);for(let k=1;k<8;k++){const d=o[(i+k)%7];if(T.days[d])return d}return Object.keys(T.days)[0]}
 function prBar(c,max){return `<div class="prbar" role="img" aria-label="${PR_POS.map(p=>p+c[p]+'人').join('、')}">${PR_POS.map(p=>c[p]?`<i style="flex:${c[p]};background:${PR_C[p]}" title="${p} ${c[p]}人"></i>`:'').join('')}<i style="flex:${Math.max(0,max-(c.pl+c.スタッフ))};background:transparent"></i></div>`}
 function prChip(x,me,ph){const mine=me&&x.n===me;const cls=['prn',mine?'me':'',x.lat||x.lv?'lv':'',ph.inn.includes(x)&&ph.at&&!ph.first?'new':''].join(' ');
-  const tag=x.lb?`<small>${esc(x.lb.replace(/（.*$/,''))}</small>`:x.lv?'<small>抜ける</small>':'';
+  const tm=x.lb&&/\d{1,2}:\d{2}/.exec(x.lb);const tag=x.lb?`<small title="${esc(x.lb)}">${tm?'〜'+tm[0]:'早退'}</small>`:'';
   return `<button type="button" class="${cls}" data-prn="${esc(x.n)}">${esc(x.n)}${tag}</button>`}
 function pracPage(L){const el=$('#pr');if(!el)return;const tx0=$('#prtx');if(tx0&&document.activeElement===tx0)return;const T=prParse(prText());S.pr=S.pr||{};
   const days=PR_DAYS.filter(d=>T.days[d]&&T.days[d].length);const own=S.own;
@@ -2062,11 +2063,11 @@ function pracPage(L){const el=$('#pr');if(!el)return;const tx0=$('#prtx');if(tx0
   const td=prToday();const until=T.until?new Date(T.until+'T23:59:59+09:00'):null;const old=until&&Date.now()>until;
   // my week
   let myw='';if(me){const parts=[];for(const d of PR_DAYS){const D=T.days[d];if(!D)continue;for(const s of D)for(const p in s.g){const c=s.g[p];
-      if(c.m.includes(me))parts.push(`<b>${d}</b> ${esc(s.t)}${s.at?`（${s.at}〜）`:''}`);if(c.e.includes(me)){const lv=s.at?prLeave(D,c.el).lb:`${c.el}限の前に抜ける`;parts.push(`<b>${d}</b> ${esc(s.t)}${s.at?`（${s.at}〜）`:''}・${esc(lv)}`)}}}
+      if(c.m.includes(me))parts.push(`<b>${d}</b> ${esc(s.t)}（${s.at||PR_AM}〜）`);if(c.e.includes(me)){const lv=prLeave(D,c.el).lb;parts.push(`<b>${d}</b> ${esc(s.t)}（${s.at||PR_AM}〜）・${esc(lv)}`)}}}
     myw=`<div class="prme"><span class="prmeh">${S.pr.who?'🔎 '+esc(me)+' さん':'あなた（'+esc(me)+'）'}の練習時間</span><div>${parts.join('<span class="sep">／</span>')||'時間割に見つかりません'}</div>${S.pr.who?'<button type="button" class="prx" data-prwho="">解除</button>':''}<div class="prsub">土日は全員参加・月木はオフ</div></div>`}
   // week map
   const PH={};let mx=1;for(const d of days){PH[d]=prPhases(T.days[d]);for(const p of PH[d])mx=Math.max(mx,p.mem.length)}
-  const rows=[['午前a','午前','はじめ'],['午前b','午前','早退後'],['3限後','15:00〜',''],['4限後','16:10〜',''],['5限後','17:45〜','']];
+  const rows=[['午前a',PR_AM+'〜','午前・全員'],['午前b','10:00ごろ〜','2限早退の後'],['3限後','15:00〜',''],['4限後','16:10〜',''],['5限後','17:45〜','']];
   const map=`<div class="prmap" style="--n:${days.length}"><div></div>${days.map(d=>`<button type="button" class="prmh${d===day?' on':''}" data-prd="${d}">${d}${d===td?'<small>今日</small>':''}</button>`).join('')}
     ${rows.map(([k,a,b])=>`<div class="prml">${a}${b?`<small>${b}</small>`:''}</div>${days.map(d=>{const p=PH[d].find(x=>x.k===k);if(!p)return `<div class="prmc none">—</div>`;const c=prCnt(p.mem);
       const mine=me&&p.mem.some(x=>x.n===me);return `<button type="button" class="prmc${d===day?' on':''}${mine?' mine':''}" data-prd="${d}" data-prk="${esc(k)}" style="--h:${(c.pl/mx).toFixed(2)}"><b>${c.pl}</b><span>${PR_PL.map(q=>`<i style="color:${PR_C[q]}"${c[q]?'':' class="z"'}>${PR_AB[q]}${c[q]}</i>`).join('')}</span></button>`}).join('')}`).join('')}</div>`;
@@ -2089,7 +2090,7 @@ function pracPage(L){const el=$('#pr');if(!el)return;const tx0=$('#prtx');if(tx0
     <div class="seg prseg" role="tablist" aria-label="曜日">${days.map(d=>`<button type="button" role="tab" data-prd="${d}" aria-selected="${d===day}">${d}曜日${d===td?'<small>今日</small>':''}</button>`).join('')}</div>
     <h3 class="prh3">${day}曜日の流れ<small>午後は時間がたつほど人が合流します。名前を押すとその人の1週間を表示</small></h3>
     <div class="prtl">${cards}</div>
-    <p class="prnote">「組める練習」は人数だけから出した目安です（内野4・外野3・捕手1 など）。2限早退の時刻は授業によって違います。</p>
+    <p class="prnote">「組める練習」は人数だけから出した目安です（内野4・外野3・捕手1 など）。午前は8:00から、2限早退の人は10:00ごろに抜けます。</p>
     ${own?prEditor(T):''}`;
   prBind(el,T)}
 function prEditor(T){return `<details class="adm prad"${S.pr&&S.pr.ed?' open':''}><summary>時間割を編集（管理者のみ）</summary>
