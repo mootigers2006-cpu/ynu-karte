@@ -829,6 +829,56 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
 @keyframes bdfall{from{transform:translateY(-10px) rotate(var(--r))}to{transform:translateY(260px) rotate(calc(var(--r) + 540deg))}}
 @media(max-width:560px){.bdrow{grid-template-columns:auto 1fr}.bdcnt{grid-column:1/-1;text-align:left}.bdh{font-size:16px}.bdy.party .bdh{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.bdcf{display:none}}
+/* ===== カードの飾り（.dc-<id> の色と模様を差し替えればOK）=====
+   --c1 主色 / --c2 副色 / --c3 差し色 / --wm 透かし文字 / --pat 模様 */
+.dc{--c1:#22d3ee;--c2:#0d1422;--c3:#fff;--wm:"";--pat:linear-gradient(transparent,transparent);--base:#0b111c;
+  border-color:transparent!important;overflow:hidden;
+  background:var(--pat) padding-box,linear-gradient(155deg,color-mix(in srgb,var(--c1) 34%,var(--base)),var(--base) 62%,color-mix(in srgb,var(--c2) 40%,var(--base))) padding-box,linear-gradient(135deg,var(--c1),var(--c3) 45%,var(--c2) 75%,var(--c1)) border-box!important;
+  box-shadow:0 0 16px color-mix(in srgb,var(--c1) 35%,transparent)}
+.dc::before{content:var(--wm);position:absolute;right:-2px;bottom:-14px;z-index:0;font:400 58px/1 Anton,Impact,sans-serif;letter-spacing:.02em;color:var(--c3);opacity:.17;pointer-events:none;white-space:nowrap}
+.dc>*{position:relative;z-index:1}
+.pc.dc{border-width:2px}
+.pc.dc::after{display:block;background:linear-gradient(90deg,var(--c3),var(--c1) 40%,transparent);height:3px}
+/* 12球団（北→南） */
+.dc-f{--c1:#00468b;--c2:#0b1f3f;--c3:#9fd3ff;--wm:"FIGHTERS";--pat:linear-gradient(115deg,transparent 58%,rgba(159,211,255,.10) 58% 64%,transparent 64%)}
+.dc-e{--c1:#8a0f1e;--c2:#3a0710;--c3:#d6b77a;--wm:"EAGLES";--pat:linear-gradient(120deg,transparent 60%,rgba(214,183,122,.12) 60% 62%,transparent 62% 66%,rgba(214,183,122,.12) 66% 68%,transparent 68%)}
+.dc-l{--c1:#1b3b8a;--c2:#0a1a3e;--c3:#4fc3f7;--wm:"LIONS";--pat:linear-gradient(90deg,transparent 0 93%,rgba(230,0,18,.35) 93% 94.2%,transparent 94.2%)}
+.dc-m{--c1:#2a2a2e;--c2:#000;--c3:#d8dde5;--wm:"MARINES";--base:#08090c;--pat:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 2px,transparent 2px 14px)}
+.dc-g{--c1:#f97709;--c2:#111;--c3:#ffb36b;--wm:"GIANTS";--base:#0d0b0a;--pat:linear-gradient(180deg,transparent 0 78%,rgba(249,119,9,.18) 78% 82%,transparent 82% 86%,rgba(249,119,9,.18) 86% 90%,transparent 90%)}
+.dc-s{--c1:#0a7d4a;--c2:#0d2a5c;--c3:#e60033;--wm:"SWALLOWS";--pat:linear-gradient(135deg,transparent 64%,rgba(230,0,51,.18) 64% 65.5%,transparent 65.5%)}
+.dc-db{--c1:#0055a5;--c2:#00264d;--c3:#ffffff;--wm:"BAYSTARS";--pat:radial-gradient(circle at 88% 18%,rgba(255,255,255,.16) 0 2px,transparent 3px),radial-gradient(circle at 76% 30%,rgba(255,255,255,.12) 0 1.5px,transparent 2.5px)}
+.dc-d{--c1:#0a3b8f;--c2:#061c47;--c3:#7fb2ff;--wm:"DRAGONS";--pat:radial-gradient(120% 60% at 100% 100%,rgba(127,178,255,.14),transparent 60%)}
+.dc-t{--c1:#ffd400;--c2:#000;--c3:#ffe95c;--wm:"TIGERS";--base:#0a0a08;--pat:repeating-linear-gradient(90deg,rgba(255,212,0,.07) 0 3px,transparent 3px 18px)}
+.dc-b{--c1:#0b1a3a;--c2:#000814;--c3:#c9a54a;--wm:"BUFFALOES";--pat:linear-gradient(160deg,transparent 70%,rgba(201,165,74,.16) 70% 71.5%,transparent 71.5%)}
+.dc-c{--c1:#e60012;--c2:#5a0008;--c3:#ff8a8a;--wm:"CARP";--pat:radial-gradient(90% 70% at 100% 0,rgba(230,0,18,.28),transparent 65%)}
+.dc-h{--c1:#f6c400;--c2:#1a1a1a;--c3:#c0c6cf;--wm:"HAWKS";--base:#0c0b08;--pat:linear-gradient(105deg,transparent 55%,rgba(246,196,0,.16) 55% 58%,transparent 58% 61%,rgba(192,198,207,.12) 61% 62.5%,transparent 62.5%)}
+/* VIVANT：夜の砂漠、夕陽の帯、赤い差し色。最上位なので光が走る */
+.dc-vivant{--c1:#b2121b;--c2:#5a3518;--c3:#e8c48a;--base:#070605;--wm:"VIVANT";
+  --pat:radial-gradient(140% 55% at 20% 120%,rgba(201,140,70,.55),transparent 60%),radial-gradient(120% 45% at 90% 125%,rgba(150,90,40,.5),transparent 62%),linear-gradient(180deg,transparent 0 55%,rgba(232,110,40,.10) 70%,transparent 85%);
+  box-shadow:0 0 22px rgba(178,18,27,.45),inset 0 0 0 1px rgba(232,196,138,.12)}
+.dc-vivant::before{font-family:"Shippori Mincho B1","Times New Roman",serif;font-weight:800;letter-spacing:.1em;font-size:46px;bottom:-8px;color:#d0141f;opacity:.28}
+.dc-vivant::after{display:block!important;content:"";position:absolute;inset:-40% auto -40% -60%;height:auto!important;width:35%;transform:rotate(18deg);background:linear-gradient(90deg,transparent,rgba(255,220,160,.28),transparent)!important;pointer-events:none;animation:dcShine 4.2s ease-in-out infinite;z-index:2}
+@keyframes dcShine{0%,55%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.dc-vivant::after{animation:none;display:none!important}}
+/* カルテの選択欄 */
+.dck{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--rule)}
+.dckh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.dckh>b{font-size:15px}.dckh span{font-size:12.5px;color:var(--mute)}.dckh span b{color:#ffb020;font-size:15px}
+.dcks{margin:4px 0 0;font-size:12px;color:var(--mute)}
+.dckl{display:grid;gap:10px;margin-top:10px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+@media(max-width:600px){.dckl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dco{display:grid;gap:6px;padding:8px;border-radius:12px;background:transparent;border:1px solid var(--rule);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.dco.on{border-color:#b6f23a;box-shadow:0 0 0 1px #b6f23a}
+.dco[aria-disabled="true"]{cursor:default}
+.dcm{position:relative;display:grid;align-content:start;gap:5px;height:66px;padding:8px 10px;border-radius:10px;border:1px solid var(--rule);background:linear-gradient(160deg,var(--panel2),var(--panel))}
+.dcm.dc{border-width:2px}.dcm.dc::before{font-size:26px;bottom:-5px}
+.dcmn{font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcmb{height:6px;border-radius:3px;background:rgba(255,255,255,.16);width:80%}.dcmb.s{width:50%}
+.dcol{display:grid;line-height:1.35}.dcol b{font-size:13px}.dcol small{font-size:11.5px;color:var(--mute)}
+.dco.on .dcol small{color:#b6f23a}
+.dco.lk .dcm{filter:saturate(.35)}
+.dco.lk .dcm>.dck-l{display:grid}
+.dck-l{display:none;position:absolute;inset:0;z-index:3;place-items:center;font-size:22px;background:rgba(6,10,18,.62);border-radius:8px}
+.dco.lk .dcol b{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -1516,7 +1566,7 @@ function calSpark(p){const w=p.d.slice(-14);if(w.length<2)return '<svg class="sp
   const X=i=>2+i*(196/(w.length-1)),Y=v=>40-(v-lo)/(hi-lo)*36;
   return `<svg class="sp" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true">${isFinite(p.tgt)?`<line x1="0" x2="200" y1="${Y(p.tgt)}" y2="${Y(p.tgt)}" stroke="#ffb020" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>`:''}${w.map((x,i)=>`<rect x="${X(i)-4}" y="${Y(x.v)}" width="8" height="${44-Y(x.v)}" fill="${x.v>=p.tgt?'#b6f23a':'#ff5470'}" opacity=".8"/>`).join('')}</svg>`}
 function cardHTML(a){const w=a.w,l=w[w.length-1],pv=w[w.length-2];measHTML(a,roundsFor(a));const c=S.lastCnt;
-    return `<a class="pc" href="#${hid(a.name)}"><div class="id"><div class="avw">${ring(goalPct(a),64,4,goalPct(a)>=100?'#b6f23a':'#22d3ee','')}${phHTML(a,'av')}</div><div><div class="nm">${esc(a.name)}</div><div class="ps">${esc(a.pos)}・${esc(a.gr)}年${isFinite(a.goal)?`・目標 ${f1(a.goal)}kg`:''}</div>${streak(a)>=2?`<span class="flm">${ico('flame','#ffb020')}${streak(a)}週連続</span>`:''}${lgHTML(a)}${bdTag(a)}${ttlChips(a,2)}</div></div>
+    return `<a class="pc${decoCls(a)}" href="#${hid(a.name)}"><div class="id"><div class="avw">${ring(goalPct(a),64,4,goalPct(a)>=100?'#b6f23a':'#22d3ee','')}${phHTML(a,'av')}</div><div><div class="nm">${esc(a.name)}</div><div class="ps">${esc(a.pos)}・${esc(a.gr)}年${isFinite(a.goal)?`・目標 ${f1(a.goal)}kg`:''}</div>${streak(a)>=2?`<span class="flm">${ico('flame','#ffb020')}${streak(a)}週連続</span>`:''}${lgHTML(a)}${bdTag(a)}${ttlChips(a,2)}</div></div>
       <div class="row"><div class="wt num">${l?f1(l.v):'—'}<small>kg</small></div>${pv?`<div class="num dl ${toward(a,pv.v,l.v)}">前回 ${sg(l.v-pv.v)}<small>kg</small></div>`:''}</div>
       ${spark(w.slice(-12),a.goal)}
       <div class="ft">${c&&(c.g+c.b+c.n)?`<span class="ftl">測定</span><span class="bd g" title="改善">▲${c.g}</span><span class="bd n" title="維持">→${c.n}</span><span class="bd b" title="悪化">▼${c.b}</span>`:'<span class="bd n">計測データなし</span>'}</div></a>`}
@@ -1679,7 +1729,7 @@ function karte(a){
     <div class="goal"><div class="gr">${gr}<div class="gi"><div class="gp num">${isFinite(prog)?`<span data-n="${Math.max(0,Math.round(prog))}" data-dp="0">${Math.max(0,Math.round(prog))}</span><small>%</small>`:'—'}</div><div class="gl">目標達成</div></div></div>
       <div class="gt">${isFinite(a.goal)?`<b>目標 <span class="num">${f1(a.goal)}kg</span></b>${L?(Math.abs(a.goal-L.v)<.05?'<span class="up">目標ちょうど</span>':`<span>あと <span class="num gnum">${Math.abs(a.goal-L.v).toFixed(1)}kg</span> ${a.goal>L.v?'増やす':'減らす'}</span>`):''}`:'<b>目標体重 未設定</b>'}${F?`<span class="flag">${md(F.d)} の ${f1(F.v)}kg から</span>`:''}</div></div>
    </div>
-   ${themeHTML(a)}${ttlKarte(a)}
+   ${themeHTML(a)}${ttlKarte(a)}${decoKarte(a)}
    <div class="stats">${stats.map(v=>`<div><label>${v[0]}</label><div class="v">${v[1]}</div><div class="d">${v[2]}</div></div>`).join('')}</div>
    ${bd.length?`<div class="badges">${bd.map(b=>`<span class="badge" style="--c:${b[2]}">${ico(b[0],b[2])}${esc(b[1])}</span>`).join('')}</div>`:''}
    <div class="insight"><div class="il">${ico('star','#22d3ee')} 今週のひとこと</div><p>${esc(fb[0]||'')}</p>${fb.length>1?`<details><summary>ほかのコメント（${fb.length-1}件）</summary>${fb.slice(1).map(t=>`<p>${esc(t)}</p>`).join('')}</details>`:''}</div>
@@ -2196,6 +2246,54 @@ async function bdSave(){const m=$('#bdm');const P=bdParse($('#bdtx').value);
   if(!P.list.length){m.textContent='「名前 月/日」の行が1つもありません';return}
   const txt=P.list.map(e=>`${e.name} ${e.m}/${e.d}`).join('\n');
   m.textContent='保存中…';try{const v={txt,at:new Date().toISOString()};await S.db.doc('config/bday').set(v);S.BD=v;S.bd.draft=null;bdHome(players());const m2=$('#bdm');if(m2)m2.textContent=`保存しました（${P.list.length}人）`+(P.bad.length?`・読めない行 ${P.bad.length}`:'')}catch(e){m.textContent='保存できませんでした：'+(e.message||e)}}
+
+// ===== カードの飾り（ログイン日数で解放） =====
+// デザインを差し替えるときは DECO の一覧と deco.css の .dc-<id> だけ直せばOK。
+// need = 解放に必要な「ログインした日数（累計）」。連続が途切れても一度解放した飾りは消えない。
+// 保存はシートの非表示タブ deco/{端末ID} = {name,s,at}（GAS fn 'deco'）。表示側でも日数を確かめる。
+// 並び：12球団は本拠地の北→南の順に段階解放、VIVANTが最上位（もとさん指定のテーマ。色と雰囲気だけで、ロゴや公式画像は使っていない）
+const DECO=[
+  {id:'none', lab:'標準',             need:0,   desc:'いつものカード'},
+  {id:'f',    lab:'ファイターズ',      need:3,   desc:'北海道・紺と空色'},
+  {id:'e',    lab:'イーグルス',        need:5,   desc:'杜の都・クリムゾン'},
+  {id:'l',    lab:'ライオンズ',        need:7,   desc:'所沢・レジェンドブルー'},
+  {id:'m',    lab:'マリーンズ',        need:10,  desc:'幕張・黒と銀'},
+  {id:'g',    lab:'ジャイアンツ',      need:14,  desc:'東京・橙と黒'},
+  {id:'s',    lab:'スワローズ',        need:18,  desc:'神宮・緑と紺'},
+  {id:'db',   lab:'ベイスターズ',      need:21,  desc:'横浜・横浜ブルー'},
+  {id:'d',    lab:'ドラゴンズ',        need:25,  desc:'名古屋・ドラゴンズブルー'},
+  {id:'t',    lab:'タイガース',        need:30,  desc:'甲子園・黒と黄の縦じま'},
+  {id:'b',    lab:'バファローズ',      need:40,  desc:'大阪・紺と金'},
+  {id:'c',    lab:'カープ',            need:50,  desc:'広島・燃える赤'},
+  {id:'h',    lab:'ホークス',          need:60,  desc:'福岡・黄と黒'},
+  {id:'vivant',lab:'VIVANT',           need:100, desc:'砂漠の夕暮れ・別格の一枚'}
+];
+S.DC=S.DC||{};
+{const _ad=applyDocs;applyDocs=function(D){_ad(D);S.DC=(D&&D.deco)||{}}}
+const dcDays=n=>{const st=S.ST&&S.ST[n];return st?(st.total||0):0};
+// その選手がいま選んでいる飾り（同じ名前で複数の端末があれば新しい方。解放条件を満たさないものは標準）
+function decoOf(name){let b=null;for(const k in S.DC){const v=S.DC[k];if(v&&v.name===name&&(!b||(v.at||'')>(b.at||'')))b=v}
+  const d=b&&DECO.find(x=>x.id===b.s);return d&&dcDays(name)>=d.need?d.id:'none'}
+const decoCls=a=>{const id=decoOf(a.name);return id&&id!=='none'?' dc dc-'+id:''};
+const dcMine=a=>!S.own&&S.me&&S.me.name===a.name;
+function decoKarte(a){const mine=dcMine(a);if(!mine&&!S.own)return '';
+  const n=dcDays(a.name),cur=decoOf(a.name);const nx=DECO.find(d=>d.need>n);
+  return `<section class="dck" id="deco"><div class="dckh"><b>🎨 カードの飾り</b><span>ログイン <b class="num">${n}</b>日${nx?`・次の解放まであと <b class="num">${nx.need-n}</b>日`:'・すべて解放済み'}</span></div>
+   ${mine?'':'<p class="dcks">管理者プレビュー（選べるのは本人だけです）</p>'}
+   <div class="dckl">${DECO.map(d=>{const lk=n<d.need,on=cur===d.id;
+     return `<button type="button" class="dco${lk?' lk':''}${on?' on':''}" data-dco="${d.id}"${lk||!mine?' aria-disabled="true"':''} aria-pressed="${on}">
+      <span class="dcm${d.id!=='none'?' dc dc-'+d.id:''}"><span class="dcmn">${esc(a.name)}</span><span class="dcmb"></span><span class="dcmb s"></span>${lk?'<span class="dck-l" aria-hidden="true">🔒</span>':''}</span>
+      <span class="dcol"><b>${esc(d.lab)}</b><small>${esc(d.desc)}</small><small>${lk?`🔒 あと${d.need-n}日`:on?'✓ 使用中':d.need?`${d.need}日で解放`:'最初から'}</small></span></button>`}).join('')}</div>
+   <div class="status" id="dcm"></div></section>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-dco]');if(!b)return;e.preventDefault();
+  const a=S.me&&{name:S.me.name};const m=$('#dcm');
+  if(!a||!dcMine(a)){if(m)m.textContent='飾りを選べるのは本人だけです';return}
+  const d=DECO.find(x=>x.id===b.dataset.dco);if(!d)return;
+  if(dcDays(a.name)<d.need){if(m)m.textContent=`「${d.lab}」はログイン${d.need}日で解放されます（あと${d.need-dcDays(a.name)}日）`;return}
+  if(decoOf(a.name)===d.id)return;
+  const old=S.DC[S.uid];S.DC={...S.DC,[S.uid]:{name:a.name,s:d.id,at:new Date().toISOString()}};render();
+  try{await api('deco',{uid:S.uid,name:a.name,s:d.id});const m2=$('#dcm');if(m2)m2.textContent=`「${d.lab}」にしました`}
+  catch(err){const o={...S.DC};if(old)o[S.uid]=old;else delete o[S.uid];S.DC=o;render();const m2=$('#dcm');if(m2)m2.textContent='保存できませんでした。時間をおいてもう一度お試しください'}});
 
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
