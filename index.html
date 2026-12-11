@@ -1207,6 +1207,19 @@ html.s3lock,html.s3lock body{overflow:hidden!important}
 .c3lkt{display:grid;gap:2px;line-height:1.5;text-align:center}.c3lkt b{font:600 11px/1.2 "Chakra Petch",sans-serif;letter-spacing:.18em;color:#d8c38a}
 .c3lkt span{font-size:12.5px;color:var(--mute)}.c3lkt em{font-style:normal;color:var(--ink);font-weight:700}
 .c3lkt .c3dir{justify-self:center;margin-top:6px}
+.adb.gu .gupk{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.gufb{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,#d4af37,#f3d77a);color:#0b1630;font-weight:800;cursor:pointer}
+.gufb:focus-within{outline:2px solid #fff;outline-offset:2px}
+.gurb{font-size:.82rem;opacity:.8;display:flex;align-items:center;gap:6px}
+.gul{display:grid;gap:6px;margin:8px 0}
+.gur{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.05);border-left:4px solid #8296b3;font-size:.88rem}
+.gur span{font-size:.8rem;opacity:.85}.gur.nw{border-color:#b6f23a}.gur.dp{border-color:#8296b3;opacity:.75}.gur.sm{border-color:#ffb020}.gur.sk{border-color:#ff5470;opacity:.75}
+.gur select{max-width:100%;padding:4px 6px;border-radius:8px;background:#0b1630;color:#fff;border:1px solid #ffffff40}
+.gunk{font-size:.8rem;opacity:.75;margin:6px 0}
+.gubt{display:flex;gap:10px;margin-top:10px}
+.gubt button{padding:9px 16px;border-radius:10px;border:0;font-weight:800;background:#22d3ee;color:#04121f;cursor:pointer}
+.gubt button[disabled]{opacity:.4;cursor:default}.gubt button.sec{background:transparent;color:inherit;border:1px solid #ffffff40}
+.gun{opacity:.8}.gue{color:#ff8a9b}.guok{color:#b6f23a;font-weight:700}
 </style>
 </head>
 <body>
@@ -3085,6 +3098,130 @@ document.addEventListener('change',async e=>{if(e.target.id!=='c3bf'||!S.own||!S
     if(st())st().textContent=`アップロード中… ${a.name}`;try{const up=await S.assets.upload(await c3Blob(f));m[a.name]=up.id;const no=c3NumOf(f);if(no)nn[a.name]=no;ok.push(a.name)}catch(_){ng.push(f.name)}}
   try{if(ok.length)await c3Save(m,nn)}catch(_){ng.push('（保存に失敗）');ok=[]}
   render();const s2=$('#c3bm');if(s2)s2.textContent=(ok.length?`登録しました：${ok.join('、')}`:'')+(ng.length?`　登録できなかったファイル：${ng.join('、')}`:'')});
+
+// ===== 試合CSVの自動反映（管理タブ・管理者だけ） =====
+// 記録アプリの一球ごとのCSVを選ぶと、ブラウザの中で集計して static/gs（試合タブ）・static/gsb（3D球場・打者）・static/gsbp（3D球場・投手）を更新する。
+// 集計ルールは karte/gamestats/agg.py・sb.py と同じ：横浜国立大学の行だけ／紅白戦は両側とも数える／名簿(SPR)外は除外／20行未満のCSVは無視。
+// 二重取り込み防止：同じ日・同じ相手の試合がすでにあり、選手ごとの成績が完全に一致したら「取り込み済み」としてスキップ。
+// 同じ日・同じ相手で中身が違うとき（ダブルヘッダー or 訂正版）は自動では入れず、選んだときだけ「別の試合として追加」か「置き換え」。
+const GU={YN:'横浜国立大学',
+  H1:new Set('安打 左安 中安 右安 遊安 二安 三安 一安 投安 捕安'.split(' ')),H2:new Set('２塁打 左２ 中２ 右２ 三２ 一２ 遊２ 二２'.split(' ')),
+  H3:new Set('３塁打 右３ 中３ 左３'.split(' ')),HR:new Set('右本 左本 中本 本塁打'.split(' ')),BB:new Set('四球 申敬遠 敬遠'.split(' ')),K:new Set('空三振 見三振 三振 振逃'.split(' ')),
+  BK:['PA','H1','H2','H3','HR','BB','HBP','K','SH','SF','INT','OUT','RBI'],PK:['NP','OUTS','BF','H','HR','K','BB','R','ER'],
+  DIRS:['L','CL','C','CR','R'],TY:['ゴロ','ライナー','フライ'],PKS:['ストレート','スライダー','カーブ','カットボール','チェンジアップ','ツーシーム','フォーク','その他']};
+function guCsv(t){t=String(t).replace(/^﻿/,'');const R=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===',' ){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);f='';R.push(row);row=[]}else f+=c}
+  if(f!==''||row.length){row.push(f);R.push(row)}
+  const H=(R.shift()||[]).map(h=>h.trim());return R.filter(r=>r.some(x=>x!=='')).map(r=>{const o={};H.forEach((h,i)=>o[h]=r[i]==null?'':r[i]);return o})}
+function guCls(r){if(GU.H1.has(r))return'H1';if(GU.H2.has(r)||r.endsWith('２'))return'H2';if(GU.H3.has(r)||r.endsWith('３'))return'H3';if(GU.HR.has(r)||r.endsWith('本'))return'HR';
+  if(GU.BB.has(r))return'BB';if(r==='死球')return'HBP';if(GU.K.has(r))return'K';if(r.includes('犠飛'))return'SF';if(r.includes('犠打')||r.includes('ギ'))return'SH';if(r.includes('妨'))return'INT';return'OUT'}
+function guCode(r){if(r.includes('本'))return 4;if(r.includes('３'))return 3;if(r.includes('２'))return 2;if(r.includes('安'))return 1;if(r.includes('失'))return 5;if(r.includes('邪'))return 6;if(r.includes('犠打')||r.includes('バント'))return 7;return 0}
+const guInt=v=>{const n=parseInt(v,10);return isFinite(n)?n:0};
+// 1試合分を集計（roster: nz(名前)→表示名）
+function guGame(rows,roster,fname){
+  if(rows.length<20)return{skip:'行が少なすぎます（'+rows.length+'行）',f:fname};
+  const YN=GU.YN,d0=String(rows[0]['日付']||'').trim(),m=d0.match(/^(\d{4})\D(\d{1,2})\D(\d{1,2})/);if(!m)return{skip:'日付が読めません',f:fname};
+  const y=+m[1],mo=+m[2],dd=+m[3],gid=`${y}${String(mo).padStart(2,'0')}${String(dd).padStart(2,'0')}`;
+  const teams=new Set();rows.forEach(r=>{teams.add(r['投手チーム']);teams.add(r['打者チーム'])});const opp=[...teams].filter(t=>t&&t!==YN);
+  if(!teams.has(YN))return{skip:'横浜国立大学の試合ではありません',f:fname};
+  const o=(opp[0]||'紅白戦').replace(/　/g,'');
+  const B={},P={},SP={},SB={},SBP={},HC={},unk={};const cnt=(M,n,K)=>M[n]||(M[n]=Object.fromEntries(K.map(x=>[x,0])));
+  for(const r of rows){const res=String(r['打席結果']||'').trim();
+    if(r['打者チーム']===YN&&res){const n=nz(r['打者名']);
+      if(roster[n]){const s=cnt(B,roster[n],GU.BK);s.PA++;s[guCls(res)]++;s.RBI+=guInt(r['打点数'])}else unk[r['打者名']]=(unk[r['打者名']]||0)+1}
+    if(r['投手チーム']===YN){const n=nz(r['投手名']);
+      if(!roster[n]){unk[r['投手名']]=(unk[r['投手名']]||0)+1}
+      else{const s=cnt(P,roster[n],GU.PK);s.NP++;
+        if(String(r['アウトカウント']).trim()!==''||String(r['投球後アウトカウント']).trim()!==''){const o0=guInt(r['アウトカウント']),o1=guInt(r['投球後アウトカウント']);s.OUTS+=o1>=o0?o1-o0:3-o0}
+        if(res){const c=guCls(res);s.BF++;if(['H1','H2','H3','HR'].includes(c))s.H++;if(c==='HR')s.HR++;if(c==='K')s.K++;if(c==='BB'||c==='HBP')s.BB++}
+        s.R+=guInt(r['得点数']);s.ER+=guInt(r['自責点'])}}
+    // 打球（スプレーチャート・3D球場）
+    const di=GU.DIRS.indexOf(r['打球方向']);if(!res||di<0)continue;
+    const ti=GU.TY.indexOf(r['打球性質']);let fp=String(r['第一捕球者']||'')||'0';if(!/^\d$/.test(fp))fp='0';
+    const code=`${di}${ti<0?0:ti}${guCode(res)}${fp}`;
+    if(r['打者チーム']===YN){const n=nz(r['打者名']);if(roster[n]){const nm=roster[n];(SB[nm]=SB[nm]||[]).push(code);
+      const q=SP[nm]||(SP[nm]={d:[0,0,0,0,0],h:[0,0,0,0,0],t:[0,0,0],sc:{}});q.d[di]++;if(['H1','H2','H3','HR'].includes(guCls(res)))q.h[di]++;if(ti>=0)q.t[ti]++;const st=r['打者打席左右'];q.sc[st]=(q.sc[st]||0)+1}}
+    if(r['投手チーム']===YN){const n=nz(r['投手名']);if(roster[n]){const nm=roster[n];let pk=GU.PKS.indexOf(r['球種']);if(pk<0)pk=7;
+      (SBP[nm]=SBP[nm]||[]).push(code+(r['打者打席左右']==='左'?'1':'0')+pk);const hc=HC[nm]||(HC[nm]={});const hd=r['投手投げ手左右'];hc[hd]=(hc[hd]||0)+1}}}
+  return{f:fname,gid,d:`${mo}/${dd}`,o,ymd:gid,B,P,SP,SB,SBP,HC,unk,rows:rows.length}}
+const guRowsOf=(GSx,k)=>{const out={b:{},p:{}};for(const t of['b','p'])for(const n in(GSx[t]||{})){const r=GSx[t][n].find(x=>x[0]===k);if(r)out[t][n]=r.slice(1).join(',')}return out};
+const guSig=(g)=>{const b={},p={};for(const n in g.B)b[n]=GU.BK.map(x=>g.B[n][x]).join(',');for(const n in g.P)p[n]=GU.PK.map(x=>g.P[n][x]).join(',');return{b,p}};
+const guEq=(a,b)=>{for(const t of['b','p']){const ka=Object.keys(a[t]).sort(),kb=Object.keys(b[t]).sort();if(ka.join('|')!==kb.join('|'))return false;if(ka.some(k=>a[t][k]!==b[t][k]))return false}return true};
+// 既存の試合と照合：new / dup（取り込み済み）/ same（同じ日・相手で中身が違う）
+function guCheck(GSx,g){const sig=guSig(g);const same=Object.keys(GSx.g||{}).filter(k=>k.split('_')[0]===g.gid&&(GSx.g[k][1]===g.o));
+  for(const k of same)if(guEq(guRowsOf(GSx,k),sig))return{st:'dup',k};return same.length?{st:'same',ks:same}:{st:'new'}}
+const guMode=(c)=>{let best='',n=-1;for(const k in c)if(c[k]>n){n=c[k];best=k}return best};
+// 集計結果を足し込む。base が null なら作り直し。replaceK を指定するとその試合を消してから足す。
+function guMerge(base,gsb,gsbp,games){
+  const G=base?JSON.parse(JSON.stringify(base)):{g:{},bk:GU.BK,pk:GU.PK,b:{},p:{},sp:{}};G.bk=GU.BK;G.pk=GU.PK;G.sp=G.sp||{};
+  const SB=Object.assign({},base?gsb||{}:{}),SBP=Object.assign({},base?gsbp||{}:{});
+  for(const g of games){
+    if(g.replaceK){const k=g.replaceK;delete G.g[k];for(const t of['b','p'])for(const n in G[t]){G[t][n]=G[t][n].filter(x=>x[0]!==k);if(!G[t][n].length)delete G[t][n]}}
+    let k=g.replaceK||g.gid,i=2;while(G.g[k])k=`${g.gid}_${i++}`;G.g[k]=[g.d,g.o];
+    for(const n in g.B)(G.b[n]=G.b[n]||[]).push([k,...GU.BK.map(x=>g.B[n][x])]);
+    for(const n in g.P)(G.p[n]=G.p[n]||[]).push([k,...GU.PK.map(x=>g.P[n][x])]);
+    for(const t of['b','p'])for(const n in G[t])G[t][n].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+    if(!g.replaceK){ // 置き換え時の打球データは引けない（試合ごとに持っていない）ので、置き換えでは打球は足さない
+      for(const n in g.SP){const a=g.SP[n],o=G.sp[n]||(G.sp[n]={d:[0,0,0,0,0],h:[0,0,0,0,0],t:[0,0,0],s:''});
+        for(let i=0;i<5;i++){o.d[i]+=a.d[i];o.h[i]+=a.h[i]}for(let i=0;i<3;i++)o.t[i]+=a.t[i];
+        o.sc=o.sc||{};for(const s in a.sc)o.sc[s]=(o.sc[s]||0)+a.sc[s];if(!o.s||!base)o.s=guMode(o.sc)}
+      for(const n in g.SB)SB[n]=(SB[n]||'')+g.SB[n].join('');
+      for(const n in g.SBP){const prev=SBP[n]||'';const hd=prev?prev[0]:(guMode(g.HC[n]||{})==='左'?'L':'R');SBP[n]=(prev?prev:hd)+g.SBP[n].join('')}}}
+  for(const n in G.sp)delete G.sp[n].sc;
+  return{G,SB,SBP}}
+
+// ---- 画面（管理タブの末尾に追加） ----
+S.gu=null;
+function guRoster(){const r={};for(const k in(SPR||{}))r[nz(k)]=k;return r}
+function guReadFile(f){return new Promise((ok,ng)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=()=>ng(fr.error);fr.readAsText(f,'utf-8')})}
+async function guPick(files,rebuild){const roster=guRoster();if(!Object.keys(roster).length){S.gu={err:'名簿（写真の一覧）が読み込めていません。少し待ってからもう一度選んでください。'};guDraw();return}
+  S.gu={busy:true};guDraw();const list=[];
+  for(const f of[...files]){try{list.push(guGame(guCsv(await guReadFile(f)),roster,f.name))}catch(e){list.push({skip:'読み込めませんでした：'+(e.message||e),f:f.name})}}
+  list.sort((a,b)=>(a.gid||'').localeCompare(b.gid||'')||a.f.localeCompare(b.f));
+  // 選んだファイル同士の重複
+  const seen={};for(const g of list){if(g.skip)continue;const key=g.gid+'|'+g.o+'|'+JSON.stringify(guSig(g));if(seen[key]){g.skip='同じ内容のCSVを2回選んでいます';continue}seen[key]=1}
+  const base=rebuild?{g:{},b:{},p:{}}:GS;
+  for(const g of list){if(g.skip)continue;g.ck=guCheck(base,g);g.use=g.ck.st==='new';g.act='add'}
+  S.gu={list,rebuild};guDraw()}
+function guDraw(){const el=$('#gsup');if(!el)return;const U=S.gu;let h='';if(U){const d=$('#adb-gs');if(d)d.open=true}{const em=$('#adb-gs h3 em');if(em)em.textContent=Object.keys(GS.g||{}).length+'試合'}
+  if(!U){h=''}else if(U.busy)h='<p class="gun">集計中…</p>';else if(U.err)h=`<p class="gue">${esc(U.err)}</p>`;else if(U.done)h=`<p class="guok">✓ ${esc(U.done)}</p>`;
+  else{const L=U.list;const unk={};
+    h=`<div class="gul">${L.map((g,i)=>{if(g.skip)return`<div class="gur sk"><b>${esc(g.f)}</b><span>スキップ：${esc(g.skip)}</span></div>`;
+      for(const n in g.unk)unk[n]=(unk[n]||0)+g.unk[n];
+      const nb=Object.keys(g.B).length,np=Object.keys(g.P).length,info=`${esc(g.d)} vs ${esc(g.o)}・打者${nb}人・投手${np}人`;
+      if(g.ck.st==='dup')return`<div class="gur dp"><b>${info}</b><span>取り込み済み（同じ成績の試合があります）→ 二重には数えません</span></div>`;
+      if(g.ck.st==='same')return`<div class="gur sm"><b>${info}</b><span>⚠ 同じ日・同じ相手の試合がすでにあります（中身は違います）</span>
+        <select data-guact="${i}"><option value="skip"${!g.use?' selected':''}>入れない</option><option value="add"${g.use&&g.act==='add'?' selected':''}>別の試合として追加（ダブルヘッダー）</option><option value="rep"${g.use&&g.act==='rep'?' selected':''}>今の試合と置き換え（訂正版）</option></select></div>`;
+      return`<div class="gur nw"><label><input type="checkbox" data-guuse="${i}"${g.use?' checked':''}> <b>${info}</b></label><span>新しい試合</span></div>`}).join('')}</div>`;
+    const un=Object.entries(unk).sort((a,b)=>b[1]-a[1]);
+    if(un.length)h+=`<p class="gunk">名簿にない名前（集計から外します）：${un.slice(0,12).map(([n,c])=>esc(n)+'（'+c+'）').join('、')}${un.length>12?' ほか':''}</p>`;
+    const n=L.filter(g=>!g.skip&&g.use).length;
+    h+=`<div class="gubt"><button type="button" id="gugo"${n?'':' disabled'}>${U.rebuild?`この${n}試合で全部作り直す`:`${n}試合を反映する`}</button><button type="button" id="gucl" class="sec">やめる</button></div>`}
+  el.innerHTML=h}
+async function guSave(){const U=S.gu;if(!U||!U.list)return;const use=U.list.filter(g=>!g.skip&&g.use);if(!use.length)return;
+  if(U.rebuild&&!confirm(`今の試合データを消して、選んだ${use.length}試合だけで作り直します。よろしいですか？`))return;
+  for(const g of use)g.replaceK=(g.ck.st==='same'&&g.act==='rep')?g.ck.ks[0]:null;
+  const R=guMerge(U.rebuild?null:GS,S.GSB,S.GSBP,use);const now=new Date().toISOString();
+  S.gu={busy:true};guDraw();
+  try{await S.db.doc('static/gs').set({m:R.G,at:now});await S.db.doc('static/gsb').set({m:R.SB,v:1,at:now});await S.db.doc('static/gsbp').set({m:R.SBP,v:1,at:now});
+    GS=R.G;mkGSI();S.GSB=R.SB;S.GSBP=R.SBP;
+    const rep=use.filter(g=>g.replaceK).length;
+    S.gu={done:`${use.length}試合を反映しました（全${Object.keys(R.G.g).length}試合）。試合タブと3D球場に反映済みです。${rep?'※置き換えた試合の打球（3D球場・打球方向）は前のまま残ります。直すときは全試合のCSVを選んで「全部作り直す」にしてください。':''}`}}
+  catch(e){S.gu={err:'保存できませんでした：'+(e.message||e)}}
+  guDraw()}
+function guBox(){const n=Object.keys(GS.g||{}).length;const ks=Object.keys(GS.g||{}).sort();const last=ks.length?GS.g[ks[ks.length-1]]:null;
+  return`<details class="adb adv gu" id="adb-gs"${S.gu?' open':''}><summary><h3><span aria-hidden="true">⚾</span>試合CSVを追加<em>${n}試合</em></h3></summary>
+   <p class="adnt">記録アプリの試合CSV（一球ごと）を選ぶと、試合タブの成績と3D球場の打球に自動で反映します。何本でもまとめて選べます。取り込み済みの試合は二重に数えません。${last?`最新：${esc(last[0])} vs ${esc(last[1])}`:''}</p>
+   <div class="gupk"><label class="gufb"><input type="file" id="gufile" accept=".csv,text/csv" multiple hidden>📂 CSVを選ぶ</label>
+   <label class="gurb"><input type="checkbox" id="gurb"> 選んだCSVだけで全部作り直す（全試合を選ぶとき）</label></div><div id="gsup"></div></details>`}
+{const _a=admPage;admPage=function(L){_a.apply(this,arguments);const el=$('#adm');if(!el||!S.own||!S.main)return;el.insertAdjacentHTML('beforeend',guBox());guDraw()}}
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='gufile'&&t.files&&t.files.length){guPick(t.files,$('#gurb')&&$('#gurb').checked);t.value='';return}
+  if(t.dataset&&t.dataset.guuse!=null&&S.gu&&S.gu.list){S.gu.list[+t.dataset.guuse].use=t.checked;guDraw();return}
+  if(t.dataset&&t.dataset.guact!=null&&S.gu&&S.gu.list){const g=S.gu.list[+t.dataset.guact];g.use=t.value!=='skip';g.act=t.value==='rep'?'rep':'add';guDraw()}});
+document.addEventListener('click',e=>{if(e.target.closest('#gugo')){e.preventDefault();guSave()}else if(e.target.closest('#gucl')){e.preventDefault();S.gu=null;guDraw()}});
 
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
