@@ -1262,6 +1262,38 @@ html[data-ntr]:not([data-ssn]) #ntrfx{display:block}
 .fig svg .blr,.fig svg.drw circle.blr{fill:none;stroke:var(--teal);stroke-width:2;animation:blRip .9s ease-out both;transform-box:fill-box;transform-origin:center;pointer-events:none}
 @keyframes blRip{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(3.4)}}
 /* ntr-end */
+
+/* ===== 週末のハイライト動画（紺×金） ===== */
+.wkh{position:relative;display:flex;gap:14px;align-items:center;margin:0 0 16px;padding:12px;border-radius:18px;overflow:hidden;color:#f4f1e8;
+ background:linear-gradient(120deg,#0b1838 0%,#14275a 60%,#0b1838 100%);box-shadow:0 6px 22px rgba(0,0,0,.35),inset 0 0 0 1px rgba(216,178,90,.45)}
+.wkh::before{content:"";position:absolute;right:-50px;bottom:4px;width:220px;height:26px;background:#d8b25a;transform:rotate(-36deg);opacity:.85}
+.wkh::after{content:"";position:absolute;right:-40px;bottom:-14px;width:200px;height:12px;background:#22366e;transform:rotate(-36deg)}
+.wkhth{position:relative;flex:none;width:84px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;border:2px solid #d8b25a;padding:0;background:#050b1c;cursor:pointer}
+.wkhth canvas{width:100%;height:100%;display:block}
+.wkhpl{position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;background:rgba(216,178,90,.92);color:#050b1c;display:grid;place-items:center;font-size:15px;padding-left:3px}
+.wkhin{position:relative;z-index:1;min-width:0;flex:1}
+.wkhk{font:700 11px "Chakra Petch",sans-serif;letter-spacing:.12em;color:#d8b25a;display:flex;align-items:center;gap:6px}
+.wkhnew{background:#e0484f;color:#fff;border-radius:6px;padding:1px 6px;font-size:10px;letter-spacing:.05em;animation:hlnw 1.6s ease-in-out infinite}
+@keyframes hlnw{50%{opacity:.55}}
+.wkhh{font:800 22px "Shippori Mincho B1",serif;color:#f3dc95;margin:2px 0}
+.wkhs{font-size:13px;line-height:1.5;color:#dfe3f0}.wkhs b{color:#f3dc95}
+.wkhbt{display:flex;gap:8px;margin:8px 0 4px;flex-wrap:wrap}
+.wkhbt button,.wkhctl button,.wkhmsg button,.wkhmsg a{font:700 13px "Zen Kaku Gothic New",sans-serif;border-radius:999px;padding:7px 14px;border:1px solid #d8b25a;background:transparent;color:#f3dc95;cursor:pointer;text-decoration:none;display:inline-block}
+.wkhbt button[data-a="p"],.wkhctl button[data-a="p"],.wkhmsg button{background:#d8b25a;color:#050b1c}
+.wkh small{display:block;font-size:11px;color:#9aa6c4}
+.wkhm{position:fixed;inset:0;z-index:9999;background:rgba(3,6,14,.92);display:grid;place-items:center;padding:12px}
+.wkhm[hidden]{display:none}
+body.wkho{overflow:hidden}
+.wkhbox{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:100%}
+.wkhbox canvas{height:min(76vh,calc((100vw - 24px)*16/9));aspect-ratio:9/16;width:auto;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 0 1px rgba(216,178,90,.5);background:#050b1c}
+.wkhx{position:absolute;top:-6px;right:-6px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid #d8b25a;background:#0b1838;color:#f3dc95;font-size:22px;line-height:1;cursor:pointer}
+.wkhctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.wkhm.play .wkhctl button{opacity:.45;pointer-events:none}
+.wkhm.rec .wkhbox canvas{box-shadow:0 0 0 3px #e0484f,0 10px 40px rgba(0,0,0,.6)}
+.wkhmsg{max-width:min(92vw,420px);text-align:center;color:#dfe3f0;font-size:13px;line-height:1.6;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.wkhmsg:empty{display:none}.wkhmsg small{flex-basis:100%;color:#9aa6c4;font-size:11px}
+@media (min-width:760px){.wkh{padding:14px 18px}.wkhth{width:96px}.wkhh{font-size:26px}}
+/* ===== /hl */
 </style>
 </head>
 <body>
@@ -1295,6 +1327,7 @@ html[data-ntr]:not([data-ssn]) #ntrfx{display:block}
   </div>
   <div class="cd" id="cd" hidden></div>
   <div class="bdy" id="bd" hidden></div>
+  <div class="wkh" id="wkh" hidden></div>
   <div class="pwa" id="pwarn" hidden></div>
   <div class="seg" id="hseg" role="tablist" aria-label="表示の切り替え"><button type="button" role="tab" data-h="p" aria-selected="true">選手<small id="segc"></small></button><button type="button" role="tab" data-h="g" aria-selected="false">学年・強化</button><button type="button" role="tab" data-h="w" aria-selected="false">ペアトレ</button><button type="button" role="tab" data-h="t" aria-selected="false">チーム状況</button><button type="button" role="tab" data-h="f" aria-selected="false">速報</button><button type="button" role="tab" data-h="r" aria-selected="false">練習</button><button type="button" role="tab" data-h="a" aria-selected="false" hidden>管理</button></div>
   <div id="secW" class="hsec" hidden><div id="pw"></div></div>
@@ -1679,6 +1712,7 @@ function render(){
   if(S.main){const LD=lastDate(S.main);const wk=L.filter(x=>x.w.some(p=>LD-p.d<7*864e5)).length;$('#thst').innerHTML=`<div><b>${L.length}<small>人</small></b><span>PLAYERS</span></div><div><b>${LD?md(new Date(LD)):'—'}</b><span>LATEST</span></div><div><b>${L.length?Math.round(wk/L.length*100):0}<small>%</small></b><span>今週の記録率</span></div>`}
   if(S.main)cdHome(L);
   if(S.main)try{bdHome(L)}catch(_){}
+  if(S.main)try{hlHome(L)}catch(_){}
   pwWarn();
   S.hv=S.hv||'p';for(const [id,k] of [['#secP','p'],['#secG','g'],['#secT','t'],['#secW','w'],['#secF','f'],['#secR','r'],['#secA','a']])$(id).hidden=S.hv!==k;
   for(const b of $('#hseg').querySelectorAll('button'))b.setAttribute('aria-selected',b.dataset.h===S.hv);$('#segc').textContent=L.length?L.length+'人':'';
@@ -3317,6 +3351,223 @@ function anBall(){if(AN.rm())return;const sv=document.querySelector('#fw > svg.d
  // 選手紹介の幕が消えて、グラフが画面に入ってから投げる
  whenNoIntro(()=>{if(!('IntersectionObserver' in window))return go();const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();setTimeout(go,150)}},{threshold:.4});io.observe(sv)})}
 // ntr-end
+// ===== 週末のハイライト動画（今週のYNU） =====
+// 毎週日曜18時に、その週（月〜日）の記録から15秒の縦長動画をブラウザ内で作る。データから毎回描くので保存は不要。
+// 流れ：オープニング → 👑増量王 → 目標達成・体重の自己最高・トレーニングの鬼・ログイン称号 → チーム平均体重の推移と2/28まで。
+// 音はWeb Audioで合成（BGM・効果音とも自作、著作権の心配なし）。保存はMediaRecorder（mp4が使える端末はmp4）。
+const HL={W:720,H:1280,T:15,key:'',D:null,busy:0};
+const HLC={navy:'#0b1838',navy2:'#050b1c',gold:'#d8b25a',gold2:'#f3dc95',ink:'#f4f1e8',mute:'#9aa6c4',red:'#e0484f',grn:'#7fe0a0',org:'#ffa23a'};
+const hlE={out:x=>1-(1-x)**3,io:x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2,back:x=>{const c=1.70158,d=c+1;return 1+d*(x-1)**3+c*(x-1)**2},cl:x=>Math.max(0,Math.min(1,x))};
+const hlP=(t,a,b)=>hlE.cl((t-a)/(b-a));
+const hlWD='日月火水木金土';
+// 対象の週：日曜18時を過ぎたらその週、それまでは前の週（月曜0時〜翌月曜0時）。?hld=YYYY-MM-DD で確認用に日付を指定できる
+function hlWeek(now){const q=new URLSearchParams(location.search).get('hld');let n=now||new Date();if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q))n=new Date(q+'T20:00:00');
+  const d=new Date(n.getFullYear(),n.getMonth(),n.getDate());const dow=d.getDay();const mon=new Date(d);mon.setDate(d.getDate()-((dow+6)%7));
+  const sunEve=dow===0&&n.getHours()>=18;if(!sunEve)mon.setDate(mon.getDate()-7);const end=new Date(mon);end.setDate(mon.getDate()+7);return {mon,end,k:`${mon.getFullYear()}-${mon.getMonth()+1}-${mon.getDate()}`}}
+const hlMD=d=>`${d.getMonth()+1}/${d.getDate()}`;
+function hlData(L){const wk=hlWeek();const {mon,end}=wk;const sun=new Date(end-864e5);
+  const day=x=>+new Date(x.getFullYear(),x.getMonth(),x.getDate());
+  const Ds=fbDates(L).slice().sort((a,b)=>a-b);const inW=Ds.filter(k=>k>=+mon&&k<+end);
+  const D={wk,mon,sun,dates:inW.map(k=>new Date(k)),king:[],kingV:0,items:[],n:0};
+  // チーム平均（計測日ごと）
+  const avg=Ds.filter(k=>k<+end).map(k=>{const R=fbData(L,k);const V=R.map(r=>r.v);return {d:new Date(k),v:V.reduce((s,x)=>s+x,0)/V.length,n:V.length}}).filter(p=>p.n);
+  D.avg=avg.slice(-12);D.avg0=avg[0]||null;const pre=avg.filter(p=>+p.d<+mon).pop();const last=avg[avg.length-1];
+  D.avgLast=last||null;D.avgWk=last&&pre&&+last.d>=+mon?last.v-pre.v:NaN;
+  if(!inW.length){D.empty=1;return D}
+  const goalT=[],pbT=[];const gain=[];
+  for(const a of L){const ws=a.w.slice().sort((x,y)=>x.d-y.d);const wi=ws.filter(p=>day(p.d)>=+mon&&day(p.d)<+end),bf=ws.filter(p=>day(p.d)<+mon);
+    if(wi.length)D.n++;if(!wi.length||!bf.length)continue;const lb=bf[bf.length-1],lw=wi[wi.length-1];
+    const g=Math.round((lw.v-lb.v)*10)/10;gain.push({a,g,from:lb,to:lw});
+    const up=!(isFinite(a.goal)&&a.goal<ws[0].v);
+    const best=up?Math.max(...wi.map(p=>p.v)):Math.min(...wi.map(p=>p.v));
+    if(isFinite(a.goal)&&(up?lb.v<a.goal&&best>=a.goal:lb.v>a.goal&&best<=a.goal)){goalT.push({a,v:best,sub:`${f1(best)}kg（目標 ${f1(a.goal)}kg）`});continue}
+    if(bf.length>=3){const pv=up?Math.max(...bf.map(p=>p.v)):Math.min(...bf.map(p=>p.v));const m=Math.round((up?best-pv:pv-best)*10)/10;
+      if(m>0)pbT.push({a,m,v:best,sub:`${f1(best)}kg（これまで ${f1(pv)}kg）`})}}
+  const mx=Math.max(0,...gain.map(x=>x.g));if(mx>0){D.kingV=mx;D.king=gain.filter(x=>x.g===mx).slice(0,3)}
+  if(goalT.length)D.items.push({ic:'🎯',lab:'目標体重 達成！',c:HLC.grn,P:goalT});
+  if(pbT.length)D.items.push({ic:'⚡',lab:'体重 自己最高を更新',c:HLC.gold2,P:pbT.sort((x,y)=>y.m-x.m),more:pbT.length});
+  try{const M=titlesAll();const oni=[];for(const a of L)for(const t of (M[nk(a.name)]||[]))if(t.k==='oni')oni.push({a,sub:t.desc.replace(/^第\d+週の/,'')});
+    if(oni.length)D.items.push({ic:'👹',lab:'トレーニングの鬼',c:HLC.red,P:oni})}catch(_){}
+  // ログイン称号：今週はじめて届いた段階だけ
+  try{const now=new Date();const lg=[];for(const a of L){const st=(S.ST||{})[a.name]||(S.ST||{})[nk(a.name)];if(!st)continue;
+      const t=LOGIN_T.find(x=>st.cur>=x[0]);if(!t)continue;const hit=new Date(now-(st.cur-t[0])*864e5);if(+hit>=+mon)lg.push({a,sub:`${t[1]}（${st.cur}日連続）`,n:st.cur})}
+    if(lg.length)D.items.push({ic:'🔥',lab:'ログイン称号 GET',c:HLC.org,P:lg.sort((x,y)=>y.n-x.n)})}catch(_){}
+  D.items=D.items.slice(0,4);return D}
+// --- 写真：ブラウザに読み込み済みの画像（同じオリジンのblob）を使う ---
+async function hlBmp(b){try{return await createImageBitmap(b)}catch(_){return await new Promise(ok=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src=URL.createObjectURL(b)})}}
+let HLSPR=null;
+async function hlImg(a){try{if(a.photo&&/^[\w-]+$/.test(a.photo)){const b=await blobOf(a.photo);if(b){const im=await hlBmp(b);if(im)return {im,sx:0,sy:0,sw:im.width,sh:im.height}}}}catch(_){}
+  try{const i=sprI(a.name);if(i>=0&&SPRID){if(!HLSPR){const b=await blobOf(SPRID);HLSPR=b?await hlBmp(b):0}
+    if(HLSPR){const cw=HLSPR.width/8,ch=HLSPR.height/7;return {im:HLSPR,sx:(i%8)*cw,sy:Math.floor(i/8)*ch,sw:cw,sh:ch}}}}catch(_){}return null}
+async function hlLoad(D){const L=[...D.king.map(x=>x.a),...D.items.flatMap(it=>it.P.slice(0,6).map(p=>p.a))];D.img={};
+  await Promise.all(L.map(async a=>{if(!(a.name in D.img))D.img[a.name]=null;D.img[a.name]=await hlImg(a)}));
+  try{await Promise.all(['700 64px "Zen Kaku Gothic New"','800 64px "Shippori Mincho B1"','64px Anton','700 40px "Chakra Petch"'].map(f=>document.fonts.load(f,'今週の増量王あと日0123456789')))}catch(_){}
+  return D}
+// --- 描画 ---
+function hlRR(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function hlFont(c,s,px,f,maxW){let p=px;do{c.font=f.replace('$',p);if(c.measureText(s).width<=maxW)break;p-=2}while(p>12);return p}
+function hlPhoto(c,D,a,x,y,w,h,r,ring){const P=D.img[a.name];c.save();
+  if(ring){c.shadowColor='rgba(243,220,149,.55)';c.shadowBlur=36;hlRR(c,x-ring,y-ring,w+ring*2,h+ring*2,r+ring);const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,HLC.gold2);g.addColorStop(.5,HLC.gold);g.addColorStop(1,'#8a6a25');c.fillStyle=g;c.fill();c.shadowBlur=0}
+  hlRR(c,x,y,w,h,r);c.clip();
+  if(P){const k=Math.max(w/P.sw,h/P.sh);const sw=w/k,sh=h/k;c.drawImage(P.im,P.sx+(P.sw-sw)/2,P.sy+(P.sh-sh)*.3,sw,sh,x,y,w,h)}
+  else{const g=c.createLinearGradient(x,y,x,y+h);g.addColorStop(0,'#24345f');g.addColorStop(1,'#101a36');c.fillStyle=g;c.fillRect(x,y,w,h);c.fillStyle=HLC.gold2;c.textAlign='center';c.textBaseline='middle';c.font=`700 ${Math.round(h*.46)}px "Zen Kaku Gothic New"`;c.fillText([...a.name][0]||'',x+w/2,y+h/2+h*.03)}
+  c.restore()}
+function hlCrown(c,x,y,s,col){c.save();c.translate(x,y);c.scale(s/60,s/60);c.fillStyle=col||HLC.gold2;c.beginPath();c.moveTo(4,34);c.lineTo(2,10);c.lineTo(16,22);c.lineTo(30,4);c.lineTo(44,22);c.lineTo(58,10);c.lineTo(56,34);c.closePath();c.fill();c.fillRect(4,36,52,6);
+  for(const [cx,cy] of [[2,9],[30,3.5],[58,9]]){c.beginPath();c.arc(cx,cy,3.4,0,7);c.fill()}c.restore()}
+function hlBg(c,t){const {W,H}=HL;const g=c.createRadialGradient(W/2,H*.38,60,W/2,H*.5,H*.8);g.addColorStop(0,'#1b2f63');g.addColorStop(.55,HLC.navy);g.addColorStop(1,HLC.navy2);c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.save();c.globalAlpha=.07;c.strokeStyle=HLC.gold;c.lineWidth=2;const o=(t*40)%60;for(let i=-30;i<40;i++){c.beginPath();c.moveTo(i*60+o,0);c.lineTo(i*60+o-H*.5,H);c.stroke()}c.restore();
+  // 筆跡風の帯（速報タブと同じ紺×金）
+  c.save();c.globalAlpha=.9;c.translate(W,0);c.rotate(-.62);c.fillStyle=HLC.gold;c.fillRect(-120,40,420,18);c.fillStyle='#22366e';c.fillRect(-60,70,360,30);c.restore();
+  c.save();c.globalAlpha=.9;c.translate(0,H);c.rotate(-.62);c.fillStyle=HLC.gold;c.fillRect(-300,-70,420,16);c.fillStyle='#22366e';c.fillRect(-300,-40,380,26);c.restore();
+  // 光の粒
+  c.save();for(let i=0;i<26;i++){const x=(i*173)%W,y=((i*311)+t*(18+i%5*6))%H;c.globalAlpha=.08+(i%4)*.04;c.fillStyle=i%3?HLC.gold2:'#fff';c.beginPath();c.arc(x,H-y,1.5+(i%3),0,7);c.fill()}c.restore()}
+function hlBug(c,D,t){const a=hlP(t,2.05,2.4);if(a<=0)return;c.save();c.globalAlpha=a;const y=46;
+  c.fillStyle=HLC.gold;c.fillRect(36,y,108,44);c.fillStyle=HLC.navy2;c.font='40px Anton';c.textBaseline='middle';c.textAlign='center';c.fillText('YNU',90,y+23);
+  c.fillStyle='rgba(5,11,28,.85)';c.fillRect(144,y,262,44);c.fillStyle=HLC.ink;c.font='700 22px "Chakra Petch"';c.textAlign='left';c.fillText('WEEKLY HIGHLIGHT',160,y+23);
+  c.fillStyle=HLC.mute;c.font='700 24px "Chakra Petch"';c.textAlign='right';c.fillText(`${hlMD(D.mon)} – ${hlMD(D.sun)}`,684,y+23);c.restore()}
+function hlTicker(c,D,t){const a=hlP(t,2.2,2.6)*(1-hlP(t,13.85,14.15));if(a<=0)return;const {W,H}=HL;const y=H-92;c.save();c.globalAlpha=a;
+  c.fillStyle=HLC.gold;c.fillRect(0,y,W,52);c.fillStyle=HLC.navy2;c.fillRect(0,y,150,52);c.fillStyle=HLC.gold2;c.font='700 24px "Chakra Petch"';c.textBaseline='middle';c.textAlign='center';c.fillText('YNU NEWS',75,y+27);
+  c.beginPath();c.rect(150,y,W-150,52);c.clip();const s=D.tick;c.font='700 26px "Zen Kaku Gothic New"';const w=c.measureText(s).width;const x=150-((t-2.2)*130)%w;c.fillStyle=HLC.navy2;c.textAlign='left';c.fillText(s,x+16,y+27);c.fillText(s,x+16+w,y+27);c.restore()}
+function hlOpen(c,D,t){if(t>2.3)return;const {W}=HL;const out=hlP(t,1.75,2.15);c.save();c.globalAlpha=1-out;c.translate(W/2,640);c.scale(1+out*.5,1+out*.5);c.translate(-W/2,-640);
+  const b=hlE.out(hlP(t,.05,.4));c.save();c.translate(W/2,660);c.rotate(-.12);c.fillStyle=HLC.gold;c.fillRect(-W*b,-120,W*2*b,240);c.fillStyle=HLC.navy2;c.fillRect(-W*b,-120,W*2*b,10);c.fillRect(-W*b,110,W*2*b,10);c.restore();
+  const a1=hlE.out(hlP(t,.25,.6));c.globalAlpha=(1-out)*a1;c.fillStyle=HLC.ink;c.font='800 64px "Shippori Mincho B1"';c.textAlign='center';c.textBaseline='alphabetic';c.fillText('今週の',W/2-200*(1-a1),470);
+  const a2=hlP(t,.45,.75);const s2=1.5-.5*hlE.back(a2);c.globalAlpha=(1-out)*a2;c.save();c.translate(W/2,740);c.scale(s2,s2);c.font='300px Anton';c.fillStyle=HLC.navy2;c.fillText('YNU',8,8);c.fillStyle=HLC.navy;c.fillText('YNU',0,0);c.restore();
+  const a3=hlP(t,.8,1.1);c.globalAlpha=(1-out)*a3;c.fillStyle=HLC.ink;c.font='700 34px "Chakra Petch"';c.fillText(`${D.mon.getFullYear()}.${D.mon.getMonth()+1}.${D.mon.getDate()} MON  —  ${D.sun.getMonth()+1}.${D.sun.getDate()} SUN`,W/2,880);
+  c.fillStyle=HLC.gold2;c.font='700 28px "Chakra Petch"';c.fillText('WEEKLY  HIGHLIGHT',W/2,930);c.restore();
+  if(t>1.95&&t<2.2){c.save();c.globalAlpha=(1-hlP(t,1.95,2.2))*.85;c.fillStyle='#fff';c.fillRect(0,0,W,HL.H);c.restore()}}
+function hlKing(c,D,t){if(t<2||t>5.75)return;const {W}=HL;const u=t-2;const ex=hlE.io(hlP(t,5.3,5.7));c.save();c.translate(-W*ex,0);c.globalAlpha=1-ex*.6;
+  const h=hlE.out(hlP(u,.05,.4));c.globalAlpha*=h;hlCrown(c,W/2-46,150-30*(1-h),92);c.fillStyle=HLC.gold2;c.font='800 60px "Shippori Mincho B1"';c.textAlign='center';c.textBaseline='alphabetic';c.fillText('今週の増量王',W/2,300-30*(1-h));c.globalAlpha=1-ex*.6;
+  if(!D.king.length){c.globalAlpha*=hlP(u,.4,.8);c.fillStyle=HLC.ink;c.font='700 46px "Zen Kaku Gothic New"';c.fillText(D.empty?'今週は計測がありませんでした':'今週は増えた人がいませんでした',W/2,640);c.font='700 32px "Zen Kaku Gothic New"';c.fillStyle=HLC.mute;c.fillText('来週こそ、ここに名前を！',W/2,710);c.restore();return}
+  // 光の筋
+  c.save();c.translate(W/2,580);c.rotate(u*.35);c.globalAlpha=.16*hlP(u,.2,.6);c.fillStyle=HLC.gold2;for(let i=0;i<14;i++){c.rotate(Math.PI/7);c.beginPath();c.moveTo(0,0);c.lineTo(-40,-720);c.lineTo(40,-720);c.closePath();c.fill()}c.restore();
+  const K=D.king;const n=K.length;const sz=n===1?400:n===2?300:210,gap=n===1?0:28;const tw=n*sz+(n-1)*gap;
+  K.forEach((k,i)=>{const p=hlP(u,.15+i*.12,.6+i*.12);if(p<=0)return;const s=hlE.back(p);const x=W/2-tw/2+i*(sz+gap),y=360+(400-sz)/2;c.save();c.translate(x+sz/2,y+sz/2);c.scale(s,s);c.translate(-(x+sz/2),-(y+sz/2));hlPhoto(c,D,k.a,x,y,sz,sz,26,8);c.restore();
+    if(n>1){c.globalAlpha=p;c.fillStyle=HLC.ink;hlFont(c,k.a.name,34,'700 $px "Zen Kaku Gothic New"',sz);c.fillText(k.a.name,x+sz/2,y+sz+50);c.globalAlpha=1-ex*.6}});
+  const nm=hlP(u,.45,.75);c.globalAlpha=(1-ex*.6)*nm;
+  if(n===1){const a=K[0].a;c.fillStyle=HLC.ink;hlFont(c,a.name,76,'700 $px "Zen Kaku Gothic New"',640);c.fillText(a.name,W/2,856);c.fillStyle=HLC.mute;c.font='700 30px "Zen Kaku Gothic New"';c.fillText(`${a.pos||''}${a.gr?'・'+num(a.gr)+'年':''}`,W/2,902)}
+  const st=hlP(u,.75,.95);if(st>0){const s=2.4-1.4*hlE.out(st);const sh=st<1?0:Math.max(0,1-(u-.95)/.25)*8;c.save();c.globalAlpha=(1-ex*.6)*st;c.translate(W/2+(sh?Math.sin(u*90)*sh:0),1115);c.scale(s,s);c.rotate(-.04);
+    c.font='180px Anton';c.textAlign='center';c.lineWidth=14;c.strokeStyle=HLC.navy2;c.lineJoin='round';const tx=`+${D.kingV.toFixed(1)}`;c.strokeText(tx,-40,0);const g=c.createLinearGradient(0,-150,0,0);g.addColorStop(0,'#fff3c4');g.addColorStop(1,HLC.gold);c.fillStyle=g;c.fillText(tx,-40,0);
+    const tw2=c.measureText(tx).width;c.font='80px Anton';c.strokeText('kg',tw2/2-10+40,0);c.fillText('kg',tw2/2-10+40,0);c.restore()}
+  c.restore()}
+function hlItem(c,D,it,u,dd,idx,tot){const {W}=HL;const inn=hlE.out(hlP(u,0,.28)),out=hlE.io(hlP(u,dd-.25,dd));c.save();c.translate(W*(1-inn)-W*out,0);
+  c.fillStyle='rgba(5,11,28,.55)';hlRR(c,40,170,W-80,960,30);c.fill();c.strokeStyle=it.c;c.globalAlpha=.6;c.lineWidth=3;c.stroke();c.globalAlpha=1;
+  c.fillStyle=it.c;hlRR(c,70,200,W-140,96,20);c.fill();c.fillStyle=HLC.navy2;c.textAlign='left';c.textBaseline='middle';c.font='52px sans-serif';c.fillText(it.ic,92,250);
+  hlFont(c,it.lab,46,'700 $px "Zen Kaku Gothic New"',W-340);c.fillText(it.lab,166,252);c.textAlign='right';c.font='700 26px "Chakra Petch"';c.fillText(`${idx+1}/${tot}`,W-92,252);c.textAlign='center';c.textBaseline='alphabetic';
+  const P=it.P;const n=Math.min(P.length,6);
+  if(n===1){const p=P[0];const s=hlE.back(hlP(u,.12,.5));c.save();c.translate(W/2,560);c.scale(s,s);c.translate(-W/2,-560);hlPhoto(c,D,p.a,W/2-190,360,380,380,24,6);c.restore();
+    c.globalAlpha=hlP(u,.3,.55);c.fillStyle=HLC.ink;hlFont(c,p.a.name,68,'700 $px "Zen Kaku Gothic New"',600);c.fillText(p.a.name,W/2,840);c.fillStyle=it.c;hlFont(c,p.sub,38,'700 $px "Zen Kaku Gothic New"',600);c.fillText(p.sub,W/2,910)}
+  else{const cols=n<=4?2:3,rows=Math.ceil(n/cols);const sz=cols===2?(rows===1?250:220):170;const gx=cols===2?40:26,gy=rows===1?0:92;const tw=cols*sz+(cols-1)*gx,th=rows*(sz+gy);const y0=330+(760-th)/2-20;
+    for(let i=0;i<n;i++){const p=P[i];const r=Math.floor(i/cols),k=i%cols;const inRow=Math.min(cols,n-r*cols);const x=W/2-(inRow*sz+(inRow-1)*gx)/2+k*(sz+gx),y=y0+r*(sz+gy+20);
+      const q=hlP(u,.1+i*.08,.4+i*.08);if(q<=0)continue;const s=hlE.back(q);c.save();c.translate(x+sz/2,y+sz/2);c.scale(s,s);c.translate(-(x+sz/2),-(y+sz/2));hlPhoto(c,D,p.a,x,y,sz,sz,18,4);c.restore();
+      c.globalAlpha=q;c.fillStyle=HLC.ink;hlFont(c,p.a.name,30,'700 $px "Zen Kaku Gothic New"',sz+gx-6);c.fillText(p.a.name,x+sz/2,y+sz+38);c.fillStyle=it.c;hlFont(c,p.sub,21,'700 $px "Zen Kaku Gothic New"',sz+gx-6);c.fillText(p.sub,x+sz/2,y+sz+68);c.globalAlpha=1}
+    if(P.length>n){c.globalAlpha=hlP(u,.5,.8);c.fillStyle=HLC.mute;c.font='700 30px "Zen Kaku Gothic New"';c.fillText(`ほか ${P.length-n}人`,W/2,1090)}}
+  c.restore()}
+function hlParade(c,D,t){if(t<5.4||t>11.1)return;const its=D.items;const T0=5.5,T1=11;
+  if(!its.length){const u=t-T0;const it={ic:'💪',lab:'今週もナイスファイト！',c:HLC.gold2,P:[]};const inn=hlE.out(hlP(u,0,.3)),out=hlE.io(hlP(t,10.7,11));const {W}=HL;c.save();c.globalAlpha=inn*(1-out);
+    c.fillStyle=HLC.gold2;c.font='700 54px "Zen Kaku Gothic New"';c.textAlign='center';c.fillText(it.ic+' '+it.lab,W/2,520);c.fillStyle=HLC.ink;c.font='700 40px "Zen Kaku Gothic New"';c.fillText(D.empty?'計測のない週でした':`今週 体重を記録した人`,W/2,620);
+    if(!D.empty){c.font='200px Anton';c.fillStyle=HLC.gold;c.fillText(String(D.n),W/2-40,840);c.font='700 60px "Zen Kaku Gothic New"';c.fillText('人',W/2+130,840)}c.restore();return}
+  const dd=(T1-T0)/its.length;const i=Math.min(its.length-1,Math.floor((t-T0)/dd));if(i<0)return;hlItem(c,D,its[i],t-T0-i*dd,dd,i,its.length)}
+function hlTeam(c,D,t){if(t<10.9)return;const {W}=HL;const u=t-11;const a=hlE.out(hlP(u,0,.35));c.save();c.globalAlpha=a;c.textAlign='center';c.textBaseline='alphabetic';
+  c.fillStyle=HLC.gold2;c.font='800 56px "Shippori Mincho B1"';c.fillText('チーム平均体重',W/2,210+20*(1-a));c.fillStyle=HLC.mute;c.font='700 24px "Zen Kaku Gothic New"';c.fillText('計測日ごとの平均（4年生を除く）',W/2,252);
+  const A=D.avg;if(A.length>=2){const x0=96,x1=W-70,y0=310,y1=700;const vs=A.map(p=>p.v);let lo=Math.floor(Math.min(...vs)-.4),hi=Math.ceil(Math.max(...vs)+.4);if(hi-lo<2)hi=lo+2;
+    const X=i=>x0+(x1-x0)*i/(A.length-1),Y=v=>y1-(y1-y0)*(v-lo)/(hi-lo);
+    c.strokeStyle='rgba(154,166,196,.25)';c.lineWidth=1.5;c.fillStyle=HLC.mute;c.font='700 22px "Chakra Petch"';c.textAlign='right';
+    for(let k=0;k<=2;k++){const v=lo+(hi-lo)*k/2;c.beginPath();c.moveTo(x0,Y(v));c.lineTo(x1,Y(v));c.stroke();c.fillText(v.toFixed(1),x0-12,Y(v)+8)}
+    c.textAlign='center';for(const i of [0,Math.floor((A.length-1)/2),A.length-1])c.fillText(hlMD(A[i].d),X(i),y1+38);
+    const pr=hlE.io(hlP(u,.25,1.7));const m=(A.length-1)*pr;const k=Math.floor(m),f=m-k;const pts=A.slice(0,k+1).map((p,i)=>[X(i),Y(p.v)]);if(k<A.length-1)pts.push([X(k)+(X(k+1)-X(k))*f,Y(A[k].v+(A[k+1].v-A[k].v)*f)]);
+    if(pts.length>1){const g=c.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'rgba(216,178,90,.45)');g.addColorStop(1,'rgba(216,178,90,0)');c.beginPath();c.moveTo(pts[0][0],y1);pts.forEach(p=>c.lineTo(p[0],p[1]));c.lineTo(pts[pts.length-1][0],y1);c.closePath();c.fillStyle=g;c.fill();
+      c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.strokeStyle=HLC.gold2;c.lineWidth=7;c.lineJoin='round';c.shadowColor='rgba(243,220,149,.7)';c.shadowBlur=18;c.stroke();c.shadowBlur=0;
+      const e=pts[pts.length-1];c.fillStyle='#fff';c.beginPath();c.arc(e[0],e[1],9+(pr>=1?Math.sin(u*8)*2:0),0,7);c.fill()}
+    if(pr>=1){const l=A[A.length-1];const e=[X(A.length-1),Y(l.v)];const q=hlE.back(hlP(u,1.7,1.95));c.save();c.translate(e[0]-70,e[1]-62);c.scale(q,q);c.fillStyle=HLC.gold;hlRR(c,-80,-30,160,56,14);c.fill();c.fillStyle=HLC.navy2;c.font='34px Anton';c.textAlign='center';c.fillText(`${l.v.toFixed(1)}kg`,0,12);c.restore()}
+    const d0=D.avg0?hlL2(D):'';c.globalAlpha=a*hlP(u,1.6,1.9);c.fillStyle=HLC.ink;c.font='700 36px "Zen Kaku Gothic New"';c.textAlign='center';c.fillText(d0,W/2,800)}
+  const cd=hlP(u,2,2.25);if(cd>0){const ms=Math.max(0,DL-Date.now()),d=Math.floor(ms/864e5);c.globalAlpha=cd;c.fillStyle=HLC.ink;c.font='700 36px "Zen Kaku Gothic New"';c.fillText('目標体重の締切 2/28 まで',W/2,866);
+    const s=2-hlE.out(cd);c.save();c.translate(W/2,1112);c.scale(s,s);c.font='700 54px "Zen Kaku Gothic New"';c.fillStyle=HLC.ink;c.textAlign='right';c.fillText('あと',-120,0);c.font='205px Anton';c.textAlign='center';c.lineWidth=12;c.strokeStyle=HLC.navy2;c.strokeText(String(d),0,0);c.fillStyle=HLC.gold;c.fillText(String(d),0,0);c.font='700 54px "Zen Kaku Gothic New"';c.fillStyle=HLC.ink;c.textAlign='left';c.fillText('日',130,0);c.restore()}
+  const cl=hlP(u,3.15,3.45);if(cl>0){c.globalAlpha=cl;c.fillStyle=HLC.gold2;c.font='800 44px "Shippori Mincho B1"';c.fillText('来週も、積み上げよう。',W/2,1200)}
+  c.restore()}
+function hlL2(D){const a=D.avg0,l=D.avgLast;if(!a||!l)return '';const s=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1);return `${hlMD(a.d)}から ${s(l.v-a.v)}kg`+(isFinite(D.avgWk)?` ／ 今週 ${s(D.avgWk)}kg`:'')}
+function hlDraw(c,D,t){const {W,H}=HL;c.save();c.clearRect(0,0,W,H);hlBg(c,t);hlOpen(c,D,t);hlKing(c,D,t);hlParade(c,D,t);hlTeam(c,D,t);hlBug(c,D,t);hlTicker(c,D,t);
+  c.fillStyle=HLC.gold;c.fillRect(0,0,W*hlE.cl(t/HL.T),6);
+  if(t>14.6){c.globalAlpha=hlP(t,14.6,15);c.fillStyle=HLC.navy2;c.fillRect(0,0,W,H)}c.restore()}
+function hlTick(D){const s=[];if(D.dates.length)s.push(`今週の計測 ${D.dates.map(d=>`${hlMD(d)}(${hlWD[d.getDay()]})`).join('・')}`);if(D.n)s.push(`記録した人 ${D.n}人`);
+  if(D.avgLast)s.push(`チーム平均 ${D.avgLast.v.toFixed(1)}kg`+(isFinite(D.avgWk)?`（今週 ${D.avgWk>=0?'+':'−'}${Math.abs(D.avgWk).toFixed(1)}）`:''));
+  if(D.king.length)s.push(`増量王 ${D.king.map(k=>k.a.name).join('・')} +${D.kingV.toFixed(1)}kg`);s.push(`2/28まで あと${Math.floor(Math.max(0,DL-Date.now())/864e5)}日`);return s.join('　◆　')+'　◆　'}
+// --- 音（すべて合成。BGM 120BPM：D–Bm–G–A、効果音：ジングル・ライザー・インパクト・スタンプ・ベル・ウーッシュ） ---
+function hlAudio(ac,out,t0,D){const m=ac.createGain();m.gain.value=.5;const cp=ac.createDynamicsCompressor();cp.threshold.value=-16;cp.knee.value=6;cp.ratio.value=8;cp.attack.value=.002;cp.release.value=.15;const og=ac.createGain();og.gain.value=1.35;m.connect(cp);cp.connect(og);og.connect(out);
+  const nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const nd=nb.getChannelData(0);let sd=7;for(let i=0;i<nd.length;i++){sd=(sd*16807)%2147483647;nd[i]=sd/1073741823.5-1}
+  const env=(g,t,a,p,d,s)=>{g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(p,t+a);g.gain.setTargetAtTime(s||0.0001,t+a,d)};
+  const tone=(type,f,t,dur,vol,o)=>{o=o||{};const os=ac.createOscillator();os.type=type;os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+(o.tt||dur));if(o.det)os.detune.value=o.det;
+    const g=ac.createGain();env(g,t,o.a||.005,vol,o.d||dur/3);let n=os;if(o.lp){const fl=ac.createBiquadFilter();fl.type='lowpass';fl.frequency.setValueAtTime(o.lp,t);if(o.lpTo)fl.frequency.exponentialRampToValueAtTime(o.lpTo,t+dur);fl.Q.value=o.q||1;os.connect(fl);n=fl}
+    n.connect(g);g.connect(o.to2||m);os.start(t);os.stop(t+dur+.05)};
+  const noise=(t,dur,vol,o)=>{o=o||{};const s=ac.createBufferSource();s.buffer=nb;s.loop=true;const f=ac.createBiquadFilter();f.type=o.type||'highpass';f.frequency.setValueAtTime(o.f||6000,t);if(o.fTo)f.frequency.exponentialRampToValueAtTime(o.fTo,t+dur);f.Q.value=o.q||.7;
+    const g=ac.createGain();if(o.rise){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+dur);g.gain.linearRampToValueAtTime(0.0001,t+dur+.02)}else env(g,t,o.a||.002,vol,o.d||dur/4);
+    s.connect(f);f.connect(g);g.connect(m);s.start(t,(t*13)%0.9);s.stop(t+dur+.1)};
+  const kick=t=>{tone('sine',150,t,.35,.95,{to:42,tt:.12,d:.09})};
+  const snare=(t,v)=>{noise(t,.18,(v||.4),{type:'bandpass',f:1900,q:.8,d:.05});tone('triangle',190,t,.1,.25,{to:140,d:.03})};
+  const hat=(t,v)=>noise(t,.05,v||.09,{f:8000,d:.012});
+  const crash=(t,v)=>noise(t,1.2,(v||.22)*.6,{f:6500,d:.22});
+  const N=x=>440*2**((x-69)/12);
+  const brass=(t,notes,dur,vol)=>{for(const x of notes)for(const det of [-9,0,9])tone('sawtooth',N(x),t,dur,(vol||.06),{a:.02,d:dur*.5,lp:900,lpTo:3800,q:2,det})};
+  const bass=(t,x,dur)=>tone('sawtooth',N(x),t,dur,.16,{a:.005,d:dur*.6,lp:420,q:3});
+  const bell=(t,x)=>{tone('sine',N(x),t,.7,.18,{d:.22});tone('sine',N(x)*2.76,t,.4,.05,{d:.08})};
+  const whoosh=(t,d)=>noise(t,d||.35,.16,{type:'bandpass',f:500,fTo:5000,q:1.2,rise:1});
+  const T=x=>t0+x;
+  // オープニングのジングル
+  brass(T(0),[62,66,69],.25,.07);kick(T(0));crash(T(0),.16);
+  [74,78,81,86].forEach((x,i)=>{tone('square',N(x),T(.3+i*.12),.16,.07,{d:.06,lp:3000});tone('triangle',N(x-12),T(.3+i*.12),.16,.06,{d:.06})});
+  brass(T(.85),[62,66,69,74],.9,.06);noise(T(1.1),.9,.12,{f:800,fTo:9000,rise:1});
+  // 増量王の登場
+  tone('sine',110,T(2),1.2,.9,{to:32,tt:.9,d:.35});noise(T(2),.5,.35,{type:'lowpass',f:900,d:.12});crash(T(2),.3);brass(T(2),[62,66,69,74],.6,.07);
+  snare(T(2.8),.7);kick(T(2.8));tone('square',N(86),T(2.8),.25,.05,{d:.08,lp:4000});
+  // BGM（2〜11秒、13〜14.6秒）
+  const CH=[[50,[62,66,69]],[47,[59,62,66]],[43,[59,62,67]],[45,[61,64,69]],[50,[62,66,69]]];
+  for(let b=2;b<11;b+=.5){const i=Math.floor((b-2)/2)%CH.length;const k=Math.round((b-2)/.5);kick(T(b));if(k%2===1)snare(T(b),.32);hat(T(b+.25));hat(T(b),.05);
+    bass(T(b),CH[i][0]+(k%4===3?12:0),.22);bass(T(b+.25),CH[i][0]+12,.18);if(k%4===0&&b>=3.5)brass(T(b),CH[i][1],.22,.035)}
+  // パレード：カードごとにウーッシュ＋ベル
+  const n=Math.max(1,D.items.length),dd=5.5/n;for(let i=0;i<n;i++){const s=5.5+i*dd;whoosh(T(s-.3),.32);bell(T(s+.12),[81,83,86,88][i%4]);bell(T(s+.3),[86,88,90,93][i%4])}
+  // チーム平均：グラフが伸びる上昇音 → カウントダウンでドン
+  whoosh(T(10.7),.35);crash(T(11),.12);brass(T(11),[55,59,62,67],1.9,.035);
+  for(let b=11;b<13;b+=.25)hat(T(b),.05);tone('sawtooth',N(55),T(11.2),1.6,.05,{to:N(79),tt:1.6,lp:1200,lpTo:6000,a:.3,d:1});noise(T(12.2),.8,.11,{f:1000,fTo:9000,rise:1});
+  tone('sine',100,T(13),1,.9,{to:34,tt:.8,d:.3});crash(T(13),.3);brass(T(13),[62,66,69,74,78],1.3,.06);
+  for(let b=13;b<14.6;b+=.5){kick(T(b));if(Math.round((b-13)/.5)%2===1)snare(T(b),.3);hat(T(b+.25))}
+  brass(T(14.1),[62,66,69,74],.9,.05);bell(T(14.1),86);bell(T(14.25),90);kick(T(14.1));crash(T(14.1),.18);
+  m.gain.setValueAtTime(.5,T(14.5));m.gain.linearRampToValueAtTime(0.0001,T(15))}
+// --- 再生と保存 ---
+function hlMime(){if(!window.MediaRecorder)return '';for(const m of ['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1,mp4a','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'])try{if(MediaRecorder.isTypeSupported(m))return m}catch(_){}return ''}
+const hlMute=()=>lsG('ynu-hlm')==='1';
+function hlPlay(rec){const D=HL.D;if(!D||HL.busy)return;const cv=$('#wkhcv');const c=cv.getContext('2d');let ac=null,st=0;const mute=hlMute()&&!rec;
+  try{if(!mute||rec){ac=new (window.AudioContext||window.webkitAudioContext)();}}catch(_){ac=null}
+  let mr=null,chunks=[],dest=null;const mime=rec?hlMime():'';
+  if(rec){if(!mime||!cv.captureStream){hlMsg('この端末のブラウザでは動画の保存ができません（Chrome や Safari の新しい版でお試しください）');return}
+    const vs=cv.captureStream(30);if(ac){dest=ac.createMediaStreamDestination();for(const tr of dest.stream.getAudioTracks())vs.addTrack(tr)}
+    try{mr=new MediaRecorder(vs,{mimeType:mime,videoBitsPerSecond:5e6})}catch(_){mr=new MediaRecorder(vs)}mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)}}
+  HL.busy=1;$('#wkhm').classList.add('play');$('#wkhm').classList.toggle('rec',!!rec);hlMsg(rec?'動画を作っています… 再生が終わるまでこの画面のままお待ちください（15秒）':'');
+  const go=()=>{const t0=ac?ac.currentTime+.08:0;if(ac){const o=ac.createGain();o.connect(ac.destination);if(dest)o.connect(dest);if(rec&&hlMute())o.disconnect(ac.destination);hlAudio(ac,o,t0,D)}
+    if(mr)mr.start(200);st=performance.now()+80;
+    const step=()=>{const t=ac?ac.currentTime-t0:(performance.now()-st)/1e3;hlDraw(c,D,Math.max(0,Math.min(HL.T,t)));if(t<HL.T+.15&&HL.busy){HL.raf=requestAnimationFrame(step);return}
+      HL.busy=0;$('#wkhm').classList.remove('play','rec');hlDraw(c,D,14.3);if(ac)setTimeout(()=>ac.close().catch(()=>{}),300);
+      if(mr&&mr.state!=='inactive'){mr.onstop=()=>hlDone(new Blob(chunks,{type:(mr.mimeType||mime).split(';')[0]}));mr.stop()}};
+    HL.raf=requestAnimationFrame(step)};
+  const rd=Promise.resolve(D.ready).catch(()=>{});if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});rd.then(go)}
+function hlMsg(s){const m=$('#wkhmsg');if(m)m.innerHTML=s}
+function hlDone(b){const ext=/mp4/.test(b.type)?'mp4':'webm';const D=HL.D;const fn=`YNU_今週のハイライト_${D.mon.getMonth()+1}${String(D.mon.getDate()).padStart(2,'0')}.${ext}`;const url=URL.createObjectURL(b);HL.file=new File([b],fn,{type:b.type});
+  const sh=navigator.canShare&&navigator.canShare({files:[HL.file]});
+  hlMsg(`<b>動画ができました</b>（${(b.size/1048576).toFixed(1)}MB・${ext.toUpperCase()}）${sh?'<button type="button" id="wkhsh">📤 LINEなどに送る</button>':''}<a href="${url}" download="${esc(fn)}">⬇ 端末に保存</a>${ext==='webm'?'<small>※この端末ではWebM形式になります。LINEに貼れないときはiPhoneのSafariかAndroidのChromeで保存してください。</small>':''}`);
+  const bt=$('#wkhsh');if(bt)bt.onclick=()=>navigator.share({files:[HL.file],title:'今週のYNU'}).catch(()=>{})}
+function hlOpenM(rec){if(!HL.D)return;let m=$('#wkhm');if(!m){m=document.createElement('div');m.id='wkhm';m.className='wkhm';m.setAttribute('role','dialog');m.setAttribute('aria-label','今週のハイライト動画');
+    m.innerHTML=`<div class="wkhbox"><button type="button" class="wkhx" aria-label="閉じる">×</button><canvas id="wkhcv" width="${HL.W}" height="${HL.H}"></canvas><div class="wkhctl"><button type="button" data-a="p">▶ もう一度</button><button type="button" data-a="m"></button><button type="button" data-a="r">⬇ 動画で保存</button></div><div class="wkhmsg" id="wkhmsg"></div></div>`;
+    document.body.appendChild(m);m.onclick=e=>{if(e.target===m||e.target.closest('.wkhx')){HL.busy=0;cancelAnimationFrame(HL.raf);m.hidden=true;document.body.classList.remove('wkho');return}
+      const b=e.target.closest('[data-a]');if(!b||HL.busy)return;const a=b.dataset.a;if(a==='p')hlPlay();else if(a==='r')hlPlay(1);else if(a==='m'){lsS('ynu-hlm',hlMute()?'0':'1');hlMuteLab()}}}
+  m.hidden=false;document.body.classList.add('wkho');hlMuteLab();hlMsg('');lsS('ynu-hlw',HL.D.wk.k);const nw=$('#wkh .wkhnew');if(nw)nw.remove();hlPlay(rec)}
+function hlMuteLab(){const b=document.querySelector('#wkhm [data-a="m"]');if(b)b.textContent=hlMute()?'🔇 音なし':'🔊 音あり'}
+function hlHome(L){const el=$('#wkh');if(!el)return;const key=[hlWeek().k,lastDate(L),L.length,Object.keys(S.ST||{}).length].join('|');if(key===HL.key)return;HL.key=key;
+  const D=hlData(L);D.tick=hlTick(D);HL.D=D;el.hidden=false;const nw=lsG('ynu-hlw')!==D.wk.k;
+  el.innerHTML=`<button type="button" class="wkhth" aria-label="今週のハイライト動画を再生"><canvas width="${HL.W}" height="${HL.H}"></canvas><span class="wkhpl" aria-hidden="true">▶</span></button>
+   <div class="wkhin"><div class="wkhk">🎬 WEEKLY HIGHLIGHT${nw?'<span class="wkhnew">NEW</span>':''}</div><div class="wkhh">今週のYNU</div><div class="wkhs">${hlMD(D.mon)}〜${hlMD(D.sun)} の出来事を15秒で。${D.king.length?`増量王は <b>${D.king.map(k=>esc(k.a.name)).join('・')}</b>！`:''}</div>
+   <div class="wkhbt"><button type="button" data-a="p">▶ 再生</button><button type="button" data-a="r">⬇ 動画で保存</button></div><small>毎週日曜18時に新しくなります・保存した動画はLINEに貼れます</small></div>`;
+  el.onclick=e=>{const b=e.target.closest('[data-a],.wkhth');if(!b)return;hlOpenM(b.dataset.a==='r')};
+  D.ready=hlLoad(D);D.ready.then(()=>{if(HL.D!==D)return;const cv=el.querySelector('canvas');if(cv)hlDraw(cv.getContext('2d'),D,D.king.length?4.2:1.2)}).catch(()=>{})}
+window.__hl={HL,hlDraw,hlAudio};
+// ===== /hl
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
 const pwN=v=>String(v||'').normalize('NFKC').replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s　]/g,'');
