@@ -1220,6 +1220,48 @@ html.s3lock,html.s3lock body{overflow:hidden!important}
 .gubt button{padding:9px 16px;border-radius:10px;border:0;font-weight:800;background:#22d3ee;color:#04121f;cursor:pointer}
 .gubt button[disabled]{opacity:.4;cursor:default}.gubt button.sec{background:transparent;color:inherit;border:1px solid #ffffff40}
 .gun{opacity:.8}.gue{color:#ff8a9b}.guok{color:#b6f23a;font-weight:700}
+
+/* ===== ナイター配色（夜 19:00〜翌6:00 JST に自動。季節デザイン期間中は季節が優先） ===== */
+html[data-ntr]:not([data-ssn]){--bg:#020605;--panel:#08110e;--panel2:#0c1914;--rule:#173126;--mute:#8aa99b;--ink:#eef8f1;--cy:#5df2a4;--teal:#5df2a4;--tealbg:rgba(93,242,164,.1);--paper:#08110e;--up:#d8ff6b}
+html[data-ntr]:not([data-ssn]) body{background-color:#020605;background-image:radial-gradient(60% 45% at 0% -8%,rgba(255,240,200,.16),transparent 70%),radial-gradient(60% 45% at 100% -8%,rgba(255,240,200,.16),transparent 70%),radial-gradient(90% 50% at 50% 115%,rgba(46,160,96,.22),transparent 70%),linear-gradient(180deg,#040a0c 0%,#020605 55%,#03120b 100%);background-size:100% 100%;background-attachment:fixed}
+html[data-ntr]:not([data-ssn]) .top{background:rgba(2,6,5,.88)}
+html[data-ntr]:not([data-ssn]) .top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,236,180,.7) 20%,rgba(255,236,180,.15) 50%,rgba(255,236,180,.7) 80%,transparent);pointer-events:none}
+html[data-ntr]:not([data-ssn]) .bnav{background:rgba(2,6,5,.95)}
+html[data-ntr]:not([data-ssn]) .seg,html[data-ntr]:not([data-ssn]) #kv .knav,html[data-ntr]:not([data-ssn]) .tabs{background:rgba(2,8,6,.9)}
+html[data-ntr]:not([data-ssn]) .th{border-color:rgba(255,236,180,.35)}
+html[data-ntr]:not([data-ssn]) .th-grid{background-image:repeating-linear-gradient(90deg,rgba(80,200,120,.09) 0 44px,rgba(80,200,120,.03) 44px 88px)}
+html[data-ntr]:not([data-ssn]) .th::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(50% 60% at 8% 0%,rgba(255,244,214,.22),transparent 70%),radial-gradient(50% 60% at 92% 0%,rgba(255,244,214,.22),transparent 70%);mix-blend-mode:screen}
+html[data-ntr]:not([data-ssn]) .pc::after{background:linear-gradient(90deg,#fff3c8,var(--cy) 35%,transparent)}
+html[data-ntr]:not([data-ssn]) .pc:hover{box-shadow:0 0 0 1px rgba(255,236,180,.25),0 10px 30px rgba(255,236,180,.08)}
+html[data-ntr]:not([data-ssn]) .fig polyline{filter:drop-shadow(0 0 6px rgba(93,242,164,.65))}
+html[data-ntr]:not([data-ssn]) .vitals .v{text-shadow:0 0 18px rgba(255,236,180,.35)}
+html[data-ntr]:not([data-ssn]) .note{background:linear-gradient(90deg,rgba(93,242,164,.12),rgba(93,242,164,.02));border-color:rgba(93,242,164,.35)}
+/* 照明塔・光の筋・芝 */
+#ntrfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:none}
+html[data-ntr]:not([data-ssn]) #ntrfx{display:block}
+#ntrfx .nl{position:absolute;top:calc(var(--hh,64px) + 10px);width:clamp(64px,9vw,120px);aspect-ratio:2/1;border-radius:4px;background:radial-gradient(circle,#fffbea 0 34%,rgba(255,240,190,.5) 46%,transparent 62%) 0 0/20% 33.4%,#1a2420;box-shadow:0 0 22px 6px rgba(255,240,200,.35),0 0 80px 30px rgba(255,236,180,.12);opacity:.9}
+#ntrfx .nl.l{left:max(2vw,8px);transform:rotate(-8deg)}#ntrfx .nl.r{right:max(2vw,8px);transform:rotate(8deg)}
+#ntrfx .nl::after{content:"";position:absolute;left:50%;top:100%;width:6px;height:60vh;margin-left:-3px;background:linear-gradient(#1a2420,rgba(26,36,32,0))}
+#ntrfx .nb{position:absolute;top:calc(var(--hh,64px) + 30px);width:70vw;height:120vh;background:linear-gradient(180deg,rgba(255,242,205,.13),rgba(255,242,205,.03) 55%,transparent 85%);mix-blend-mode:screen;filter:blur(6px)}
+#ntrfx .nb.l{left:0;transform-origin:0 0;clip-path:polygon(4% 0,9% 0,100% 80%,40% 100%);}
+#ntrfx .nb.r{right:0;transform-origin:100% 0;clip-path:polygon(91% 0,96% 0,60% 100%,0 80%)}
+#ntrfx .nt{position:absolute;left:-10%;right:-10%;bottom:0;height:34vh;background:repeating-linear-gradient(90deg,rgba(60,170,100,.09) 0 70px,rgba(60,170,100,.035) 70px 140px);transform:perspective(500px) rotateX(55deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
+@media (max-width:700px){#ntrfx .nl{width:56px;top:calc(var(--hh,64px) + 6px)}#ntrfx .nb{width:90vw}}
+/* 点灯（1セッション1回） */
+#ntrfx.on .nl{animation:ntrOn 1.6s steps(1,end) both}
+#ntrfx.on .nb,#ntrfx.on .nt{animation:ntrFade 1.4s .9s ease-out both}
+@keyframes ntrOn{0%{opacity:.08;box-shadow:none}18%{opacity:.9}24%{opacity:.15;box-shadow:none}40%{opacity:1}46%{opacity:.3;box-shadow:none}60%,100%{opacity:.9}}
+@keyframes ntrFade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){#ntrfx.on .nl,#ntrfx.on .nb,#ntrfx.on .nt{animation:none}}
+#ntrad .row{display:flex;flex-wrap:wrap;gap:6px}#ntrad .row button{min-height:38px;font-size:14px}
+#ntrad .row button[aria-pressed=true]{outline:2px solid var(--cy)}
+/* ===== 体重グラフ：ボールの軌道 ===== */
+.fig svg .blc{fill:none;stroke:#fff;stroke-linecap:round;stroke-width:3.6;opacity:.75;filter:drop-shadow(0 0 5px rgba(255,255,255,.9))}
+.fig svg .bl{pointer-events:none;filter:drop-shadow(0 0 6px rgba(255,255,255,.8)) drop-shadow(0 3px 3px rgba(0,0,0,.5))}
+.fig svg .bl .bb,.fig svg.drw .bl circle.bb{fill:#fbfaf4;animation:none}.fig svg .bl .bs{fill:none;stroke:#e03a3a;stroke-width:1.1;stroke-linecap:round;stroke-dasharray:1.3 1.1}
+.fig svg .blr,.fig svg.drw circle.blr{fill:none;stroke:var(--teal);stroke-width:2;animation:blRip .9s ease-out both;transform-box:fill-box;transform-origin:center;pointer-events:none}
+@keyframes blRip{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(3.4)}}
+/* ntr-end */
 </style>
 </head>
 <body>
@@ -1274,7 +1316,7 @@ html.s3lock,html.s3lock body{overflow:hidden!important}
   </form>
   <div class="grid" id="roster"><div class="empty">読み込み中…</div></div>
   <details class="hid" id="hidden" hidden><summary></summary><div id="hidl"></div></details>
-  <details class="hid" id="lobset" hidden><summary>ロビーの合言葉・管理（もとさんだけに表示）</summary><form id="lobsf" class="lobs" autocomplete="off"><p class="sub" id="lobst"></p><input type="text" name="pw" placeholder="新しい合言葉" aria-label="新しい合言葉" autocomplete="off"><div class="row"><button type="submit" class="pri">この合言葉にする</button><button type="button" id="lobpv">部員から見たロビーを表示</button></div><div class="status" id="lobsm"></div></form><div class="adm" id="hvd"><p class="sub"><b>ホームの背景動画</b>：選ぶとホーム上部の集合写真の上で、音なしでくり返し再生されます（4MBまで）。</p><div class="row"><label class="btn">動画を選ぶ<input type="file" accept="video/mp4,video/*" id="hvf" hidden></label><button type="button" id="hvx">動画を外す</button></div><div class="status" id="hvm"></div></div><div class="adm" id="ssnad"><p class="sub"><b>季節デザインの確認</b>：ふだんは日付で自動（クリスマス12/18〜25・正月12/30〜1/3）。ここで選ぶとこの端末だけ見た目を切り替えて確認できます。</p><div class="row"><button type="button" data-ssn="auto">自動</button><button type="button" data-ssn="xmas">クリスマス</button><button type="button" data-ssn="ny">正月</button><button type="button" data-ssn="off">いつもの</button></div></div><div class="adm" id="imp"><p class="sub">移行データの読み込み：Claude版のカルテで保存した「karte-migrate.json」を選ぶと、選手の設定・写真・ロードマップ・ペアトレ記録をこのサイトに移します（何度やっても重複しません）。</p><div class="row"><label class="btn">移行データを選ぶ<input type="file" accept=".json,application/json" id="impf" hidden></label><button type="button" id="logout">この端末からログアウト</button></div><div class="status" id="impm"></div></div><div class="adm" id="acc" hidden><p class="sub"><b>アクセス状況</b></p><div class="accb"></div></div></details>
+  <details class="hid" id="lobset" hidden><summary>ロビーの合言葉・管理（もとさんだけに表示）</summary><form id="lobsf" class="lobs" autocomplete="off"><p class="sub" id="lobst"></p><input type="text" name="pw" placeholder="新しい合言葉" aria-label="新しい合言葉" autocomplete="off"><div class="row"><button type="submit" class="pri">この合言葉にする</button><button type="button" id="lobpv">部員から見たロビーを表示</button></div><div class="status" id="lobsm"></div></form><div class="adm" id="hvd"><p class="sub"><b>ホームの背景動画</b>：選ぶとホーム上部の集合写真の上で、音なしでくり返し再生されます（4MBまで）。</p><div class="row"><label class="btn">動画を選ぶ<input type="file" accept="video/mp4,video/*" id="hvf" hidden></label><button type="button" id="hvx">動画を外す</button></div><div class="status" id="hvm"></div></div><div class="adm" id="ssnad"><p class="sub"><b>季節デザインの確認</b>：ふだんは日付で自動（クリスマス12/18〜25・正月12/30〜1/3）。ここで選ぶとこの端末だけ見た目を切り替えて確認できます。</p><div class="row"><button type="button" data-ssn="auto">自動</button><button type="button" data-ssn="xmas">クリスマス</button><button type="button" data-ssn="ny">正月</button><button type="button" data-ssn="off">いつもの</button></div></div><div class="adm" id="ntrad"><p class="sub"><b>ナイター配色の確認</b>：ふだんは時刻で自動（夜19時〜翌朝6時。クリスマス・正月の期間は季節デザインが優先）。ここで選ぶとこの端末だけ切り替えて確認できます。</p><div class="row"><button type="button" data-ntr="auto">自動</button><button type="button" data-ntr="on">ナイター</button><button type="button" data-ntr="off">いつもの</button></div></div><div class="adm" id="imp"><p class="sub">移行データの読み込み：Claude版のカルテで保存した「karte-migrate.json」を選ぶと、選手の設定・写真・ロードマップ・ペアトレ記録をこのサイトに移します（何度やっても重複しません）。</p><div class="row"><label class="btn">移行データを選ぶ<input type="file" accept=".json,application/json" id="impf" hidden></label><button type="button" id="logout">この端末からログアウト</button></div><div class="status" id="impm"></div></div><div class="adm" id="acc" hidden><p class="sub"><b>アクセス状況</b></p><div class="accb"></div></div></details>
   </div>
 </section>
 <section id="gv" class="band" hidden><nav class="knav"><a class="back" href="#">← 全選手</a><span class="chips" id="gsw"></span></nav><div id="gmain"></div></section>
@@ -3223,6 +3265,58 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset&&t.dataset.guact!=null&&S.gu&&S.gu.list){const g=S.gu.list[+t.dataset.guact];g.use=t.value!=='skip';g.act=t.value==='rep'?'rep':'add';guDraw()}});
 document.addEventListener('click',e=>{if(e.target.closest('#gugo')){e.preventDefault();guSave()}else if(e.target.closest('#gucl')){e.preventDefault();S.gu=null;guDraw()}});
 
+// ===== ナイター配色（夜 19:00〜翌6:00 は日本時間で自動。季節デザインの期間中は季節が優先） =====
+// 管理欄「ナイター配色の確認」でこの端末だけ切替（localStorage ynu-ntr）。URL ?night=on|off、?nh=HH（時刻を仮に指定）でも確認可。
+const NTR={on:null};
+function ntrIsNight(){const q=new URLSearchParams(location.search);const nh=q.get('nh');const h=nh&&/^\d{1,2}$/.test(nh)?+nh:new Date(Date.now()+9*3600e3).getUTCHours();return h>=19||h<6}
+function ntrPick(){const q=new URLSearchParams(location.search).get('night');let o=q;if(!o){try{o=localStorage.getItem('ynu-ntr')}catch(_){}}
+ if(o==='on')return true;if(o==='off')return false;return ntrIsNight()}
+function ntrApply(){const on=ntrPick();const R=document.documentElement;
+ if(on!==NTR.on){NTR.on=on;if(on)R.dataset.ntr='1';else delete R.dataset.ntr;
+  let fx=document.getElementById('ntrfx');
+  if(on&&!fx){fx=document.createElement('div');fx.id='ntrfx';fx.setAttribute('aria-hidden','true');fx.innerHTML='<div class="nt"></div><div class="nb l"></div><div class="nb r"></div><div class="nl l"></div><div class="nl r"></div>';document.body.appendChild(fx)}
+  // 照明の点灯はこのタブで一度だけ
+  if(on&&fx){let k='o|ntron';let seen=null;try{seen=sessionStorage.getItem(k)}catch(_){}if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){try{sessionStorage.setItem(k,'1')}catch(_){}fx.classList.add('on');setTimeout(()=>fx.classList.remove('on'),2600)}}}
+ const mt=document.querySelector('meta[name="theme-color"]');if(mt&&!R.dataset.ssn)mt.content=on?'#020605':'#060a12';
+ ntrAdm()}
+function ntrAdm(){const w=document.getElementById('ntrad');if(!w)return;let o='auto';try{o=localStorage.getItem('ynu-ntr')||'auto'}catch(_){}
+ w.querySelectorAll('button[data-ntr]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ntr===o)))}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#ntrad button[data-ntr]');if(!b)return;
+ try{b.dataset.ntr==='auto'?localStorage.removeItem('ynu-ntr'):localStorage.setItem('ynu-ntr',b.dataset.ntr)}catch(_){}ntrApply()});
+ntrApply();setInterval(ntrApply,60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ntrApply()});
+
+// ===== 体重グラフ：ボールが軌道を描くように線を伸ばす（見た目だけ。点・数値はそのまま） =====
+// 各選手の体重グラフにつき、このタブで一度だけ。動きを減らす設定では出さない。
+function blPts(pl){return(pl.getAttribute('points')||'').trim().split(/\s+/).map(s=>s.split(',').map(Number)).filter(p=>p.length===2&&isFinite(p[0])&&isFinite(p[1]))}
+const blEase=t=>1-Math.pow(1-t,2.2),blInv=f=>1-Math.pow(1-Math.min(1,Math.max(0,f)),1/2.2);
+function anBall(){if(AN.rm())return;const sv=document.querySelector('#fw > svg.drw:not([data-bl])');if(!sv)return;sv.dataset.bl='1';
+ const pl=sv.querySelector('polyline:not([stroke-dasharray])');if(!pl)return;const P=blPts(pl);if(P.length<2)return;
+ if(!anOnce('ball|'+(sv.getAttribute('aria-label')||'')))return;
+ const cum=[0];for(let i=1;i<P.length;i++)cum.push(cum[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const L=cum[cum.length-1]||1;
+ const D=Math.min(2600,Math.max(1500,L*2.2)),NS='http://www.w3.org/2000/svg';
+ // 線はJSで伸ばす（CSSの描画アニメを止める）
+ pl.style.animation='none';pl.style.strokeDasharray='1';pl.style.strokeDashoffset='1';
+ const cm=pl.cloneNode();cm.removeAttribute('stroke');cm.setAttribute('class','blc');cm.style.animation='none';cm.style.strokeDasharray='0 2';pl.after(cm);
+ const g=document.createElementNS(NS,'g');g.setAttribute('class','bl');g.innerHTML='<g><circle class="bb" r="5.5"/><path class="bs" d="M-2.6-4.8Q-.6 0-2.6 4.8M2.6-4.8Q.6 0 2.6 4.8"/></g>';sv.appendChild(g);const gi=g.firstChild;
+ // 点は、ボールが通ったときにぽんと出る
+ const cs=[...sv.querySelectorAll('circle')].filter(c=>!g.contains(c));const lab=sv.querySelector('text.num[font-size="15"]');
+ const hide=[...cs,lab,g].filter(Boolean);hide.forEach(e=>{e.style.animation='none';e.style.opacity='0'});
+ const at=d=>{let i=1;while(i<cum.length-1&&cum[i]<d)i++;const s=cum[i]-cum[i-1]||1,k=Math.min(1,Math.max(0,(d-cum[i-1])/s));return[P[i-1][0]+(P[i][0]-P[i-1][0])*k,P[i-1][1]+(P[i][1]-P[i-1][1])*k]};
+ let t0=0;const f=t=>{if(!sv.isConnected)return;const k=Math.min(1,(t-t0)/D),e=blEase(k),d=e*L;
+  pl.style.strokeDashoffset=String(1-e);const tail=.09;cm.style.strokeDasharray=`${Math.min(tail,e).toFixed(4)} 2`;cm.style.strokeDashoffset=String(-Math.max(0,e-tail));
+  const [x,y]=at(d);const sc=1+.45*Math.sin(Math.PI*k);g.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)})`);gi.setAttribute('transform',`scale(${sc.toFixed(3)}) rotate(${(d*4).toFixed(0)})`);
+  if(k<1){requestAnimationFrame(f);return}
+  pl.style.strokeDasharray='';pl.style.strokeDashoffset='';cm.remove();
+  const r=document.createElementNS(NS,'circle');r.setAttribute('class','blr');r.setAttribute('cx',x);r.setAttribute('cy',y);r.setAttribute('r','5');sv.appendChild(r);
+  g.animate([{opacity:1,transform:`translate(${x}px,${y}px)`},{opacity:0,transform:`translate(${x}px,${y-6}px)`}],{duration:450,easing:'ease-out',fill:'forwards'});
+  setTimeout(()=>{g.remove();r.remove()},950)};
+ const go=()=>{if(!sv.isConnected)return;hide.forEach(e=>{e.style.opacity=''});
+  for(const c of cs){const x=+c.getAttribute('cx');const i=P.findIndex(p=>Math.abs(p[0]-x)<.6);const fr=i<0?0:cum[i]/L;c.style.animation=`anDot .35s cubic-bezier(.2,1.6,.4,1) ${(blInv(fr)*D/1000).toFixed(2)}s both`}
+  if(lab)lab.style.animation=`anFade .5s ${(D/1000+.15).toFixed(2)}s both`;g.style.animation='none';
+  t0=performance.now();requestAnimationFrame(f)};
+ // 選手紹介の幕が消えて、グラフが画面に入ってから投げる
+ whenNoIntro(()=>{if(!('IntersectionObserver' in window))return go();const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();setTimeout(go,150)}},{threshold:.4});io.observe(sv)})}
+// ntr-end
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
 const pwN=v=>String(v||'').normalize('NFKC').replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s　]/g,'');
@@ -3337,7 +3431,7 @@ function anSlide(){const after=anNavKey(),ah=location.hash;const before=AN.key,b
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#hseg [data-h],#bnav a,#main .tabs [data-tab],.gtab'))AN.nav=performance.now()},true);
 
 // --- まとめて監視
-let anQ=0;const anRun=()=>{anQ=0;try{anSlide()}catch(_){}try{anFb()}catch(_){}try{anTitles()}catch(_){}try{anCharts()}catch(_){}try{anFlip()}catch(_){}};
+let anQ=0;const anRun=()=>{anQ=0;try{anSlide()}catch(_){}try{anFb()}catch(_){}try{anTitles()}catch(_){}try{anCharts()}catch(_){}try{anBall()}catch(_){}try{anFlip()}catch(_){}};
 new MutationObserver(()=>{if(!anQ)anQ=requestAnimationFrame(anRun)}).observe(document.body,{childList:true,subtree:true});
 anRun();
 
