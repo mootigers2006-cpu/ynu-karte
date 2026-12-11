@@ -1294,6 +1294,21 @@ body.wkho{overflow:hidden}
 .wkhmsg:empty{display:none}.wkhmsg small{flex-basis:100%;color:#9aa6c4;font-size:11px}
 @media (min-width:760px){.wkh{padding:14px 18px}.wkhth{width:96px}.wkhh{font-size:26px}}
 /* ===== /hl */
+
+/* ===== スピードガン風の最新体重 */
+.stats .v .gun{display:inline-flex;align-items:flex-end;gap:6px;padding:7px 10px 6px 8px;margin:4px 0 2px;border-radius:8px;background:radial-gradient(120% 140% at 50% 0,#151515,#050505 70%);border:1px solid #2a2a2a;box-shadow:inset 0 0 0 2px #000,inset 0 2px 10px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.06);--gc:#ffbe3d;--gg:rgba(255,170,40,.45)}
+.gun .gsv{height:34px;width:auto;display:block;overflow:visible}
+.gun .gsv .on{fill:var(--gc);filter:drop-shadow(0 0 2px var(--gg))}
+.gun .gsv .off{fill:var(--gc);opacity:.07}
+.gun .gu{font-style:normal;font:700 10px/1 "Chakra Petch",sans-serif;letter-spacing:.12em;color:var(--gc);opacity:.75;margin-bottom:2px}
+.stats .v .gun.lit{--gc:#ff3b2f;--gg:rgba(255,40,20,.75);border-color:#4a1410;box-shadow:inset 0 0 0 2px #000,inset 0 2px 10px rgba(0,0,0,.9),0 0 14px rgba(255,50,30,.35)}
+.gun.lit .gsv .on{filter:drop-shadow(0 0 3px var(--gg)) drop-shadow(0 0 8px rgba(255,40,20,.45))}
+.gun.meas .gsv .on{opacity:.8}
+.gun.fl{animation:gunFl 1.5s ease-out}
+@keyframes gunFl{0%,30%,60%{filter:brightness(1.9)}15%,45%{filter:brightness(.7)}100%{filter:none}}
+@media(max-width:760px){.gun .gsv{height:28px}.stats .v .gun{padding:6px 8px 5px 7px}}
+@media(prefers-reduced-motion:reduce){.gun.fl{animation:none}}
+/* gun-end */
 </style>
 </head>
 <body>
@@ -2128,7 +2143,7 @@ function karte(a){
   const meas=measHTML(a,R),cnt=S.lastCnt;const fb=feedback(a,bp,R);const bd=badges(a,R,cnt);
   const nb=(v,dp,u)=>isFinite(v)?`<span class="num" data-n="${v}" data-dp="${dp}">${v.toFixed(dp)}</span>${u?`<small>${u}</small>`:''}`:'—';
   const mmD=bm.length>1?bm[bm.length-1].mm-bm[0].mm:NaN,lbD=bl.length>1?bl[bl.length-1].lbm-bl[0].lbm:NaN;
-  const stats=[['最新体重',nb(L&&L.v,1,'kg'),P?`<span class="${toward(a,P.v,L.v)}">前回 ${sg(L.v-P.v)}kg</span>`:''],
+  const stats=[['最新体重',gunHTML(a,L,P),P?`<span class="${toward(a,P.v,L.v)}">前回 ${sg(L.v-P.v)}kg</span>`:''],
     ['筋肉量',nb(mm,1,'kg'),isFinite(mmD)?`<span class="${cls(mmD)}">第1回から ${sg(mmD)}kg</span>`:cm?md(cm.d):'記録なし'],
     ['除脂肪体重',nb(lbm,1,'kg'),isFinite(lbD)?`<span class="${cls(lbD)}">第1回から ${sg(lbD)}kg</span>`:''],
     ['FFMI',nb(ffmi,1,''),isFinite(bmi)?`BMI ${bmi.toFixed(1)}`:'']];
@@ -3568,6 +3583,29 @@ function hlHome(L){const el=$('#wkh');if(!el)return;const key=[hlWeek().k,lastDa
   D.ready=hlLoad(D);D.ready.then(()=>{if(HL.D!==D)return;const cv=el.querySelector('canvas');if(cv)hlDraw(cv.getContext('2d'),D,D.king.length?4.2:1.2)}).catch(()=>{})}
 window.__hl={HL,hlDraw,hlAudio};
 // ===== /hl
+// ===== スピードガン風の最新体重（カルテ上部）
+// 数値そのものは変えず見た目だけ。前回の記録より目標の向き（増量の選手は増、目標が下の選手は減）に動いたら赤く光る
+const GUN_SEG={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg','-':'g'};
+const gunH=(y,x1,x2,t)=>`${x1},${y} ${x1+t/2},${y-t/2} ${x2-t/2},${y-t/2} ${x2},${y} ${x2-t/2},${y+t/2} ${x1+t/2},${y+t/2}`;
+const gunV=(x,y1,y2,t)=>`${x},${y1} ${x+t/2},${y1+t/2} ${x+t/2},${y2-t/2} ${x},${y2} ${x-t/2},${y2-t/2} ${x-t/2},${y1+t/2}`;
+const GUN_P=(()=>{const t=4.4;return{a:gunH(2.2,2.8,21.2,t),g:gunH(22,2.8,21.2,t),d:gunH(41.8,2.8,21.2,t),f:gunV(2.2,2.8,21.2,t),b:gunV(21.8,2.8,21.2,t),e:gunV(2.2,22.8,41.2,t),c:gunV(21.8,22.8,41.2,t)}})();
+function gunSVG(str){const cs=[];for(let i=0;i<str.length;i++){const ch=str[i];if(ch==='.')continue;cs.push({ch,dp:str[i+1]==='.'})}
+  const W=30,n=cs.length;let o='';
+  cs.forEach((c,i)=>{const on=GUN_SEG[c.ch]||'';o+=`<g transform="translate(${i*W} 0)">`;for(const k in GUN_P)o+=`<polygon class="${on.includes(k)?'on':'off'}" points="${GUN_P[k]}"/>`;o+=`<circle class="${c.dp?'on':'off'}" cx="26.6" cy="41.4" r="2.5"/></g>`});
+  return `<svg class="gsv" viewBox="-2 -1 ${n*W+2} 46" aria-hidden="true"><g transform="skewX(-7) translate(3 0)">${o}</g></svg>`}
+// 既存の「前回 ±kg」の色分け（toward：目標の向きなら up）と同じ判定。目標未設定なら増えたとき
+function gunLit(a,L,P){if(!L||!P)return false;const d=+(L.v-P.v).toFixed(1);if(!d)return false;if(!isFinite(a.goal))return d>0;return toward(a,P.v,L.v)==='up'}
+function gunHTML(a,L,P){if(!L||!isFinite(L.v))return '—';const s=f1(L.v),lit=gunLit(a,L,P);
+  return `<span class="gun${lit?' lit':''}" role="img" aria-label="${s}kg${lit?'（前回より目標の向きに）':''}" data-gun="${esc(s)}" data-gk="${esc(a.name)}">${gunSVG(s)}<i class="gu">KG</i></span>`}
+function gunRun(){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for(const g of document.querySelectorAll('.gun:not([data-gr])')){g.dataset.gr='1';if(rm)continue;
+    if(typeof anOnce==='function'&&!anOnce('gun|'+g.dataset.gk))continue;
+    const s=g.dataset.gun,sv=g.querySelector('.gsv'),lit=g.classList.contains('lit');g.classList.remove('lit');g.classList.add('meas');
+    const go=()=>{let n=0;const tm=setInterval(()=>{n++;if(n<12){const r=s.replace(/\d/g,()=>String(Math.floor(Math.random()*10)));g.querySelector('.gsv').outerHTML=gunSVG(r)}else{clearInterval(tm);g.querySelector('.gsv').outerHTML=gunSVG(s);g.classList.remove('meas');if(lit){g.classList.add('lit','fl');setTimeout(()=>g.classList.remove('fl'),1600)}}},55)};
+    const w=fn=>typeof whenNoIntro==='function'?whenNoIntro(fn):fn();
+    w(()=>setTimeout(go,250))}}
+new MutationObserver(()=>{if(document.querySelector('.gun:not([data-gr])'))gunRun()}).observe(document.body,{childList:true,subtree:true});
+// gun-end
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
 const pwN=v=>String(v||'').normalize('NFKC').replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s　]/g,'');
