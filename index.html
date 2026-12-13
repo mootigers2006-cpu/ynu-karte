@@ -53,6 +53,8 @@ document.addEventListener('touchmove',e=>{if(e.scale&&e.scale!==1)e.preventDefau
 .putx{display:grid!important;grid-template-columns:1fr!important;width:100%;gap:4px;padding:8px 0;border-bottom:1px dashed var(--rule)}.putx select{background:#0a101b;color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:2px 6px}
 .pulog{margin:0;padding-left:1.1em;font-size:12px;color:var(--mute)}
 /* push-css-end */
+
+#modeb{border:1px solid rgba(255,176,32,.5);background:rgba(255,176,32,.08);color:#ffd27a;border-radius:999px;padding:4px 10px;font-size:12px;white-space:nowrap;flex:none;cursor:pointer}
 </style>
 <script src="config.js"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
@@ -2485,7 +2487,7 @@ let visT=0;
 function meVisit(force){if(S.own||!S.me||!AUTH)return;const now=Date.now();const last=+lsG('ynu-vt')||0;
   const sameDay=new Date(last).toDateString()===new Date(now).toDateString();if(!force&&sameDay&&now-last<36e5)return;
   lsS('ynu-vt',String(now));api('visit',{uid:S.uid,name:S.me.name}).then(j=>{if(j&&j.streaks){S.ST=j.streaks;render();meHead()}}).catch(()=>{lsS('ynu-vt','0')})}
-function meCheck(){meHead();puHead();if(S.own||!S.main)return;if(!S.me){if(!document.querySelector('.mep'))mePick(true);return}meVisit()}
+function meCheck(){modeHead();meHead();puHead();if(S.own||!S.main)return;if(!S.me){if(!document.querySelector('.mep'))mePick(true);return}meVisit()}
 function mePick(must){const L=players().slice();const old=document.querySelector('.mep');if(old)old.remove();
   const o=document.createElement('div');o.className='mep';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
   const by={};for(const a of L){const g=String(a.gr||'').replace(/[^\d]/g,'')||'他';(by[g]=by[g]||[]).push(a.name)}
@@ -3678,13 +3680,15 @@ async function puToken(){const f=puConf();if(!f)throw new Error('nocfg');
   return m.getToken(m.getMessaging(PU.app),{vapidKey:f.vapid,serviceWorkerRegistration:reg})}
 // 部員に🔔を見せるのは「全員に公開」か「先に試す部員」に入っている人だけ
 const puOpen=()=>{const c=S.PUSHC||{};return !!c.pub||!!(S.me&&(c.testers||[]).some(n=>nk(n)===nk(S.me.name)))};
-const puWho=()=>S.own?'管理者':(S.me&&S.me.name)||'';
-async function puReg(t){await api('pushReg',{uid:S.uid,name:puWho(),token:t,on:true});lsS('ynu-push','on');lsS('ynu-pushk',t+'|'+puWho());lsS('ynu-pushs',String(Date.now()))}
+// 管理者の画面でも、この端末に部員（ynu-me）の登録があれば部員として通知を受ける（もとさん＝鈴木幹康）
+const puMeA=()=>{if(!S.own)return null;try{const m=JSON.parse(lsG('ynu-auth-m')||'null'),me=JSON.parse(lsG('ynu-me')||'null');return m&&me?{auth:m,name:me.name}:null}catch(_){return null}};
+const puWho=()=>{const x=puMeA();return x?x.name:S.own?'管理者':(S.me&&S.me.name)||''};
+async function puReg(t){const x=puMeA();await api('pushReg',{uid:S.uid,name:puWho(),token:t,on:true,...(x?{auth:x.auth}:{})});lsS('ynu-push','on');lsS('ynu-pushk',t+'|'+puWho());lsS('ynu-pushs',String(Date.now()))}
 async function puOn(){if(!puWho())throw new Error('noname');
   if(Notification.permission!=='granted'){const p=await Notification.requestPermission();if(p!=='granted')throw new Error(p==='denied'?'denied':'dismiss')}
   await puReg(await puToken())}
 async function puOff(){try{if(PU.m&&PU.app)await PU.m.deleteToken(PU.m.getMessaging(PU.app))}catch(_){}
-  lsS('ynu-push','off');lsS('ynu-pushk','');await api('pushReg',{uid:S.uid,on:false})}
+  lsS('ynu-push','off');lsS('ynu-pushk','');const x=puMeA();await api('pushReg',{uid:S.uid,on:false,...(x?{auth:x.auth}:{})})}
 function puSync(){if(PU.synced||puState()!=='on'||!puWho())return;PU.synced=true;
   puToken().then(t=>{const old=lsG('ynu-pushk')||'';const age=Date.now()-(+lsG('ynu-pushs')||0);if(old!==t+'|'+puWho()||age>7*864e5)return puReg(t)}).catch(()=>{PU.synced=false})}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();PU.ip=e});
@@ -3704,7 +3708,7 @@ function puPanel(){const old=document.querySelector('.pup');if(old)old.remove();
     if(st==='ios-add')h=`<p>iPhoneでは、<b>ホーム画面に追加したアプリ</b>からだけ通知を受け取れます（iOS 16.4以降）。</p><ol class="pusteps"><li>Safariの <b>共有ボタン</b> <span class="pushr" aria-hidden="true">⬆︎</span> を押す（下のバーの「…」の中にあることもあります）</li><li>出てきたメニューを<b>少し下にスライド</b>して<b>「ホーム画面に追加」</b>を選び、右上の「追加」</li><li>ホーム画面にできた<b>「選手カルテ」</b>から開いて、もう一度 🔕 を押す</li></ol>`;
     else if(st==='unsup')h=`<p>このブラウザは通知に対応していません。iPhoneはSafariで開いてホーム画面に追加、AndroidはChromeで開いてください。</p>`;
     else if(st==='denied')h=`<p>このスマホで通知がブロックされています。<br>iPhone：設定 → 通知 → 「選手カルテ」→ 通知を許可<br>Android：Chromeのアドレスバー左のマーク → 権限 → 通知 → 許可</p><p class="pusm">許可したら、ここに戻ってもう一度押してください。</p><div class="row"><button type="button" class="pri" data-pu="on">通知をオンにする</button></div>`;
-    else if(st==='on')h=`<p class="puok">✓ このスマホで通知はオンです${S.own?'（管理者として登録）':`（${esc(puWho())}）`}</p><p class="pusm">${PU_WHAT}</p><div class="row"><button type="button" data-pu="test">テスト通知を送る</button><button type="button" data-pu="off">通知をオフにする</button></div>`;
+    else if(st==='on')h=`<p class="puok">✓ このスマホで通知はオンです（${esc(puWho())}）</p><p class="pusm">${PU_WHAT}</p><div class="row"><button type="button" data-pu="test">テスト通知を送る</button><button type="button" data-pu="off">通知をオフにする</button></div>`;
     else h=`<p class="pusm">${PU_WHAT}</p>${!S.own&&!S.me?'<p>先に右上で自分の名前を選んでください。</p>':''}<div class="row"><button type="button" class="pri" data-pu="on">通知をオンにする</button></div>`;
     if(PU.ip&&!puStand())h+=`<div class="row"><button type="button" data-pu="inst">📲 ホーム画面に追加する</button></div>`;
     o.innerHTML=`<div class="pupc"><div class="pupt">🔔 通知の設定</div>${h}<div class="status" id="pum">${msg||''}</div><button type="button" class="mepx" data-pu="x">閉じる</button></div>`};
@@ -3768,6 +3772,26 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
   finally{b.disabled=false}});
 {const x=document.getElementById('pushadw');if(x)x.outerHTML=puAdmHTML()}
 // push-end
+// ===== 部員⇄管理者の切り替え（もとさん12/13：もとさん＝鈴木幹康。1台で両方の画面を使う） =====
+// 名前えらびだけでは管理者にならない。管理者パスワードを一度入れた端末だけ、ボタンで切り替えられる。
+const MODE={a:()=>{try{return JSON.parse(lsG('ynu-auth-a')||'null')}catch(_){return null}},m:()=>{try{return JSON.parse(lsG('ynu-auth-m')||'null')}catch(_){return null}}};
+function modeSave(){if(!AUTH)return;lsS(AUTH.r==='a'?'ynu-auth-a':'ynu-auth-m',JSON.stringify(AUTH))}
+function modeGo(a){AUTH=a;lsS('ynu-auth',JSON.stringify(a));try{localStorage.removeItem('ynu-cache')}catch(_){}location.hash='';location.reload()}
+async function modeAdminLogin(){const v=prompt('管理者パスワードを入れてください');if(!v)return;
+  try{const h0=await api('hello');const a={r:'a',h:await sha(h0.as+':'+pwN(v))};const keep=AUTH;AUTH=a;
+    try{await api('docs')}catch(err){AUTH=keep;alert(err.code==='auth'?'パスワードが違います':'接続できませんでした。もう一度試してください');return}
+    AUTH=keep;modeSave();lsS('ynu-auth-a',JSON.stringify(a));modeGo(a)}catch(_){alert('接続できませんでした。もう一度試してください')}}
+function modeHead(){modeSave();let b=$('#modeb');const m=$('#meb');if(!m)return;
+  if(!b){b=document.createElement('button');b.type='button';b.id='modeb';m.parentNode.insertBefore(b,m.nextSibling);
+    b.onclick=()=>{if(S.own){const mm=MODE.m();if(mm)modeGo(mm)}else{const aa=MODE.a();if(aa)modeGo(aa)}}}
+  const me=(()=>{try{return JSON.parse(lsG('ynu-me')||'null')}catch(_){return null}})();
+  if(S.own){const mm=MODE.m();b.hidden=!(mm&&me);b.textContent=me?'👤 '+me.name+'の画面へ':'';b.title='部員の画面に切り替え'}
+  else{const aa=MODE.a();b.hidden=!aa;b.textContent='🛠 管理者';b.title='管理者の画面に切り替え'}}
+// 名前えらびの画面に「管理者として開く」を足す（パスワードが要る）
+document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('#modeadm');if(x){e.preventDefault();const o=document.querySelector('.mep');if(o){o.remove();document.body.style.overflow=''}modeAdminLogin()}});
+new MutationObserver(()=>{const c=document.querySelector('.mep .mepc');if(!c||c.querySelector('#modeadm')||S.own||!S.me)return;
+  const x=c.querySelector('#mepx');const b=document.createElement('button');b.type='button';b.id='modeadm';b.className='mepx';b.textContent='🛠 管理者として開く（パスワード）';(x||c).insertAdjacentElement(x?'beforebegin':'beforeend',b)}).observe(document.body,{childList:true});
+// mode-end
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
 const pwN=v=>String(v||'').normalize('NFKC').replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s　]/g,'');
