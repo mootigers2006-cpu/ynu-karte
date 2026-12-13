@@ -3756,6 +3756,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
   finally{b.disabled=false}});
 {const x=document.getElementById('pushadw');if(x)x.outerHTML=puAdmHTML()}
 // push-end
+// ===== 下メニューのダブルタップで一番上へ（もとさん12/13） =====
+{let lt=0,lk='';document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#bnav a');if(!a)return;const k=a.dataset.b||'',n=Date.now();
+  if(k===lk&&n-lt<400){lt=0;const sm=!matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:sm?'smooth':'auto'});document.scrollingElement&&document.scrollingElement.scrollTo&&document.scrollingElement.scrollTo({top:0,behavior:sm?'smooth':'auto'})}else{lt=n;lk=k}})}
+// bnavtop-end
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
 const pwN=v=>String(v||'').normalize('NFKC').replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s　]/g,'');
