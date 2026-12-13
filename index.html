@@ -1275,37 +1275,6 @@ html[data-ntr]:not([data-ssn]) #ntrfx{display:block}
 @keyframes blRip{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(3.4)}}
 /* ntr-end */
 
-/* ===== 週末のハイライト動画（紺×金） ===== */
-.wkh{position:relative;display:flex;gap:14px;align-items:center;margin:0 0 16px;padding:12px;border-radius:18px;overflow:hidden;color:#f4f1e8;
- background:linear-gradient(120deg,#0b1838 0%,#14275a 60%,#0b1838 100%);box-shadow:0 6px 22px rgba(0,0,0,.35),inset 0 0 0 1px rgba(216,178,90,.45)}
-.wkh::before{content:"";position:absolute;right:-50px;bottom:4px;width:220px;height:26px;background:#d8b25a;transform:rotate(-36deg);opacity:.85}
-.wkh::after{content:"";position:absolute;right:-40px;bottom:-14px;width:200px;height:12px;background:#22366e;transform:rotate(-36deg)}
-.wkhth{position:relative;flex:none;width:84px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;border:2px solid #d8b25a;padding:0;background:#050b1c;cursor:pointer}
-.wkhth canvas{width:100%;height:100%;display:block}
-.wkhpl{position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;background:rgba(216,178,90,.92);color:#050b1c;display:grid;place-items:center;font-size:15px;padding-left:3px}
-.wkhin{position:relative;z-index:1;min-width:0;flex:1}
-.wkhk{font:700 11px "Chakra Petch",sans-serif;letter-spacing:.12em;color:#d8b25a;display:flex;align-items:center;gap:6px}
-.wkhnew{background:#e0484f;color:#fff;border-radius:6px;padding:1px 6px;font-size:10px;letter-spacing:.05em;animation:hlnw 1.6s ease-in-out infinite}
-@keyframes hlnw{50%{opacity:.55}}
-.wkhh{font:800 22px "Shippori Mincho B1",serif;color:#f3dc95;margin:2px 0}
-.wkhs{font-size:13px;line-height:1.5;color:#dfe3f0}.wkhs b{color:#f3dc95}
-.wkhbt{display:flex;gap:8px;margin:8px 0 4px;flex-wrap:wrap}
-.wkhbt button,.wkhctl button,.wkhmsg button,.wkhmsg a{font:700 13px "Zen Kaku Gothic New",sans-serif;border-radius:999px;padding:7px 14px;border:1px solid #d8b25a;background:transparent;color:#f3dc95;cursor:pointer;text-decoration:none;display:inline-block}
-.wkhbt button[data-a="p"],.wkhctl button[data-a="p"],.wkhmsg button{background:#d8b25a;color:#050b1c}
-.wkh small{display:block;font-size:11px;color:#9aa6c4}
-.wkhm{position:fixed;inset:0;z-index:9999;background:rgba(3,6,14,.92);display:grid;place-items:center;padding:12px}
-.wkhm[hidden]{display:none}
-body.wkho{overflow:hidden}
-.wkhbox{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:100%}
-.wkhbox canvas{height:min(76vh,calc((100vw - 24px)*16/9));aspect-ratio:9/16;width:auto;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 0 1px rgba(216,178,90,.5);background:#050b1c}
-.wkhx{position:absolute;top:-6px;right:-6px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid #d8b25a;background:#0b1838;color:#f3dc95;font-size:22px;line-height:1;cursor:pointer}
-.wkhctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.wkhm.play .wkhctl button{opacity:.45;pointer-events:none}
-.wkhm.rec .wkhbox canvas{box-shadow:0 0 0 3px #e0484f,0 10px 40px rgba(0,0,0,.6)}
-.wkhmsg{max-width:min(92vw,420px);text-align:center;color:#dfe3f0;font-size:13px;line-height:1.6;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
-.wkhmsg:empty{display:none}.wkhmsg small{flex-basis:100%;color:#9aa6c4;font-size:11px}
-@media (min-width:760px){.wkh{padding:14px 18px}.wkhth{width:96px}.wkhh{font-size:26px}}
-/* ===== /hl */
 
 /* ===== スピードガン風の最新体重 */
 .stats .v .gun{display:inline-flex;align-items:flex-end;gap:6px;padding:7px 10px 6px 8px;margin:4px 0 2px;border-radius:8px;background:radial-gradient(120% 140% at 50% 0,#151515,#050505 70%);border:1px solid #2a2a2a;box-shadow:inset 0 0 0 2px #000,inset 0 2px 10px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.06);--gc:#ffbe3d;--gg:rgba(255,170,40,.45)}
@@ -1343,6 +1312,38 @@ body.wkho{overflow:hidden}
 .pul{display:grid;gap:4px;font-size:12.5px;color:var(--mute)}.puck{display:flex!important;gap:8px;align-items:center;font-size:13px;margin:4px 0}.puck input{width:auto!important;margin:0;flex:none}.puwarn{color:#ffb020}
 .pulog{margin:0;padding-left:1.1em;font-size:12px;color:var(--mute)}
 /* push-css-end */
+
+/* ===== 週末のハイライト動画（紺×金） ===== */
+.wkh{position:relative;display:flex;gap:14px;align-items:center;margin:0 0 16px;padding:12px;border-radius:18px;overflow:hidden;color:#f4f1e8;
+ background:linear-gradient(120deg,#0b1838 0%,#14275a 60%,#0b1838 100%);box-shadow:0 6px 22px rgba(0,0,0,.35),inset 0 0 0 1px rgba(216,178,90,.45)}
+.wkh::before{content:"";position:absolute;right:-50px;bottom:4px;width:220px;height:26px;background:#d8b25a;transform:rotate(-36deg);opacity:.85}
+.wkh::after{content:"";position:absolute;right:-40px;bottom:-14px;width:200px;height:12px;background:#22366e;transform:rotate(-36deg)}
+.wkhth{position:relative;flex:none;width:84px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;border:2px solid #d8b25a;padding:0;background:#050b1c;cursor:pointer}
+.wkhth canvas{width:100%;height:100%;display:block}
+.wkhpl{position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;background:rgba(216,178,90,.92);color:#050b1c;display:grid;place-items:center;font-size:15px;padding-left:3px}
+.wkhin{position:relative;z-index:1;min-width:0;flex:1}
+.wkhk{font:700 11px "Chakra Petch",sans-serif;letter-spacing:.12em;color:#d8b25a;display:flex;align-items:center;gap:6px}
+.wkhnew{background:#e0484f;color:#fff;border-radius:6px;padding:1px 6px;font-size:10px;letter-spacing:.05em;animation:hlnw 1.6s ease-in-out infinite}
+@keyframes hlnw{50%{opacity:.55}}
+.wkhh{font:800 22px "Shippori Mincho B1",serif;color:#f3dc95;margin:2px 0}
+.wkhs{font-size:13px;line-height:1.5;color:#dfe3f0}.wkhs b{color:#f3dc95}
+.wkhbt{display:flex;gap:8px;margin:8px 0 4px;flex-wrap:wrap}
+.wkhbt button,.wkhctl button,.wkhmsg button,.wkhmsg a{font:700 13px "Zen Kaku Gothic New",sans-serif;border-radius:999px;padding:7px 14px;border:1px solid #d8b25a;background:transparent;color:#f3dc95;cursor:pointer;text-decoration:none;display:inline-block}
+.wkhbt button[data-a="p"],.wkhctl button[data-a="p"],.wkhmsg button{background:#d8b25a;color:#050b1c}
+.wkh small{display:block;font-size:11px;color:#9aa6c4}
+.wkhm{position:fixed;inset:0;z-index:9999;background:rgba(3,6,14,.92);display:grid;place-items:center;padding:12px}
+.wkhm[hidden]{display:none}
+body.wkho{overflow:hidden}
+.wkhbox{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:100%}
+.wkhbox canvas{height:min(76vh,calc((100vw - 24px)*16/9));aspect-ratio:9/16;width:auto;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 0 1px rgba(216,178,90,.5);background:#050b1c}
+.wkhx{position:absolute;top:-6px;right:-6px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid #d8b25a;background:#0b1838;color:#f3dc95;font-size:22px;line-height:1;cursor:pointer}
+.wkhctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.wkhm.play .wkhctl button{opacity:.45;pointer-events:none}
+.wkhm.rec .wkhbox canvas{box-shadow:0 0 0 3px #e0484f,0 10px 40px rgba(0,0,0,.6)}
+.wkhmsg{max-width:min(92vw,420px);text-align:center;color:#dfe3f0;font-size:13px;line-height:1.6;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.wkhmsg:empty{display:none}.wkhmsg small{flex-basis:100%;color:#9aa6c4;font-size:11px}
+@media (min-width:760px){.wkh{padding:14px 18px}.wkhth{width:96px}.wkhh{font-size:26px}}
+/* ===== /hl */
 </style>
 </head>
 <body>
@@ -3400,11 +3401,122 @@ function anBall(){if(AN.rm())return;const sv=document.querySelector('#fw > svg.d
  // 選手紹介の幕が消えて、グラフが画面に入ってから投げる
  whenNoIntro(()=>{if(!('IntersectionObserver' in window))return go();const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();setTimeout(go,150)}},{threshold:.4});io.observe(sv)})}
 // ntr-end
+// ===== スピードガン風の最新体重（カルテ上部）
+// 数値そのものは変えず見た目だけ。前回の記録より目標の向き（増量の選手は増、目標が下の選手は減）に動いたら赤く光る
+const GUN_SEG={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg','-':'g'};
+const gunH=(y,x1,x2,t)=>`${x1},${y} ${x1+t/2},${y-t/2} ${x2-t/2},${y-t/2} ${x2},${y} ${x2-t/2},${y+t/2} ${x1+t/2},${y+t/2}`;
+const gunV=(x,y1,y2,t)=>`${x},${y1} ${x+t/2},${y1+t/2} ${x+t/2},${y2-t/2} ${x},${y2} ${x-t/2},${y2-t/2} ${x-t/2},${y1+t/2}`;
+const GUN_P=(()=>{const t=4.4;return{a:gunH(2.2,2.8,21.2,t),g:gunH(22,2.8,21.2,t),d:gunH(41.8,2.8,21.2,t),f:gunV(2.2,2.8,21.2,t),b:gunV(21.8,2.8,21.2,t),e:gunV(2.2,22.8,41.2,t),c:gunV(21.8,22.8,41.2,t)}})();
+function gunSVG(str){const cs=[];for(let i=0;i<str.length;i++){const ch=str[i];if(ch==='.')continue;cs.push({ch,dp:str[i+1]==='.'})}
+  const W=30,n=cs.length;let o='';
+  cs.forEach((c,i)=>{const on=GUN_SEG[c.ch]||'';o+=`<g transform="translate(${i*W} 0)">`;for(const k in GUN_P)o+=`<polygon class="${on.includes(k)?'on':'off'}" points="${GUN_P[k]}"/>`;o+=`<circle class="${c.dp?'on':'off'}" cx="26.6" cy="41.4" r="2.5"/></g>`});
+  return `<svg class="gsv" viewBox="-2 -1 ${n*W+2} 46" aria-hidden="true"><g transform="skewX(-7) translate(3 0)">${o}</g></svg>`}
+// 既存の「前回 ±kg」の色分け（toward：目標の向きなら up）と同じ判定。目標未設定なら増えたとき
+function gunLit(a,L,P){if(!L||!P)return false;const d=+(L.v-P.v).toFixed(1);if(!d)return false;if(!isFinite(a.goal))return d>0;return toward(a,P.v,L.v)==='up'}
+function gunHTML(a,L,P){if(!L||!isFinite(L.v))return '—';const s=f1(L.v),lit=gunLit(a,L,P);
+  return `<span class="gun${lit?' lit':''}" role="img" aria-label="${s}kg${lit?'（前回より目標の向きに）':''}" data-gun="${esc(s)}" data-gk="${esc(a.name)}">${gunSVG(s)}<i class="gu">KG</i></span>`}
+function gunRun(){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for(const g of document.querySelectorAll('.gun:not([data-gr])')){g.dataset.gr='1';if(rm)continue;
+    if(typeof anOnce==='function'&&!anOnce('gun|'+g.dataset.gk))continue;
+    const s=g.dataset.gun,sv=g.querySelector('.gsv'),lit=g.classList.contains('lit');g.classList.remove('lit');g.classList.add('meas');
+    const go=()=>{let n=0;const tm=setInterval(()=>{n++;if(n<12){const r=s.replace(/\d/g,()=>String(Math.floor(Math.random()*10)));g.querySelector('.gsv').outerHTML=gunSVG(r)}else{clearInterval(tm);g.querySelector('.gsv').outerHTML=gunSVG(s);g.classList.remove('meas');if(lit){g.classList.add('lit','fl');setTimeout(()=>g.classList.remove('fl'),1600)}}},55)};
+    const w=fn=>typeof whenNoIntro==='function'?whenNoIntro(fn):fn();
+    w(()=>setTimeout(go,250))}}
+new MutationObserver(()=>{if(document.querySelector('.gun:not([data-gr])'))gunRun()}).observe(document.body,{childList:true,subtree:true});
+// gun-end
+// ===== プッシュ通知（Firebase Cloud Messaging）2026-12-12 =====
+// 端末のトークンと選んだ名前だけをGASに登録。通知の文面はGAS側で作る（体重の数字は入れない）。
+// 設定（Firebaseの公開設定）はシート config/push.fb、秘密鍵はGASの Script Properties（公開リポジトリには置かない）。
+const PU={m:null,app:null,ip:null,synced:false,askT:0};
+const puConf=()=>S.PUSHC&&S.PUSHC.fb||null;
+const puIOS=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const puStand=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const puCan=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+function puState(){if(!puConf())return 'nocfg';if(puIOS()&&!puStand())return 'ios-add';if(!puCan())return 'unsup';
+  const p=Notification.permission;if(p==='denied')return 'denied';if(p==='granted'&&lsG('ynu-push')==='on')return 'on';return 'off'}
+async function puToken(){const f=puConf();if(!f)throw new Error('nocfg');
+  if(!PU.m)PU.m=await import('./assets/fcm.min.js');const m=PU.m;if(!(await m.isSupported()))throw new Error('unsup');
+  if(!PU.app)PU.app=m.initializeApp({apiKey:f.apiKey,projectId:f.projectId,messagingSenderId:f.messagingSenderId,appId:f.appId},'ynu-push');
+  const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+  return m.getToken(m.getMessaging(PU.app),{vapidKey:f.vapid,serviceWorkerRegistration:reg})}
+const puWho=()=>S.own?'管理者':(S.me&&S.me.name)||'';
+async function puReg(t){await api('pushReg',{uid:S.uid,name:puWho(),token:t,on:true});lsS('ynu-push','on');lsS('ynu-pushk',t+'|'+puWho());lsS('ynu-pushs',String(Date.now()))}
+async function puOn(){if(!puWho())throw new Error('noname');
+  if(Notification.permission!=='granted'){const p=await Notification.requestPermission();if(p!=='granted')throw new Error(p==='denied'?'denied':'dismiss')}
+  await puReg(await puToken())}
+async function puOff(){try{if(PU.m&&PU.app)await PU.m.deleteToken(PU.m.getMessaging(PU.app))}catch(_){}
+  lsS('ynu-push','off');lsS('ynu-pushk','');await api('pushReg',{uid:S.uid,on:false})}
+function puSync(){if(PU.synced||puState()!=='on'||!puWho())return;PU.synced=true;
+  puToken().then(t=>{const old=lsG('ynu-pushk')||'';const age=Date.now()-(+lsG('ynu-pushs')||0);if(old!==t+'|'+puWho()||age>7*864e5)return puReg(t)}).catch(()=>{PU.synced=false})}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();PU.ip=e});
+function puHead(){let b=$('#pushb');if(!b){const m=$('#meb');if(!m)return;b=document.createElement('button');b.type='button';b.id='pushb';b.title='通知の設定';m.parentNode.insertBefore(b,m);b.onclick=()=>puPanel()}
+  const st=puState();b.hidden=st==='nocfg'||(!S.own&&!S.me);b.textContent=st==='on'?'🔔':'🔕';b.classList.toggle('puon',st==='on');
+  if(!b.hidden){puSync();puAsk()}}
+// 名前を選んだ部員に、通知がオフなら一度だけ（断ったら14日後に）案内
+function puAsk(){if(S.own||PU.askT||document.querySelector('.pup,.puask'))return;const st=puState();if(st!=='off'&&st!=='ios-add')return;
+  if(Date.now()-(+lsG('ynu-pushask')||0)<14*864e5)return;
+  PU.askT=setTimeout(()=>{if(document.querySelector('.mep,.pup'))return;const d=document.createElement('div');d.className='puask';d.setAttribute('role','dialog');
+    d.innerHTML=`<span class="puai" aria-hidden="true">🔔</span><div><b>通知を受け取りませんか？</b><small>計測日の記録忘れ・称号の獲得・目標達成などをスマホにお知らせします。</small></div><div class="puab"><button type="button" class="pri" data-pa="y">設定する</button><button type="button" data-pa="n">あとで</button></div>`;
+    document.body.appendChild(d);d.addEventListener('click',e=>{const x=e.target.closest('[data-pa]');if(!x)return;lsS('ynu-pushask',String(Date.now()));d.remove();if(x.dataset.pa==='y')puPanel()})},12000)}
+const PU_WHAT='届くのは、計測日の記録忘れ・カロリーの記入忘れ（強化指定）・計測結果・👑増量王・🎉目標達成・🔥連続ログイン・💡今週のワンポイント・🎂誕生日のお知らせです。通知の文面に体重の数字は出ません。';
+function puPanel(){const old=document.querySelector('.pup');if(old)old.remove();const o=document.createElement('div');o.className='pup';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  document.body.appendChild(o);const close=()=>{o.remove();puHead()};
+  const draw=(msg)=>{const st=puState();let h='';
+    if(st==='ios-add')h=`<p>iPhoneでは、<b>ホーム画面に追加したアプリ</b>からだけ通知を受け取れます（iOS 16.4以降）。</p><ol class="pusteps"><li>Safariの下（または上）の <b>共有ボタン</b> <span class="pushr" aria-hidden="true">⬆︎</span> を押す</li><li><b>「ホーム画面に追加」</b>を選び、右上の「追加」</li><li>ホーム画面にできた<b>「選手カルテ」</b>から開いて、もう一度 🔕 を押す</li></ol>`;
+    else if(st==='unsup')h=`<p>このブラウザは通知に対応していません。iPhoneはSafariで開いてホーム画面に追加、AndroidはChromeで開いてください。</p>`;
+    else if(st==='denied')h=`<p>このスマホで通知がブロックされています。<br>iPhone：設定 → 通知 → 「選手カルテ」→ 通知を許可<br>Android：Chromeのアドレスバー左のマーク → 権限 → 通知 → 許可</p><p class="pusm">許可したら、ここに戻ってもう一度押してください。</p><div class="row"><button type="button" class="pri" data-pu="on">通知をオンにする</button></div>`;
+    else if(st==='on')h=`<p class="puok">✓ このスマホで通知はオンです${S.own?'（管理者として登録）':`（${esc(puWho())}）`}</p><p class="pusm">${PU_WHAT}</p><div class="row"><button type="button" data-pu="test">テスト通知を送る</button><button type="button" data-pu="off">通知をオフにする</button></div>`;
+    else h=`<p class="pusm">${PU_WHAT}</p>${!S.own&&!S.me?'<p>先に右上で自分の名前を選んでください。</p>':''}<div class="row"><button type="button" class="pri" data-pu="on">通知をオンにする</button></div>`;
+    if(PU.ip&&!puStand())h+=`<div class="row"><button type="button" data-pu="inst">📲 ホーム画面に追加する</button></div>`;
+    o.innerHTML=`<div class="pupc"><div class="pupt">🔔 通知の設定</div>${h}<div class="status" id="pum">${msg||''}</div><button type="button" class="mepx" data-pu="x">閉じる</button></div>`};
+  draw();
+  o.addEventListener('click',async e=>{if(e.target===o)return close();const b=e.target.closest('[data-pu]');if(!b)return;const k=b.dataset.pu;if(k==='x')return close();
+    const say=t=>{const m=o.querySelector('#pum');if(m)m.textContent=t};b.disabled=true;
+    try{if(k==='on'){say('設定しています…');await puOn();draw('通知をオンにしました。テスト通知で届くか確かめられます。')}
+      else if(k==='off'){await puOff();draw('通知をオフにしました。')}
+      else if(k==='test'){say('送っています…');const j=await api('pushTest',{uid:S.uid});draw(j.sent?'送りました。数秒で届きます（アプリを開いたままだと出ない機種もあります）。':'送れませんでした。一度オフにしてからオンにし直してください。')}
+      else if(k==='inst'){PU.ip.prompt();await PU.ip.userChoice.catch(()=>{});PU.ip=null;draw()}}
+    catch(err){const c=err&&(err.message||err.code);draw(c==='denied'?'通知が許可されませんでした。上の手順で許可してください。':c==='dismiss'?'許可の確認が閉じられました。もう一度押してください。':c==='noname'?'先に自分の名前を選んでください。':c==='unsup'?'このブラウザでは通知を使えません。':'うまくいきませんでした（'+esc(String(c||'エラー'))+'）。電波の良い所でもう一度試してください。')}
+    finally{b.disabled=false}})}
+// ---- 管理者：通知の設定・送信 ----
+function puAdmHTML(){return `<div class="adm" id="pushad"><p class="sub"><b>プッシュ通知</b>：<span id="pusst">開くと状況を読み込みます</span></p>
+  <details class="pudt"><summary>Firebaseの設定を入れる・入れ直す</summary><p class="hint">Firebaseのコンソールでコピーしたものを貼り付けて保存します。秘密鍵（JSONファイル）はGoogle Apps Script の中だけに保存され、サイトのリポジトリには入りません。保存が終わったらダウンロードしたJSONファイルは削除してください。</p>
+   <label class="pul">① ウェブアプリの設定（firebaseConfig = { … } の部分をまるごと）<textarea id="pufc" rows="5" placeholder="const firebaseConfig = {&#10;  apiKey: &quot;…&quot;, …&#10;};"></textarea></label>
+   <label class="pul">② ウェブプッシュ証明書の鍵ペア（長い英数字）<input type="text" id="puvk" autocomplete="off" spellcheck="false"></label>
+   <label class="pul">③ サービスアカウントの秘密鍵（ダウンロードしたJSONファイル）<input type="file" id="pusa" accept=".json,application/json"></label>
+   <div class="row"><button type="button" class="pri" id="pusv">保存する</button></div></details>
+  <details class="pudt"><summary>送る通知の種類</summary><div id="putp"></div><div class="row"><button type="button" id="putsv">種類を保存</button></div></details>
+  <details class="pudt"><summary>みんなに通知を送る</summary><input type="text" id="puttl" placeholder="題名（空なら「横浜国立大学野球部」）" maxlength="40"><textarea id="pubd" rows="3" maxlength="140" placeholder="本文（140字まで）。体重の数字は書かないでください（ロック画面に出ます）"></textarea>
+   <input type="text" id="puto" placeholder="宛先（空なら登録している全員。名前を「、」区切りで）"><div class="row"><button type="button" class="pri" id="pusd">送信する</button><button type="button" id="purn">自動チェックを今すぐ実行</button></div></details>
+  <div id="pudv"></div><div class="status" id="pusm"></div></div>`}
+function puFb(txt,vk){const g=k=>{const m=new RegExp('["\\\']?'+k+'["\\\']?\\s*:\\s*["\\\']([^"\\\']+)').exec(txt);return m?m[1].trim():''};
+  return {apiKey:g('apiKey'),projectId:g('projectId'),messagingSenderId:g('messagingSenderId'),appId:g('appId'),vapid:String(vk||'').trim()}}
+function puAdmDraw(j){const s=$('#pusst');if(!s)return;
+  s.innerHTML=!j.fb||!j.sa?'<b class="puwarn">まだ設定されていません</b>（下の「Firebaseの設定」から）':j.mismatch?'<b class="puwarn">①と③のプロジェクトが違います</b>':!j.trig?'<b class="puwarn">Apps Script で setupPush を一度実行してください</b>（毎時の自動チェックが未設定）':`✓ 動いています（${esc(j.project)}）`;
+  $('#putp').innerHTML=Object.entries(j.types||{}).map(([k,v])=>`<label class="puck"><input type="checkbox" data-pt="${k}"${j.off&&j.off[k]?'':' checked'}> ${esc(v)}</label>`).join('');
+  const D=j.devices||[];const n=D.reduce((a,b)=>a+b.n,0);
+  $('#pudv').innerHTML=`<p class="sub">通知オンの端末：<b>${n}</b>台（${D.length}人）</p>${D.length?`<p class="hint">${D.map(d=>esc(d.name)+(d.n>1?'×'+d.n:'')).join('、')}</p>`:''}`+
+   ((j.log||[]).length?`<p class="sub">最近送った通知</p><ul class="pulog">${j.log.slice(0,12).map(x=>`<li>${esc(new Date(x.at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))}　${esc(x.title||x.type)}　→ ${x.err?'失敗':x.n+'台'}</li>`).join('')}</ul>`:'')}
+function puAdmLoad(){const m=$('#pusm');api('pushInfo').then(puAdmDraw).catch(e=>{if(m)m.textContent='読み込めませんでした：'+(e.code||e.message)+'（Apps Script を新しいコードで再デプロイしたか確認してください）'})}
+document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='lobset'&&e.target.open&&S.own)puAdmLoad()},true);
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#pusv,#putsv,#pusd,#purn');if(!b||!S.own)return;const m=$('#pusm');const say=t=>{if(m)m.textContent=t};b.disabled=true;
+  try{if(b.id==='pusv'){const fb=puFb($('#pufc').value,$('#puvk').value);const f=$('#pusa').files[0];
+      const q={};if($('#pufc').value.trim()||$('#puvk').value.trim()){if(!fb.apiKey||!fb.projectId||!fb.messagingSenderId||!fb.appId)throw new Error('①の貼り付けから apiKey・projectId・messagingSenderId・appId が読み取れません');if(!fb.vapid)throw new Error('②の鍵を入れてください');q.fb=fb}
+      if(f)q.sa=await f.text();if(!q.fb&&!q.sa)throw new Error('①②か③を入れてください');say('保存しています…');
+      const j=await api('pushSetup',q);puAdmDraw(j);if(q.fb){S.PUSHC={...(S.PUSHC||{}),fb:q.fb};puHead()}$('#pusa').value='';say('保存しました。'+(f?'秘密鍵の確認もOKです。ダウンロードしたJSONファイルは削除してください。':''))}
+    else if(b.id==='putsv'){const off={};document.querySelectorAll('#putp [data-pt]').forEach(c=>{if(!c.checked)off[c.dataset.pt]=true});puAdmDraw(await api('pushSetup',{off}));say('保存しました。')}
+    else if(b.id==='pusd'){const body=$('#pubd').value.trim();if(!body)throw new Error('本文を入れてください');const to=$('#puto').value.split(/[、,，\s]+/).map(x=>x.trim()).filter(Boolean);
+      if(!confirm(`${to.length?to.join('、')+' に':'登録している全員に'}送信します。よろしいですか？`))return;const j=await api('pushSend',{title:$('#puttl').value,body,to:to.length?to:null});say(`${j.sent||0}台に送りました。`+(j.failed?`（${j.failed}台は失敗）`:''));$('#pubd').value='';puAdmLoad()}
+    else if(b.id==='purn'){say('チェックしています…');const j=await api('pushRun');say(j.skip?{quiet:'夜22時〜朝7時は送りません。','not-ready':'設定がまだです。','no-devices':'通知オンの端末がまだありません。'}[j.skip]||j.skip:(j.sent&&j.sent.length?j.sent.map(x=>x.title+' → '+x.n+'台').join(' / '):'今送るものはありませんでした。'));puAdmLoad()}}
+  catch(err){say(err.code==='sa-auth'?'秘密鍵でFirebaseにつながりませんでした：'+(err.message||''):err.code==='sa-bad'?'③のファイルが秘密鍵のJSONではないようです。':err.code==='fb-bad'?'①②の形が正しくないようです。':'うまくいきませんでした：'+(err.message||err.code))}
+  finally{b.disabled=false}});
+{const x=document.getElementById('pushadw');if(x)x.outerHTML=puAdmHTML()}
+// push-end
 // ===== 週末のハイライト動画（今週のYNU） =====
-// 毎週日曜18時に、その週（月〜日）の記録から15秒の縦長動画をブラウザ内で作る。データから毎回描くので保存は不要。
+// 毎週日曜18時に、その週（月〜日）の記録から25秒の縦長動画をブラウザ内で作る。データから毎回描くので保存は不要。
 // 流れ：オープニング → 👑増量王 → 目標達成・体重の自己最高・トレーニングの鬼・ログイン称号 → チーム平均体重の推移と2/28まで。
 // 音はWeb Audioで合成（BGM・効果音とも自作、著作権の心配なし）。保存はMediaRecorder（mp4が使える端末はmp4）。
-const HL={W:720,H:1280,T:15,key:'',D:null,busy:0};
+const HL={W:720,H:1280,T:15,S:.6,key:'',D:null,busy:0};
 const HLC={navy:'#0b1838',navy2:'#050b1c',gold:'#d8b25a',gold2:'#f3dc95',ink:'#f4f1e8',mute:'#9aa6c4',red:'#e0484f',grn:'#7fe0a0',org:'#ffa23a'};
 const hlE={out:x=>1-(1-x)**3,io:x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2,back:x=>{const c=1.70158,d=c+1;return 1+d*(x-1)**3+c*(x-1)**2},cl:x=>Math.max(0,Math.min(1,x))};
 const hlP=(t,a,b)=>hlE.cl((t-a)/(b-a));
@@ -3559,26 +3671,28 @@ function hlAudio(ac,out,t0,D){const m=ac.createGain();m.gain.value=.5;const cp=a
   const bass=(t,x,dur)=>tone('sawtooth',N(x),t,dur,.16,{a:.005,d:dur*.6,lp:420,q:3});
   const bell=(t,x)=>{tone('sine',N(x),t,.7,.18,{d:.22});tone('sine',N(x)*2.76,t,.4,.05,{d:.08})};
   const whoosh=(t,d)=>noise(t,d||.35,.16,{type:'bandpass',f:500,fTo:5000,q:1.2,rise:1});
-  const T=x=>t0+x;
+  // 物語の時刻 x（0〜15）→ 実時間。BGMのテンポは変えず、場面の切り替わりだけ HL.S に合わせてゆっくりにする
+  const T=x=>t0+x/HL.S,dT=(x,y)=>(y-x)/HL.S;
   // オープニングのジングル
-  brass(T(0),[62,66,69],.25,.07);kick(T(0));crash(T(0),.16);
-  [74,78,81,86].forEach((x,i)=>{tone('square',N(x),T(.3+i*.12),.16,.07,{d:.06,lp:3000});tone('triangle',N(x-12),T(.3+i*.12),.16,.06,{d:.06})});
-  brass(T(.85),[62,66,69,74],.9,.06);noise(T(1.1),.9,.12,{f:800,fTo:9000,rise:1});
+  brass(T(0),[62,66,69],.3,.07);kick(T(0));crash(T(0),.16);
+  [74,78,81,86].forEach((x,i)=>{tone('square',N(x),T(.3)+i*.16,.2,.07,{d:.07,lp:3000});tone('triangle',N(x-12),T(.3)+i*.16,.2,.06,{d:.07})});
+  brass(T(.85),[62,66,69,74],dT(.85,1.9),.06);noise(T(1.1),dT(1.1,2),.12,{f:800,fTo:9000,rise:1});
   // 増量王の登場
   tone('sine',110,T(2),1.2,.9,{to:32,tt:.9,d:.35});noise(T(2),.5,.35,{type:'lowpass',f:900,d:.12});crash(T(2),.3);brass(T(2),[62,66,69,74],.6,.07);
   snare(T(2.8),.7);kick(T(2.8));tone('square',N(86),T(2.8),.25,.05,{d:.08,lp:4000});
-  // BGM（2〜11秒、13〜14.6秒）
-  const CH=[[50,[62,66,69]],[47,[59,62,66]],[43,[59,62,67]],[45,[61,64,69]],[50,[62,66,69]]];
-  for(let b=2;b<11;b+=.5){const i=Math.floor((b-2)/2)%CH.length;const k=Math.round((b-2)/.5);kick(T(b));if(k%2===1)snare(T(b),.32);hat(T(b+.25));hat(T(b),.05);
-    bass(T(b),CH[i][0]+(k%4===3?12:0),.22);bass(T(b+.25),CH[i][0]+12,.18);if(k%4===0&&b>=3.5)brass(T(b),CH[i][1],.22,.035)}
+  // BGM（120BPM。増量王〜パレードの間と、最後のカウントダウン）
+  const CH=[[50,[62,66,69]],[47,[59,62,66]],[43,[59,62,67]],[45,[61,64,69]]];
+  const groove=(s,e,brs)=>{for(let k=0;s+k*.5<e-.01;k++){const b=s+k*.5;const i=Math.floor(k/4)%CH.length;kick(b);if(k%2===1)snare(b,.32);hat(b+.25);hat(b,.05);
+    bass(b,CH[i][0]+(k%4===3?12:0),.22);bass(b+.25,CH[i][0]+12,.18);if(brs&&k%4===0&&k>=3)brass(b,CH[i][1],.22,.035)}};
+  groove(T(2),T(11),1);
   // パレード：カードごとにウーッシュ＋ベル
-  const n=Math.max(1,D.items.length),dd=5.5/n;for(let i=0;i<n;i++){const s=5.5+i*dd;whoosh(T(s-.3),.32);bell(T(s+.12),[81,83,86,88][i%4]);bell(T(s+.3),[86,88,90,93][i%4])}
+  const n=Math.max(1,D.items.length),dd=5.5/n;for(let i=0;i<n;i++){const s=5.5+i*dd;whoosh(T(s)-.3,.32);bell(T(s)+.12,[81,83,86,88][i%4]);bell(T(s)+.3,[86,88,90,93][i%4])}
   // チーム平均：グラフが伸びる上昇音 → カウントダウンでドン
-  whoosh(T(10.7),.35);crash(T(11),.12);brass(T(11),[55,59,62,67],1.9,.035);
-  for(let b=11;b<13;b+=.25)hat(T(b),.05);tone('sawtooth',N(55),T(11.2),1.6,.05,{to:N(79),tt:1.6,lp:1200,lpTo:6000,a:.3,d:1});noise(T(12.2),.8,.11,{f:1000,fTo:9000,rise:1});
+  whoosh(T(11)-.35,.35);crash(T(11),.12);brass(T(11),[55,59,62,67],dT(11,13),.035);
+  for(let b=T(11);b<T(13)-.01;b+=.25)hat(b,.05);tone('sawtooth',N(55),T(11.2),dT(11.2,13),.05,{to:N(79),tt:dT(11.2,13),lp:1200,lpTo:6000,a:.3,d:1});noise(T(13)-.8,.8,.11,{f:1000,fTo:9000,rise:1});
   tone('sine',100,T(13),1,.9,{to:34,tt:.8,d:.3});crash(T(13),.3);brass(T(13),[62,66,69,74,78],1.3,.06);
-  for(let b=13;b<14.6;b+=.5){kick(T(b));if(Math.round((b-13)/.5)%2===1)snare(T(b),.3);hat(T(b+.25))}
-  brass(T(14.1),[62,66,69,74],.9,.05);bell(T(14.1),86);bell(T(14.25),90);kick(T(14.1));crash(T(14.1),.18);
+  groove(T(13),T(14.1),0);
+  brass(T(14.1),[62,66,69,74],dT(14.1,15),.05);bell(T(14.1),86);bell(T(14.1)+.15,90);kick(T(14.1));crash(T(14.1),.18);
   m.gain.setValueAtTime(.5,T(14.5));m.gain.linearRampToValueAtTime(0.0001,T(15))}
 // --- 再生と保存 ---
 function hlMime(){if(!window.MediaRecorder)return '';for(const m of ['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1,mp4a','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'])try{if(MediaRecorder.isTypeSupported(m))return m}catch(_){}return ''}
@@ -3589,10 +3703,10 @@ function hlPlay(rec){const D=HL.D;if(!D||HL.busy)return;const cv=$('#wkhcv');con
   if(rec){if(!mime||!cv.captureStream){hlMsg('この端末のブラウザでは動画の保存ができません（Chrome や Safari の新しい版でお試しください）');return}
     const vs=cv.captureStream(30);if(ac){dest=ac.createMediaStreamDestination();for(const tr of dest.stream.getAudioTracks())vs.addTrack(tr)}
     try{mr=new MediaRecorder(vs,{mimeType:mime,videoBitsPerSecond:5e6})}catch(_){mr=new MediaRecorder(vs)}mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)}}
-  HL.busy=1;$('#wkhm').classList.add('play');$('#wkhm').classList.toggle('rec',!!rec);hlMsg(rec?'動画を作っています… 再生が終わるまでこの画面のままお待ちください（15秒）':'');
+  HL.busy=1;$('#wkhm').classList.add('play');$('#wkhm').classList.toggle('rec',!!rec);hlMsg(rec?'動画を作っています… 再生が終わるまでこの画面のままお待ちください（25秒）':'');
   const go=()=>{const t0=ac?ac.currentTime+.08:0;if(ac){const o=ac.createGain();o.connect(ac.destination);if(dest)o.connect(dest);if(rec&&hlMute())o.disconnect(ac.destination);hlAudio(ac,o,t0,D)}
     if(mr)mr.start(200);st=performance.now()+80;
-    const step=()=>{const t=ac?ac.currentTime-t0:(performance.now()-st)/1e3;hlDraw(c,D,Math.max(0,Math.min(HL.T,t)));if(t<HL.T+.15&&HL.busy){HL.raf=requestAnimationFrame(step);return}
+    const step=()=>{const t=ac?ac.currentTime-t0:(performance.now()-st)/1e3;hlDraw(c,D,Math.max(0,Math.min(HL.T,t*HL.S)));if(t<HL.T/HL.S+.15&&HL.busy){HL.raf=requestAnimationFrame(step);return}
       HL.busy=0;$('#wkhm').classList.remove('play','rec');hlDraw(c,D,14.3);if(ac)setTimeout(()=>ac.close().catch(()=>{}),300);
       if(mr&&mr.state!=='inactive'){mr.onstop=()=>hlDone(new Blob(chunks,{type:(mr.mimeType||mime).split(';')[0]}));mr.stop()}};
     HL.raf=requestAnimationFrame(step)};
@@ -3611,123 +3725,12 @@ function hlMuteLab(){const b=document.querySelector('#wkhm [data-a="m"]');if(b)b
 function hlHome(L){const el=$('#wkh');if(!el)return;const key=[hlWeek().k,lastDate(L),L.length,Object.keys(S.ST||{}).length].join('|');if(key===HL.key)return;HL.key=key;
   const D=hlData(L);D.tick=hlTick(D);HL.D=D;el.hidden=false;const nw=lsG('ynu-hlw')!==D.wk.k;
   el.innerHTML=`<button type="button" class="wkhth" aria-label="今週のハイライト動画を再生"><canvas width="${HL.W}" height="${HL.H}"></canvas><span class="wkhpl" aria-hidden="true">▶</span></button>
-   <div class="wkhin"><div class="wkhk">🎬 WEEKLY HIGHLIGHT${nw?'<span class="wkhnew">NEW</span>':''}</div><div class="wkhh">今週のYNU</div><div class="wkhs">${hlMD(D.mon)}〜${hlMD(D.sun)} の出来事を15秒で。${D.king.length?`増量王は <b>${D.king.map(k=>esc(k.a.name)).join('・')}</b>！`:''}</div>
+   <div class="wkhin"><div class="wkhk">🎬 WEEKLY HIGHLIGHT${nw?'<span class="wkhnew">NEW</span>':''}</div><div class="wkhh">今週のYNU</div><div class="wkhs">${hlMD(D.mon)}〜${hlMD(D.sun)} の出来事を25秒で。${D.king.length?`増量王は <b>${D.king.map(k=>esc(k.a.name)).join('・')}</b>！`:''}</div>
    <div class="wkhbt"><button type="button" data-a="p">▶ 再生</button><button type="button" data-a="r">⬇ 動画で保存</button></div><small>毎週日曜18時に新しくなります・保存した動画はLINEに貼れます</small></div>`;
   el.onclick=e=>{const b=e.target.closest('[data-a],.wkhth');if(!b)return;hlOpenM(b.dataset.a==='r')};
   D.ready=hlLoad(D);D.ready.then(()=>{if(HL.D!==D)return;const cv=el.querySelector('canvas');if(cv)hlDraw(cv.getContext('2d'),D,D.king.length?4.2:1.2)}).catch(()=>{})}
 window.__hl={HL,hlDraw,hlAudio};
 // ===== /hl
-// ===== スピードガン風の最新体重（カルテ上部）
-// 数値そのものは変えず見た目だけ。前回の記録より目標の向き（増量の選手は増、目標が下の選手は減）に動いたら赤く光る
-const GUN_SEG={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg','-':'g'};
-const gunH=(y,x1,x2,t)=>`${x1},${y} ${x1+t/2},${y-t/2} ${x2-t/2},${y-t/2} ${x2},${y} ${x2-t/2},${y+t/2} ${x1+t/2},${y+t/2}`;
-const gunV=(x,y1,y2,t)=>`${x},${y1} ${x+t/2},${y1+t/2} ${x+t/2},${y2-t/2} ${x},${y2} ${x-t/2},${y2-t/2} ${x-t/2},${y1+t/2}`;
-const GUN_P=(()=>{const t=4.4;return{a:gunH(2.2,2.8,21.2,t),g:gunH(22,2.8,21.2,t),d:gunH(41.8,2.8,21.2,t),f:gunV(2.2,2.8,21.2,t),b:gunV(21.8,2.8,21.2,t),e:gunV(2.2,22.8,41.2,t),c:gunV(21.8,22.8,41.2,t)}})();
-function gunSVG(str){const cs=[];for(let i=0;i<str.length;i++){const ch=str[i];if(ch==='.')continue;cs.push({ch,dp:str[i+1]==='.'})}
-  const W=30,n=cs.length;let o='';
-  cs.forEach((c,i)=>{const on=GUN_SEG[c.ch]||'';o+=`<g transform="translate(${i*W} 0)">`;for(const k in GUN_P)o+=`<polygon class="${on.includes(k)?'on':'off'}" points="${GUN_P[k]}"/>`;o+=`<circle class="${c.dp?'on':'off'}" cx="26.6" cy="41.4" r="2.5"/></g>`});
-  return `<svg class="gsv" viewBox="-2 -1 ${n*W+2} 46" aria-hidden="true"><g transform="skewX(-7) translate(3 0)">${o}</g></svg>`}
-// 既存の「前回 ±kg」の色分け（toward：目標の向きなら up）と同じ判定。目標未設定なら増えたとき
-function gunLit(a,L,P){if(!L||!P)return false;const d=+(L.v-P.v).toFixed(1);if(!d)return false;if(!isFinite(a.goal))return d>0;return toward(a,P.v,L.v)==='up'}
-function gunHTML(a,L,P){if(!L||!isFinite(L.v))return '—';const s=f1(L.v),lit=gunLit(a,L,P);
-  return `<span class="gun${lit?' lit':''}" role="img" aria-label="${s}kg${lit?'（前回より目標の向きに）':''}" data-gun="${esc(s)}" data-gk="${esc(a.name)}">${gunSVG(s)}<i class="gu">KG</i></span>`}
-function gunRun(){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  for(const g of document.querySelectorAll('.gun:not([data-gr])')){g.dataset.gr='1';if(rm)continue;
-    if(typeof anOnce==='function'&&!anOnce('gun|'+g.dataset.gk))continue;
-    const s=g.dataset.gun,sv=g.querySelector('.gsv'),lit=g.classList.contains('lit');g.classList.remove('lit');g.classList.add('meas');
-    const go=()=>{let n=0;const tm=setInterval(()=>{n++;if(n<12){const r=s.replace(/\d/g,()=>String(Math.floor(Math.random()*10)));g.querySelector('.gsv').outerHTML=gunSVG(r)}else{clearInterval(tm);g.querySelector('.gsv').outerHTML=gunSVG(s);g.classList.remove('meas');if(lit){g.classList.add('lit','fl');setTimeout(()=>g.classList.remove('fl'),1600)}}},55)};
-    const w=fn=>typeof whenNoIntro==='function'?whenNoIntro(fn):fn();
-    w(()=>setTimeout(go,250))}}
-new MutationObserver(()=>{if(document.querySelector('.gun:not([data-gr])'))gunRun()}).observe(document.body,{childList:true,subtree:true});
-// gun-end
-// ===== プッシュ通知（Firebase Cloud Messaging）2026-12-12 =====
-// 端末のトークンと選んだ名前だけをGASに登録。通知の文面はGAS側で作る（体重の数字は入れない）。
-// 設定（Firebaseの公開設定）はシート config/push.fb、秘密鍵はGASの Script Properties（公開リポジトリには置かない）。
-const PU={m:null,app:null,ip:null,synced:false,askT:0};
-const puConf=()=>S.PUSHC&&S.PUSHC.fb||null;
-const puIOS=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const puStand=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-const puCan=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
-function puState(){if(!puConf())return 'nocfg';if(puIOS()&&!puStand())return 'ios-add';if(!puCan())return 'unsup';
-  const p=Notification.permission;if(p==='denied')return 'denied';if(p==='granted'&&lsG('ynu-push')==='on')return 'on';return 'off'}
-async function puToken(){const f=puConf();if(!f)throw new Error('nocfg');
-  if(!PU.m)PU.m=await import('./assets/fcm.min.js');const m=PU.m;if(!(await m.isSupported()))throw new Error('unsup');
-  if(!PU.app)PU.app=m.initializeApp({apiKey:f.apiKey,projectId:f.projectId,messagingSenderId:f.messagingSenderId,appId:f.appId},'ynu-push');
-  const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
-  return m.getToken(m.getMessaging(PU.app),{vapidKey:f.vapid,serviceWorkerRegistration:reg})}
-const puWho=()=>S.own?'管理者':(S.me&&S.me.name)||'';
-async function puReg(t){await api('pushReg',{uid:S.uid,name:puWho(),token:t,on:true});lsS('ynu-push','on');lsS('ynu-pushk',t+'|'+puWho());lsS('ynu-pushs',String(Date.now()))}
-async function puOn(){if(!puWho())throw new Error('noname');
-  if(Notification.permission!=='granted'){const p=await Notification.requestPermission();if(p!=='granted')throw new Error(p==='denied'?'denied':'dismiss')}
-  await puReg(await puToken())}
-async function puOff(){try{if(PU.m&&PU.app)await PU.m.deleteToken(PU.m.getMessaging(PU.app))}catch(_){}
-  lsS('ynu-push','off');lsS('ynu-pushk','');await api('pushReg',{uid:S.uid,on:false})}
-function puSync(){if(PU.synced||puState()!=='on'||!puWho())return;PU.synced=true;
-  puToken().then(t=>{const old=lsG('ynu-pushk')||'';const age=Date.now()-(+lsG('ynu-pushs')||0);if(old!==t+'|'+puWho()||age>7*864e5)return puReg(t)}).catch(()=>{PU.synced=false})}
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();PU.ip=e});
-function puHead(){let b=$('#pushb');if(!b){const m=$('#meb');if(!m)return;b=document.createElement('button');b.type='button';b.id='pushb';b.title='通知の設定';m.parentNode.insertBefore(b,m);b.onclick=()=>puPanel()}
-  const st=puState();b.hidden=st==='nocfg'||(!S.own&&!S.me);b.textContent=st==='on'?'🔔':'🔕';b.classList.toggle('puon',st==='on');
-  if(!b.hidden){puSync();puAsk()}}
-// 名前を選んだ部員に、通知がオフなら一度だけ（断ったら14日後に）案内
-function puAsk(){if(S.own||PU.askT||document.querySelector('.pup,.puask'))return;const st=puState();if(st!=='off'&&st!=='ios-add')return;
-  if(Date.now()-(+lsG('ynu-pushask')||0)<14*864e5)return;
-  PU.askT=setTimeout(()=>{if(document.querySelector('.mep,.pup'))return;const d=document.createElement('div');d.className='puask';d.setAttribute('role','dialog');
-    d.innerHTML=`<span class="puai" aria-hidden="true">🔔</span><div><b>通知を受け取りませんか？</b><small>計測日の記録忘れ・称号の獲得・目標達成などをスマホにお知らせします。</small></div><div class="puab"><button type="button" class="pri" data-pa="y">設定する</button><button type="button" data-pa="n">あとで</button></div>`;
-    document.body.appendChild(d);d.addEventListener('click',e=>{const x=e.target.closest('[data-pa]');if(!x)return;lsS('ynu-pushask',String(Date.now()));d.remove();if(x.dataset.pa==='y')puPanel()})},12000)}
-const PU_WHAT='届くのは、計測日の記録忘れ・カロリーの記入忘れ（強化指定）・計測結果・👑増量王・🎉目標達成・🔥連続ログイン・💡今週のワンポイント・🎂誕生日のお知らせです。通知の文面に体重の数字は出ません。';
-function puPanel(){const old=document.querySelector('.pup');if(old)old.remove();const o=document.createElement('div');o.className='pup';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
-  document.body.appendChild(o);const close=()=>{o.remove();puHead()};
-  const draw=(msg)=>{const st=puState();let h='';
-    if(st==='ios-add')h=`<p>iPhoneでは、<b>ホーム画面に追加したアプリ</b>からだけ通知を受け取れます（iOS 16.4以降）。</p><ol class="pusteps"><li>Safariの下（または上）の <b>共有ボタン</b> <span class="pushr" aria-hidden="true">⬆︎</span> を押す</li><li><b>「ホーム画面に追加」</b>を選び、右上の「追加」</li><li>ホーム画面にできた<b>「選手カルテ」</b>から開いて、もう一度 🔕 を押す</li></ol>`;
-    else if(st==='unsup')h=`<p>このブラウザは通知に対応していません。iPhoneはSafariで開いてホーム画面に追加、AndroidはChromeで開いてください。</p>`;
-    else if(st==='denied')h=`<p>このスマホで通知がブロックされています。<br>iPhone：設定 → 通知 → 「選手カルテ」→ 通知を許可<br>Android：Chromeのアドレスバー左のマーク → 権限 → 通知 → 許可</p><p class="pusm">許可したら、ここに戻ってもう一度押してください。</p><div class="row"><button type="button" class="pri" data-pu="on">通知をオンにする</button></div>`;
-    else if(st==='on')h=`<p class="puok">✓ このスマホで通知はオンです${S.own?'（管理者として登録）':`（${esc(puWho())}）`}</p><p class="pusm">${PU_WHAT}</p><div class="row"><button type="button" data-pu="test">テスト通知を送る</button><button type="button" data-pu="off">通知をオフにする</button></div>`;
-    else h=`<p class="pusm">${PU_WHAT}</p>${!S.own&&!S.me?'<p>先に右上で自分の名前を選んでください。</p>':''}<div class="row"><button type="button" class="pri" data-pu="on">通知をオンにする</button></div>`;
-    if(PU.ip&&!puStand())h+=`<div class="row"><button type="button" data-pu="inst">📲 ホーム画面に追加する</button></div>`;
-    o.innerHTML=`<div class="pupc"><div class="pupt">🔔 通知の設定</div>${h}<div class="status" id="pum">${msg||''}</div><button type="button" class="mepx" data-pu="x">閉じる</button></div>`};
-  draw();
-  o.addEventListener('click',async e=>{if(e.target===o)return close();const b=e.target.closest('[data-pu]');if(!b)return;const k=b.dataset.pu;if(k==='x')return close();
-    const say=t=>{const m=o.querySelector('#pum');if(m)m.textContent=t};b.disabled=true;
-    try{if(k==='on'){say('設定しています…');await puOn();draw('通知をオンにしました。テスト通知で届くか確かめられます。')}
-      else if(k==='off'){await puOff();draw('通知をオフにしました。')}
-      else if(k==='test'){say('送っています…');const j=await api('pushTest',{uid:S.uid});draw(j.sent?'送りました。数秒で届きます（アプリを開いたままだと出ない機種もあります）。':'送れませんでした。一度オフにしてからオンにし直してください。')}
-      else if(k==='inst'){PU.ip.prompt();await PU.ip.userChoice.catch(()=>{});PU.ip=null;draw()}}
-    catch(err){const c=err&&(err.message||err.code);draw(c==='denied'?'通知が許可されませんでした。上の手順で許可してください。':c==='dismiss'?'許可の確認が閉じられました。もう一度押してください。':c==='noname'?'先に自分の名前を選んでください。':c==='unsup'?'このブラウザでは通知を使えません。':'うまくいきませんでした（'+esc(String(c||'エラー'))+'）。電波の良い所でもう一度試してください。')}
-    finally{b.disabled=false}})}
-// ---- 管理者：通知の設定・送信 ----
-function puAdmHTML(){return `<div class="adm" id="pushad"><p class="sub"><b>プッシュ通知</b>：<span id="pusst">開くと状況を読み込みます</span></p>
-  <details class="pudt"><summary>Firebaseの設定を入れる・入れ直す</summary><p class="hint">Firebaseのコンソールでコピーしたものを貼り付けて保存します。秘密鍵（JSONファイル）はGoogle Apps Script の中だけに保存され、サイトのリポジトリには入りません。保存が終わったらダウンロードしたJSONファイルは削除してください。</p>
-   <label class="pul">① ウェブアプリの設定（firebaseConfig = { … } の部分をまるごと）<textarea id="pufc" rows="5" placeholder="const firebaseConfig = {&#10;  apiKey: &quot;…&quot;, …&#10;};"></textarea></label>
-   <label class="pul">② ウェブプッシュ証明書の鍵ペア（長い英数字）<input type="text" id="puvk" autocomplete="off" spellcheck="false"></label>
-   <label class="pul">③ サービスアカウントの秘密鍵（ダウンロードしたJSONファイル）<input type="file" id="pusa" accept=".json,application/json"></label>
-   <div class="row"><button type="button" class="pri" id="pusv">保存する</button></div></details>
-  <details class="pudt"><summary>送る通知の種類</summary><div id="putp"></div><div class="row"><button type="button" id="putsv">種類を保存</button></div></details>
-  <details class="pudt"><summary>みんなに通知を送る</summary><input type="text" id="puttl" placeholder="題名（空なら「横浜国立大学野球部」）" maxlength="40"><textarea id="pubd" rows="3" maxlength="140" placeholder="本文（140字まで）。体重の数字は書かないでください（ロック画面に出ます）"></textarea>
-   <input type="text" id="puto" placeholder="宛先（空なら登録している全員。名前を「、」区切りで）"><div class="row"><button type="button" class="pri" id="pusd">送信する</button><button type="button" id="purn">自動チェックを今すぐ実行</button></div></details>
-  <div id="pudv"></div><div class="status" id="pusm"></div></div>`}
-function puFb(txt,vk){const g=k=>{const m=new RegExp('["\\\']?'+k+'["\\\']?\\s*:\\s*["\\\']([^"\\\']+)').exec(txt);return m?m[1].trim():''};
-  return {apiKey:g('apiKey'),projectId:g('projectId'),messagingSenderId:g('messagingSenderId'),appId:g('appId'),vapid:String(vk||'').trim()}}
-function puAdmDraw(j){const s=$('#pusst');if(!s)return;
-  s.innerHTML=!j.fb||!j.sa?'<b class="puwarn">まだ設定されていません</b>（下の「Firebaseの設定」から）':j.mismatch?'<b class="puwarn">①と③のプロジェクトが違います</b>':!j.trig?'<b class="puwarn">Apps Script で setupPush を一度実行してください</b>（毎時の自動チェックが未設定）':`✓ 動いています（${esc(j.project)}）`;
-  $('#putp').innerHTML=Object.entries(j.types||{}).map(([k,v])=>`<label class="puck"><input type="checkbox" data-pt="${k}"${j.off&&j.off[k]?'':' checked'}> ${esc(v)}</label>`).join('');
-  const D=j.devices||[];const n=D.reduce((a,b)=>a+b.n,0);
-  $('#pudv').innerHTML=`<p class="sub">通知オンの端末：<b>${n}</b>台（${D.length}人）</p>${D.length?`<p class="hint">${D.map(d=>esc(d.name)+(d.n>1?'×'+d.n:'')).join('、')}</p>`:''}`+
-   ((j.log||[]).length?`<p class="sub">最近送った通知</p><ul class="pulog">${j.log.slice(0,12).map(x=>`<li>${esc(new Date(x.at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))}　${esc(x.title||x.type)}　→ ${x.err?'失敗':x.n+'台'}</li>`).join('')}</ul>`:'')}
-function puAdmLoad(){const m=$('#pusm');api('pushInfo').then(puAdmDraw).catch(e=>{if(m)m.textContent='読み込めませんでした：'+(e.code||e.message)+'（Apps Script を新しいコードで再デプロイしたか確認してください）'})}
-document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='lobset'&&e.target.open&&S.own)puAdmLoad()},true);
-document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#pusv,#putsv,#pusd,#purn');if(!b||!S.own)return;const m=$('#pusm');const say=t=>{if(m)m.textContent=t};b.disabled=true;
-  try{if(b.id==='pusv'){const fb=puFb($('#pufc').value,$('#puvk').value);const f=$('#pusa').files[0];
-      const q={};if($('#pufc').value.trim()||$('#puvk').value.trim()){if(!fb.apiKey||!fb.projectId||!fb.messagingSenderId||!fb.appId)throw new Error('①の貼り付けから apiKey・projectId・messagingSenderId・appId が読み取れません');if(!fb.vapid)throw new Error('②の鍵を入れてください');q.fb=fb}
-      if(f)q.sa=await f.text();if(!q.fb&&!q.sa)throw new Error('①②か③を入れてください');say('保存しています…');
-      const j=await api('pushSetup',q);puAdmDraw(j);if(q.fb){S.PUSHC={...(S.PUSHC||{}),fb:q.fb};puHead()}$('#pusa').value='';say('保存しました。'+(f?'秘密鍵の確認もOKです。ダウンロードしたJSONファイルは削除してください。':''))}
-    else if(b.id==='putsv'){const off={};document.querySelectorAll('#putp [data-pt]').forEach(c=>{if(!c.checked)off[c.dataset.pt]=true});puAdmDraw(await api('pushSetup',{off}));say('保存しました。')}
-    else if(b.id==='pusd'){const body=$('#pubd').value.trim();if(!body)throw new Error('本文を入れてください');const to=$('#puto').value.split(/[、,，\s]+/).map(x=>x.trim()).filter(Boolean);
-      if(!confirm(`${to.length?to.join('、')+' に':'登録している全員に'}送信します。よろしいですか？`))return;const j=await api('pushSend',{title:$('#puttl').value,body,to:to.length?to:null});say(`${j.sent||0}台に送りました。`+(j.failed?`（${j.failed}台は失敗）`:''));$('#pubd').value='';puAdmLoad()}
-    else if(b.id==='purn'){say('チェックしています…');const j=await api('pushRun');say(j.skip?{quiet:'夜22時〜朝7時は送りません。','not-ready':'設定がまだです。','no-devices':'通知オンの端末がまだありません。'}[j.skip]||j.skip:(j.sent&&j.sent.length?j.sent.map(x=>x.title+' → '+x.n+'台').join(' / '):'今送るものはありませんでした。'));puAdmLoad()}}
-  catch(err){say(err.code==='sa-auth'?'秘密鍵でFirebaseにつながりませんでした：'+(err.message||''):err.code==='sa-bad'?'③のファイルが秘密鍵のJSONではないようです。':err.code==='fb-bad'?'①②の形が正しくないようです。':'うまくいきませんでした：'+(err.message||err.code))}
-  finally{b.disabled=false}});
-{const x=document.getElementById('pushadw');if(x)x.outerHTML=puAdmHTML()}
-// push-end
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
 const pwN=v=>String(v||'').normalize('NFKC').replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s　]/g,'');
