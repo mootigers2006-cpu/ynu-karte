@@ -3661,6 +3661,8 @@ async function puToken(){const f=puConf();if(!f)throw new Error('nocfg');
   if(!PU.app)PU.app=m.initializeApp({apiKey:f.apiKey,projectId:f.projectId,messagingSenderId:f.messagingSenderId,appId:f.appId},'ynu-push');
   const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
   return m.getToken(m.getMessaging(PU.app),{vapidKey:f.vapid,serviceWorkerRegistration:reg})}
+// 部員に🔔を見せるのは「全員に公開」か「先に試す部員」に入っている人だけ
+const puOpen=()=>{const c=S.PUSHC||{};return !!c.pub||!!(S.me&&(c.testers||[]).some(n=>nk(n)===nk(S.me.name)))};
 const puWho=()=>S.own?'管理者':(S.me&&S.me.name)||'';
 async function puReg(t){await api('pushReg',{uid:S.uid,name:puWho(),token:t,on:true});lsS('ynu-push','on');lsS('ynu-pushk',t+'|'+puWho());lsS('ynu-pushs',String(Date.now()))}
 async function puOn(){if(!puWho())throw new Error('noname');
@@ -3672,7 +3674,7 @@ function puSync(){if(PU.synced||puState()!=='on'||!puWho())return;PU.synced=true
   puToken().then(t=>{const old=lsG('ynu-pushk')||'';const age=Date.now()-(+lsG('ynu-pushs')||0);if(old!==t+'|'+puWho()||age>7*864e5)return puReg(t)}).catch(()=>{PU.synced=false})}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();PU.ip=e});
 function puHead(){let b=$('#pushb');if(!b){const m=$('#meb');if(!m)return;b=document.createElement('button');b.type='button';b.id='pushb';b.title='通知の設定';m.parentNode.insertBefore(b,m);b.onclick=()=>puPanel()}
-  const st=puState();b.hidden=st==='nocfg'||(!S.own&&(!S.me||!(S.PUSHC&&S.PUSHC.pub)));b.textContent=st==='on'?'🔔':'🔕';b.classList.toggle('puon',st==='on');
+  const st=puState();b.hidden=st==='nocfg'||(!S.own&&(!S.me||!puOpen()));b.textContent=st==='on'?'🔔':'🔕';b.classList.toggle('puon',st==='on');
   if(!b.hidden){puSync();puAsk()}}
 // 名前を選んだ部員に、通知がオフなら一度だけ（断ったら14日後に）案内
 function puAsk(){if(S.own||PU.askT||document.querySelector('.pup,.puask'))return;const st=puState();if(st!=='off'&&st!=='ios-add')return;
@@ -3702,7 +3704,7 @@ function puPanel(){const old=document.querySelector('.pup');if(old)old.remove();
     finally{b.disabled=false}})}
 // ---- 管理者：通知の設定・送信 ----
 function puAdmHTML(){return `<div class="adm" id="pushad"><p class="sub"><b>プッシュ通知</b>：<span id="pusst">開くと状況を読み込みます</span></p>
-  <div class="pusw"><label class="puck"><input type="checkbox" id="pupub"> 部員に🔔ボタンを見せる（オフの間は、通知を受け取れるのは管理者の端末だけ）</label><label class="puck"><input type="checkbox" id="puauto"> 自動の通知を送る（オフの間は何も送りません。「今すぐ実行」で送る予定の内容だけ確認できます）</label></div>
+  <div class="pusw"><label class="puck"><input type="checkbox" id="pupub"> 部員に🔔ボタンを見せる（オフの間は、通知を受け取れるのは管理者の端末だけ）</label><div class="pul">先に試してもらう部員（全員に公開する前でも、この人たちには🔔ボタンが出ます。名前を「、」区切り）<div class="row"><input type="text" id="putst" placeholder="例：鈴木幹康"><button type="button" id="putsts">保存</button></div></div><label class="puck"><input type="checkbox" id="puauto"> 自動の通知を送る（オフの間は何も送りません。「今すぐ実行」で送る予定の内容だけ確認できます）</label></div>
   <details class="pudt"><summary>Firebaseの設定を入れる・入れ直す</summary><p class="hint">Firebaseのコンソールでコピーしたものを貼り付けて保存します。秘密鍵（JSONファイル）はGoogle Apps Script の中だけに保存され、サイトのリポジトリには入りません。保存が終わったらダウンロードしたJSONファイルは削除してください。</p>
    <label class="pul">① ウェブアプリの設定（firebaseConfig = { … } の部分をまるごと）<textarea id="pufc" rows="5" placeholder="const firebaseConfig = {&#10;  apiKey: &quot;…&quot;, …&#10;};"></textarea></label>
    <label class="pul">② ウェブプッシュ証明書の鍵ペア（長い英数字）<input type="text" id="puvk" autocomplete="off" spellcheck="false"></label>
@@ -3716,14 +3718,14 @@ function puFb(txt,vk){const g=k=>{const m=new RegExp('["\\\']?'+k+'["\\\']?\\s*:
   return {apiKey:g('apiKey'),projectId:g('projectId'),messagingSenderId:g('messagingSenderId'),appId:g('appId'),vapid:String(vk||'').trim()}}
 function puAdmDraw(j){const s=$('#pusst');if(!s)return;
   s.innerHTML=!j.fb||!j.sa?'<b class="puwarn">まだ設定されていません</b>（下の「Firebaseの設定」から）':j.mismatch?'<b class="puwarn">①と③のプロジェクトが違います</b>':!j.trig?'<b class="puwarn">Apps Script で setupPush を一度実行してください</b>（毎時の自動チェックが未設定）':(j.auto?`✓ 動いています（${esc(j.project)}）`:`✓ 準備OK（${esc(j.project)}）・<b class="puwarn">自動の通知はオフ</b>`);
-  $('#pupub').checked=!!j.pub;$('#puauto').checked=!!j.auto;
+  $('#pupub').checked=!!j.pub;{const t=$('#putst');if(t&&document.activeElement!==t)t.value=((S.PUSHC&&S.PUSHC.testers)||[]).join('、')}$('#puauto').checked=!!j.auto;
   $('#putp').innerHTML=Object.entries(j.types||{}).map(([k,v])=>`<label class="puck"><input type="checkbox" data-pt="${k}"${j.off&&j.off[k]?'':' checked'}> ${esc(v)}</label>`).join('');
   const D=j.devices||[];const n=D.reduce((a,b)=>a+b.n,0);
   $('#pudv').innerHTML=`<p class="sub">通知オンの端末：<b>${n}</b>台（${D.length}人）</p>${D.length?`<p class="hint">${D.map(d=>esc(d.name)+(d.n>1?'×'+d.n:'')).join('、')}</p>`:''}`+
    ((j.log||[]).length?`<p class="sub">最近送った通知</p><ul class="pulog">${j.log.slice(0,12).map(x=>`<li>${esc(new Date(x.at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))}　${esc(x.title||x.type)}　→ ${x.err?'失敗':x.n+'台'}</li>`).join('')}</ul>`:'')}
 function puAdmLoad(){const m=$('#pusm');api('pushInfo').then(puAdmDraw).catch(e=>{if(m)m.textContent='読み込めませんでした：'+(e.code||e.message)+'（Apps Script を新しいコードで再デプロイしたか確認してください）'})}
 document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='lobset'&&e.target.open&&S.own)puAdmLoad()},true);
-document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#pusv,#putsv,#pusd,#purn,#pupub,#puauto');if(!b||!S.own)return;const m=$('#pusm');{const r=b.closest('.row')||b.closest('.puck');if(m&&r)r.after(m)}const say=t=>{if(m)m.textContent=t};b.disabled=true;
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#pusv,#putsv,#pusd,#purn,#pupub,#puauto,#putsts');if(!b||!S.own)return;const m=$('#pusm');{const r=b.closest('.row')||b.closest('.puck');if(m&&r)r.after(m)}const say=t=>{if(m)m.textContent=t};b.disabled=true;
   try{if(b.id==='pusv'){const fb=puFb($('#pufc').value,$('#puvk').value);const f=$('#pusa').files[0];
       const q={};if($('#pufc').value.trim()||$('#puvk').value.trim()){if(!fb.apiKey||!fb.projectId||!fb.messagingSenderId||!fb.appId)throw new Error('①の貼り付けから apiKey・projectId・messagingSenderId・appId が読み取れません');if(!fb.vapid)throw new Error('②の鍵を入れてください');q.fb=fb}
       if(f)q.sa=await f.text();if(!q.fb&&!q.sa)throw new Error('①②か③を入れてください');say('保存しています…');
@@ -3731,6 +3733,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
     else if(b.id==='pupub'||b.id==='puauto'){const k=b.id==='pupub'?'pub':'auto',v=b.checked;
       if(v&&!confirm(k==='pub'?'部員の画面に🔔ボタンと「通知を受け取りませんか？」の案内が出るようになります。よろしいですか？':'登録している端末に、自動の通知を送り始めます。よろしいですか？')){b.checked=false;return}
       const j=await api('pushSetup',{[k]:v});puAdmDraw(j);S.PUSHC={...(S.PUSHC||{}),[k]:v};say(k==='pub'?(v?'部員に🔔ボタンを見せます。':'🔔ボタンは管理者だけになりました。'):(v?'自動の通知を始めました。':'自動の通知を止めました。'))}
+    else if(b.id==='putsts'){const L=$('#putst').value.split(/[、,，\s]+/).map(x=>x.trim()).filter(Boolean);
+      const known=players().map(a=>a.name);const bad=L.filter(n=>!known.some(k=>nk(k)===nk(n)));if(bad.length)throw new Error('選手一覧にない名前です：'+bad.join('、'));
+      const d=await api('docs');const cur=(d.docs&&d.docs.config&&d.docs.config.push)||{};const v={...cur,testers:L};await api('set',{p:'config/push',v});S.PUSHC=v;
+      say(L.length?L.join('、')+' さんに🔔ボタンが出るようにしました。本人がカルテを開き直すと表示されます。':'先に試す部員を空にしました。')}
     else if(b.id==='putsv'){const off={};document.querySelectorAll('#putp [data-pt]').forEach(c=>{if(!c.checked)off[c.dataset.pt]=true});puAdmDraw(await api('pushSetup',{off}));say('保存しました。')}
     else if(b.id==='pusd'){const body=$('#pubd').value.trim();if(!body)throw new Error('本文を入れてください');const to=$('#puto').value.split(/[、,，\s]+/).map(x=>x.trim()).filter(Boolean);
       if(!confirm(`${to.length?to.join('、')+' に':'登録している全員に'}送信します。よろしいですか？`))return;const j=await api('pushSend',{title:$('#puttl').value,body,to:to.length?to:null});say(`${j.sent||0}台に送りました。`+(j.failed?`（${j.failed}台は失敗）`:''));$('#pubd').value='';puAdmLoad()}
