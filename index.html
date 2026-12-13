@@ -1345,6 +1345,7 @@ body.wkho{overflow:hidden}
 .pusw{display:grid!important;grid-template-columns:1fr!important;gap:6px}.pusw .puck{align-items:flex-start}.pusw .puck input{margin-top:4px}
 #putp{display:grid;grid-template-columns:1fr;gap:2px}
 #pusm{font-weight:700;color:#ffb020;min-height:1em}
+#pudv,.pust{display:block!important}.pust{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;margin:6px 0}.pust p{margin:2px 0 6px}
 .pulog{margin:0;padding-left:1.1em;font-size:12px;color:var(--mute)}
 /* push-css-end */
 </style>
@@ -3721,7 +3722,12 @@ function puAdmDraw(j){const s=$('#pusst');if(!s)return;
   $('#pupub').checked=!!j.pub;{const t=$('#putst');if(t&&document.activeElement!==t)t.value=((S.PUSHC&&S.PUSHC.testers)||[]).join('、')}$('#puauto').checked=!!j.auto;
   $('#putp').innerHTML=Object.entries(j.types||{}).map(([k,v])=>`<label class="puck"><input type="checkbox" data-pt="${k}"${j.off&&j.off[k]?'':' checked'}> ${esc(v)}</label>`).join('');
   const D=j.devices||[];const n=D.reduce((a,b)=>a+b.n,0);
-  $('#pudv').innerHTML=`<p class="sub">通知オンの端末：<b>${n}</b>台（${D.length}人）</p>${D.length?`<p class="hint">${D.map(d=>esc(d.name)+(d.n>1?'×'+d.n:'')).join('、')}</p>`:''}`+
+  const onK=new Set(D.map(d=>nk(d.name)));let P=[];try{P=players().map(a=>a.name)}catch(_){}
+  const yes=P.filter(x=>onK.has(nk(x))),no=P.filter(x=>!onK.has(nk(x))),other=D.filter(d=>!P.some(x=>nk(x)===nk(d.name)));
+  $('#pudv').innerHTML=`<p class="sub">通知オンの端末：<b>${n}</b>台</p>
+   <div class="pust"><p class="sub">✅ 許可している選手（<b>${yes.length}</b>人）</p><p class="hint">${yes.length?yes.map(esc).join('、'):'まだいません'}</p>
+   <p class="sub">⬜ まだの選手（<b>${no.length}</b>人）</p><p class="hint">${no.length?no.map(esc).join('、'):'全員オンです'}</p>
+   ${other.length?`<p class="sub">選手以外</p><p class="hint">${other.map(d=>esc(d.name)+(d.n>1?'×'+d.n:'')).join('、')}</p>`:''}</div>`+
    ((j.log||[]).length?`<p class="sub">最近送った通知</p><ul class="pulog">${j.log.slice(0,12).map(x=>`<li>${esc(new Date(x.at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))}　${esc(x.title||x.type)}　→ ${x.err?'失敗':x.n+'台'}</li>`).join('')}</ul>`:'')}
 function puAdmLoad(){const m=$('#pusm');api('pushInfo').then(puAdmDraw).catch(e=>{if(m)m.textContent='読み込めませんでした：'+(e.code||e.message)+'（Apps Script を新しいコードで再デプロイしたか確認してください）'})}
 document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='lobset'&&e.target.open&&S.own)puAdmLoad()},true);
