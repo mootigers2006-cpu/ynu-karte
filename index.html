@@ -2285,7 +2285,7 @@ $('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('c
 $('#pos').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.pos=b.dataset.p;render()}});
 $('#q').addEventListener('input',e=>{S.q=e.target.value;render()});
 $('#hseg').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b){S.hv=b.dataset.h;render()}});
-$('#bnav').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b&&(b.dataset.b==='p'||b.dataset.b==='t'||b.dataset.b==='w'||b.dataset.b==='f'||b.dataset.b==='r')){S.hv=b.dataset.b;if(!location.hash||location.hash==='#'){e.preventDefault();render();scrollTo({top:0})}}});
+$('#bnav').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b&&(b.dataset.b==='p'||b.dataset.b==='t'||b.dataset.b==='w'||b.dataset.b==='f'||b.dataset.b==='r')){const same=S.hv===b.dataset.b&&(!location.hash||location.hash==='#');S.hv=b.dataset.b;if(!location.hash||location.hash==='#'){e.preventDefault();if(!same){render();scrollTo({top:0})}}}});
 
 {let sx=0,sy=0,st=0;const kv=$('#kv');kv.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();if(e.target.closest('.fig,.scroll,.badges,.tabs,select,input'))st=0},{passive:true});
  kv.addEventListener('touchend',e=>{if(!st)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st<600&&Math.abs(dx)>70&&Math.abs(dy)<Math.abs(dx)*.5)step(dx<0?1:-1,1)},{passive:true});}
@@ -3756,9 +3756,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
   finally{b.disabled=false}});
 {const x=document.getElementById('pushadw');if(x)x.outerHTML=puAdmHTML()}
 // push-end
-// ===== 下メニューのダブルタップで一番上へ（もとさん12/13） =====
-{let lt=0,lk='';document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#bnav a');if(!a)return;const k=a.dataset.b||'',n=Date.now();
-  if(k===lk&&n-lt<400){lt=0;const sm=!matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:sm?'smooth':'auto'});document.scrollingElement&&document.scrollingElement.scrollTo&&document.scrollingElement.scrollTo({top:0,behavior:sm?'smooth':'auto'})}else{lt=n;lk=k}})}
+// ===== 下メニューのダブルタップで一番上へ（もとさん12/13：1回タップでは動かない・スクロールが巻き戻るように見せる） =====
+{let lt=0,lk='',raf=0;const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0}};
+  const toTop=()=>{stop();const y0=scrollY;if(y0<=0)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){scrollTo(0,0);return}
+    const T=Math.min(900,Math.max(380,y0*0.35)),t0=performance.now(),ease=x=>1-Math.pow(1-x,3);
+    const f=now=>{const x=Math.min(1,(now-t0)/T);scrollTo(0,Math.round(y0*(1-ease(x))));raf=x<1?requestAnimationFrame(f):0};raf=requestAnimationFrame(f)};
+  addEventListener('touchstart',stop,{passive:true});addEventListener('wheel',stop,{passive:true});
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#bnav a');if(!a)return;const k=a.dataset.b||'',n=Date.now();
+  if(k===lk&&n-lt<400){lt=0;toTop()}else{lt=n;lk=k}})}
 // bnavtop-end
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
