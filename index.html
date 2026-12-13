@@ -26,7 +26,33 @@
 <script id="nozoom">/* ズーム止め：iOSはuser-scalable=noを無視するのでジェスチャーも止める */
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 document.addEventListener('touchmove',e=>{if(e.scale&&e.scale!==1)e.preventDefault()},{passive:false});
-</script><style id="nozoomcss">html{touch-action:manipulation}</style>
+</script><style id="nozoomcss">html{touch-action:manipulation}
+/* ===== プッシュ通知 ===== */
+#pushb{border:1px solid var(--rule);background:rgba(255,255,255,.04);color:#e8f1ff;border-radius:999px;padding:4px 9px;font-size:13px;line-height:1.2;flex:none;cursor:pointer}
+#pushb.puon{border-color:rgba(255,176,32,.55)}
+.pup{position:fixed;inset:0;z-index:95;background:rgba(3,6,12,.86);backdrop-filter:blur(6px);display:grid;place-items:center;padding:14px}
+.pupc{width:min(460px,100%);max-height:88vh;overflow:auto;display:flex;flex-direction:column;gap:10px;background:#0d1422;border:1px solid var(--rule);border-radius:18px;padding:18px;color:var(--ink);font-size:14px;line-height:1.65}
+.pupc p{margin:0}.pupt{font-size:18px;font-weight:700}.pusm{font-size:12.5px;color:var(--mute)}.puok{color:#b6f23a;font-weight:700}
+.pupc .row{display:flex;flex-wrap:wrap;gap:8px}.pupc .row button{min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--rule);background:rgba(255,255,255,.05);color:var(--ink);font-weight:700}
+.pupc .row button.pri{background:#ffb020;border-color:#ffb020;color:#1a1200}
+.pusteps{margin:0;padding-left:1.3em;display:grid;gap:6px}.pushr{display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid var(--mute);border-radius:5px;font-size:12px}
+.puask{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:85;width:min(520px,calc(100% - 20px));display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;background:#0d1422;border:1px solid rgba(255,176,32,.5);border-radius:16px;padding:12px 14px;box-shadow:0 12px 40px rgba(0,0,0,.55);color:var(--ink);animation:puin .35s ease-out}
+.puask b{display:block;font-size:14.5px}.puask small{display:block;font-size:12px;color:var(--mute);line-height:1.5}.puai{font-size:26px}
+.puab{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}.puab button{min-height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--rule);background:none;color:var(--ink);font-weight:700}.puab .pri{background:#ffb020;border-color:#ffb020;color:#1a1200}
+@keyframes puin{from{opacity:0;transform:translate(-50%,16px)}}
+@media (min-width:900px){.puask{bottom:24px}}
+@media (prefers-reduced-motion:reduce){.puask{animation:none}}
+#pushad{display:block!important}#pushad>*{margin:0 0 10px}#pushad p,#pudv{display:block}
+#pushad textarea,#pushad input[type=text]{width:100%;box-sizing:border-box;background:#0a101b;color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px;font:inherit;font-size:13px}
+.pudt{border:1px solid var(--rule);border-radius:10px;padding:8px 10px}.pudt summary{cursor:pointer;font-weight:700;font-size:13.5px}.pudt[open]{display:grid;gap:8px}
+.pul{display:grid;gap:4px;font-size:12.5px;color:var(--mute)}.puck{display:flex!important;gap:8px;align-items:center;font-size:13px;margin:4px 0}.puck input{width:auto!important;margin:0;flex:none}.puwarn{color:#ffb020}
+.pusw{display:grid!important;grid-template-columns:1fr!important;gap:6px}.pusw .puck{align-items:flex-start}.pusw .puck input{margin-top:4px}
+#putp{display:grid;grid-template-columns:1fr;gap:2px}
+#pusm{font-weight:700;color:#ffb020;min-height:1em}
+#pudv,.pust{display:block!important}.pust{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;margin:6px 0}.pust p{margin:2px 0 6px}
+.pulog{margin:0;padding-left:1.1em;font-size:12px;color:var(--mute)}
+/* push-css-end */
+</style>
 <script src="config.js"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1326,32 +1352,6 @@ body.wkho{overflow:hidden}
 .wkhmsg:empty{display:none}.wkhmsg small{flex-basis:100%;color:#9aa6c4;font-size:11px}
 @media (min-width:760px){.wkh{padding:14px 18px}.wkhth{width:96px}.wkhh{font-size:26px}}
 /* ===== /hl */
-
-/* ===== プッシュ通知 ===== */
-#pushb{border:1px solid var(--rule);background:rgba(255,255,255,.04);color:#e8f1ff;border-radius:999px;padding:4px 9px;font-size:13px;line-height:1.2;flex:none;cursor:pointer}
-#pushb.puon{border-color:rgba(255,176,32,.55)}
-.pup{position:fixed;inset:0;z-index:95;background:rgba(3,6,12,.86);backdrop-filter:blur(6px);display:grid;place-items:center;padding:14px}
-.pupc{width:min(460px,100%);max-height:88vh;overflow:auto;display:flex;flex-direction:column;gap:10px;background:#0d1422;border:1px solid var(--rule);border-radius:18px;padding:18px;color:var(--ink);font-size:14px;line-height:1.65}
-.pupc p{margin:0}.pupt{font-size:18px;font-weight:700}.pusm{font-size:12.5px;color:var(--mute)}.puok{color:#b6f23a;font-weight:700}
-.pupc .row{display:flex;flex-wrap:wrap;gap:8px}.pupc .row button{min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--rule);background:rgba(255,255,255,.05);color:var(--ink);font-weight:700}
-.pupc .row button.pri{background:#ffb020;border-color:#ffb020;color:#1a1200}
-.pusteps{margin:0;padding-left:1.3em;display:grid;gap:6px}.pushr{display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid var(--mute);border-radius:5px;font-size:12px}
-.puask{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:85;width:min(520px,calc(100% - 20px));display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;background:#0d1422;border:1px solid rgba(255,176,32,.5);border-radius:16px;padding:12px 14px;box-shadow:0 12px 40px rgba(0,0,0,.55);color:var(--ink);animation:puin .35s ease-out}
-.puask b{display:block;font-size:14.5px}.puask small{display:block;font-size:12px;color:var(--mute);line-height:1.5}.puai{font-size:26px}
-.puab{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}.puab button{min-height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--rule);background:none;color:var(--ink);font-weight:700}.puab .pri{background:#ffb020;border-color:#ffb020;color:#1a1200}
-@keyframes puin{from{opacity:0;transform:translate(-50%,16px)}}
-@media (min-width:900px){.puask{bottom:24px}}
-@media (prefers-reduced-motion:reduce){.puask{animation:none}}
-#pushad{display:block!important}#pushad>*{margin:0 0 10px}#pushad p,#pudv{display:block}
-#pushad textarea,#pushad input[type=text]{width:100%;box-sizing:border-box;background:#0a101b;color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px;font:inherit;font-size:13px}
-.pudt{border:1px solid var(--rule);border-radius:10px;padding:8px 10px}.pudt summary{cursor:pointer;font-weight:700;font-size:13.5px}.pudt[open]{display:grid;gap:8px}
-.pul{display:grid;gap:4px;font-size:12.5px;color:var(--mute)}.puck{display:flex!important;gap:8px;align-items:center;font-size:13px;margin:4px 0}.puck input{width:auto!important;margin:0;flex:none}.puwarn{color:#ffb020}
-.pusw{display:grid!important;grid-template-columns:1fr!important;gap:6px}.pusw .puck{align-items:flex-start}.pusw .puck input{margin-top:4px}
-#putp{display:grid;grid-template-columns:1fr;gap:2px}
-#pusm{font-weight:700;color:#ffb020;min-height:1em}
-#pudv,.pust{display:block!important}.pust{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;margin:6px 0}.pust p{margin:2px 0 6px}
-.pulog{margin:0;padding-left:1.1em;font-size:12px;color:var(--mute)}
-/* push-css-end */
 </style>
 </head>
 <body>
@@ -3651,6 +3651,15 @@ function hlHome(L){const el=$('#wkh');if(!el)return;const key=[hlWeek().k,lastDa
   D.ready=hlLoad(D);D.ready.then(()=>{if(HL.D!==D)return;const cv=el.querySelector('canvas');if(cv)hlDraw(cv.getContext('2d'),D,D.king.length?4.2:1.2)}).catch(()=>{})}
 window.__hl={HL,hlDraw,hlAudio};
 // ===== /hl
+// ===== 下メニューのダブルタップで一番上へ（もとさん12/13：1回タップでは動かない・スクロールが巻き戻るように見せる） =====
+{let lt=0,lk='',raf=0;const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0}};
+  const toTop=()=>{stop();const y0=scrollY;if(y0<=0)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){scrollTo(0,0);return}
+    const T=Math.min(900,Math.max(380,y0*0.35)),t0=performance.now(),ease=x=>1-Math.pow(1-x,3);
+    const f=now=>{const x=Math.min(1,(now-t0)/T);scrollTo(0,Math.round(y0*(1-ease(x))));raf=x<1?requestAnimationFrame(f):0};raf=requestAnimationFrame(f)};
+  addEventListener('touchstart',stop,{passive:true});addEventListener('wheel',stop,{passive:true});
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#bnav a');if(!a)return;const k=a.dataset.b||'',n=Date.now();
+  if(k===lk&&n-lt<400){lt=0;toTop()}else{lt=n;lk=k}})}
+// bnavtop-end
 // ===== プッシュ通知（Firebase Cloud Messaging）2026-12-12 =====
 // 端末のトークンと選んだ名前だけをGASに登録。通知の文面はGAS側で作る（体重の数字は入れない）。
 // 設定（Firebaseの公開設定）はシート config/push.fb、秘密鍵はGASの Script Properties（公開リポジトリには置かない）。
@@ -3685,9 +3694,9 @@ function puHead(){let b=$('#pushb');if(!b){const m=$('#meb');if(!m)return;b=docu
 function puAsk(){if(S.own||PU.askT||document.querySelector('.pup,.puask'))return;const st=puState();if(st!=='off'&&st!=='ios-add')return;
   if(Date.now()-(+lsG('ynu-pushask')||0)<14*864e5)return;
   PU.askT=setTimeout(()=>{if(document.querySelector('.mep,.pup'))return;const d=document.createElement('div');d.className='puask';d.setAttribute('role','dialog');
-    d.innerHTML=`<span class="puai" aria-hidden="true">🔔</span><div><b>通知を受け取りませんか？</b><small>計測日の記録忘れ・称号の獲得・目標達成などをスマホにお知らせします。</small></div><div class="puab"><button type="button" class="pri" data-pa="y">設定する</button><button type="button" data-pa="n">あとで</button></div>`;
+    d.innerHTML=`<span class="puai" aria-hidden="true">🔔</span><div><b>通知を受け取りませんか？</b><small>体重計測日の前日やフィードバック更新などをスマホにお知らせします。</small></div><div class="puab"><button type="button" class="pri" data-pa="y">設定する</button><button type="button" data-pa="n">あとで</button></div>`;
     document.body.appendChild(d);d.addEventListener('click',e=>{const x=e.target.closest('[data-pa]');if(!x)return;lsS('ynu-pushask',String(Date.now()));d.remove();if(x.dataset.pa==='y')puPanel()})},12000)}
-const PU_WHAT='届くのは、計測日の記録忘れ・カロリーの記入忘れ（強化指定）・計測結果・👑増量王・🎉目標達成・🔥連続ログイン・💡今週のワンポイント・🎂誕生日のお知らせです。通知の文面に体重の数字は出ません。';
+const PU_WHAT='届くのは、体重計測日の前日・ペアウェイト取り組み確認日のお知らせと、体重・ペアウェイトのフィードバック更新のお知らせです。通知の文面に体重の数字は出ません。夜22時〜朝6時は届きません。';
 function puPanel(){const old=document.querySelector('.pup');if(old)old.remove();const o=document.createElement('div');o.className='pup';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
   document.body.appendChild(o);const close=()=>{o.remove();puHead()};
   const draw=(msg)=>{const st=puState();let h='';
@@ -3751,20 +3760,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
     else if(b.id==='pusd'){const body=$('#pubd').value.trim();if(!body)throw new Error('本文を入れてください');const to=$('#puto').value.split(/[、,，\s]+/).map(x=>x.trim()).filter(Boolean);
       if(!confirm(`${to.length?to.join('、')+' に':'登録している全員に'}送信します。よろしいですか？`))return;const j=await api('pushSend',{title:$('#puttl').value,body,to:to.length?to:null});say(`${j.sent||0}台に送りました。`+(j.failed?`（${j.failed}台は失敗）`:''));$('#pubd').value='';puAdmLoad()}
     else if(b.id==='purn'){say('チェックしています…');const j=await api('pushRun');if(j.dry){say(j.would.length?'（自動の通知はオフなので送っていません）今なら送る予定：'+j.would.map(x=>x.title+'→'+x.to).join(' / '):'（自動の通知はオフ）今の時刻に送る予定のものはありません。');return}
-      say(j.skip?{quiet:'夜22時〜朝7時は送りません。','not-ready':'設定がまだです。','no-devices':'通知オンの端末がまだありません。'}[j.skip]||j.skip:(j.sent&&j.sent.length?j.sent.map(x=>x.title+' → '+x.n+'台').join(' / '):'今送るものはありませんでした。'));puAdmLoad()}}
+      say(j.skip?{quiet:'夜22時〜朝6時は送りません。','not-ready':'設定がまだです。','no-devices':'通知オンの端末がまだありません。'}[j.skip]||j.skip:(j.sent&&j.sent.length?j.sent.map(x=>x.title+' → '+x.n+'台').join(' / '):'今送るものはありませんでした。'));puAdmLoad()}}
   catch(err){say(err.code==='sa-auth'?'秘密鍵でFirebaseにつながりませんでした：'+(err.message||''):err.code==='sa-bad'?'③のファイルが秘密鍵のJSONではないようです。':err.code==='fb-bad'?'①②の形が正しくないようです。':'うまくいきませんでした：'+(err.message||err.code))}
   finally{b.disabled=false}});
 {const x=document.getElementById('pushadw');if(x)x.outerHTML=puAdmHTML()}
 // push-end
-// ===== 下メニューのダブルタップで一番上へ（もとさん12/13：1回タップでは動かない・スクロールが巻き戻るように見せる） =====
-{let lt=0,lk='',raf=0;const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0}};
-  const toTop=()=>{stop();const y0=scrollY;if(y0<=0)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){scrollTo(0,0);return}
-    const T=Math.min(900,Math.max(380,y0*0.35)),t0=performance.now(),ease=x=>1-Math.pow(1-x,3);
-    const f=now=>{const x=Math.min(1,(now-t0)/T);scrollTo(0,Math.round(y0*(1-ease(x))));raf=x<1?requestAnimationFrame(f):0};raf=requestAnimationFrame(f)};
-  addEventListener('touchstart',stop,{passive:true});addEventListener('wheel',stop,{passive:true});
-  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#bnav a');if(!a)return;const k=a.dataset.b||'',n=Date.now();
-  if(k===lk&&n-lt<400){lt=0;toTop()}else{lt=n;lk=k}})}
-// bnavtop-end
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
 const pwN=v=>String(v||'').normalize('NFKC').replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s　]/g,'');
