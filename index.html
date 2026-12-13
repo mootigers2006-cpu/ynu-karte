@@ -3674,7 +3674,7 @@ function puSync(){if(PU.synced||puState()!=='on'||!puWho())return;PU.synced=true
   puToken().then(t=>{const old=lsG('ynu-pushk')||'';const age=Date.now()-(+lsG('ynu-pushs')||0);if(old!==t+'|'+puWho()||age>7*864e5)return puReg(t)}).catch(()=>{PU.synced=false})}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();PU.ip=e});
 function puHead(){let b=$('#pushb');if(!b){const m=$('#meb');if(!m)return;b=document.createElement('button');b.type='button';b.id='pushb';b.title='通知の設定';m.parentNode.insertBefore(b,m);b.onclick=()=>puPanel()}
-  const st=puState();b.hidden=st==='nocfg'||(!S.own&&(!S.me||!puOpen()));b.textContent=st==='on'?'🔔':'🔕';b.classList.toggle('puon',st==='on');
+  const st=puState();b.hidden=st==='nocfg'||(!S.own&&(!S.me||!puOpen()));b.textContent=st==='on'?'🔔 通知':'🔕 通知';b.classList.toggle('puon',st==='on');
   if(!b.hidden){puSync();puAsk()}}
 // 名前を選んだ部員に、通知がオフなら一度だけ（断ったら14日後に）案内
 function puAsk(){if(S.own||PU.askT||document.querySelector('.pup,.puask'))return;const st=puState();if(st!=='off'&&st!=='ios-add')return;
