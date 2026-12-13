@@ -47,9 +47,10 @@ document.addEventListener('touchmove',e=>{if(e.scale&&e.scale!==1)e.preventDefau
 .pudt{border:1px solid var(--rule);border-radius:10px;padding:8px 10px}.pudt summary{cursor:pointer;font-weight:700;font-size:13.5px}.pudt[open]{display:grid;gap:8px}
 .pul{display:grid;gap:4px;font-size:12.5px;color:var(--mute)}.puck{display:flex!important;gap:8px;align-items:center;font-size:13px;margin:4px 0}.puck input{width:auto!important;margin:0;flex:none}.puwarn{color:#ffb020}
 .pusw{display:grid!important;grid-template-columns:1fr!important;gap:6px}.pusw .puck{align-items:flex-start}.pusw .puck input{margin-top:4px}
-#putp{display:grid;grid-template-columns:1fr;gap:2px}
+#putp{display:grid!important;grid-template-columns:1fr!important;width:100%;gap:2px}.putx textarea{width:100%}
 #pusm{font-weight:700;color:#ffb020;min-height:1em}
 #pudv,.pust{display:block!important}.pust{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;margin:6px 0}.pust p{margin:2px 0 6px}
+.putx{display:grid!important;grid-template-columns:1fr!important;width:100%;gap:4px;padding:8px 0;border-bottom:1px dashed var(--rule)}.putx select{background:#0a101b;color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:2px 6px}
 .pulog{margin:0;padding-left:1.1em;font-size:12px;color:var(--mute)}
 /* push-css-end */
 </style>
@@ -3724,7 +3725,7 @@ function puAdmHTML(){return `<div class="adm" id="pushad"><p class="sub"><b>プ�
    <label class="pul">② ウェブプッシュ証明書の鍵ペア（長い英数字）<input type="text" id="puvk" autocomplete="off" spellcheck="false"></label>
    <label class="pul">③ サービスアカウントの秘密鍵（ダウンロードしたJSONファイル）<input type="file" id="pusa" accept=".json,application/json"></label>
    <div class="row"><button type="button" class="pri" id="pusv">保存する</button></div></details>
-  <details class="pudt"><summary>送る通知の種類</summary><div id="putp"></div><div class="row"><button type="button" id="putsv">種類を保存</button></div></details>
+  <details class="pudt"><summary>送る通知の種類と文面</summary><p class="hint">文面の <b>{名前}</b> のところに名前が入ります（何人かいるときは「・」でつなぎます）。文面が空の通知は送りません。体重の数字は書かないでください（ロック画面に出ます）。</p><div id="putp"></div><div class="row"><button type="button" id="putsv">種類と文面を保存</button></div></details>
   <details class="pudt"><summary>みんなに通知を送る</summary><input type="text" id="puttl" placeholder="題名（空なら「横浜国立大学野球部」）" maxlength="40"><textarea id="pubd" rows="3" maxlength="140" placeholder="本文（140字まで）。体重の数字は書かないでください（ロック画面に出ます）"></textarea>
    <input type="text" id="puto" placeholder="宛先（空なら登録している全員。名前を「、」区切りで）"><div class="row"><button type="button" class="pri" id="pusd">送信する</button><button type="button" id="purn">自動チェックを今すぐ実行</button></div></details>
   <div id="pudv"></div><div class="status" id="pusm"></div></div>`}
@@ -3733,7 +3734,7 @@ function puFb(txt,vk){const g=k=>{const m=new RegExp('["\\\']?'+k+'["\\\']?\\s*:
 function puAdmDraw(j){const s=$('#pusst');if(!s)return;
   s.innerHTML=!j.fb||!j.sa?'<b class="puwarn">まだ設定されていません</b>（下の「Firebaseの設定」から）':j.mismatch?'<b class="puwarn">①と③のプロジェクトが違います</b>':!j.trig?'<b class="puwarn">Apps Script で setupPush を一度実行してください</b>（毎時の自動チェックが未設定）':(j.auto?`✓ 動いています（${esc(j.project)}）`:`✓ 準備OK（${esc(j.project)}）・<b class="puwarn">自動の通知はオフ</b>`);
   $('#pupub').checked=!!j.pub;{const t=$('#putst');if(t&&document.activeElement!==t)t.value=((S.PUSHC&&S.PUSHC.testers)||[]).join('、')}$('#puauto').checked=!!j.auto;
-  $('#putp').innerHTML=Object.entries(j.types||{}).map(([k,v])=>`<label class="puck"><input type="checkbox" data-pt="${k}"${j.off&&j.off[k]?'':' checked'}> ${esc(v)}</label>`).join('');
+  $('#putp').innerHTML=Object.entries(j.types||{}).map(([k,v])=>`<div class="putx"><label class="puck"><input type="checkbox" data-pt="${k}"${j.off&&j.off[k]?'':' checked'}> ${esc(v)}</label>${k==='bday'?`<label class="pul">送る時刻 <select data-bh>${[6,7,8,9,10,11,12].map(h=>`<option value="${h}"${(j.bdayH||8)===h?' selected':''}>${h}時</option>`).join('')}</select></label>`:''}<textarea rows="2" maxlength="200" data-tx="${k}" placeholder="（文面を入れてください。空のままだと送りません）">${esc((j.txt||{})[k]||'')}</textarea></div>`).join('');
   const D=j.devices||[];const n=D.reduce((a,b)=>a+b.n,0);
   const onK=new Set(D.map(d=>nk(d.name)));let P=[];try{P=players().map(a=>a.name)}catch(_){}
   const yes=P.filter(x=>onK.has(nk(x))),no=P.filter(x=>!onK.has(nk(x))),other=D.filter(d=>!P.some(x=>nk(x)===nk(d.name)));
@@ -3756,7 +3757,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
       const known=players().map(a=>a.name);const bad=L.filter(n=>!known.some(k=>nk(k)===nk(n)));if(bad.length)throw new Error('選手一覧にない名前です：'+bad.join('、'));
       const d=await api('docs');const cur=(d.docs&&d.docs.config&&d.docs.config.push)||{};const v={...cur,testers:L};await api('set',{p:'config/push',v});S.PUSHC=v;
       say(L.length?L.join('、')+' さんに🔔ボタンが出るようにしました。本人がカルテを開き直すと表示されます。':'先に試す部員を空にしました。')}
-    else if(b.id==='putsv'){const off={};document.querySelectorAll('#putp [data-pt]').forEach(c=>{if(!c.checked)off[c.dataset.pt]=true});puAdmDraw(await api('pushSetup',{off}));say('保存しました。')}
+    else if(b.id==='putsv'){const off={},txt={};document.querySelectorAll('#putp [data-pt]').forEach(c=>{if(!c.checked)off[c.dataset.pt]=true});document.querySelectorAll('#putp [data-tx]').forEach(t=>{txt[t.dataset.tx]=t.value});
+      if(Object.values(txt).some(v=>/\d+(\.\d+)?\s*(kg|キロ)/i.test(v))&&!confirm('文面に体重の数字のようなものがあります（ロック画面に出ます）。このまま保存しますか？'))return;
+      const bh=$('#putp [data-bh]');puAdmDraw(await api('pushSetup',{off,txt,bdayH:bh?+bh.value:undefined}));say('保存しました。')}
     else if(b.id==='pusd'){const body=$('#pubd').value.trim();if(!body)throw new Error('本文を入れてください');const to=$('#puto').value.split(/[、,，\s]+/).map(x=>x.trim()).filter(Boolean);
       if(!confirm(`${to.length?to.join('、')+' に':'登録している全員に'}送信します。よろしいですか？`))return;const j=await api('pushSend',{title:$('#puttl').value,body,to:to.length?to:null});say(`${j.sent||0}台に送りました。`+(j.failed?`（${j.failed}台は失敗）`:''));$('#pubd').value='';puAdmLoad()}
     else if(b.id==='purn'){say('チェックしています…');const j=await api('pushRun');if(j.dry){say(j.would.length?'（自動の通知はオフなので送っていません）今なら送る予定：'+j.would.map(x=>x.title+'→'+x.to).join(' / '):'（自動の通知はオフ）今の時刻に送る予定のものはありません。');return}
