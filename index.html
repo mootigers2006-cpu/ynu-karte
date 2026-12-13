@@ -3686,7 +3686,7 @@ const PU_WHAT='届くのは、計測日の記録忘れ・カロリーの記入�
 function puPanel(){const old=document.querySelector('.pup');if(old)old.remove();const o=document.createElement('div');o.className='pup';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
   document.body.appendChild(o);const close=()=>{o.remove();puHead()};
   const draw=(msg)=>{const st=puState();let h='';
-    if(st==='ios-add')h=`<p>iPhoneでは、<b>ホーム画面に追加したアプリ</b>からだけ通知を受け取れます（iOS 16.4以降）。</p><ol class="pusteps"><li>Safariの下（または上）の <b>共有ボタン</b> <span class="pushr" aria-hidden="true">⬆︎</span> を押す</li><li><b>「ホーム画面に追加」</b>を選び、右上の「追加」</li><li>ホーム画面にできた<b>「選手カルテ」</b>から開いて、もう一度 🔕 を押す</li></ol>`;
+    if(st==='ios-add')h=`<p>iPhoneでは、<b>ホーム画面に追加したアプリ</b>からだけ通知を受け取れます（iOS 16.4以降）。</p><ol class="pusteps"><li>Safariの <b>共有ボタン</b> <span class="pushr" aria-hidden="true">⬆︎</span> を押す（下のバーの「…」の中にあることもあります）</li><li>出てきたメニューを<b>少し下にスライド</b>して<b>「ホーム画面に追加」</b>を選び、右上の「追加」</li><li>ホーム画面にできた<b>「選手カルテ」</b>から開いて、もう一度 🔕 を押す</li></ol>`;
     else if(st==='unsup')h=`<p>このブラウザは通知に対応していません。iPhoneはSafariで開いてホーム画面に追加、AndroidはChromeで開いてください。</p>`;
     else if(st==='denied')h=`<p>このスマホで通知がブロックされています。<br>iPhone：設定 → 通知 → 「選手カルテ」→ 通知を許可<br>Android：Chromeのアドレスバー左のマーク → 権限 → 通知 → 許可</p><p class="pusm">許可したら、ここに戻ってもう一度押してください。</p><div class="row"><button type="button" class="pri" data-pu="on">通知をオンにする</button></div>`;
     else if(st==='on')h=`<p class="puok">✓ このスマホで通知はオンです${S.own?'（管理者として登録）':`（${esc(puWho())}）`}</p><p class="pusm">${PU_WHAT}</p><div class="row"><button type="button" data-pu="test">テスト通知を送る</button><button type="button" data-pu="off">通知をオフにする</button></div>`;
