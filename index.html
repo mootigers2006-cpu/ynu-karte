@@ -11,6 +11,27 @@ html.ldo::before,html.ldo::after{opacity:0;visibility:hidden;pointer-events:none
 @media(prefers-reduced-motion:reduce){html::after{animation:none;left:calc(50% - 13px)}}
 .ldb{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;background:var(--ldb) center/contain no-repeat;animation:ldspin 1s linear infinite}
 @keyframes ldspin{to{transform:rotate(360deg)}}
+
+/* ===== 年間まとめ ===== */
+.ywr{margin:12px 0 14px}
+.ywrh{position:relative;display:grid;width:100%;text-align:left;border:1px solid rgba(216,178,90,.55);border-radius:16px;padding:18px 20px 16px;cursor:pointer;color:#f4f1e8;overflow:hidden;
+  background:radial-gradient(120% 90% at 90% 0%,rgba(243,220,149,.18),transparent 60%),linear-gradient(160deg,#0e1d45,#0b1838 55%,#040914);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.ywrh::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(216,178,90,.06) 0 1px,transparent 1px 64px);pointer-events:none}
+.ywrhk{font:600 11px "Chakra Petch",sans-serif;letter-spacing:.3em;color:#d8b25a}
+.ywrhy{position:absolute;right:16px;top:4px;font:72px Anton,sans-serif;line-height:1;background:linear-gradient(160deg,#f3dc95,#d8b25a 50%,#8a6a25);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9}
+.ywrh b{font:800 26px "Shippori Mincho B1",serif;letter-spacing:.12em;margin-top:6px}
+.ywrhs{font:500 13px "Zen Kaku Gothic New",sans-serif;color:#c9cfe0;margin-top:2px}
+.ywrhb{justify-self:start;margin-top:12px;font:700 13px "Zen Kaku Gothic New",sans-serif;background:#d8b25a;color:#050b1c;border-radius:999px;padding:7px 16px}
+.ywrh small{font-size:11px;color:#8f9bba;margin-top:8px}
+.ywrk{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;width:100%;text-align:left;margin:10px 0;padding:12px 16px;border-radius:14px;cursor:pointer;color:#f4f1e8;
+  border:1px solid rgba(216,178,90,.55);background:linear-gradient(120deg,#0e1d45,#0b1838 60%,#16285a)}
+.ywrkk{grid-column:1;font:600 10px "Chakra Petch",sans-serif;letter-spacing:.28em;color:#d8b25a}
+.ywrk b{grid-column:1;font:800 17px "Shippori Mincho B1",serif;letter-spacing:.08em}
+.ywrkp{grid-column:2;grid-row:1/3;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#d8b25a;color:#050b1c;font-size:15px}
+.ywrk small{grid-column:1/3;font-size:11px;color:#8f9bba}
+.ywrm .wkhmsg small{color:#8f9bba}
+#home[data-hv]:not([data-hv="p"]) #ywr{display:none!important}
+/* ===== /wr */
 </style>
 <script>window.ldrOff=function(){document.documentElement.classList.add('ldo')};setTimeout(window.ldrOff,15000)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -1412,6 +1433,7 @@ body.wkho{overflow:hidden}
   <div class="cd" id="cd" hidden></div>
   <div class="bdy" id="bd" hidden></div>
   <div class="wkh" id="wkh" hidden></div>
+  <div class="ywr" id="ywr" hidden></div>
   <div class="pwa" id="pwarn" hidden></div>
   <div class="seg" id="hseg" role="tablist" aria-label="表示の切り替え"><button type="button" role="tab" data-h="p" aria-selected="true">選手<small id="segc"></small></button><button type="button" role="tab" data-h="g" aria-selected="false">学年・強化</button><button type="button" role="tab" data-h="w" aria-selected="false">ペアトレ</button><button type="button" role="tab" data-h="t" aria-selected="false">チーム状況</button><button type="button" role="tab" data-h="f" aria-selected="false">速報</button><button type="button" role="tab" data-h="r" aria-selected="false">練習</button><button type="button" role="tab" data-h="a" aria-selected="false" hidden>管理</button></div>
   <div id="secW" class="hsec" hidden><div id="pw"></div></div>
@@ -1798,6 +1820,7 @@ function render(){
   if(S.main)cdHome(L);
   if(S.main)try{bdHome(L)}catch(_){}
   if(S.main)try{hlHome(L)}catch(_){}
+  if(S.main)try{wrHome(L)}catch(_){}
   pwWarn();
   S.hv=S.hv||'p';$('#home').dataset.hv=S.hv;for(const [id,k] of [['#secP','p'],['#secG','g'],['#secT','t'],['#secW','w'],['#secF','f'],['#secR','r'],['#secA','a']])$(id).hidden=S.hv!==k;
   for(const b of $('#hseg').querySelectorAll('button'))b.setAttribute('aria-selected',b.dataset.h===S.hv);$('#segc').textContent=L.length?L.length+'人':'';
@@ -2251,7 +2274,7 @@ function karte(a){
     <div class="goal"><div class="gr">${gr}<div class="gi"><div class="gp num">${isFinite(prog)?`<span data-n="${Math.max(0,Math.round(prog))}" data-dp="0">${Math.max(0,Math.round(prog))}</span><small>%</small>`:'—'}</div><div class="gl">目標達成</div></div></div>
       <div class="gt">${isFinite(a.goal)?`<b>目標 <span class="num">${f1(a.goal)}kg</span></b>${L?(Math.abs(a.goal-L.v)<.05?'<span class="up">目標ちょうど</span>':`<span>あと <span class="num gnum">${Math.abs(a.goal-L.v).toFixed(1)}kg</span> ${a.goal>L.v?'増やす':'減らす'}</span>`):''}`:'<b>目標体重 未設定</b>'}${F?`<span class="flag">${md(F.d)} の ${f1(F.v)}kg から</span>`:''}</div></div>
    </div>
-   ${c3Karte(a)}${themeHTML(a)}${ttlKarte(a)}${decoKarte(a)}
+   ${wrKarte(a)}${c3Karte(a)}${themeHTML(a)}${ttlKarte(a)}${decoKarte(a)}
    <div class="stats">${stats.map(v=>`<div><label>${v[0]}</label><div class="v">${v[1]}</div><div class="d">${v[2]}</div></div>`).join('')}</div>
    ${bd.length?`<div class="badges">${bd.map(b=>`<span class="badge" style="--c:${b[2]}">${ico(b[0],b[2])}${esc(b[1])}</span>`).join('')}</div>`:''}
    ${advKarte(a,fb)}
@@ -3833,6 +3856,287 @@ document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest
 new MutationObserver(()=>{const c=document.querySelector('.mep .mepc');if(!c||c.querySelector('#modeadm')||S.own||!S.me)return;
   const x=c.querySelector('#mepx');const b=document.createElement('button');b.type='button';b.id='modeadm';b.className='mepx';b.textContent='🛠 管理者として開く（パスワード）';(x||c).insertAdjacentElement(x?'beforebegin':'beforeend',b)}).observe(document.body,{childList:true});
 // mode-end
+// ===== 年間まとめ（シーズンの終わりに、自分の1年を縦長スライドでふり返る） =====
+// もとさん12/14：12/31の1週間前（12/24）から公開。数字は開いた時点の最新データからその場で組み立てる（人数分の動画ファイルは作らない）。
+// 公開期間はJSTで 12/24〜翌1/31（その年のまとめ）。管理者は期間外でもカルテから確認できる。?wrd=YYYY-MM-DD で日付を指定して確認可。
+// 体重は絶対値を出さず、増加量とグラフの形だけ。デザインは紺×金・明朝見出し・数字はAnton。音はWeb Audioで自作。
+const WR={W:1080,H:1920,D:null,busy:0,raf:0,key:'',t:0,off:0,st:0,ac:null,last:-1};
+const WRC={navy:'#0b1838',navy2:'#040914',gold:'#d8b25a',gold2:'#f3dc95',gold3:'#8a6a25',ink:'#f4f1e8',mute:'#8f9bba',red:'#d9454c'};
+const WRF={min:'"Shippori Mincho B1"',num:'Anton',go:'"Zen Kaku Gothic New"',lat:'"Chakra Petch"'};
+const wrE={out:x=>1-(1-x)**3,io:x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2,cl:x=>Math.max(0,Math.min(1,x))};
+const wrP=(t,a,b)=>wrE.cl((t-a)/(b-a));
+const wrR=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+function wrToday(){const q=new URLSearchParams(location.search).get('wrd');if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q)){const [y,m,d]=q.split('-').map(Number);return {y,m,d}}
+  const j=new Date(Date.now()+9*36e5);return {y:j.getUTCFullYear(),m:j.getUTCMonth()+1,d:j.getUTCDate()}}
+// 公開中ならまとめる年、期間外は 0
+function wrYear(){const t=wrToday();if(t.m===12&&t.d>=24)return t.y;if(t.m===1)return t.y-1;return 0}
+const wrYearAny=()=>{const y=wrYear();if(y)return y;const t=wrToday();return t.m>=4?t.y:t.y-1};
+const wrMine=a=>!S.own&&S.me&&S.me.name===a.name;
+
+// ---- 1人分のデータ ----
+function wrRows(x,Y){return (x||[]).filter(r=>String(r[0]).startsWith(String(Y)))}
+function wrData(a,Y){const L=players();const inY=p=>p.d.getFullYear()===Y;
+  const D={a,Y,name:a.name,no:c3Num(a.name)||'',pos:a.pos,gr:a.gr,img:{}};
+  // 体重：その年の最初の記録から最新まで
+  const w=a.w.filter(inY).slice().sort((x,y)=>x.d-y.d);
+  if(w.length>=2){const lo=c3Loss(a);const d=Math.round((w[w.length-1].v-w[0].v)*10)/10;
+    const G=L.filter(b=>!c3Loss(b)).map(b=>{const v=b.w.filter(inY).sort((x,y)=>x.d-y.d);return v.length>=2?Math.round((v[v.length-1].v-v[0].v)*10)/10:NaN}).filter(isFinite);
+    const rank=!lo&&d>0?G.filter(x=>x>d).length+1:0;let bm=null;
+    for(let m=0;m<12;m++){const bf=w.filter(p=>p.d.getMonth()<m),im=w.filter(p=>p.d.getMonth()===m);if(!bf.length||!im.length)continue;const g=Math.round((im[im.length-1].v-bf[bf.length-1].v)*10)/10;
+      if(lo?(g<0&&(!bm||g<bm.g)):(g>0&&(!bm||g>bm.g)))bm={m,g}}
+    D.wt={pts:w,d,lo,rank,n:G.length,bm}}
+  // ペアトレ：週ごとの実施日数（ペア長・メンバー別）
+  try{const pw=pwParse();if(pw){const k=nz(a.name);const ex=pw.pairs.some(p=>nz(p.lead)===k||nz(p.mem)===k);
+      const me=s=>{const x=nz(s);return !!x&&(x===k||(!ex&&x.length>=2&&k.startsWith(x)))};
+      const wk=pw.weeks.filter(W=>W.sun.getFullYear()===Y);let days=0,sub=0,cur=0,best=0,oni=0;const cols=[],mates={};
+      for(const W of wk){const e=W.L.find(x=>me(x.p.lead)||me(x.p.mem));let n=0;
+        if(e){const ld=me(e.p.lead);n=ld?e.ld:e.md;sub++;const mt=ld?e.p.mem:e.p.lead;if(mt&&n>0)mates[mt]=(mates[mt]||0)+1}
+        days+=n;cols.push({n,sun:W.sun});if(n>0){cur++;best=Math.max(best,cur)}else cur=0;
+        const mx=Math.max(0,...W.L.flatMap(x=>[x.ld,x.p.mem?x.md:0]));if(n>0&&n===mx)oni++}
+      if(sub&&days){const mt=Object.entries(mates).sort((x,y)=>y[1]-x[1])[0];D.pt={days,weeks:wk.length,sub,best,cols,mate:mt?mt[0]:'',mateN:mt?mt[1]:0,oni}}}}catch(_){}
+  // ログイン
+  {const kk=Object.keys(S.ST||{}).find(n=>nk(n)===nk(a.name));const st=kk&&S.ST[kk];
+    if(st&&(st.best||st.total)){const T=Object.values(S.ST).map(x=>x.total||0);const above=T.filter(x=>x>(st.total||0)).length;
+      D.lg={best:st.best||st.cur||0,total:st.total||0,top:T.length>=5?Math.max(1,Math.ceil((above+1)/T.length*100)):0}}}
+  // 試合
+  try{const x=GSI[nz(a.name)];if(x){const sp=GS.sp&&Object.entries(GS.sp).find(([n])=>nz(n)===nz(a.name));
+      const gname=k=>{const g=GS.g&&GS.g[k];return g?{d:g[0],vs:g[1]}:{d:`${+k.slice(4,6)}/${+k.slice(6,8)}`,vs:''}};
+      const B=wrRows(x.b,Y),Pt=wrRows(x.p,Y);let b=null,p=null;
+      if(B.length){const s=i=>B.reduce((t,r)=>t+(+r[i]||0),0);const PA=s(1),H=s(2)+s(3)+s(4)+s(5),BB=s(6),HBP=s(7),SH=s(9),SF=s(10),INT=s(11),RBI=s(13),HR=s(5);
+        const AB=PA-BB-HBP-SH-SF-INT,TB=s(2)+2*s(3)+3*s(4)+4*HR,ob=AB+BB+HBP+SF;const obp=ob?(H+BB+HBP)/ob:0,slg=AB?TB/AB:0;
+        let bg=null,bs=-1;for(const r of B){const h=r[2]+r[3]+r[4]+r[5],sc=h*100+r[5]*30+r[13]*10;if(sc>bs){bs=sc;bg=r}}
+        const bh=bg?bg[2]+bg[3]+bg[4]+bg[5]:0;const bab=bg?bg[1]-bg[6]-bg[7]-bg[9]-bg[10]-bg[11]:0;
+        b={g:B.length,PA,AB,H,HR,RBI,avg:AB?H/AB:NaN,ops:obp+slg,best:bg&&(bh>=2||bg[5]>0||bg[13]>=2)?{...gname(bg[0]),line:`${bab}打数${bh}安打${bg[5]?` ${bg[5]}本塁打`:''}${bg[13]?` ${bg[13]}打点`:''}`}:null,
+          sp:sp&&sp[1]&&sp[1].h?sp[1].h:null}}
+      if(Pt.length){const s=i=>Pt.reduce((t,r)=>t+(+r[i]||0),0);const OUTS=s(2),K=s(6),R=s(8),H=s(4),BB=s(7);
+        let bg=null,bs=-1e9;for(const r of Pt){const sc=r[2]*2+r[6]*2-r[8]*5;if(sc>bs){bs=sc;bg=r}}
+        p={g:Pt.length,OUTS,K,R,H,BB,ra:OUTS?R*27/OUTS:NaN,best:bg&&bg[2]>=9?{...gname(bg[0]),line:`${ipS(bg[2])} ${bg[6]}奪三振 ${bg[8]?bg[8]+'失点':'無失点'}`}:null}}
+      const pit=p&&(!b||p.OUTS*1.2>b.PA);if(b||p)D.gm={b,p,pit}}}catch(_){}
+  // 称号（その年に手にしたもの）
+  const T=[];
+  try{let n=0,top=0;for(const k of fbDates(L)){if(new Date(k).getFullYear()!==Y)continue;const R=fbData(L,k);const mx=Math.max(...R.map(r=>isFinite(r.d)?r.d:-99));const mine=R.find(r=>nk(r.name)===nk(a.name));if(mx>0&&mine&&mine.d===mx)n++;top=Math.max(top,mx)}
+    if(n)T.push(['増量王',`×${n}`,'計測日の増加量でチーム1位'])}catch(_){}
+  if(D.pt&&D.pt.oni)T.push(['トレーニングの鬼',`×${D.pt.oni}`,'週のペアトレ実施日数でトップ']);
+  if(D.lg){const t=LOGIN_T.find(x=>D.lg.best>=x[0]);if(t)T.push([t[1],`${t[0]}日`,`最長 ${D.lg.best}日連続でログイン`])}
+  try{const MS=MET.filter(g=>g[0]!=='体組成').flatMap(g=>g[1]);const better=(m,x,y)=>m.lo?x<y:x>y;const R=roundsFor(a);let n=0;
+    R.forEach((r,i)=>{if(!r||(r.d&&r.d.getFullYear&&r.d.getFullYear()!==Y))return;for(const m of MS){const cur=r.v[m.k];if(!isFinite(cur))continue;const prev=R.slice(0,i).filter(q=>q&&isFinite(q.v[m.k])).map(q=>q.v[m.k]);if(!prev.length)continue;
+      const best=prev.reduce((b,y)=>better(m,y,b)?y:b);if(goodness(m,best,cur).flag)continue;if(better(m,cur,best))n++}});
+    if(n)T.push(['自己ベスト更新',`×${n}`,'計測で過去最高を更新した回数'])}catch(_){}
+  try{const tp=(titlesAll()[nk(a.name)]||[]).find(t=>t.k==='top');if(tp)T.push(['チームトップ',tp.n>1?`×${tp.n}`:'',tp.desc])}catch(_){}
+  D.ttl=T.slice(0,5);
+  // 3Dカード
+  if(isFinite(a.goal)&&a.w.length){const h=c3Ach(a);const L1=a.w[a.w.length-1];D.c3=h?{ok:1,d:h.d,img:c3Img(a.name)}:{ok:0,rest:Math.abs(a.goal-L1.v),img:c3Img(a.name)}}
+  return D}
+
+// ---- 描画の部品 ----
+function wrRR(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function wrT(c,s,x,y,f,col,al,a,ls){c.save();c.globalAlpha*=a==null?1:a;c.font=f;c.fillStyle=col;c.textAlign=al||'center';c.textBaseline='alphabetic';if(ls&&'letterSpacing' in c)c.letterSpacing=ls+'px';c.fillText(s,x,y);c.restore()}
+function wrFit(c,s,f,px,max){let p=px;do{c.font=f.replace('$',p);if(c.measureText(s).width<=max)break;p-=2}while(p>14);return f.replace('$',p)}
+function wrGold(c,x0,y0,x1,y1){const g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,WRC.gold2);g.addColorStop(.45,WRC.gold);g.addColorStop(.55,'#f6e3a6');g.addColorStop(1,WRC.gold3);return g}
+function wrGT(c,s,x,y,f,al,a,ls){c.save();c.globalAlpha*=a==null?1:a;c.font=f;if(ls&&'letterSpacing' in c)c.letterSpacing=ls+'px';al=al||'center';c.textAlign=al;c.textBaseline='alphabetic';const m=c.measureText(s);const w=m.width;const x0=al==='center'?x-w/2:al==='right'?x-w:x;
+  c.fillStyle=wrGold(c,x0,y-(m.actualBoundingBoxAscent||100),x0+w*.4,y+10);c.shadowColor='rgba(216,178,90,.35)';c.shadowBlur=30;c.fillText(s,x,y);c.restore()}
+function wrLine(c,x0,y0,x1,y1,col,w,a){c.save();c.globalAlpha*=a==null?1:a;c.strokeStyle=col;c.lineWidth=w||2;c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.restore()}
+function wrBg(c,t){const {W,H}=WR;const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0e1d45');g.addColorStop(.55,WRC.navy);g.addColorStop(1,WRC.navy2);c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.save();c.globalAlpha=.06;c.strokeStyle=WRC.gold;c.lineWidth=1;for(let i=-20;i<30;i++){const x=i*90+(t*14)%90;c.beginPath();c.moveTo(x,0);c.lineTo(x+H*.45,H);c.stroke()}c.restore();
+  const r=c.createRadialGradient(W*.8,-100,0,W*.8,-100,1100);r.addColorStop(0,'rgba(243,220,149,.16)');r.addColorStop(1,'rgba(243,220,149,0)');c.fillStyle=r;c.fillRect(0,0,W,H);
+  const rn=wrR(7);for(let i=0;i<40;i++){const x=rn()*W,sp=10+rn()*30,y=(rn()*H-t*sp%H+H)%H,s=1+rn()*2.4,a=.15+.35*(.5+.5*Math.sin(t*1.3+i));c.fillStyle=`rgba(243,220,149,${a})`;c.beginPath();c.arc(x,y,s,0,7);c.fill()}
+  const v=c.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.5)');c.fillStyle=v;c.fillRect(0,0,W,H)}
+function wrKick(c,s,y,a){const W=WR.W;c.save();c.font=`600 30px ${WRF.lat}`;if('letterSpacing' in c)c.letterSpacing='8px';const w=c.measureText(s).width;c.restore();
+  wrT(c,s,W/2,y,`600 30px ${WRF.lat}`,WRC.gold,'center',a,8);wrLine(c,W/2-w/2-110,y-10,W/2-w/2-30,y-10,WRC.gold,2,a);wrLine(c,W/2+w/2+30,y-10,W/2+w/2+110,y-10,WRC.gold,2,a)}
+const wrCnt=(v,p,dp)=>(v*wrE.out(p)).toFixed(dp||0);
+const wrSg=v=>(v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(1);
+function wrNumU(c,v,u,cx,y,px,upx){c.save();c.font=`${px}px ${WRF.num}`;const vw=c.measureText(v).width;c.font=`800 ${upx}px ${WRF.min}`;const uw=u?c.measureText(u).width+14:0;c.restore();
+  const x0=cx-(vw+uw)/2;wrGT(c,v,x0,y,`${px}px ${WRF.num}`,'left');if(u)wrT(c,u,x0+vw+14,y,`800 ${upx}px ${WRF.min}`,WRC.gold,'left')}
+function wrCard(c,x,y,w,h,a){c.save();c.globalAlpha*=a;wrRR(c,x,y,w,h,24);c.fillStyle='rgba(255,255,255,.045)';c.fill();c.strokeStyle='rgba(216,178,90,.35)';c.lineWidth=1.5;c.stroke();c.restore()}
+
+// ---- 場面 ----
+function wrScenes(D){const S_=[];let acc=0;const sc=(d,f,k)=>{S_.push({s:acc,d,f,k});acc+=d};const {W}=WR;
+  sc(5.2,(c,t)=>{const E=D.img.em;if(E){c.save();c.globalAlpha=wrP(t,.2,1.2)*.95;const s=.9+.1*wrE.out(wrP(t,.2,1.6));const w=260*s,h=w*E.height/E.width;c.drawImage(E,W/2-w/2,400-h/2,w,h);c.restore()}
+    wrKick(c,'YNU BASEBALL',580,wrP(t,.6,1.4));wrGT(c,String(D.Y),W/2,950,`300px ${WRF.num}`,'center',wrP(t,.9,1.8),6);
+    wrT(c,D.mine?'あなたの一年':'この一年の記録',W/2,1100,`800 ${D.mine?96:84}px ${WRF.min}`,WRC.ink,'center',wrP(t,1.5,2.4),10);wrT(c,'SEASON  REVIEW',W/2,1175,`600 34px ${WRF.lat}`,WRC.mute,'center',wrP(t,1.8,2.6),12);
+    const b=wrP(t,2.4,3.3);wrLine(c,W/2-220*wrE.out(b),1230,W/2+220*wrE.out(b),1230,WRC.gold,2,b);
+    const nm=(D.no?`#${D.no}  `:'')+D.name;wrT(c,nm,W/2,1320,wrFit(c,nm,`800 $px ${WRF.min}`,56,900),WRC.gold2,'center',wrP(t,2.7,3.5),4);
+    wrT(c,`${D.pos}${D.gr?'・'+D.gr+'年':''}`,W/2,1385,`500 32px ${WRF.go}`,WRC.mute,'center',wrP(t,2.9,3.7),4)},'op');
+  if(D.wt)sc(6.6,(c,t)=>{const X=D.wt;const up=!X.lo&&X.d>0,dn=X.lo&&X.d<0;
+    wrKick(c,'WEIGHT',300,wrP(t,0,.6));wrT(c,up?'この一年で、体は':dn?'この一年で、体を':'この一年の、体重の変化',W/2,420,`800 58px ${WRF.min}`,WRC.ink,'center',wrP(t,.2,.9),4);
+    const p=wrP(t,.7,2.4);c.save();c.globalAlpha*=wrP(t,.6,1);const v=Math.abs(X.d);const s=(X.d>0?'+':X.d<0?'−':'±')+(v*wrE.out(p)).toFixed(1);
+    c.font=`250px ${WRF.num}`;const gw=c.measureText((X.d>0?'+':'−')+v.toFixed(1)).width+8;wrGT(c,s,W/2-40+gw/2,700,`250px ${WRF.num}`,'right',1,2);wrT(c,'kg',W/2-20+gw/2,700,`80px ${WRF.num}`,WRC.gold,'left');c.restore();
+    wrT(c,up?'大きくなった。':dn?'絞りきった。':'ここからが、本番。',W/2,810,`800 58px ${WRF.min}`,WRC.ink,'center',wrP(t,2.2,2.9),4);
+    // グラフ（目盛りの数値は出さない）
+    const P=X.pts,gx=110,gy=930,gw2=860,gh=480,q=wrE.io(wrP(t,1.2,4.2)),n=P.length;const t0=+P[0].d,t1=Math.max(+P[n-1].d,t0+1);
+    let lo=Infinity,hi=-Infinity;for(const z of P){lo=Math.min(lo,z.v);hi=Math.max(hi,z.v)}const rg=Math.max(hi-lo,1.5);
+    const pt=i=>[gx+gw2*(+P[i].d-t0)/(t1-t0),gy+gh-gh*(.06+.86*(P[i].v-lo)/rg)];
+    c.save();c.globalAlpha*=wrP(t,1,1.6);wrRR(c,gx-30,gy-30,gw2+60,gh+120,24);c.fillStyle='rgba(255,255,255,.035)';c.fill();c.strokeStyle='rgba(216,178,90,.25)';c.lineWidth=1.5;c.stroke();
+    for(let i=0;i<=3;i++)wrLine(c,gx,gy+gh*i/3,gx+gw2,gy+gh*i/3,'rgba(255,255,255,.07)',1);
+    const ms=[];{const d0=new Date(t0);for(let y=d0.getFullYear(),m=d0.getMonth()+1;;m++){if(m>11){m=0;y++}const d=new Date(y,m,1);if(+d>t1)break;ms.push(d)}}
+    const step=Math.max(1,Math.ceil(ms.length/5));ms.forEach((d,i)=>{if(i%step)return;const x=gx+gw2*(+d-t0)/(t1-t0);wrT(c,`${d.getMonth()+1}月`,x,gy+gh+56,`500 28px ${WRF.go}`,WRC.mute,'center')});c.restore();
+    const k=q*(n-1),fi=Math.floor(k),fr=k-fi;let ex,ey;if(fi<n-1){const [a1,b1]=pt(fi),[a2,b2]=pt(fi+1);ex=a1+(a2-a1)*fr;ey=b1+(b2-b1)*fr}else[ex,ey]=pt(n-1);
+    const path=()=>{c.beginPath();for(let i=0;i<=Math.min(fi,n-1);i++){const [x,y]=pt(i);i?c.lineTo(x,y):c.moveTo(x,y)}c.lineTo(ex,ey)};
+    c.save();path();c.lineTo(ex,gy+gh);c.lineTo(gx,gy+gh);c.closePath();const fg=c.createLinearGradient(0,gy,0,gy+gh);fg.addColorStop(0,'rgba(216,178,90,.32)');fg.addColorStop(1,'rgba(216,178,90,0)');c.fillStyle=fg;c.fill();
+    path();c.strokeStyle=WRC.gold2;c.lineWidth=6;c.lineJoin='round';c.shadowColor=WRC.gold;c.shadowBlur=18;c.stroke();c.restore();
+    if(q>0){c.save();c.fillStyle='#fff';c.shadowColor=WRC.gold2;c.shadowBlur=30;c.beginPath();c.arc(ex,ey,11,0,7);c.fill();c.restore()}
+    if(X.bm){const ma=wrP(t,3.4,4);let bi=0;for(let i=0;i<n;i++)if(P[i].d.getMonth()===X.bm.m)bi=i;const [ax,ay]=pt(bi);c.save();c.globalAlpha*=ma;wrLine(c,ax,ay-24,ax,ay-110,WRC.gold,2);
+      wrT(c,`いちばん${X.lo?'絞れた':'伸びた'} ${X.bm.m+1}月  ${wrSg(X.bm.g)}kg`,Math.min(Math.max(ax,300),W-300),ay-128,`700 30px ${WRF.go}`,WRC.gold2,'center');c.restore()}
+    if(X.rank&&X.rank<=10){const ra=wrP(t,4.3,5);c.save();c.globalAlpha*=ra;wrRR(c,170,1620,740,130,65);c.fillStyle='rgba(216,178,90,.12)';c.fill();c.strokeStyle=WRC.gold;c.lineWidth=2;c.stroke();
+      wrT(c,'増加量  チーム',360,1705,`800 40px ${WRF.min}`,WRC.ink,'center');wrGT(c,String(X.rank),600,1712,`90px ${WRF.num}`,'center');wrT(c,`位  /  ${X.n}人`,740,1705,`800 40px ${WRF.min}`,WRC.ink,'center');c.restore()}},'wt');
+  if(D.pt)sc(6,(c,t)=>{const X=D.pt;wrKick(c,'PAIR TRAINING',300,wrP(t,0,.6));wrT(c,'ペアトレ、やりきった日',W/2,420,`800 56px ${WRF.min}`,WRC.ink,'center',wrP(t,.2,.9),4);
+    c.save();c.globalAlpha*=wrP(t,.5,.9);wrNumU(c,wrCnt(X.days,wrP(t,.6,2.2)),'日',W/2,700,260,70);c.restore();
+    wrT(c,`振り返りの提出 ${X.sub}週 / ${X.weeks}週`,W/2,790,`700 38px ${WRF.go}`,WRC.mute,'center',wrP(t,1.6,2.2),2);
+    // 週ごとのマス（1列＝1週、点灯＝その週の実施日数、3日以上は3マス）
+    const wk=Math.max(X.cols.length,1),gx=100,gy=900,cw=880/wk,ch=50,q=wrP(t,1,3.6);c.save();c.globalAlpha*=wrP(t,.9,1.3);
+    for(let i=0;i<wk;i++){const n=X.cols[i]?X.cols[i].n:0;for(let j=0;j<3;j++){const on=n>2-j,show=i/wk<q;const x=gx+i*cw+Math.min(4,cw*.12),y=gy+j*(ch+10);wrRR(c,x,y,Math.max(2,cw-Math.min(8,cw*.25)),ch,Math.min(5,cw*.2));
+      if(on&&show){const fl=wrE.cl((q-i/wk)*12);c.fillStyle=`rgba(216,178,90,${.35+.6*fl})`}else c.fillStyle='rgba(255,255,255,.07)';c.fill()}}
+    let pm=-1;X.cols.forEach((o,i)=>{const m=o.sun.getMonth();if(m!==pm&&(m%2===pm%2||pm<0||true)){if(pm<0||(m-pm+12)%12>=2||i===0){wrT(c,`${m+1}月`,gx+i*cw+4,gy+3*(ch+10)+40,`500 26px ${WRF.go}`,WRC.mute,'left');pm=m}}});c.restore();
+    const card=(x,lab,v,u,s,a)=>{c.save();c.globalAlpha*=a;c.translate(0,40*(1-a));wrCard(c,x,1240,420,330,1);wrT(c,lab,x+210,1310,`800 34px ${WRF.min}`,WRC.mute,'center',1,2);wrNumU(c,v,u,x+210,1470,150,44);wrT(c,s,x+210,1535,`500 28px ${WRF.go}`,WRC.mute,'center');c.restore()};
+    card(100,'最長連続',String(X.best),'週','1日以上やった週が続いた',wrP(t,3,3.7));
+    if(X.mate)card(560,'いちばんの相棒',String(X.mateN),'週',`${X.mate}さんと`,wrP(t,3.4,4.1));else card(560,'1週あたり',(X.days/Math.max(1,X.sub)).toFixed(1),'日','提出した週の平均',wrP(t,3.4,4.1))},'pt');
+  if(D.lg)sc(5.4,(c,t)=>{const X=D.lg;wrKick(c,'DAILY STREAK',300,wrP(t,0,.6));wrT(c,'毎日、カルテを開いた',W/2,420,`800 56px ${WRF.min}`,WRC.ink,'center',wrP(t,.2,.9),4);
+    const cx=W/2,cy=860,r=300,q=wrE.io(wrP(t,.6,2.6));c.save();c.globalAlpha*=wrP(t,.4,.9);c.lineCap='round';c.strokeStyle='rgba(255,255,255,.08)';c.lineWidth=26;c.beginPath();c.arc(cx,cy,r,0,7);c.stroke();
+    const g=c.createLinearGradient(cx-r,cy-r,cx+r,cy+r);g.addColorStop(0,WRC.gold3);g.addColorStop(.5,WRC.gold2);g.addColorStop(1,WRC.gold);c.strokeStyle=g;c.shadowColor=WRC.gold;c.shadowBlur=24;
+    c.beginPath();c.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*q*Math.min(1,X.best/100)+.001);c.stroke();c.shadowBlur=0;
+    for(let i=0;i<60;i++){const an=i/60*Math.PI*2,r2=r-(i%5?56:66);wrLine(c,cx+Math.cos(an)*(r-46),cy+Math.sin(an)*(r-46),cx+Math.cos(an)*r2,cy+Math.sin(an)*r2,'rgba(216,178,90,.35)',2)}c.restore();
+    wrT(c,'最長',cx,cy-120,`800 40px ${WRF.min}`,WRC.mute,'center',wrP(t,.6,1.2),6);wrGT(c,wrCnt(X.best,wrP(t,.6,2.6)),cx,cy+90,`240px ${WRF.num}`,'center',wrP(t,.5,1));wrT(c,'日連続',cx,cy+160,`800 44px ${WRF.min}`,WRC.gold,'center',wrP(t,.8,1.3),6);
+    const a=wrP(t,2.8,3.5);c.save();c.globalAlpha*=a;c.translate(0,30*(1-a));wrLine(c,240,1300,840,1300,'rgba(216,178,90,.4)',1.5);
+    wrT(c,'累計ログイン',360,1400,`800 40px ${WRF.min}`,WRC.ink,'center');wrNumU(c,String(X.total),'日',700,1420,120,40);
+    if(X.top&&X.top<=30)wrT(c,`チームで上位 ${X.top}%`,W/2,1500,`500 34px ${WRF.go}`,WRC.mute,'center',1,3);c.restore()},'lg');
+  if(D.gm)sc(7,(c,t)=>{const G=D.gm,pit=G.pit,X=pit?G.p:G.b;wrKick(c,'GAME STATS',300,wrP(t,0,.6));wrT(c,pit?'マウンドでの一年':'グラウンドでの一年',W/2,420,`800 56px ${WRF.min}`,WRC.ink,'center',wrP(t,.2,.9),4);
+    const sb=wrP(t,.5,1.1);c.save();c.globalAlpha*=sb;wrRR(c,80,490,920,500,20);c.fillStyle='rgba(3,8,20,.75)';c.fill();c.strokeStyle=WRC.gold;c.lineWidth=2;c.stroke();
+    const f3=v=>isFinite(v)?v.toFixed(3).replace(/^0/,''):'—';
+    const st=pit?[['登板',String(X.g)],['投球回',ipS(X.OUTS).replace('回','')],['奪三振',String(X.K)],['被安打',String(X.H)],['失点',String(X.R)],['9回失点',isFinite(X.ra)?X.ra.toFixed(2):'—']]
+      :[['試合',String(X.g)],['打率',f3(X.avg)],['安打',String(X.H)],['本塁打',String(X.HR)],['打点',String(X.RBI)],['OPS',f3(X.ops)]];
+    st.forEach(([l,v],i)=>{const col=i%3,row=Math.floor(i/3),x=80+920*(col+.5)/3,y=490+(row?310:100);const a=wrP(t,.8+i*.18,1.3+i*.18);wrT(c,l,x,y,`800 32px ${WRF.min}`,WRC.mute,'center',a,4);
+      let s=v;if(a<1){const rn=wrR(Math.floor(t*30)+i+1);s=v.replace(/\d/g,()=>Math.floor(rn()*10))}wrT(c,s,x,y+125,wrFit(c,v,`$px ${WRF.num}`,120,280),i===1&&!pit?WRC.gold2:WRC.ink,'center',a)});
+    wrLine(c,110,750,970,750,'rgba(216,178,90,.3)',1.5);c.restore();
+    const fx=W/2,fy=1700,fr=500,fa=wrP(t,1.6,2.2);c.save();c.globalAlpha*=fa;c.beginPath();c.moveTo(fx,fy);c.arc(fx,fy,fr,-Math.PI*3/4,-Math.PI/4);c.closePath();
+    const fg=c.createRadialGradient(fx,fy,0,fx,fy,fr);fg.addColorStop(0,'rgba(60,110,70,.35)');fg.addColorStop(1,'rgba(30,70,45,.15)');c.fillStyle=fg;c.fill();c.strokeStyle='rgba(216,178,90,.45)';c.lineWidth=2;c.stroke();
+    c.beginPath();c.arc(fx,fy,fr*.42,-Math.PI*3/4,-Math.PI/4);c.strokeStyle='rgba(255,255,255,.12)';c.stroke();
+    if(!pit&&G.b.sp){const rn=wrR(5);let i=0;G.b.sp.forEach((h,di)=>{for(let j=0;j<h&&i<60;j++,i++){const an=-Math.PI*3/4+(di+.1+rn()*.8)/5*(Math.PI/2),dist=fr*(.28+rn()*.66),ti=2+i*.05,qq=wrE.out(wrP(t,ti,ti+.5));if(qq<=0)continue;
+        const x=fx+Math.cos(an)*dist*qq,y=fy+Math.sin(an)*dist*qq;c.strokeStyle='rgba(243,220,149,.25)';c.lineWidth=1.5;c.beginPath();c.moveTo(fx,fy);c.quadraticCurveTo(fx+Math.cos(an)*dist*.5*qq,fy+Math.sin(an)*dist*.5*qq-120*qq,x,y);c.stroke();
+        c.fillStyle=WRC.gold2;c.beginPath();c.arc(x,y,8,0,7);c.fill()}});wrT(c,'安打の打球方向',fx,fy+60,`500 28px ${WRF.go}`,WRC.mute,'center',1,3)}
+    else{// ダイヤモンド
+      const d=150,by=fy-60;c.strokeStyle='rgba(243,220,149,.5)';c.lineWidth=3;c.beginPath();c.moveTo(fx,by);c.lineTo(fx+d,by-d);c.lineTo(fx,by-2*d);c.lineTo(fx-d,by-d);c.closePath();c.stroke();
+      c.fillStyle=WRC.gold2;for(const [x,y] of [[fx,by],[fx+d,by-d],[fx,by-2*d],[fx-d,by-d]]){c.beginPath();c.arc(x,y,10,0,7);c.fill()}c.beginPath();c.arc(fx,by-d,16,0,7);c.fillStyle=WRC.gold;c.fill()}
+    c.restore();
+    const B=X.best;if(B){const ba=wrP(t,4.6,5.3);c.save();c.globalAlpha*=ba;c.translate(0,40*(1-ba));wrRR(c,110,1040,860,140,20);c.fillStyle='rgba(216,178,90,.14)';c.fill();c.strokeStyle=WRC.gold;c.lineWidth=2;c.stroke();
+      wrT(c,'BEST GAME',180,1100,`600 28px ${WRF.lat}`,WRC.gold,'left',1,5);wrT(c,`${B.d}${B.vs?'  vs '+B.vs:''}`,180,1152,wrFit(c,`${B.d}  vs ${B.vs}`,`800 $px ${WRF.min}`,38,420),WRC.ink,'left');wrGT(c,B.line,940,1152,wrFit(c,B.line,`800 $px ${WRF.min}`,40,380),'right');c.restore()}},'gm');
+  if(D.ttl.length)sc(Math.max(4.6,2.6+D.ttl.length*.6+1.4),(c,t)=>{wrKick(c,'TITLES',300,wrP(t,0,.6));wrT(c,'手にした称号',W/2,420,`800 56px ${WRF.min}`,WRC.ink,'center',wrP(t,.2,.9),4);
+    D.ttl.forEach(([n,cnt,desc],i)=>{const a=wrP(t,.7+i*.45,1.2+i*.45),y=520+i*250;if(a<=0)return;c.save();c.globalAlpha*=a;c.translate(80*(1-wrE.out(a)),0);
+      wrRR(c,100,y,880,210,18);const g=c.createLinearGradient(100,y,980,y);g.addColorStop(0,'rgba(216,178,90,.18)');g.addColorStop(1,'rgba(216,178,90,.03)');c.fillStyle=g;c.fill();c.strokeStyle='rgba(216,178,90,.4)';c.lineWidth=1.5;c.stroke();
+      const mx=210,my=y+105;c.beginPath();for(let k=0;k<8;k++){const an=k/8*Math.PI*2+Math.PI/8;c.lineTo(mx+Math.cos(an)*72,my+Math.sin(an)*72)}c.closePath();c.fillStyle=wrGold(c,mx-72,my-72,mx+72,my+72);c.shadowColor=WRC.gold;c.shadowBlur=a*24;c.fill();c.shadowBlur=0;
+      c.beginPath();c.arc(mx,my,52,0,7);c.strokeStyle='rgba(11,24,56,.6)';c.lineWidth=3;c.stroke();wrT(c,[...n][0],mx,my+22,`800 62px ${WRF.min}`,WRC.navy,'center');
+      wrT(c,n,320,y+95,wrFit(c,n,`800 $px ${WRF.min}`,56,cnt.length>4?380:470),WRC.ink,'left',1,2);wrT(c,desc,320,y+150,wrFit(c,desc,`500 $px ${WRF.go}`,28,620),WRC.mute,'left');
+      if(cnt)wrGT(c,cnt,950,y+125,/^[×\d]/.test(cnt)&&cnt.length<6?`84px ${WRF.num}`:wrFit(c,cnt,`800 $px ${WRF.min}`,40,220),'right');
+      const sh=wrP(t,1.2+i*.45,1.9+i*.45);if(sh>0&&sh<1){c.save();wrRR(c,100,y,880,210,18);c.clip();const sx=100+980*sh;const lg=c.createLinearGradient(sx-120,0,sx+120,0);lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(.5,'rgba(255,245,210,.25)');lg.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=lg;c.fillRect(100,y,880,210);c.restore()}
+      c.restore()})},'tt');
+  if(D.c3)sc(6.4,(c,t)=>{const X=D.c3;wrKick(c,X.ok?'UNLOCKED':'LOCKED',300,wrP(t,0,.6));
+    wrT(c,X.ok?'目標体重、達成。':'3Dカードまで、あと少し。',W/2,420,`800 ${X.ok?64:58}px ${WRF.min}`,WRC.ink,'center',wrP(t,.2,.9),6);
+    wrT(c,X.ok?`${md(X.d)}  3Dカードが解放されました`:`目標体重まで あと ${X.rest.toFixed(1)}kg`,W/2,490,`500 34px ${WRF.go}`,WRC.mute,'center',wrP(t,.5,1.1),3);
+    const ap=wrE.out(wrP(t,.8,2)),rot=(1-ap)*Math.PI*1.5+Math.sin(t*1.4)*.35*ap,cx=W/2,cy=1100,cw=600,ch=860,sx=Math.cos(rot),face=sx>=0;
+    c.save();c.globalAlpha*=ap*(X.ok?1:.4);const hl=c.createRadialGradient(cx,cy,0,cx,cy,700);hl.addColorStop(0,'rgba(243,220,149,.35)');hl.addColorStop(1,'rgba(243,220,149,0)');c.fillStyle=hl;c.fillRect(0,cy-700,W,1400);
+    c.translate(cx,cy);for(let i=0;i<16;i++){c.rotate(Math.PI/8);c.fillStyle='rgba(243,220,149,.05)';c.beginPath();c.moveTo(0,0);c.lineTo(-50,-900);c.lineTo(50,-900);c.closePath();c.fill()}c.restore();
+    c.save();c.globalAlpha*=wrP(t,.7,1.2);c.translate(cx,cy);c.scale(Math.abs(sx)*.98+.02,1);c.transform(1,Math.sin(rot)*.06,0,1,0,0);
+    c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=60;c.shadowOffsetY=30;wrRR(c,-cw/2,-ch/2,cw,ch,28);c.fillStyle=wrGold(c,-cw/2,-ch/2,cw/2,ch/2);c.fill();c.shadowColor='transparent';
+    wrRR(c,-cw/2+14,-ch/2+14,cw-28,ch-28,20);const ig=c.createLinearGradient(0,-ch/2,0,ch/2);ig.addColorStop(0,'#16285a');ig.addColorStop(1,'#060d22');c.fillStyle=ig;c.fill();
+    if(face){c.save();wrRR(c,-cw/2+14,-ch/2+14,cw-28,ch-28,20);c.clip();
+      for(let i=-10;i<10;i++){c.strokeStyle='rgba(216,178,90,.08)';c.lineWidth=2;c.beginPath();c.moveTo(i*60,-ch/2);c.lineTo(i*60+300,ch/2);c.stroke()}
+      if(D.no)wrGT(c,String(D.no),cw/2-40,-ch/2+230,`260px ${WRF.num}`,'right',.35);
+      const im=X.ok&&D.img.c3?D.img.c3:D.img.sil;if(im){const h=620,w=Math.min(cw-40,h*im.width/im.height);const hh=w*im.height/im.width;c.save();if(!X.ok)c.filter='blur(14px)';c.globalAlpha*=X.ok?1:.8;c.drawImage(im,-w/2,-ch/2+80+(h-hh),w,hh);c.restore()}
+      const fg=c.createLinearGradient(0,ch/2-300,0,ch/2);fg.addColorStop(0,'rgba(6,13,34,0)');fg.addColorStop(.5,'rgba(6,13,34,.95)');c.fillStyle=fg;c.fillRect(-cw/2,ch/2-300,cw,300);
+      wrT(c,D.name,0,ch/2-95,wrFit(c,D.name,`800 $px ${WRF.min}`,64,cw-80),WRC.ink,'center',1,8);wrLine(c,-160,ch/2-70,160,ch/2-70,WRC.gold,2);
+      wrT(c,X.ok?`GOAL ACHIEVED  ${D.Y}`:'LOCKED',0,ch/2-34,`600 24px ${WRF.lat}`,WRC.gold2,'center',1,6);
+      if(!X.ok){c.fillStyle='rgba(4,9,20,.35)';c.fillRect(-cw/2,-ch/2,cw,ch);c.strokeStyle=WRC.gold2;c.lineWidth=10;c.beginPath();c.arc(0,-60,46,Math.PI,0);c.stroke();wrRR(c,-70,-60,140,110,14);c.fillStyle=WRC.gold;c.fill()}
+      const hx=Math.sin(rot)*cw*1.2;const hg=c.createLinearGradient(hx-200,-ch/2,hx+200,ch/2);hg.addColorStop(0,'rgba(255,255,255,0)');hg.addColorStop(.45,'rgba(255,240,200,0)');hg.addColorStop(.5,'rgba(255,240,200,.35)');hg.addColorStop(.55,'rgba(180,220,255,.12)');hg.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=hg;c.fillRect(-cw/2,-ch/2,cw,ch);c.restore()}
+    else if(D.img.em){const im=D.img.em,w=300,h=w*im.height/im.width;c.globalAlpha*=.9;c.drawImage(im,-w/2,-h/2,w,h)}
+    c.restore();wrT(c,X.ok?'傾けると光る、あなただけのカード':`${D.Y+1}年、このカードを解放しよう`,W/2,1660,`800 38px ${WRF.min}`,WRC.gold2,'center',wrP(t,2.4,3),3)},'c3');
+  sc(7.8,(c,t)=>{wrKick(c,`${D.Y} WRAPPED`,230,wrP(t,0,.6));const nm=(D.no?`#${D.no} `:'')+D.name;wrT(c,nm,W/2,340,wrFit(c,nm,`800 $px ${WRF.min}`,66,900),WRC.ink,'center',wrP(t,.1,.7),6);
+    const T=[];if(D.wt)T.push(['体重',wrSg(D.wt.d),'kg']);if(D.pt)T.push(['ペアトレ',String(D.pt.days),'日']);if(D.lg)T.push(['連続ログイン',String(D.lg.best),'日']);
+    if(D.gm){const G=D.gm;if(G.pit)T.push(['奪三振',String(G.p.K),'']);else T.push(['打率',isFinite(G.b.avg)?G.b.avg.toFixed(3).replace(/^0/,''):'—',''])}
+    if(D.ttl.length)T.push(['称号',String(D.ttl.length),'種']);if(D.c3&&D.c3.ok)T.push(['3Dカード','解放','']);
+    while(T.length<2)T.push(['カルテを開いた','✓','']);
+    const rows=Math.ceil(T.length/2);T.forEach(([l,v,u],i)=>{const col=i%2,row=Math.floor(i/2),x=100+col*450,y=420+row*330,a=wrP(t,.4+i*.15,.9+i*.15);c.save();c.globalAlpha*=a;c.translate(0,30*(1-a));wrCard(c,x,y,430,300,1);
+      wrT(c,l,x+40,y+70,`800 34px ${WRF.min}`,WRC.mute,'left',1,3);if(/^[\d.+−±]/.test(v)){c.font=`140px ${WRF.num}`;const w=c.measureText(v).width;wrGT(c,v,x+40,y+230,`140px ${WRF.num}`,'left');if(u)wrT(c,u,x+56+w,y+225,`800 44px ${WRF.min}`,WRC.gold,'left')}else wrGT(c,v,x+40,y+220,`800 110px ${WRF.min}`,'left');c.restore()});
+    const yb=420+rows*330+120;wrT(c,`${D.Y+1}年も、積み上げよう。`,W/2,yb,`800 70px ${WRF.min}`,WRC.ink,'center',wrP(t,2.2,3.2),6);
+    wrT(c,'YNU BASEBALL  選手カルテ',W/2,1800,`600 28px ${WRF.lat}`,WRC.mute,'center',wrP(t,3.2,3.8),6)},'end');
+  return {S:S_,T:acc}}
+
+function wrDraw(c,D,t){const {W,H}=WR;const k=c.canvas.width/W;c.save();c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,W,H);wrBg(c,t);const SC=D.sc.S;
+  for(const s of SC){const lt=t-s.s;if(lt<-.0001||lt>s.d+.6)continue;const out=wrP(lt,s.d-.1,s.d+.5),inn=s.s===0?1:wrP(lt,0,.5);const a=Math.min(inn,1-out);if(a<=0)continue;
+    c.save();c.globalAlpha=a;const z=1+out*.06;c.translate(W/2,H/2+(1-inn)*40);c.scale(z,z);c.translate(-W/2,-H/2);try{s.f(c,Math.min(lt,s.d))}catch(_){}c.restore()}
+  const n=SC.length,gap=10,bw=(W-80-gap*(n-1))/n;for(let i=0;i<n;i++){const x=40+i*(bw+gap),s=SC[i],q=wrE.cl((t-s.s)/s.d);wrRR(c,x,60,bw,7,3.5);c.fillStyle='rgba(255,255,255,.22)';c.fill();if(q>0){wrRR(c,x,60,bw*q,7,3.5);c.fillStyle=WRC.gold2;c.fill()}}
+  c.restore()}
+
+// ---- 音（自作のBGM：和音・ベース・アルペジオ・ドラム、場面の切り替えにスウッシュ） ----
+function wrAudio(ac,out,t0,T){const m=ac.createGain();m.gain.value=.55;const cp=ac.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=6;m.connect(cp);cp.connect(out);
+  const nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const nd=nb.getChannelData(0);let sd=11;for(let i=0;i<nd.length;i++){sd=(sd*16807)%2147483647;nd[i]=sd/1073741823.5-1}
+  const hz=n=>440*2**((n-69)/12);
+  const tone=(type,f,t,dur,vol,a,lp)=>{const o=ac.createOscillator();o.type=type;o.frequency.value=f;const g=ac.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+a);g.gain.setTargetAtTime(0.0001,t+Math.max(a,dur*.6),dur*.25);
+    let n=o;if(lp){const fl=ac.createBiquadFilter();fl.type='lowpass';fl.frequency.value=lp;o.connect(fl);n=fl}n.connect(g);g.connect(m);o.start(t);o.stop(t+dur+.5)};
+  const noise=(t,dur,vol,type,f)=>{const s=ac.createBufferSource();s.buffer=nb;s.loop=true;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;const g=ac.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(m);s.start(t);s.stop(t+dur+.05)};
+  const kick=t=>{const o=ac.createOscillator();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);const g=ac.createGain();g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(0.0001,t+.35);o.connect(g);g.connect(m);o.start(t);o.stop(t+.4)};
+  const CH=[[50,57,61,66,69],[47,54,57,62,66],[43,50,54,59,62],[45,52,57,61,64]];const beat=60/96,bar=beat*4;
+  for(let b=0;b*bar<T;b++){const st=t0+b*bar,ch=CH[b%4],fade=b*bar>T-4?.5:1;
+    for(const n of ch.slice(1))tone('triangle',hz(n+12),st,bar*1.05,.028*fade,.5,1400);
+    if(b>=1)tone('sine',hz(ch[0]-12),st,bar,.16*fade,.02);
+    if(b>=1){const seq=[ch[1],ch[2],ch[3],ch[4],ch[3],ch[2],ch[4],ch[3]+12];seq.forEach((n,i)=>tone('sine',hz(n+12),st+i*beat/2,.5,.07*fade,.004))}
+    if(b>=2&&b*bar<T-3)for(let i=0;i<4;i++){const bt=st+i*beat;if(i%2===0)kick(bt);else noise(bt,.18,.12,'bandpass',1800);noise(bt,.05,.05,'highpass',7000);noise(bt+beat/2,.05,.04,'highpass',7000)}}
+  return {whoosh:t=>{noise(t,.55,.18,'bandpass',900);const o=ac.createOscillator();o.frequency.setValueAtTime(70,t+.45);o.frequency.exponentialRampToValueAtTime(38,t+1.1);const g=ac.createGain();g.gain.setValueAtTime(.35,t+.45);g.gain.exponentialRampToValueAtTime(0.0001,t+1.3);o.connect(g);g.connect(m);o.start(t+.45);o.stop(t+1.4)},
+    chime:t=>{for(const [n,d] of [[81,0],[85,.06],[88,.12],[93,.18]])tone('sine',hz(n),t+d,1.2,.05,.005)}}}
+
+// ---- 画像の読み込み ----
+function wrImgURL(u){return new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=u})}
+async function wrLoad(D){const q=[wrImgURL('assets/emblem-s.webp').then(i=>D.img.em=i),wrImgURL('assets/sil-swing.webp').then(i=>{if(!i)return;const o=document.createElement('canvas');o.width=i.width;o.height=i.height;const x=o.getContext('2d');x.drawImage(i,0,0);x.globalCompositeOperation='source-in';const g=x.createLinearGradient(0,0,o.width,o.height);g.addColorStop(0,'#f3dc95');g.addColorStop(.6,'#b8913f');g.addColorStop(1,'#6e531c');x.fillStyle=g;x.fillRect(0,0,o.width,o.height);D.img.sil=o})];
+  if(D.c3&&D.c3.ok&&D.c3.img)q.push(blobOf(D.c3.img).then(b=>b?createImageBitmap(b):null).then(i=>{D.img.c3=i}).catch(()=>{}));
+  try{q.push(Promise.all([`800 60px ${WRF.min}`,`500 60px ${WRF.min}`,`700 60px ${WRF.go}`,`500 60px ${WRF.go}`,`60px ${WRF.num}`,`600 60px ${WRF.lat}`].map(f=>document.fonts.load(f,'あなたの一年体重ペアトレ称号0123456789'))))}catch(_){}
+  await Promise.all(q);return D}
+
+// ---- 再生画面 ----
+function wrMsg(s){const m=$('#ywrmsg');if(m)m.innerHTML=s}
+function wrStop(){WR.busy=0;cancelAnimationFrame(WR.raf);if(WR.ac){const a=WR.ac;WR.ac=null;setTimeout(()=>a.close().catch(()=>{}),200)}}
+function wrOpen(name,rec){const a=players().find(x=>x.name===name);if(!a)return;const Y=wrYear()||wrYearAny();const D=wrData(a,Y);D.mine=wrMine(a);D.sc=wrScenes(D);WR.D=D;
+  let m=$('#ywrm');if(!m){m=document.createElement('div');m.id='ywrm';m.className='wkhm ywrm';m.setAttribute('role','dialog');m.setAttribute('aria-label','年間まとめ');
+    m.innerHTML=`<div class="wkhbox"><button type="button" class="wkhx" aria-label="閉じる">×</button><canvas id="ywrcv" width="720" height="1280"></canvas><div class="wkhctl"><button type="button" data-a="p">▶ もう一度</button><button type="button" data-a="m"></button><button type="button" data-a="r">⬇ 動画で保存</button><button type="button" data-a="i">🖼 まとめ画像</button></div><div class="wkhmsg" id="ywrmsg"></div></div>`;
+    document.body.appendChild(m);
+    m.onclick=e=>{if(e.target===m||e.target.closest('.wkhx')){wrStop();m.hidden=true;document.body.classList.remove('wkho');return}
+      if(e.target.id==='ywrcv'&&WR.busy===1){const r=e.target.getBoundingClientRect();const x=(e.clientX-r.left)/r.width;wrSkip(x<.33?-1:1);return}
+      const b=e.target.closest('[data-a]');if(!b||WR.busy)return;const k=b.dataset.a;if(k==='p')wrPlay();else if(k==='r')wrPlay(1);else if(k==='i')wrImage();else if(k==='m'){lsS('ynu-hlm',hlMute()?'0':'1');wrMuteLab()}}}
+  m.hidden=false;document.body.classList.add('wkho');wrMuteLab();wrMsg('');const c=$('#ywrcv').getContext('2d');wrDraw(c,D,0);
+  wrMsg('読み込み中…');D.ready=wrLoad(D);D.ready.then(()=>{if(WR.D!==D)return;wrMsg('');wrPlay(rec)})}
+function wrMuteLab(){const b=document.querySelector('#ywrm [data-a="m"]');if(b)b.textContent=hlMute()?'🔇 音なし':'🔊 音あり'}
+const wrNow=()=>WR.off+(performance.now()-WR.st)/1e3;
+function wrSkip(dir){const D=WR.D;if(!D)return;const t=wrNow();const SC=D.sc.S;let i=SC.findIndex(s=>t>=s.s&&t<s.s+s.d);if(i<0)i=SC.length-1;
+  const j=dir<0?(t-SC[i].s<1.2?Math.max(0,i-1):i):Math.min(SC.length-1,i+1);if(dir>0&&i===SC.length-1){WR.off=D.sc.T-.4;WR.st=performance.now();return}WR.off=SC[j].s+(j?.45:0);WR.st=performance.now()}
+function wrPlay(rec){const D=WR.D;if(!D||WR.busy)return;const cv=$('#ywrcv');const c=cv.getContext('2d');const T=D.sc.T;const mute=hlMute()&&!rec;let ac=null,snd=null,mr=null,chunks=[],dest=null;
+  try{if(!mute||rec)ac=new (window.AudioContext||window.webkitAudioContext)()}catch(_){ac=null}WR.ac=ac;
+  if(rec){const mime=hlMime();if(!mime||!cv.captureStream){wrMsg('この端末のブラウザでは動画の保存ができません（Chrome や Safari の新しい版でお試しください）');return}
+    const vs=cv.captureStream(30);if(ac){dest=ac.createMediaStreamDestination();for(const tr of dest.stream.getAudioTracks())vs.addTrack(tr)}
+    try{mr=new MediaRecorder(vs,{mimeType:mime,videoBitsPerSecond:6e6})}catch(_){mr=new MediaRecorder(vs)}mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)}}
+  WR.busy=rec?2:1;const m=$('#ywrm');m.classList.add('play');m.classList.toggle('rec',!!rec);wrMsg(rec?`動画を作っています… 終わるまでこの画面のままお待ちください（${Math.round(T)}秒）`:'<small>画面の右側をタップで次へ・左側で前へ</small>');
+  if(ac){const o=ac.createGain();o.connect(ac.destination);if(dest)o.connect(dest);if(rec&&hlMute())o.disconnect(ac.destination);snd=wrAudio(ac,o,ac.currentTime+.08,T)}
+  if(mr)mr.start(200);WR.off=0;WR.st=performance.now()+80;WR.last=-1;
+  const step=()=>{if(!WR.busy)return;const t=Math.max(0,wrNow());const SC=D.sc.S;const i=SC.findIndex(s=>t>=s.s-.5&&t<s.s+s.d-.5);
+    if(snd&&ac&&i!==WR.last){if(WR.last>=0&&i>0){snd.whoosh(ac.currentTime);if(SC[i].k==='c3'||SC[i].k==='tt')snd.chime(ac.currentTime+1)}WR.last=i}
+    wrDraw(c,D,Math.min(T,t));if(t<T){WR.raf=requestAnimationFrame(step);return}
+    WR.busy=0;m.classList.remove('play','rec');wrMsg('');if(ac){const a=ac;WR.ac=null;setTimeout(()=>a.close().catch(()=>{}),400)}
+    if(mr&&mr.state!=='inactive'){mr.onstop=()=>wrDone(new Blob(chunks,{type:(mr.mimeType||'video/mp4').split(';')[0]}),'mp4');setTimeout(()=>mr.stop(),300)}};
+  WR.raf=requestAnimationFrame(step)}
+function wrDone(b){const ext=/mp4/.test(b.type)?'mp4':'webm';const D=WR.D;const fn=`YNU_${D.Y}年間まとめ_${nk(D.name)}.${ext}`;wrShare(b,fn,`動画ができました（${(b.size/1048576).toFixed(1)}MB）`,ext==='webm'?'<small>※この端末ではWebM形式になります。LINEに貼れないときはiPhoneのSafariかAndroidのChromeで保存してください。</small>':'')}
+function wrShare(b,fn,head,note){const url=URL.createObjectURL(b);const f=new File([b],fn,{type:b.type});const sh=navigator.canShare&&navigator.canShare({files:[f]});
+  wrMsg(`<b>${head}</b>${sh?'<button type="button" id="ywrsh">📤 LINEなどに送る</button>':''}<a href="${url}" download="${esc(fn)}">⬇ 端末に保存</a>${note||''}`);
+  const bt=$('#ywrsh');if(bt)bt.onclick=()=>navigator.share({files:[f],title:'年間まとめ'}).catch(()=>{})}
+async function wrImage(){const D=WR.D;if(!D)return;await D.ready;const o=document.createElement('canvas');o.width=1080;o.height=1920;const c=o.getContext('2d');
+  const tmp={...D,sc:{S:[D.sc.S[D.sc.S.length-1]].map(s=>({...s,s:0})),T:D.sc.S[D.sc.S.length-1].d}};wrDraw(c,tmp,tmp.sc.T);
+  o.toBlob(b=>{if(b)wrShare(b,`YNU_${D.Y}年間まとめ_${nk(D.name)}.png`,'まとめ画像ができました')},'image/png')}
+
+// ---- 入口：ホーム（自分の分）とカルテ上部 ----
+// もとさん12/14：全員が誰のまとめでも見られる（各選手のカルテから、その選手の分を再生）
+function wrKarte(a){const Y=wrYear();if(!Y&&!S.own)return '';
+  return `<button type="button" class="ywrk" data-wr="${esc(a.name)}"><span class="ywrkk">${Y||wrYearAny()} SEASON REVIEW</span><b>${wrMine(a)?'あなたの':esc(a.name)+'の'}一年をふり返る</b><span class="ywrkp">▶</span>${!Y?'<small>公開前の確認（管理者だけ）・12/24から部員に公開</small>':''}</button>`}
+function wrHome(L){const el=$('#ywr');if(!el)return;const Y=wrYear();const a=S.me&&!S.own&&L.find(x=>x.name===S.me.name);
+  if(!Y||!a){el.hidden=true;el.innerHTML='';WR.key='';return}const key=Y+'|'+a.name;if(WR.key===key&&el.innerHTML)return;WR.key=key;el.hidden=false;
+  el.innerHTML=`<button type="button" class="ywrh" data-wr="${esc(a.name)}"><span class="ywrhk">${Y} SEASON REVIEW</span><span class="ywrhy">${Y}</span><b>あなたの一年</b><span class="ywrhs">${esc(a.name)}さんの1年を、50秒でふり返る</span><span class="ywrhb">▶ 見る</span><small>1/31まで公開</small></button>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-wr]');if(!b)return;e.preventDefault();wrOpen(b.dataset.wr)});
+window.__wr={WR,wrData,wrScenes,wrDraw,wrOpen};
+// ===== /wr
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
 const pwN=v=>String(v||'').normalize('NFKC').replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s　]/g,'');
