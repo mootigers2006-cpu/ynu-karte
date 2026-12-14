@@ -2,6 +2,17 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<style id="ldr">/* 読み込み中の待ち画面（もとさん12/14）：HTMLの先頭だけで出るので本体を読み込む前から表示。ボールが金の線の上を転がる */
+html{background:#060a12;--ldb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.38' cy='.32' r='.75'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.7' stop-color='%23ece6d8'/%3E%3Cstop offset='1' stop-color='%23b9b09c'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='20' cy='20' r='19' fill='url%28%23g%29'/%3E%3Cg fill='none' stroke='%23c42b3c' stroke-width='1.5'%3E%3Cpath d='M9.5 4.5C15 9 16.5 14 16.5 20S15 31 9.5 35.5'/%3E%3Cpath d='M30.5 4.5C25 9 23.5 14 23.5 20S25 31 30.5 35.5'/%3E%3C/g%3E%3Cg fill='none' stroke='%23c42b3c' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M11 8l3-1.6M13 11.5l3-1M14.6 15.5l3-.6M15.3 20h3M14.6 24.5l3 .6M13 28.5l3 1M11 32l3 1.6M29 8l-3-1.6M27 11.5l-3-1M25.4 15.5l-3-.6M24.7 20h-3M25.4 24.5l-3 .6M27 28.5l-3 1M29 32l-3 1.6'/%3E%3C/g%3E%3C/svg%3E")}
+html::before{content:'YNU BASEBALL\A\A データを読み込んでいます';white-space:pre;position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;padding-top:96px;text-align:center;color:#a8946a;font:500 11.5px/1.5 system-ui,-apple-system,'Hiragino Sans',sans-serif;letter-spacing:.24em;background:url(assets/emblem-s.webp) center calc(50% - 58px)/62px no-repeat,linear-gradient(90deg,transparent,#d9b65c 18%,#d9b65c 82%,transparent) center calc(50% + 13px)/190px 1px no-repeat,radial-gradient(ellipse 70% 50% at 50% 46%,#121e3a,#060a12 72%);transition:opacity .5s ease,visibility .5s}
+html::after{content:'';position:fixed;z-index:2147483647;left:calc(50% - 95px);top:calc(50% + 13px - 26px);width:26px;height:26px;background:var(--ldb) center/contain no-repeat;filter:drop-shadow(0 6px 5px rgba(0,0,0,.55));animation:ldroll 1.5s cubic-bezier(.45,.05,.55,.95) infinite alternate;transition:opacity .35s ease,visibility .35s}
+@keyframes ldroll{from{transform:translateX(0) rotate(0)}to{transform:translateX(164px) rotate(723deg)}}
+html.ldo::before,html.ldo::after{opacity:0;visibility:hidden;pointer-events:none;animation:none}
+@media(prefers-reduced-motion:reduce){html::after{animation:none;left:calc(50% - 13px)}}
+.ldb{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;background:var(--ldb) center/contain no-repeat;animation:ldspin 1s linear infinite}
+@keyframes ldspin{to{transform:rotate(360deg)}}
+</style>
+<script>window.ldrOff=function(){document.documentElement.classList.add('ldo')};setTimeout(window.ldrOff,15000)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>横浜国立大学野球部</title>
 <meta name="robots" content="noindex,nofollow">
@@ -1413,7 +1424,7 @@ body.wkho{overflow:hidden}
     <div class="row"><button type="submit" class="pri">追加する</button><button type="button" id="addc">やめる</button></div>
     <div class="status" id="addmsg"></div>
   </form>
-  <div class="grid" id="roster"><div class="empty">読み込み中…</div></div>
+  <div class="grid" id="roster"><div class="empty"><i class="ldb"></i>読み込み中…</div></div>
   <details class="hid" id="hidden" hidden><summary></summary><div id="hidl"></div></details>
   <details class="hid" id="lobset" hidden><summary>ロビーの合言葉・管理（もとさんだけに表示）</summary><form id="lobsf" class="lobs" autocomplete="off"><p class="sub" id="lobst"></p><input type="text" name="pw" placeholder="新しい合言葉" aria-label="新しい合言葉" autocomplete="off"><div class="row"><button type="submit" class="pri">この合言葉にする</button><button type="button" id="lobpv">部員から見たロビーを表示</button></div><div class="status" id="lobsm"></div></form><div class="adm" id="hvd"><p class="sub"><b>ホームの背景動画</b>：選ぶとホーム上部の集合写真の上で、音なしでくり返し再生されます（4MBまで）。</p><div class="row"><label class="btn">動画を選ぶ<input type="file" accept="video/mp4,video/*" id="hvf" hidden></label><button type="button" id="hvx">動画を外す</button></div><div class="status" id="hvm"></div></div><div class="adm" id="ssnad"><p class="sub"><b>季節デザインの確認</b>：ふだんは日付で自動（クリスマス12/18〜25・正月12/30〜1/3）。ここで選ぶとこの端末だけ見た目を切り替えて確認できます。</p><div class="row"><button type="button" data-ssn="auto">自動</button><button type="button" data-ssn="xmas">クリスマス</button><button type="button" data-ssn="ny">正月</button><button type="button" data-ssn="off">いつもの</button></div></div><div class="adm" id="ntrad"><p class="sub"><b>ナイター配色の確認</b>：ふだんは時刻で自動（夜19時〜翌朝6時。クリスマス・正月の期間は季節デザインが優先）。ここで選ぶとこの端末だけ切り替えて確認できます。</p><div class="row"><button type="button" data-ntr="auto">自動</button><button type="button" data-ntr="on">ナイター</button><button type="button" data-ntr="off">いつもの</button></div></div><div class="adm" id="imp"><p class="sub">移行データの読み込み：Claude版のカルテで保存した「karte-migrate.json」を選ぶと、選手の設定・写真・ロードマップ・ペアトレ記録をこのサイトに移します（何度やっても重複しません）。</p><div class="row"><label class="btn">移行データを選ぶ<input type="file" accept=".json,application/json" id="impf" hidden></label><button type="button" id="logout">この端末からログアウト</button></div><div class="status" id="impm"></div></div><div id="pushadw"></div><div class="adm" id="acc" hidden><p class="sub"><b>アクセス状況</b></p><div class="accb"></div></div></details>
   </div>
@@ -1628,7 +1639,7 @@ function plStats(L){const LD=lastDate(S.main||[]);return L.map(x=>{const w=x.w,l
   if(R.length>1){const r0=R[0],r1=R[R.length-1];for(const [grp,ms] of MET)for(const m of ms){const v0=(grp==='体組成'?r0.b.v:r0.v)[m.k],v1=(grp==='体組成'?r1.b.v:r1.v)[m.k];if(!isFinite(v0)||!isFinite(v1))continue;if(grp==='体組成'&&(r0.b.bad[m.k]||r1.b.bad[m.k]))continue;
     const j=judge(grp,m,goodness(m,v0,v1));if(!j||j==='x')continue;cat[grp]=cat[grp]||{g:0,b:0,n:0};cat[grp][j]++;if(j==='g')g++;if(j==='b')bd++}}
   return {x,l,d4,tw,gp:goalPct(x),wk:!!(l&&LD-l.d<7*864e5),st:streak(x),cat,g,b:bd}})}
-function teamPage(L){const el=$('#hl');if(!S.main||!L.length){el.innerHTML='<div class="empty">読み込み中…</div>';return}
+function teamPage(L){const el=$('#hl');if(!S.main||!L.length){el.innerHTML='<div class="empty"><i class="ldb"></i>読み込み中…</div>';return}
   const LD=lastDate(S.main),P=plStats(L),N=L.length;
   const wk=P.filter(o=>o.wk).length,twN=P.filter(o=>o.tw!==null).length,tow=P.filter(o=>o.tw===true).length;
   const d4s=P.filter(o=>isFinite(o.d4)),avg4=d4s.length?d4s.reduce((a,o)=>a+o.d4,0)/d4s.length:NaN;
@@ -1758,6 +1769,7 @@ const sprHTML=(n,cls)=>{const i=sprI(n);return i<0?'':`<div class="${cls} spr" a
 const phHTML=(a,cls)=>phSrc(a.photo)?`<img class="${cls||''}" src="${phSrc(a.photo)}" alt="">`:(sprHTML(a.name,cls||'av')||(cls?`<div class="${cls}" aria-hidden="true">${esc([...a.name][0]||'')}</div>`:''));
 async function saveP(id,patch){if(!S.db||!S.own)throw new Error('nodb');const cur=S.P[id]||{};const next={...cur,...patch};await S.db.doc('players/'+id).set(next);S.P[id]=next}
 function render(){
+  if(S.main||S.mainErr)try{window.ldrOff()}catch(_){}
   try{const hh=document.querySelector('.top').offsetHeight;if(hh)document.documentElement.style.setProperty('--hh',hh+'px')}catch(_){}
   try{const cur0=location.hash.slice(1),bk=cur0==='phys'?'ph':/^g[123]$/.test(cur0)?'g':cur0?'':(S.hv==='t'||S.hv==='w'||S.hv==='f'||S.hv==='r'?S.hv:'p');for(const x of document.querySelectorAll('#bnav [data-b]'))x.classList.toggle('on',x.dataset.b===bk)}catch(_){}
   try{nbBadge(players())}catch(_){}
@@ -1866,7 +1878,7 @@ function pwAuto(W,prev,n){const g=[],x=[];const f2=v=>v.toFixed(2);
   return {good:g.join(''),next:x.join('')}}
 S.pwFb={};
 function pairPage(){const el=$('#pw');const D=pwParse();
-  if(!D){el.innerHTML='<div class="empty">ペアトレのシートを読み込み中…</div>';return}
+  if(!D){el.innerHTML='<div class="empty"><i class="ldb"></i>ペアトレのシートを読み込み中…</div>';return}
   if(!D.weeks.length){el.innerHTML='<div class="empty">まだ提出がありません</div>';return}
   const ix=Math.min(D.weeks.length-1,S.pwi==null?D.weeks.length-1:S.pwi);const W=D.weeks[ix],P=D.weeks[ix-1];
   const fbK='pfb_'+W.k,fbS=S.pwFb[fbK],auto=pwAuto(W,P,D.pairs.length);const fb={good:(fbS&&fbS.good)||auto.good,next:(fbS&&fbS.next)||auto.next};
@@ -2039,7 +2051,7 @@ const WD='日月火水木金土';const dlab=d=>`${md(d)}(${WD[d.getDay()]})`;
 function calArt(){return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#0f2233"/><circle cx="160" cy="96" r="58" fill="none" stroke="#1d2a40" stroke-width="14"/><circle cx="160" cy="96" r="58" fill="none" stroke="#b6f23a" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="78 100" transform="rotate(-90 160 96)"/><ellipse cx="160" cy="98" rx="30" ry="22" fill="#e8f1ff"/><path d="M134 96 q26 -26 52 0" fill="#ffb020"/><circle cx="150" cy="92" r="5" fill="#ff5470"/><circle cx="170" cy="90" r="4" fill="#22d3ee"/><g fill="#22d3ee" opacity=".7">${[30,60,250,280].map((x,i)=>`<rect x="${x}" y="${150-[30,50,44,62][i]}" width="16" height="${[30,50,44,62][i]}" rx="3"/>`).join('')}</g></svg>`}
 function calStats(c){const days=c.dates.map(d=>{const rec=c.P.map(p=>({p,e:p.d.find(x=>+x.d===+d)})).filter(o=>o.e);const ok=rec.filter(o=>isFinite(o.p.tgt)&&o.e.v>=o.p.tgt).length;
   return {d,n:rec.length,ok,rate:rec.length?ok/rec.length*100:NaN,avg:rec.length?rec.reduce((s,o)=>s+o.e.v,0)/rec.length:NaN,miss:c.P.filter(p=>!p.d.some(x=>+x.d===+d)).map(p=>p.name)}});return days}
-function physPage(L){const c=S.cal;$('#gsw').innerHTML='';if(!c){$('#gmain').innerHTML='<div class="empty">目標カロリーのシートを読み込み中…</div>';return}
+function physPage(L){const c=S.cal;$('#gsw').innerHTML='';if(!c){$('#gmain').innerHTML='<div class="empty"><i class="ldb"></i>目標カロリーのシートを読み込み中…</div>';return}
   const days=calStats(c).filter(x=>x.n>0);const last=days[days.length-1];const wk=days.slice(-7);
   const wkRate=wk.reduce((s,x)=>s+x.ok,0)/Math.max(1,wk.reduce((s,x)=>s+x.n,0))*100;
   const share=last?`${dlab(last.d)}\n目標カロリー達成率：${last.rate.toFixed(1)}%\n平均摂取カロリー　：${Math.round(last.avg).toLocaleString()}kcal`:'';
@@ -2465,7 +2477,7 @@ function fbRankCard(title,head,rows,dl,seed){
 function fbTeamCard(title,unit,a,mx,mn,dl,seed){
   const pan=(h,ic,v)=>`<div class="fbp"><div class="fbph">${h}</div><div class="fbpi">${ic}</div><div class="fbpv">${v}</div><div class="fbpu">${unit}</div></div>`;
   return `<article class="fbc fbi">${fbBgInk(seed)}<img class="fbsil bl s-swing" src="assets/sil-swing.webp" alt="" aria-hidden="true"><div class="fbbn"><span class="fbbns"></span><h3 class="fbt">${esc(title)}</h3></div><div class="fbps">${pan('平均',FB_IC.avg,a)}${pan('最高',FB_IC.max,mx)}${pan('最低',FB_IC.min,mn)}</div><div class="fbd">${dl}</div><div class="fbch" aria-hidden="true"><svg viewBox="0 0 120 110"><path d="M10 10 L60 60 L110 10" fill="none" stroke="#1d2a4f" stroke-width="14"/><path d="M25 55 L60 90 L95 55" fill="none" stroke="#9aa0b8" stroke-width="10"/></svg></div></article>`}
-function fbPage(L){const el=$('#fb');if(!S.main||!L.length){el.innerHTML='<div class="empty">読み込み中…</div>';return}
+function fbPage(L){const el=$('#fb');if(!S.main||!L.length){el.innerHTML='<div class="empty"><i class="ldb"></i>読み込み中…</div>';return}
   const Ds=fbDates(L);if(!Ds.length){el.innerHTML='<div class="empty">まだ計測データがありません</div>';return}
   if(!S.fbD||!Ds.includes(S.fbD))S.fbD=Ds[0];const D=S.fbD,dt=new Date(D),dl=`${dt.getMonth()+1}/${dt.getDate()}(${FBW[dt.getDay()]})`;
   const R=fbData(L,D);const f1=x=>x.toFixed(1);
@@ -3820,7 +3832,7 @@ const pwN=v=>String(v||'').normalize('NFKC').replace(/[\u3041-\u3096]/g,c=>Strin
 const sha=async t=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
 const lsG=k=>{try{return localStorage.getItem(k)}catch(_){return null}},lsS=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
 document.body.classList.add('locked');
-function lobRender(msg){if(LOB.done)return;const c=LOB.cfg,box=$('#lobin');
+function lobRender(msg){if(LOB.done)return;try{window.ldrOff()}catch(_){}const c=LOB.cfg,box=$('#lobin');
   if(msg||c===null){box.innerHTML=`<div class="lob-msg err">${esc(msg||'サーバーに接続できません。電波を確認して、ページを再読み込みしてください。')}</div>`;return}
   if(c===undefined){box.innerHTML='<div class="lob-msg">接続中…</div>';return}
   if(!c.adm){box.innerHTML='<input type="password" id="lobpw" placeholder="管理者パスワードを決める" aria-label="管理者パスワード" autocomplete="new-password"><button type="submit">決定 ▶</button><div class="lob-msg" id="lobm">はじめに、もとさん用の管理者パスワードを決めてください（部員には教えません）</div>';return}
