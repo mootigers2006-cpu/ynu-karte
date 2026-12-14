@@ -1371,6 +1371,13 @@ body.wkho{overflow:hidden}
 .wkhmsg:empty{display:none}.wkhmsg small{flex-basis:100%;color:#9aa6c4;font-size:11px}
 @media (min-width:760px){.wkh{padding:14px 18px}.wkhth{width:96px}.wkhh{font-size:26px}}
 /* ===== /hl */
+
+/* 触ったときの反応 */
+.tp{scale:.965;filter:brightness(1.12);transition:scale .08s ease,filter .08s ease}
+:where(button,a[href],[role=tab],summary,select){transition:scale .18s cubic-bezier(.3,1.6,.6,1),filter .18s ease}
+.trp{position:fixed;z-index:2147483000;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;pointer-events:none;border:1.5px solid rgba(217,182,92,.85);background:radial-gradient(circle,rgba(217,182,92,.35),rgba(217,182,92,0) 70%);animation:trp .5s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes trp{to{transform:scale(6.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.tp{scale:none}.trp{display:none}}
 </style>
 </head>
 <body>
@@ -3986,6 +3993,31 @@ const buzz=(p)=>{try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)r
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('a.pc,a.mr,.rkl a,#prev,#next,[data-tab],.gtab,.bnav a,#hseg button,.lob button[type=submit]');if(!t)return;
   if(t.matches('a.pc,a.mr,.rkl a,#prev,#next'))buzz([14,50,22]);else buzz(10)},true);
 $('#src').addEventListener('change',e=>{S.src=e.target.value;pickMain();render()});
+// ===== 触ったときの反応（もとさん12/14）：押すと小さく沈む＋金の波紋＋軽い振動、数字は画面に入ったとき0からカウントアップ =====
+(()=>{const rm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TAP='button,a[href],[role=tab],summary,select,label.sw,.pin-x,.chips [data-p]';
+  const OLD='a.pc,a.mr,.rkl a,#prev,#next,[data-tab],.gtab,.bnav a,#hseg button,.lob button[type=submit],.pin-x,#pins';// 既存の振動と重ねない
+  let cur=null,t0=0;
+  const up=()=>{if(!cur)return;const c=cur;cur=null;setTimeout(()=>c.classList.remove('tp'),Math.max(0,110-(performance.now()-t0)))};
+  document.addEventListener('pointerdown',e=>{if(e.button>0)return;const t=e.target.closest&&e.target.closest(TAP);if(!t||t.disabled||t.closest('#lobby[hidden]'))return;
+    cur=t;t0=performance.now();t.classList.add('tp');
+    if(!rm()){const r=document.createElement('i');r.className='trp';r.setAttribute('aria-hidden','true');r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),520)}},{passive:true,capture:true});
+  for(const ev of ['pointerup','pointercancel','pointerleave','dragstart'])document.addEventListener(ev,up,{passive:true,capture:true});
+  addEventListener('scroll',up,{passive:true,capture:true});
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest(TAP);if(!t||t.matches(OLD)||t.closest('.pin-g'))return;buzz(8)},true);
+  // カウントアップ：まだ動きの付いていない主な数字（ホームの人数・記録率、選手カードの体重など）
+  const SEL='#thst b,.pc .wt,.pc .w b,.kps .num:not([data-n]),.stats .num:not([data-n]),.st b';
+  const done=new Set();const NUM=/\d+(?:,\d{3})*(?:\.\d+)?/;
+  const key=el=>{const a=el.closest('a[href]');return (a?a.getAttribute('href'):'')+'|'+(el.closest('[id]')||{}).id+'|'+el.textContent.trim()};
+  const tw=el=>{const tn=[...el.childNodes].find(n=>n.nodeType===3&&NUM.test(n.data));if(!tn)return;const ft=tn.data,m=ft.match(NUM),raw=m[0],v=parseFloat(raw.replace(/,/g,'')),dp=(raw.split('.')[1]||'').length,cm=raw.includes(',');
+    if(!isFinite(v)||v===0||/\//.test(ft))return;const st=performance.now();
+    const f=t=>{if(!el.isConnected){tn.data=ft;return}const k=Math.min(1,(t-st)/850),e=1-(1-k)**3;
+      if(k>=1){tn.data=ft;return}let x=(v*e).toFixed(dp);if(cm)x=Number(x).toLocaleString('ja-JP',{minimumFractionDigits:dp,maximumFractionDigits:dp});tn.data=ft.replace(raw,x);requestAnimationFrame(f)};requestAnimationFrame(f)};
+  const io='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){io.unobserve(x.target);tw(x.target)}},{threshold:.6}):null;
+  const scan=()=>{if(rm()||!io)return;for(const el of document.querySelectorAll(SEL)){if(el.dataset.cu||el.dataset.n!=null||el.dataset.ft!=null||el.closest('.fbc,.gun,svg'))continue;el.dataset.cu='1';
+      const k=key(el);if(done.has(k))continue;done.add(k);io.observe(el)}};
+  new MutationObserver(()=>{clearTimeout(scan.t);scan.t=setTimeout(scan,60)}).observe(document.body,{childList:true,subtree:true});scan()})();
+
 boot();
 }
 </script>
