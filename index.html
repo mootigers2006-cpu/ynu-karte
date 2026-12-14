@@ -4302,8 +4302,10 @@ const HAPT={t:0};const buzz=(p)=>{try{if(matchMedia('(prefers-reduced-motion: re
     i.style.cssText='position:absolute;width:1px;height:1px;margin:0;visibility:hidden';i.addEventListener('click',e=>e.stopPropagation());l.append(i);if(getComputedStyle(t).position==='static')t.style.position='relative';t.append(l)};
   const scan=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(const t of document.querySelectorAll(SEL))add(t)};
   document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('[data-hpt]'))HAPT.t=performance.now()},true);
+  // ほかの処理が preventDefault するとスイッチが切り替わらず触覚が出ない（下メニューのチーム〜練習など）→このクリックだけ止めずに記録する
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-hpt]')){e.__pd=0;e.preventDefault=function(){this.__pd=1}}},true);
   // ラベルが前に出るのでリンクの移動は自分で行う（ほかの処理が止めていなければ）
-  document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('[data-hpt]');if(!l||e.defaultPrevented)return;const a=l.parentElement.closest('a[href]');if(a){if(a.href!==location.href)location.href=a.href}else{const b=l.parentElement.closest('button[type=submit]');if(b&&b.form)b.form.requestSubmit(b)}});
+  document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('[data-hpt]');if(!l||e.__pd)return;const a=l.parentElement.closest('a[href]');if(a){if(a.href!==location.href)location.href=a.href}else{const b=l.parentElement.closest('button[type=submit]');if(b&&b.form)b.form.requestSubmit(b)}});
   let q=0;new MutationObserver(()=>{if(!q)q=setTimeout(()=>{q=0;scan()},50)}).observe(document.body,{childList:true,subtree:true});scan()})();
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('a.pc,a.mr,.rkl a,#prev,#next,[data-tab],.gtab,.bnav a,#hseg button,.lob button[type=submit]');if(!t)return;
   if(t.matches('a.pc,a.mr,.rkl a,#prev,#next'))buzz([14,50,22]);else buzz(10)},true);
