@@ -1898,32 +1898,49 @@ function pairPage(){const el=$('#pw');const D=pwParse();
   if(q('pfr'))q('pfr').onclick=async()=>{if(!S.own||!S.db)return;try{await S.db.doc('config/'+fbK).set({good:'',next:'',at:new Date().toISOString()});S.pwEd=null}catch(_){}}}
 
 // in-app weekly review by pair leaders (replaces the Google Form)
+// 二重送信防止：同じペア・同じ週の提出はどの端末・旧フォームからでも1件だけ（最新を返す）
+function pinDone(code,k){if(!code)return null;let b=null;
+  for(const [u,doc] of Object.entries(S.PL||{})){const e=doc&&doc.w&&doc.w[k];if(e&&e.code===code){const t=new Date(e.at||0);if(!b||t>b.t)b={u,t,e,src:'app'}}}
+  try{const D=pwParse();const W=D&&D.weeks.find(x=>+x.k===+k);const L=W&&W.L.find(x=>x.p.code===code&&!x.app);if(L&&(!b||L.t>b.t))b={u:null,t:L.t,src:'form'}}catch(_){}
+  return b}
+const pinWhen=b=>`${b.t.getMonth()+1}/${b.t.getDate()} ${b.t.getHours()}:${String(b.t.getMinutes()).padStart(2,'0')}${b.src==='form'?'（旧フォーム）':b.u===S.uid?'':'（別のスマホ）'}`;
 function pinHTML(D){const {k,sun}=wkOf(new Date());const st=new Date(sun.getFullYear(),sun.getMonth(),sun.getDate()-6);
-  const mine=S.uid&&S.PL&&S.PL[S.uid]&&S.PL[S.uid].w&&S.PL[S.uid].w[k];
-  if(!S.pin)return `<div class="pin-cta"><div><b>${mine?'✓ 今週の振り返りは提出済み':'ペア長は今週の振り返りを入力'}</b><span>${md(st)}〜${md(sun)}（日曜日に入力）</span></div><button type="button" id="pino">${mine?'内容を見る・直す':'入力する'}</button></div>`;
+  const own=S.uid&&S.PL&&S.PL[S.uid]&&S.PL[S.uid].w&&S.PL[S.uid].w[k];const mine=pinDone(own?own.code:(lsG('ynu-pair')||''),k);
+  if(!S.pin)return `<div class="pin-cta"><div><b>${mine?'✓ 今週の振り返りは提出済み（'+esc(pinWhen(mine))+'）':'ペア長は今週の振り返りを入力'}</b><span>${md(st)}〜${md(sun)}（日曜日に入力）</span></div><button type="button" id="pino">${mine?'内容を見る・直す':'入力する'}</button></div>`;
   const f=S.pf;const p=D.pairs.find(x=>x.code===f.code);
   const ppl=p?[p.lead,p.mem,p.mem2].filter(Boolean):[];
   const grid=(i,n)=>{const d=(f.P[i]=f.P[i]||{d:{}}).d;const cnt=daysOf(d);
     return `<div class="pin-p"><div class="pin-ph"><b>${['ペア長','メンバー','メンバー2'][i]}</b><span>${esc(n)}</span><em><span class="num">${cnt}</span>日</em></div>
     <div class="pin-g"><span></span>${DOW.map(x=>`<span class="pin-dw">${x}</span>`).join('')}${PCATS.map(c=>`<span class="pin-c">${{'プライオメトリクス':'プライオ','コンディショニング':'コンディショニング'}[c]||c}</span>${DOW.map((x,j)=>`<button type="button" class="pin-x" data-pi="${i}" data-pc="${c}" data-pd="${j}" aria-pressed="${(d[c]||[]).includes(j)}" aria-label="${esc(n)} ${x}曜 ${c}"></button>`).join('')}`).join('')}</div></div>`};
   return `<div class="pin"><div class="pin-h"><b>今週の振り返り</b><span>${md(st)}〜${md(sun)}</span><button type="button" id="pinx" aria-label="閉じる">×</button></div>
-   <label class="pin-sel">あなたのペア<select id="pinp"><option value="">選んでください</option>${D.pairs.map(x=>`<option value="${esc(x.code)}"${x.code===f.code?' selected':''}>${esc(x.lead)}・${esc(x.mem)}${x.mem2?'・'+esc(x.mem2):''}</option>`).join('')}</select></label>
+   <label class="pin-sel">あなたのペア<select id="pinp"><option value="">選んでください</option>${D.pairs.map(x=>`<option value="${esc(x.code)}"${x.code===f.code?' selected':''}>${esc(x.lead)}・${esc(x.mem)}${x.mem2?'・'+esc(x.mem2):''}${pinDone(x.code,wkOf(new Date()).k)?'（提出済み）':''}</option>`).join('')}</select></label>
    ${p?`<p class="pin-hint">やった日と内容をタップ（コンディショニングなどの身体ケアも含めます）。日数は自動で数えます。</p>${ppl.map((n,i)=>grid(i,n)).join('')}
-   <div class="pin-f"><span>ペア合計 <b class="num">${daysOf(f.P[0]&&f.P[0].d)+daysOf(f.P[1]&&f.P[1].d)}</b> 回</span><button type="button" id="pins" class="pin-go">提出する</button></div>`:''}
+   <div class="pin-f"><span>ペア合計 <b class="num">${daysOf(f.P[0]&&f.P[0].d)+daysOf(f.P[1]&&f.P[1].d)}</b> 回</span><button type="button" id="pins" class="pin-go"${S.pinBusy?' disabled':''}>${S.pinAsk?'上書きして提出':(pinDone(f.code,wkOf(new Date()).k)?'内容を直して提出':'提出する')}</button></div>`:''}
    ${S.pinMsg?`<div class="status">${esc(S.pinMsg)}</div>`:''}</div>`}
-function pinOpen(){const {k}=wkOf(new Date());const mine=S.uid&&S.PL&&S.PL[S.uid]&&S.PL[S.uid].w&&S.PL[S.uid].w[k];
-  S.pf=mine?JSON.parse(JSON.stringify({code:mine.code,P:mine.P||[]})):{code:lsG('ynu-pair')||'',P:[]};S.pin=true;S.pinMsg='';pairPage()}
+function pinOpen(){const {k}=wkOf(new Date());const own=S.uid&&S.PL&&S.PL[S.uid]&&S.PL[S.uid].w&&S.PL[S.uid].w[k];
+  const b=own?{e:own}:pinDone(lsG('ynu-pair')||'',k);const mine=b&&b.e;
+  S.pf=mine?JSON.parse(JSON.stringify({code:mine.code,P:mine.P||[]})):{code:lsG('ynu-pair')||'',P:[]};S.pin=true;S.pinMsg='';S.pinAsk=false;pairPage()}
 function pinWire(el,D){const q=id=>el.querySelector('#'+id);
-  if(q('pino'))q('pino').onclick=pinOpen;if(q('pinx'))q('pinx').onclick=()=>{S.pin=false;pairPage()};
-  if(q('pinp'))q('pinp').onchange=e=>{S.pf={code:e.target.value,P:[]};lsS('ynu-pair',e.target.value);pairPage()};
+  if(q('pino'))q('pino').onclick=pinOpen;if(q('pinx'))q('pinx').onclick=()=>{S.pin=false;S.pinAsk=false;pairPage()};
+  if(q('pinp'))q('pinp').onchange=e=>{const b=pinDone(e.target.value,wkOf(new Date()).k);S.pinAsk=false;S.pinMsg='';
+    S.pf=b&&b.e?JSON.parse(JSON.stringify({code:b.e.code,P:b.e.P||[]})):{code:e.target.value,P:[]};lsS('ynu-pair',e.target.value);pairPage()};
   for(const b of el.querySelectorAll('.pin-x'))b.onclick=()=>{const i=+b.dataset.pi,c=b.dataset.pc,j=+b.dataset.pd;const d=(S.pf.P[i]=S.pf.P[i]||{d:{}}).d;const a=d[c]=d[c]||[];const z=a.indexOf(j);if(z<0)a.push(j);else a.splice(z,1);a.sort();buzz(8);pairPage()};
-  if(q('pins'))q('pins').onclick=async()=>{if(!S.db||!S.uid){S.pinMsg='ログインし直してください';pairPage();return}
+  if(q('pins'))q('pins').onclick=async()=>{if(S.pinBusy)return;if(!S.db||!S.uid){S.pinMsg='ログインし直してください';pairPage();return}
     const {k}=wkOf(new Date());const p=D.pairs.find(x=>x.code===S.pf.code);if(!p)return;
     const P=[p.lead,p.mem,p.mem2].filter(Boolean).map((n,i)=>({n,d:(S.pf.P[i]&&S.pf.P[i].d)||{}}));
-    const cur=(S.PL&&S.PL[S.uid])||{};const w={...(cur.w||{}),[k]:{code:p.code,P,at:new Date().toISOString()}};
-    S.pinMsg='送信中…';pairPage();
-    try{await S.db.doc('pairlog/'+S.uid).set({w});S.PL={...S.PL,[S.uid]:{w}};S.pin=false;S.pinMsg='';S.pwi=null;buzz([14,50,22])}
-    catch(_){S.pinMsg='提出できませんでした（このアプリに書き込みできる権限での共有が必要です）'}pairPage()}}
+    S.pinBusy=true;S.pinMsg='確認中…';pairPage();
+    try{
+      if(!S.pinAsk){try{await loadAll()}catch(_){}  // ほかのスマホ・旧フォームの提出を読み直してから判定
+        const b=pinDone(p.code,k);if(b&&b.u!==S.uid){S.pinAsk=true;S.pinMsg=`このペアは ${pinWhen(b)} に提出済みです。二重にはなりません。内容を直すときだけ「上書きして提出」を押してください（前の提出と入れ替わります）。`;return}}
+      S.pinMsg='送信中…';pairPage();
+      const cur=(S.PL&&S.PL[S.uid])||{};const w={...(cur.w||{}),[k]:{code:p.code,P,at:new Date().toISOString()}};
+      await S.db.doc('pairlog/'+S.uid).set({w});S.PL={...S.PL,[S.uid]:{w}};
+      // 同じペア・同じ週がほかのスマホにあれば消して1件にする
+      for(const [u,doc] of Object.entries(S.PL)){if(u===S.uid)continue;const e=doc&&doc.w&&doc.w[k];if(!e||e.code!==p.code)continue;
+        const w2={...doc.w};delete w2[k];try{await S.db.doc('pairlog/'+u).set({w:w2});S.PL={...S.PL,[u]:{w:w2}}}catch(_){}}
+      S.pin=false;S.pinAsk=false;S.pinMsg='';S.pwi=null;buzz([14,50,22])}
+    catch(_){S.pinMsg='提出できませんでした。電波の良い所でもう一度押してください'}
+    finally{S.pinBusy=false;pairPage()}}}
 
 // red banner Mon–Wed: pairs that haven't submitted last Sunday's review (goes away as they submit)
 function pwWarn(){const el=$('#pwarn');const now=new Date(),dw=now.getDay();
