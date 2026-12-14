@@ -1400,6 +1400,16 @@ body.wkho{overflow:hidden}
 @keyframes trp{to{transform:scale(6.5);opacity:0}}
 @media(prefers-reduced-motion:reduce){.tp{scale:none}.trp{display:none}}
 </style>
+<style id="noxs">
+/* 画面全体の横揺れ止め：iOSは body だけでは止まらないので html でも切る */
+html{overflow-x:hidden}
+@media(max-width:760px){
+ .topr{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .topr::-webkit-scrollbar{display:none}
+ .topr{gap:6px}
+ .topr>button{flex:none;white-space:nowrap;padding:4px 9px;font-size:11px}
+}
+</style>
 </head>
 <body>
 <div id="lobby" class="lob" role="dialog" aria-modal="true" aria-labelledby="lobt">
