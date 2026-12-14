@@ -55,6 +55,11 @@ document.addEventListener('touchmove',e=>{if(e.scale&&e.scale!==1)e.preventDefau
 /* push-css-end */
 
 #modeb{border:1px solid rgba(255,176,32,.5);background:rgba(255,176,32,.08);color:#ffd27a;border-radius:999px;padding:4px 10px;font-size:12px;white-space:nowrap;flex:none;cursor:pointer}
+
+/* 題名〜今週のYNUは「選手」ページだけ。チーム・ペアトレ・速報・練習などは学年・強化指定ページと同じく上の部分なし（もとさん12/14） */
+#home[data-hv]:not([data-hv="p"]) :is(#th,#cd,#bd,#wkh){display:none!important}
+#home[data-hv]:not([data-hv="p"]){padding-top:12px}
+@media(max-width:760px){#home[data-hv]:not([data-hv="p"]) #hseg{display:none!important}}
 </style>
 <script src="config.js"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
@@ -1775,7 +1780,7 @@ function render(){
   if(S.main)try{bdHome(L)}catch(_){}
   if(S.main)try{hlHome(L)}catch(_){}
   pwWarn();
-  S.hv=S.hv||'p';for(const [id,k] of [['#secP','p'],['#secG','g'],['#secT','t'],['#secW','w'],['#secF','f'],['#secR','r'],['#secA','a']])$(id).hidden=S.hv!==k;
+  S.hv=S.hv||'p';$('#home').dataset.hv=S.hv;for(const [id,k] of [['#secP','p'],['#secG','g'],['#secT','t'],['#secW','w'],['#secF','f'],['#secR','r'],['#secA','a']])$(id).hidden=S.hv!==k;
   for(const b of $('#hseg').querySelectorAll('button'))b.setAttribute('aria-selected',b.dataset.h===S.hv);$('#segc').textContent=L.length?L.length+'人':'';
   if(!S.main)return;$('#cnt').textContent=`${vis.length}人`;
   if(S.hv==='t'){teamPage(L);try{const h=$('#hl');if(h&&S.main)h.insertAdjacentHTML('afterbegin',ttlBoard())}catch(_){}}
