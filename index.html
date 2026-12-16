@@ -1425,6 +1425,18 @@ html{overflow-x:hidden}
 .ysl .yslgo{flex:none;font-size:12px;font-weight:800;color:#fff;background:#06c755;border-radius:999px;padding:7px 13px;white-space:nowrap}
 @media(max-width:520px){.ysl{gap:11px;padding:12px}.ysl .yslic{width:42px;height:42px}.ysl .yslh{font-size:15.5px}.ysl .ysls{font-size:11.5px}.ysl .yslgo{padding:6px 10px;font-size:11px}}
 #home[data-hv]:not([data-hv="p"]) #ysl{display:none!important}
+/* 背景写真（シート config/salonbg {d:dataURI}。公開リポジトリには置かない） */
+.ysl.ph{min-height:118px;border-color:rgba(255,176,32,.55);
+ background:linear-gradient(90deg,rgba(6,10,18,.94) 0%,rgba(6,10,18,.78) 34%,rgba(6,10,18,.2) 62%,rgba(6,10,18,.35) 82%,rgba(6,10,18,.8) 100%),
+ linear-gradient(0deg,rgba(6,10,18,.55),transparent 45%),var(--ysb) 56% 26%/cover no-repeat,var(--panel)}
+.ysl.ph::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#ffb020,rgba(255,176,32,0) 70%)}
+.ysl.ph:hover{border-color:#ffb020}
+.ysl.ph .yslh,.ysl.ph .ysls,.ysl.ph .yslk{text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.ysl.ph .yslgo{box-shadow:0 4px 14px rgba(0,0,0,.5)}
+@media(min-width:761px){.ysl.ph{min-height:140px;padding:18px 22px;
+ background:linear-gradient(90deg,rgba(6,10,18,.97) 0%,rgba(6,10,18,.92) 38%,rgba(6,10,18,.15) 52%,rgba(6,10,18,.1) 74%,rgba(6,10,18,.97) 87%),
+ linear-gradient(0deg,rgba(6,10,18,.5),transparent 40%),var(--ysb) 72% 7%/auto 185% no-repeat,#05080f}.ysl.ph .yslh{font-size:21px}.ysl.ph .ysls{font-size:14px}}
+@media(max-width:520px){.ysl.ph{min-height:112px;background-position:0 0,0 0,64% 24%,0 0}}
 /* salon-css-end */
 </style>
 </head>
@@ -1483,7 +1495,7 @@ html{overflow-x:hidden}
   </form>
   <div class="grid" id="roster"><div class="empty"><i class="ldb"></i>読み込み中…</div></div>
   <details class="hid" id="hidden" hidden><summary></summary><div id="hidl"></div></details>
-  <details class="hid" id="lobset" hidden><summary>ロビーの合言葉・管理（もとさんだけに表示）</summary><form id="lobsf" class="lobs" autocomplete="off"><p class="sub" id="lobst"></p><input type="text" name="pw" placeholder="新しい合言葉" aria-label="新しい合言葉" autocomplete="off"><div class="row"><button type="submit" class="pri">この合言葉にする</button><button type="button" id="lobpv">部員から見たロビーを表示</button></div><div class="status" id="lobsm"></div></form><div class="adm" id="hvd"><p class="sub"><b>ホームの背景動画</b>：選ぶとホーム上部の集合写真の上で、音なしでくり返し再生されます（4MBまで）。</p><div class="row"><label class="btn">動画を選ぶ<input type="file" accept="video/mp4,video/*" id="hvf" hidden></label><button type="button" id="hvx">動画を外す</button></div><div class="status" id="hvm"></div></div><div class="adm" id="ssnad"><p class="sub"><b>季節デザインの確認</b>：ふだんは日付で自動（クリスマス12/18〜25・正月12/30〜1/3）。ここで選ぶとこの端末だけ見た目を切り替えて確認できます。</p><div class="row"><button type="button" data-ssn="auto">自動</button><button type="button" data-ssn="xmas">クリスマス</button><button type="button" data-ssn="ny">正月</button><button type="button" data-ssn="off">いつもの</button></div></div><div class="adm" id="ntrad"><p class="sub"><b>ナイター配色の確認</b>：ふだんは時刻で自動（夜19時〜翌朝6時。クリスマス・正月の期間は季節デザインが優先）。ここで選ぶとこの端末だけ切り替えて確認できます。</p><div class="row"><button type="button" data-ntr="auto">自動</button><button type="button" data-ntr="on">ナイター</button><button type="button" data-ntr="off">いつもの</button></div></div><div class="adm" id="imp"><p class="sub">移行データの読み込み：Claude版のカルテで保存した「karte-migrate.json」を選ぶと、選手の設定・写真・ロードマップ・ペアトレ記録をこのサイトに移します（何度やっても重複しません）。</p><div class="row"><label class="btn">移行データを選ぶ<input type="file" accept=".json,application/json" id="impf" hidden></label><button type="button" id="logout">この端末からログアウト</button></div><div class="status" id="impm"></div></div><div id="pushadw"></div><div class="adm" id="acc" hidden><p class="sub"><b>アクセス状況</b></p><div class="accb"></div></div></details>
+  <details class="hid" id="lobset" hidden><summary>ロビーの合言葉・管理（もとさんだけに表示）</summary><form id="lobsf" class="lobs" autocomplete="off"><p class="sub" id="lobst"></p><input type="text" name="pw" placeholder="新しい合言葉" aria-label="新しい合言葉" autocomplete="off"><div class="row"><button type="submit" class="pri">この合言葉にする</button><button type="button" id="lobpv">部員から見たロビーを表示</button></div><div class="status" id="lobsm"></div></form><div class="adm" id="hvd"><p class="sub"><b>ホームの背景動画</b>：選ぶとホーム上部の集合写真の上で、音なしでくり返し再生されます（4MBまで）。</p><div class="row"><label class="btn">動画を選ぶ<input type="file" accept="video/mp4,video/*" id="hvf" hidden></label><button type="button" id="hvx">動画を外す</button></div><div class="status" id="hvm"></div></div><!-- salonad-start --><div class="adm" id="yslad"><p class="sub"><b>YNUサロンのボタンの背景写真</b>：選ぶとホームの「YNUサロン」ボタンの背景になります（端末で自動的に軽くして保存）。</p><div class="row"><label class="btn">写真を選ぶ<input type="file" accept="image/*" id="yslf" hidden></label><button type="button" id="yslx">写真を外す</button></div><div class="status" id="yslm"></div></div><!-- salonad-end --><div class="adm" id="ssnad"><p class="sub"><b>季節デザインの確認</b>：ふだんは日付で自動（クリスマス12/18〜25・正月12/30〜1/3）。ここで選ぶとこの端末だけ見た目を切り替えて確認できます。</p><div class="row"><button type="button" data-ssn="auto">自動</button><button type="button" data-ssn="xmas">クリスマス</button><button type="button" data-ssn="ny">正月</button><button type="button" data-ssn="off">いつもの</button></div></div><div class="adm" id="ntrad"><p class="sub"><b>ナイター配色の確認</b>：ふだんは時刻で自動（夜19時〜翌朝6時。クリスマス・正月の期間は季節デザインが優先）。ここで選ぶとこの端末だけ切り替えて確認できます。</p><div class="row"><button type="button" data-ntr="auto">自動</button><button type="button" data-ntr="on">ナイター</button><button type="button" data-ntr="off">いつもの</button></div></div><div class="adm" id="imp"><p class="sub">移行データの読み込み：Claude版のカルテで保存した「karte-migrate.json」を選ぶと、選手の設定・写真・ロードマップ・ペアトレ記録をこのサイトに移します（何度やっても重複しません）。</p><div class="row"><label class="btn">移行データを選ぶ<input type="file" accept=".json,application/json" id="impf" hidden></label><button type="button" id="logout">この端末からログアウト</button></div><div class="status" id="impm"></div></div><div id="pushadw"></div><div class="adm" id="acc" hidden><p class="sub"><b>アクセス状況</b></p><div class="accb"></div></div></details>
   </div>
 </section>
 <section id="gv" class="band" hidden><nav class="knav"><a class="back" href="#">← 全選手</a><span class="chips" id="gsw"></span></nav><div id="gmain"></div></section>
@@ -2430,7 +2442,7 @@ function applyDocs(D){D=D||{};
   S.PL=D.pairlog||{};S.RM=D.roadmaps||{};
   const st=D.static||{};if(st.themes&&st.themes.m)THEMES=st.themes.m;if(st.spr&&st.spr.m){SPR=st.spr.m;SPRID=st.spr.id||''}
   if(st.gs&&st.gs.m){GS=st.gs.m;mkGSI()}
-  S.TT=C.tt||null;S.PUSHC=C.push||null;S.BD=C.bday||null;S.heroVid=C.herovid&&C.herovid.id||null;setTimeout(()=>{try{heroVid()}catch(_){}},0);
+  S.TT=C.tt||null;S.PUSHC=C.push||null;S.BD=C.bday||null;S.heroVid=C.herovid&&C.herovid.id||null;S.salonBg=C.salonbg&&C.salonbg.d||null;(function(){const e=document.getElementById('ysl');if(!e)return;const d=S.salonBg;if(d&&/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(d)){e.style.setProperty('--ysb','url('+d+')');e.classList.add('ph')}else{e.classList.remove('ph');e.style.removeProperty('--ysb')}})();/*salon*/setTimeout(()=>{try{heroVid()}catch(_){}},0);
   if(C.heroimg&&C.heroimg.id){const h=document.querySelector('#th img');if(h&&h.dataset.blob!==C.heroimg.id){h.dataset.blob=C.heroimg.id}}}
 const docSet=(p,v)=>{const [c,id]=p.split('/');const map={players:'P',pairlog:'PL',roadmaps:'RM'}[c];
   if(map){const o={...(S[map]||{})};if(v==null)delete o[id];else o[id]=v;S[map]=o}
@@ -4165,6 +4177,20 @@ function wrHome(L){const el=$('#ywr');if(!el)return;const Y=wrYear();const a=S.m
 document.addEventListener('click',e=>{const b=e.target.closest('[data-wr]');if(!b)return;e.preventDefault();wrOpen(b.dataset.wr)});
 window.__wr={WR,wrData,wrScenes,wrDraw,wrOpen};
 // ===== /wr
+// salon-js-start
+// もとさん用：YNUサロンの背景写真（端末で縮小して config/salonbg {d:dataURI} に保存。公開リポジトリには置かない）
+(()=>{const f=document.getElementById('yslf'),m=document.getElementById('yslm'),x=document.getElementById('yslx');if(!f)return;
+  const say=t=>{if(m)m.textContent=t};
+  const apply=()=>{const e=document.getElementById('ysl');if(!e)return;const d=S.salonBg;if(d){e.style.setProperty('--ysb','url('+d+')');e.classList.add('ph')}else{e.classList.remove('ph');e.style.removeProperty('--ysb')}};
+  const load=file=>new Promise((ok,ng)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=e=>{URL.revokeObjectURL(u);ng(e)};im.src=u});
+  f.addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];e.target.value='';if(!file||!S.own)return;
+    say('写真を軽くしています…');try{const im=await load(file);const W=Math.min(900,im.naturalWidth),H=Math.round(im.naturalHeight*W/im.naturalWidth);
+      const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.filter='saturate(.8) contrast(1.12)';g.drawImage(im,0,0,W,H);
+      let d=c.toDataURL('image/jpeg',.62);if(d.length>90000)d=c.toDataURL('image/jpeg',.45);
+      say('保存しています…');await DBX.doc('config/salonbg').set({d,at:new Date().toISOString()});S.salonBg=d;apply();say('設定しました。ホームのYNUサロンのボタンの背景に出ます。')}
+    catch(err){say('うまくいきませんでした。電波を確認してもう一度選んでください。')}});
+  if(x)x.addEventListener('click',async()=>{if(!S.own)return;say('外しています…');try{await DBX.doc('config/salonbg').delete();S.salonBg=null;apply();say('外しました。')}catch(_){say('うまくいきませんでした。')}})})();
+// salon-js-end
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
 const pwN=v=>String(v||'').normalize('NFKC').replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s　]/g,'');
