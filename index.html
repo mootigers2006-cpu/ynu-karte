@@ -1426,17 +1426,17 @@ html{overflow-x:hidden}
 @media(max-width:520px){.ysl{gap:11px;padding:12px}.ysl .yslic{width:42px;height:42px}.ysl .yslh{font-size:15.5px}.ysl .ysls{font-size:11.5px}.ysl .yslgo{padding:6px 10px;font-size:11px}}
 #home[data-hv]:not([data-hv="p"]) #ysl{display:none!important}
 /* 背景写真（シート config/salonbg {d:dataURI}。公開リポジトリには置かない） */
-.ysl.ph{min-height:118px;border-color:rgba(255,176,32,.55);
+.ysl.yph{min-height:118px;border-color:rgba(255,176,32,.55);
  background:linear-gradient(90deg,rgba(6,10,18,.94) 0%,rgba(6,10,18,.78) 34%,rgba(6,10,18,.2) 62%,rgba(6,10,18,.35) 82%,rgba(6,10,18,.8) 100%),
  linear-gradient(0deg,rgba(6,10,18,.55),transparent 45%),var(--ysb) 56% 26%/cover no-repeat,var(--panel)}
-.ysl.ph::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#ffb020,rgba(255,176,32,0) 70%)}
-.ysl.ph:hover{border-color:#ffb020}
-.ysl.ph .yslh,.ysl.ph .ysls,.ysl.ph .yslk{text-shadow:0 1px 6px rgba(0,0,0,.9)}
-.ysl.ph .yslgo{box-shadow:0 4px 14px rgba(0,0,0,.5)}
-@media(min-width:761px){.ysl.ph{min-height:140px;padding:18px 22px;
+.ysl.yph::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#ffb020,rgba(255,176,32,0) 70%)}
+.ysl.yph:hover{border-color:#ffb020}
+.ysl.yph .yslh,.ysl.yph .ysls,.ysl.yph .yslk{text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.ysl.yph .yslgo{box-shadow:0 4px 14px rgba(0,0,0,.5)}
+@media(min-width:761px){.ysl.yph{min-height:140px;padding:18px 22px;
  background:linear-gradient(90deg,rgba(6,10,18,.97) 0%,rgba(6,10,18,.92) 38%,rgba(6,10,18,.15) 52%,rgba(6,10,18,.1) 74%,rgba(6,10,18,.97) 87%),
- linear-gradient(0deg,rgba(6,10,18,.5),transparent 40%),var(--ysb) 72% 7%/auto 185% no-repeat,#05080f}.ysl.ph .yslh{font-size:21px}.ysl.ph .ysls{font-size:14px}}
-@media(max-width:520px){.ysl.ph{min-height:112px;background-position:0 0,0 0,64% 24%,0 0}}
+ linear-gradient(0deg,rgba(6,10,18,.5),transparent 40%),var(--ysb) 72% 7%/auto 185% no-repeat,#05080f}.ysl.yph .yslh{font-size:21px}.ysl.yph .ysls{font-size:14px}}
+@media(max-width:520px){.ysl.yph{min-height:112px;background-position:0 0,0 0,64% 24%,0 0}}
 /* salon-css-end */
 </style>
 </head>
@@ -2442,7 +2442,7 @@ function applyDocs(D){D=D||{};
   S.PL=D.pairlog||{};S.RM=D.roadmaps||{};
   const st=D.static||{};if(st.themes&&st.themes.m)THEMES=st.themes.m;if(st.spr&&st.spr.m){SPR=st.spr.m;SPRID=st.spr.id||''}
   if(st.gs&&st.gs.m){GS=st.gs.m;mkGSI()}
-  S.TT=C.tt||null;S.PUSHC=C.push||null;S.BD=C.bday||null;S.heroVid=C.herovid&&C.herovid.id||null;S.salonBg=C.salonbg&&C.salonbg.d||null;(function(){const e=document.getElementById('ysl');if(!e)return;const d=S.salonBg;if(d&&/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(d)){e.style.setProperty('--ysb','url('+d+')');e.classList.add('ph')}else{e.classList.remove('ph');e.style.removeProperty('--ysb')}})();/*salon*/setTimeout(()=>{try{heroVid()}catch(_){}},0);
+  S.TT=C.tt||null;S.PUSHC=C.push||null;S.BD=C.bday||null;S.heroVid=C.herovid&&C.herovid.id||null;S.salonBg=C.salonbg&&C.salonbg.d||null;(function(){const e=document.getElementById('ysl');if(!e)return;const d=S.salonBg;if(d&&/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(d)){e.style.setProperty('--ysb','url('+d+')');e.classList.add('yph')}else{e.classList.remove('yph');e.style.removeProperty('--ysb')}})();/*salon*/setTimeout(()=>{try{heroVid()}catch(_){}},0);
   if(C.heroimg&&C.heroimg.id){const h=document.querySelector('#th img');if(h&&h.dataset.blob!==C.heroimg.id){h.dataset.blob=C.heroimg.id}}}
 const docSet=(p,v)=>{const [c,id]=p.split('/');const map={players:'P',pairlog:'PL',roadmaps:'RM'}[c];
   if(map){const o={...(S[map]||{})};if(v==null)delete o[id];else o[id]=v;S[map]=o}
@@ -4181,7 +4181,7 @@ window.__wr={WR,wrData,wrScenes,wrDraw,wrOpen};
 // もとさん用：YNUサロンの背景写真（端末で縮小して config/salonbg {d:dataURI} に保存。公開リポジトリには置かない）
 (()=>{const f=document.getElementById('yslf'),m=document.getElementById('yslm'),x=document.getElementById('yslx');if(!f)return;
   const say=t=>{if(m)m.textContent=t};
-  const apply=()=>{const e=document.getElementById('ysl');if(!e)return;const d=S.salonBg;if(d){e.style.setProperty('--ysb','url('+d+')');e.classList.add('ph')}else{e.classList.remove('ph');e.style.removeProperty('--ysb')}};
+  const apply=()=>{const e=document.getElementById('ysl');if(!e)return;const d=S.salonBg;if(d){e.style.setProperty('--ysb','url('+d+')');e.classList.add('yph')}else{e.classList.remove('yph');e.style.removeProperty('--ysb')}};
   const load=file=>new Promise((ok,ng)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=e=>{URL.revokeObjectURL(u);ng(e)};im.src=u});
   f.addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];e.target.value='';if(!file||!S.own)return;
     say('写真を軽くしています…');try{const im=await load(file);const W=Math.min(900,im.naturalWidth),H=Math.round(im.naturalHeight*W/im.naturalWidth);
