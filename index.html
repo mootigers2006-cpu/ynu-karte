@@ -4287,12 +4287,15 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
 // rm-js-start
 (function(){function init(){
   // 式は FWJ「1RM換算表」：ベンチ＝重さ×回数÷40＋重さ／スクワット・デッドリフト＝÷33.3
+  const LV2=[[0,'ルーキー'],[80,'レギュラー'],[100,'クリーンナップ'],[140,'4番打者'],[180,'200kgの壁に挑む者'],[200,'200kgクラブ'],[220,'レジェンド']];
   const K={bp:{n:'ベンチプレス',d:40,lo:40,hi:140,lv:[[0,'ルーキー'],[60,'レギュラー'],[80,'クリーンナップ'],[100,'100kgクラブ'],[120,'主砲'],[140,'レジェンド']]},
-           sq:{n:'スクワット・デッドリフト',d:33.3,lo:60,hi:220,lv:[[0,'ルーキー'],[80,'レギュラー'],[100,'クリーンナップ'],[140,'4番打者'],[180,'200kgの壁に挑む者'],[200,'200kgクラブ'],[220,'レジェンド']]}};
+           sq:{n:'スクワット',d:33.3,lo:60,hi:220,lv:LV2},dl:{n:'デッドリフト',d:33.3,lo:60,hi:220,lv:LV2}};
   const m=document.getElementById('yrm'),b=document.getElementById('yrmb');if(!m||!b)return;
   const $=s=>m.querySelector(s),RM=matchMedia('(prefers-reduced-motion: reduce)');
   const lsg=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-  const st=Object.assign({k:'bp',w:'60',r:'10'},lsg('ynu-rm',{}));let pb=lsg('ynu-rm-pb',{});
+  const s0=lsg('ynu-rm',{}),st={k:K[s0.k]?s0.k:'bp',v:Object.assign({bp:{w:'60',r:'10'},sq:{w:'80',r:'10'},dl:{w:'80',r:'10'}},s0.v||{})};
+  if(!s0.v&&s0.w&&K[s0.k])st.v[s0.k]={w:s0.w,r:s0.r};
+  const E=()=>st.v[st.k];let pb=lsg('ynu-rm-pb',{});
   let cur=0,curM=0,raf=0,tm=0,val=null;
   const fig=$('.yrmr');
   function setM(x){fig.style.setProperty('--m',x.toFixed(3));fig.classList.toggle('max',x>=.98)}
@@ -4310,7 +4313,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
     raf=requestAnimationFrame(step);
   }
   function calc(now){
-    const k=K[st.k]||K.bp,w=parseFloat(st.w),r=parseInt(st.r,10);
+    const k=K[st.k]||K.bp,w=parseFloat(E().w),r=parseInt(E().r,10);
     m.querySelectorAll('.yrmtab button').forEach(x=>x.classList.toggle('on',x.dataset.k===st.k));
     $('#yrml').textContent='推定1RM　'+k.n;lss('ynu-rm',st);
     const f=$('#yrmf');
@@ -4324,16 +4327,16 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
     rpb();
     clearTimeout(tm);if(now)show(v,k);else tm=setTimeout(()=>show(v,k),320);
   }
-  function rpb(){const p=pb[st.k],e=$('#yrmpb');e.textContent=p?'自己ベスト '+p.v.toFixed(1)+'kg（'+p.d+'）':'自己ベストはまだありません';
+  function rpb(){const p=pb[st.k],e=$('#yrmpb');e.textContent=(K[st.k]||K.bp).n+'の自己ベスト '+(p?p.v.toFixed(1)+'kg（'+p.d+'）':'まだありません');
     $('#yrmsv').disabled=!(val>0)||!!(p&&Math.round(val*10)/10<=p.v)}
   function save(){const k=K[st.k];if(!(val>0))return;const p=pb[st.k];if(p&&Math.round(val*10)/10<=p.v)return;
     const d=new Date(),ds=(d.getMonth()+1)+'/'+d.getDate();pb[st.k]={v:Math.round(val*10)/10,d:ds};lss('ynu-rm-pb',pb);rpb();
     const s=$('#yrmst');s.textContent=p?'自己ベスト更新！':'自己ベスト登録！';s.classList.remove('go');void s.offsetWidth;s.classList.add('go');
 }
-  $('#yrmw').value=st.w;$('#yrmrr').value=st.r;
-  $('#yrmw').addEventListener('input',e=>{st.w=e.target.value;calc()});
-  $('#yrmrr').addEventListener('input',e=>{st.r=e.target.value;calc()});
-  m.querySelectorAll('.yrmtab button').forEach(x=>x.addEventListener('click',()=>{st.k=x.dataset.k;calc(true)}));
+  const fill=()=>{$('#yrmw').value=E().w;$('#yrmrr').value=E().r};fill();
+  $('#yrmw').addEventListener('input',e=>{E().w=e.target.value;calc()});
+  $('#yrmrr').addEventListener('input',e=>{E().r=e.target.value;calc()});
+  m.querySelectorAll('.yrmtab button').forEach(x=>x.addEventListener('click',()=>{st.k=x.dataset.k;fill();calc(true)}));
   $('#yrmsv').addEventListener('click',save);
   let prev='';
   function open(){prev=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';m.hidden=false;cur=0;curM=0;setM(0);calc(true);$('.yrmx').focus()}
@@ -4545,6 +4548,6 @@ boot();
 }
 </script>
 <label id="hapl" aria-hidden="true" style="position:fixed;left:-9999px;top:0;opacity:0;pointer-events:none"><input type="checkbox" switch tabindex="-1"></label>
-<!-- rmov-start --><div class="yrm" id="yrm" role="dialog" aria-modal="true" aria-labelledby="yrmt" hidden><div class="yrmw"><div class="yrmhd"><div><h2 id="yrmt"><span class="yrmi2"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="18.5" width="22" height="3" rx="1.2" fill="#ffb020"/><g ><circle cx="7" cy="20" r="6.3" fill="#fffdf6" stroke="#ffb020" stroke-width="1.3"/><path d="M3.6 15.4c1.6 2.8 1.6 6.4 0 9.2M10.4 15.4c-1.6 2.8-1.6 6.4 0 9.2" fill="none" stroke="#d8312f" stroke-width="1" stroke-dasharray="1 1.1"/></g><circle cx="33" cy="20" r="6.3" fill="#fffdf6" stroke="#ffb020" stroke-width="1.3"/><path d="M29.6 15.4c1.6 2.8 1.6 6.4 0 9.2M36.4 15.4c-1.6 2.8-1.6 6.4 0 9.2" fill="none" stroke="#d8312f" stroke-width="1" stroke-dasharray="1 1.1"/></svg></span>1RM計算機</h2><p>重さと回数から最大挙上重量（1RM）を計算</p></div><button type="button" class="yrmx" aria-label="閉じる">×</button></div><div class="yrmtab"><button type="button" data-k="bp">ベンチプレス</button><button type="button" data-k="sq">スクワット・デッドリフト</button></div><div class="yrmc"><div class="yrmin"><label>重さ<input id="yrmw" type="number" inputmode="decimal" min="0" step="0.5"><span class="yrmu">kg</span></label><label>回数<input id="yrmrr" type="number" inputmode="numeric" min="1" max="30" step="1"><span class="yrmu">回</span></label></div><div class="yrmstage"><div class="yrmlvw"><span class="yrmlvk">いまのランク</span><span class="yrmlv" id="yrmlv"></span><span class="yrmnx" id="yrmnx"></span></div><span class="yrmst" id="yrmst"></span></div><div class="yrmr"><span class="l" id="yrml">推定1RM</span><span class="v"><span id="yrmv">—</span><small>kg</small></span></div><div class="yrmf" id="yrmf"></div><div class="yrmpbw"><span id="yrmpb"></span><button type="button" id="yrmsv">自己ベストに記録</button></div><p class="yrmph">練習で使う重さの目安（1RMの%）</p><div class="yrmp" id="yrmp"></div></div><p class="yrmn">計算式：ベンチプレス＝重さ×回数÷40＋重さ／スクワット・デッドリフト＝重さ×回数÷33.3＋重さ（参考：FWJ「1RM換算表」）。自己ベストはこの端末にだけ保存されます。</p></div></div><!-- rmov-end -->
+<!-- rmov-start --><div class="yrm" id="yrm" role="dialog" aria-modal="true" aria-labelledby="yrmt" hidden><div class="yrmw"><div class="yrmhd"><div><h2 id="yrmt"><span class="yrmi2"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="18.5" width="22" height="3" rx="1.2" fill="#ffb020"/><g ><circle cx="7" cy="20" r="6.3" fill="#fffdf6" stroke="#ffb020" stroke-width="1.3"/><path d="M3.6 15.4c1.6 2.8 1.6 6.4 0 9.2M10.4 15.4c-1.6 2.8-1.6 6.4 0 9.2" fill="none" stroke="#d8312f" stroke-width="1" stroke-dasharray="1 1.1"/></g><circle cx="33" cy="20" r="6.3" fill="#fffdf6" stroke="#ffb020" stroke-width="1.3"/><path d="M29.6 15.4c1.6 2.8 1.6 6.4 0 9.2M36.4 15.4c-1.6 2.8-1.6 6.4 0 9.2" fill="none" stroke="#d8312f" stroke-width="1" stroke-dasharray="1 1.1"/></svg></span>1RM計算機</h2><p>重さと回数から最大挙上重量（1RM）を計算</p></div><button type="button" class="yrmx" aria-label="閉じる">×</button></div><div class="yrmtab"><button type="button" data-k="bp">ベンチプレス</button><button type="button" data-k="sq">スクワット</button><button type="button" data-k="dl">デッドリフト</button></div><div class="yrmc"><div class="yrmin"><label>重さ<input id="yrmw" type="number" inputmode="decimal" min="0" step="0.5"><span class="yrmu">kg</span></label><label>回数<input id="yrmrr" type="number" inputmode="numeric" min="1" max="30" step="1"><span class="yrmu">回</span></label></div><div class="yrmstage"><div class="yrmlvw"><span class="yrmlvk">いまのランク</span><span class="yrmlv" id="yrmlv"></span><span class="yrmnx" id="yrmnx"></span></div><span class="yrmst" id="yrmst"></span></div><div class="yrmr"><span class="l" id="yrml">推定1RM</span><span class="v"><span id="yrmv">—</span><small>kg</small></span></div><div class="yrmf" id="yrmf"></div><div class="yrmpbw"><span id="yrmpb"></span><button type="button" id="yrmsv">自己ベストに記録</button></div><p class="yrmph">練習で使う重さの目安（1RMの%）</p><div class="yrmp" id="yrmp"></div></div><p class="yrmn">計算式：ベンチプレス＝重さ×回数÷40＋重さ／スクワット・デッドリフト＝重さ×回数÷33.3＋重さ（参考：FWJ「1RM換算表」）。自己ベストは種目ごとに、この端末にだけ保存されます。</p></div></div><!-- rmov-end -->
 </body>
 </html>
