@@ -98,6 +98,9 @@ html.ldo::before,html.ldo::after{opacity:0;visibility:hidden;pointer-events:none
 @media(prefers-reduced-motion:reduce){.blb{animation:none!important;transform:none;bottom:auto;top:var(--ry,30%)}.blfly{display:none}}
 .blsee{font-size:14px;padding:9px 18px}
 .bdy .blbar{margin-top:10px}
+.blfly.pre{animation:blpre 1.9s cubic-bezier(.3,.1,.5,1) forwards}
+@keyframes blpre{0%{transform:translate(-50%,0) scale(.3);opacity:0}25%{transform:translate(-50%,-50px) scale(1);opacity:1}70%{transform:translate(-50%,-80px) scale(.9);opacity:1}100%{transform:translate(-50%,-30px) scale(.2);opacity:0}}
+.bdy:not(.party) .blbar{margin-top:14px}
 /* /BL-CSS */</style>
 <script>window.ldrOff=function(){document.documentElement.classList.add('ldo')};setTimeout(window.ldrOff,15000)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -2936,7 +2939,7 @@ S.DC=S.DC||{};
 const dcDays=n=>{const st=S.ST&&S.ST[n];return st?(st.total||0):0};
 // その選手がいま選んでいる飾り（同じ名前で複数の端末があれば新しい方。解放条件を満たさないものは標準）
 const dcSp=name=>{const id=S.DADM&&S.DADM[name];return id&&DECO_SP.find(x=>x.id===id)?id:null};
-function decoOf(name){const sp=dcSp(name);if(sp)return sp;let b=null;for(const k in S.DC){if(/-(c3|bl)$/.test(k))continue;const v=S.DC[k];if(v&&v.name===name&&(!b||(v.at||'')>(b.at||'')))b=v}
+function decoOf(name){const sp=dcSp(name);if(sp)return sp;let b=null;for(const k in S.DC){if(/-(c3|bl\d*)$/.test(k))continue;const v=S.DC[k];if(v&&v.name===name&&(!b||(v.at||'')>(b.at||'')))b=v}
   const d=b&&DECO.find(x=>x.id===b.s);return d&&dcDays(name)>=d.need?d.id:'none'}
 const decoCls=a=>{const id=decoOf(a.name);if(id==='secret'&&SECRET[a.name])return ' dc '+SECRET[a.name];return id&&id!=='none'?' dc dc-'+id:''};
 const dcMine=a=>!S.own&&S.me&&S.me.name===a.name;
@@ -4387,7 +4390,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
 // rm-js-end
 // BL-JS
 // ===== 誕生日の写真付き風船（当日だけ） =====
-// 部員が「風船を飛ばす」→ 送った人の写真付き風船が誕生日カードの中を上がり続ける。名前・人数は出さない（もとさん12/18）。
+// 誕生日の1週間前から当日まで送れる。部員が「風船を送る/飛ばす」→ 送った人の写真付き風船が誕生日カードの中を上がり続ける。名前・人数は出さない（もとさん12/18）。
 // 保存は既存GAS fn 'deco' を流用：deco/{端末ID}-bl = {name:送った人, s:'b'+YYYYMMDD}（1端末1日1回、GAS再デプロイ不要）。
 // 誕生日の本人がその日に開くと、全画面で風船が上がる（1日1回、ynu-blov）。
 const BL_C=['#ff6fa8','#ffb84d','#7fd7ff','#a98bff','#7be0a6','#ff8a6b'];
@@ -4409,38 +4412,47 @@ function meFull(name){const raw=String(name||'').normalize('NFKC');const roleHin
   if(c.length>1&&roleHint){const mg=/マネ|MG|ＭＧ/i.test(roleHint),co=/コーチ/.test(roleHint);const f=c.filter(k=>(mg&&/マネ|主務/.test(R[k]))||(co&&/コーチ/.test(R[k])));if(f.length)c=f}
   return c.length===1?c[0]:core}
 const meSame=(a,b)=>!!a&&!!b&&meFull(a)===meFull(b);
-function blSenders(){const t=blTag(),by={};for(const k in S.DC||{}){if(!k.endsWith('-bl'))continue;const v=S.DC[k];if(!v||v.s!==t||!v.name)continue;
+// 誕生日の1週間前から送れる（もとさん12/18）。送った風船は当日に飛ぶ。値 s='b'+誕生日(YYYYMMDD)、キーは 端末ID-blMMDD（旧 端末ID-bl も当日分として読む）
+const BL_PRE=7;
+const blTagOf=dt=>'b'+dt.toISOString().slice(0,10).replace(/-/g,'');
+const blKey=t=>S.uid+'-bl'+t.slice(5);
+const blIsKey=k=>/-bl(\d{4})?$/.test(k);
+function blSenders(t){t=t||blTag();const by={};for(const k in S.DC||{}){if(!blIsKey(k))continue;const v=S.DC[k];if(!v||v.s!==t||!v.name)continue;
   const kf=meFull(v.name);if(!by[kf]||(v.at||'')<by[kf].at)by[kf]={at:v.at||'',n:v.name}}
   return Object.keys(by).sort((x,y)=>by[x].at.localeCompare(by[y].at)).map(k=>by[k].n)}
-const blSent=()=>{const v=(S.DC||{})[S.uid+'-bl'];return !!(v&&v.s===blTag())};
+const blSent=t=>{t=t||blTag();const D=S.DC||{};const v=D[blKey(t)]||D[S.uid+'-bl'];return !!(v&&v.s===t)};
 function blAv(n){const f=meFull(n);const a=players().find(x=>nk(x.name)===f);return a?phHTML(a,'av'):`<div class="av">${esc([...f][0]||'')}</div>`}
 const BL_STR='<svg class="blst" viewBox="0 0 12 46" preserveAspectRatio="none" aria-hidden="true"><path d="M6 0 C 1 8, 11 16, 6 24 S 1 38, 6 46"/></svg>';
 function blOne(n,i,o={}){const h=blH(n);const c=BL_C[h%BL_C.length];
   const x=o.x!=null?o.x:(4+((h>>3)%86));const d=o.d||(10+(h%5)*1.3);const dl=o.dl!=null?o.dl:-((i*2.3+(h%7))%d);const s=o.s||(.78+((h>>5)%4)*.07);
   return `<div class="blb" style="--c:${c};--x:${x}%;--d:${d}s;--dl:${dl}s;--s:${s};--ry:${10+(i*23)%70}%"><div class="blsw"><div class="blbd">${blAv(n)}</div>${BL_STR}</div></div>`}
-function blDecorate(){const el=$('#bd');if(!el||!el.classList.contains('party'))return;const I=S._bdI;if(!I||!I.today.length)return;
-  const meN=S.me&&S.me.name;const isMe=r=>meSame(r.name,meN);
-  const mine=I.today.some(isMe);const others=I.today.filter(r=>!isMe(r));
-  const who=others.map(r=>esc(blBase(r.name))).join('・');const snd=blSenders();
-  el.insertAdjacentHTML('afterbegin',`<div class="blsky" aria-hidden="true">${snd.map(blOne).join('')}</div>`);
-  let bar='';
-  if(others.length){const done=!!meN&&blSent();
-    bar+=done?`<button class="blgo" disabled type="button">${blAv(meN)}風船を飛ばしました！</button><div class="blsm">あなたの風船も空に上がっています</div>`
-      :`<button class="blgo" id="blgo" type="button">${meN?blAv(meN):'🎈 '}風船を飛ばす</button><div class="blsm">${meN?`あなたの写真つきの風船が${who}さんに届きます`:'名前を選ぶと風船を飛ばせます'}</div>`}
+function blDecorate(){const el=$('#bd');if(!el)return;const I=S._bdI;if(!I||!I.rows)return;
+  const meN=S.me&&S.me.name;const isMe=r=>meSame(r.name,meN);const party=el.classList.contains('party');
+  // 日付ごとのまとまり（当日＋1週間以内）
+  const G={};for(const r of I.rows){if(r.days>BL_PRE)continue;const t=blTagOf(r.date);(G[t]=G[t]||{t,days:r.days,rows:[]}).rows.push(r)}
+  const groups=Object.values(G).sort((x,y)=>x.days-y.days);if(!groups.length)return;
+  const today=groups.find(g=>g.days===0);const mine=!!(today&&party&&today.rows.some(isMe));const snd=party&&today?blSenders(today.t):[];
+  if(party&&snd.length)el.insertAdjacentHTML('afterbegin',`<div class="blsky" aria-hidden="true">${snd.map(blOne).join('')}</div>`);
+  // ボタンは1つだけ（もとさん12/18：誕生日が近い人が重なってもボタンを増やさない）。押すと期間内の全員にまとめて送る
+  let bar='';const tg=groups.filter(g=>(g.days>0||party)&&g.rows.some(r=>!isMe(r)));
+  if(tg.length){const who=[...new Set(tg.flatMap(g=>g.rows.filter(r=>!isMe(r)).map(r=>blBase(r.name))))].map(esc).join('・');
+    const done=!!meN&&tg.every(g=>blSent(g.t));const day=tg.some(g=>g.days===0);const only=tg.length===1&&!day;const md=`${tg[0].rows[0].m}/${tg[0].rows[0].d}`;
+    bar+=done?`<button class="blgo" disabled type="button">${blAv(meN)}${day?'風船を飛ばしました！':'風船を送りました！'}</button><div class="blsm">${day?'あなたの風船も空に上がっています':only?`${md}の誕生日当日に空へ飛びます 🎈`:'それぞれの誕生日当日に空へ飛びます 🎈'}</div>`
+      :`<button class="blgo" data-blt="${tg.map(g=>g.t).join(',')}" type="button">${meN?blAv(meN):'🎈 '}${day?'風船を飛ばす':'風船を送る'}</button><div class="blsm">${!meN?'名前を選ぶと風船を送れます':day&&tg.length===1?`あなたの写真つきの風船が${who}さんに届きます`:'あなたの写真つきの風船が、誕生日当日に飛びます'}</div>`}
   if(mine)bar+=snd.length?`<button class="blgo blsee" id="blsee" type="button">🎈 みんなの風船をながめる</button>`:`<div class="blsm">みんなからの風船がここに上がります 🎈</div>`;
-  if(bar){const p=el.querySelector('.bdin .bds');if(p)p.insertAdjacentHTML('afterend',`<div class="blbar">${bar}</div>`)}
+  if(bar){const at=el.querySelector('.bdin .bdrow')||el.querySelector('.bdin > .bds');const h=`<div class="blbar">${bar}</div>`;if(at)at.insertAdjacentHTML('afterend',h);else{const bi=el.querySelector('.bdin');if(bi)bi.insertAdjacentHTML('beforeend',h)}}
   const hh=el.offsetHeight+'px';el.querySelectorAll('.blsky .blb').forEach(b=>b.style.setProperty('--h',hh));
-  const g=el.querySelector('#blgo');if(g)g.onclick=()=>blSend(g);
-  const v=el.querySelector('#blsee');if(v)v.onclick=()=>blShow(blSenders());
-  if(mine&&snd.length&&lsG('ynu-blov')!==blTag()&&!document.querySelector('.blov')&&!document.querySelector('.mep')&&!location.hash.replace('#','')){lsS('ynu-blov',blTag());setTimeout(()=>blShow(blSenders()),600)}}
-async function blSend(btn){if(!S.me){mePick(false);return}if(blSent())return;
-  const k=S.uid+'-bl',old=S.DC[k],me=S.me.name;const r=btn.getBoundingClientRect();
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const f=document.createElement('div');f.className='blfly';f.setAttribute('aria-hidden','true');
+  el.querySelectorAll('[data-blt]').forEach(g=>{g.onclick=()=>blSend(g,g.dataset.blt)});
+  const v=el.querySelector('#blsee');if(v)v.onclick=()=>blShow(blSenders(today.t));
+  if(mine&&snd.length&&lsG('ynu-blov')!==today.t&&!document.querySelector('.blov')&&!document.querySelector('.mep')&&!location.hash.replace('#','')){lsS('ynu-blov',today.t);setTimeout(()=>blShow(blSenders(today.t)),600)}}
+async function blSend(btn,ts){if(!S.me){mePick(false);return}const T=String(ts).split(',').filter(t=>t&&!blSent(t));if(!T.length)return;const day=T.includes(blTag());
+  const me=S.me.name;const r=btn.getBoundingClientRect();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const f=document.createElement('div');f.className='blfly'+(day?'':' pre');f.setAttribute('aria-hidden','true');
     f.style.cssText=`left:${r.left+r.width/2}px;top:${r.top-60}px;--c:${BL_C[blH(me)%BL_C.length]};--y0:${r.top}px;--dx:${(Math.random()*60-30)|0}px`;
     f.innerHTML=`<div class="blsw"><div class="blbd">${blAv(me)}</div>${BL_STR}</div>`;document.body.appendChild(f);setTimeout(()=>f.remove(),3800)}
-  btn.disabled=true;S.DC={...S.DC,[k]:{name:me,s:blTag(),at:new Date().toISOString()}};setTimeout(()=>render(),700);
-  try{await api('deco',{uid:k,name:me,s:blTag()})}
-  catch(_){const o={...S.DC};if(old)o[k]=old;else delete o[k];S.DC=o;render();const sm=document.querySelector('.blbar .blsm');if(sm)sm.textContent='送れませんでした。時間をおいてもう一度お試しください'}}
+  btn.disabled=true;const old={};const at=new Date().toISOString();const nd={...S.DC};for(const t of T){const k=blKey(t);old[k]=S.DC[k];nd[k]={name:me,s:t,at}}S.DC=nd;setTimeout(()=>render(),700);
+  for(const t of T){const k=blKey(t);try{await api('deco',{uid:k,name:me,s:t})}
+    catch(_){const o={...S.DC};if(old[k])o[k]=old[k];else delete o[k];S.DC=o;render();const sm=document.querySelector('.blbar .blsm');if(sm)sm.textContent='送れませんでした。時間をおいてもう一度お試しください'}}}
 function blShow(snd){if(!snd.length||document.querySelector('.blov'))return;const o=document.createElement('div');o.className='blov';o.setAttribute('role','dialog');o.setAttribute('aria-label','みんなから風船が届きました');
   o.innerHTML=snd.map((s,i)=>blOne(s,i,{x:4+((i*37+11)%84),d:7+(i%4)*.8,dl:.3+i*Math.min(.42,9/snd.length),s:1.25})).join('')+
    `<div class="blovt"><div class="big">🎂 お誕生日おめでとう！<br>みんなから<br>風船が届きました 🎈</div><small>タップで閉じる</small></div>`;
