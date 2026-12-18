@@ -59,7 +59,46 @@ html.ldo::before,html.ldo::after{opacity:0;visibility:hidden;pointer-events:none
 .putx{display:grid!important;grid-template-columns:1fr!important;width:100%;gap:4px;padding:8px 0;border-bottom:1px dashed var(--rule)}.putx select{background:#0a101b;color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:2px 6px}
 .pulog{margin:0;padding-left:1.1em;font-size:12px;color:var(--mute)}
 /* push-css-end */
-</style>
+/* BL-CSS *//* ===== 風船 ===== */
+.bdy.party{padding-bottom:18px}
+.blsky{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.blb{position:absolute;left:var(--x);bottom:0;width:calc(46px*var(--s,1));transform:translateY(110%);animation:blrise var(--d,12s) linear infinite;animation-delay:var(--dl,0s);opacity:.92}
+.blb>.blsw{animation:blsway calc(var(--d,12s)/3.2) ease-in-out infinite alternate;transform-origin:50% 100%}
+.blbd{position:relative;width:calc(46px*var(--s,1));height:calc(56px*var(--s,1));border-radius:50% 50% 47% 47%/56% 56% 44% 44%;
+ background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.8) 0 calc(4px*var(--s,1)),transparent calc(5px*var(--s,1))),radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 70%);
+ box-shadow:inset -4px -6px 10px rgba(0,0,0,.12),0 4px 10px rgba(91,42,76,.18)}
+.blbd .av{height:auto!important;border-radius:50%;object-fit:cover;display:grid;place-items:center;overflow:hidden;position:absolute;left:50%;top:46%;width:66%;aspect-ratio:1;transform:translate(-50%,-50%);box-shadow:0 0 0 calc(2.5px*var(--s,1)) #fff;font-family:"Mochiy Pop One",sans-serif;font-size:calc(14px*var(--s,1));background:#fff;color:var(--c)}
+.blbd::after{content:"";position:absolute;left:50%;bottom:calc(-5px*var(--s,1));width:calc(9px*var(--s,1));height:calc(7px*var(--s,1));margin-left:calc(-4.5px*var(--s,1));background:var(--c);clip-path:polygon(50% 0,100% 100%,0 100%);filter:brightness(.92)}
+.blst{display:block;margin:calc(3px*var(--s,1)) auto 0;width:12px;height:calc(46px*var(--s,1));overflow:visible}
+.blst path{fill:none;stroke:rgba(91,42,76,.4);stroke-width:1.2}
+@keyframes blrise{from{transform:translateY(115%)}to{transform:translateY(calc(-1 * var(--h,460px) - 100%))}}
+@keyframes blsway{from{transform:translateX(-10px) rotate(-6deg)}to{transform:translateX(10px) rotate(6deg)}}
+/* 送るボタン */
+.blbar{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0 2px}
+.blgo{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font-family:"Mochiy Pop One",sans-serif;font-size:15px;color:#fff;padding:9px 20px 9px 10px;border-radius:999px;
+ background:linear-gradient(180deg,#ff7fb2,#ff5c93);box-shadow:0 3px 0 #d63b74,0 6px 14px rgba(214,59,116,.35);transition:transform .1s}
+.blgo:active{transform:translateY(2px);box-shadow:0 1px 0 #d63b74}
+.blgo .av{border-radius:50%;object-fit:cover;display:grid;place-items:center;font-size:13px;width:30px;height:30px;box-shadow:0 0 0 2px #fff}
+.blgo[disabled]{background:#fff;color:#c2457c;box-shadow:0 0 0 2px #ffc2dc;cursor:default}
+.blsm{font-size:11px;font-weight:700;color:#9a5a84}
+/* 飛ばした瞬間の大きい風船 */
+.blfly{position:fixed;z-index:9998;pointer-events:none;--s:1.5;width:calc(46px*var(--s));animation:blfly 3.6s cubic-bezier(.35,.1,.6,1) forwards}
+.blfly>.blsw{animation:blsway .9s ease-in-out infinite alternate}
+@keyframes blfly{0%{transform:translate(-50%,0) scale(.3);opacity:0}10%{transform:translate(-50%,-30px) scale(1);opacity:1}100%{transform:translate(calc(-50% + var(--dx,20px)),calc(-1 * var(--y0) - 260px)) scale(.8);opacity:1}}
+/* 本人向けの全画面 */
+.blov{position:fixed;inset:0;z-index:9999;overflow:hidden;background:radial-gradient(circle at 50% 120%,#ffd9e8,#ffeccc 45%,#c9e6ff 100%);display:grid;place-items:center;cursor:pointer;animation:blin .5s ease}
+.blov .blb{--h:100vh;opacity:1;animation-iteration-count:1;animation-fill-mode:both;animation-timing-function:cubic-bezier(.3,.1,.7,1)}
+.blov .blb>.blsw{animation-duration:2.2s}
+.blovt{position:relative;z-index:3;text-align:center;color:#5b2a4c;font-family:"Mochiy Pop One",sans-serif;padding:20px 22px;margin:0 16px;border-radius:24px;background:rgba(255,255,255,.72);backdrop-filter:blur(4px);box-shadow:0 8px 30px rgba(255,92,147,.25);animation:blpop .6s .4s both}
+.blovt .big{font-size:clamp(20px,5.6vw,26px);line-height:1.5}
+.blovt .big b{color:#ff5c93;font-size:1.5em;font-weight:400}
+.blovt small{display:block;margin-top:10px;font-family:"Zen Maru Gothic",sans-serif;font-size:12px;color:#9a5a84}
+@keyframes blin{from{opacity:0}}
+@keyframes blpop{from{transform:scale(.7);opacity:0}}
+@media(prefers-reduced-motion:reduce){.blb{animation:none!important;transform:none;bottom:auto;top:var(--ry,30%)}.blfly{display:none}}
+.blsee{font-size:14px;padding:9px 18px}
+.bdy .blbar{margin-top:10px}
+/* /BL-CSS */</style>
 <script>window.ldrOff=function(){document.documentElement.classList.add('ldo')};setTimeout(window.ldrOff,15000)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>横浜国立大学野球部</title>
@@ -2897,7 +2936,7 @@ S.DC=S.DC||{};
 const dcDays=n=>{const st=S.ST&&S.ST[n];return st?(st.total||0):0};
 // その選手がいま選んでいる飾り（同じ名前で複数の端末があれば新しい方。解放条件を満たさないものは標準）
 const dcSp=name=>{const id=S.DADM&&S.DADM[name];return id&&DECO_SP.find(x=>x.id===id)?id:null};
-function decoOf(name){const sp=dcSp(name);if(sp)return sp;let b=null;for(const k in S.DC){if(k.endsWith('-c3'))continue;const v=S.DC[k];if(v&&v.name===name&&(!b||(v.at||'')>(b.at||'')))b=v}
+function decoOf(name){const sp=dcSp(name);if(sp)return sp;let b=null;for(const k in S.DC){if(/-(c3|bl)$/.test(k))continue;const v=S.DC[k];if(v&&v.name===name&&(!b||(v.at||'')>(b.at||'')))b=v}
   const d=b&&DECO.find(x=>x.id===b.s);return d&&dcDays(name)>=d.need?d.id:'none'}
 const decoCls=a=>{const id=decoOf(a.name);if(id==='secret'&&SECRET[a.name])return ' dc '+SECRET[a.name];return id&&id!=='none'?' dc dc-'+id:''};
 const dcMine=a=>!S.own&&S.me&&S.me.name===a.name;
@@ -4346,6 +4385,53 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
   window.ynuRmOpen=open;
 }document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();})();
 // rm-js-end
+// BL-JS
+// ===== 誕生日の写真付き風船（当日だけ） =====
+// 部員が「風船を飛ばす」→ 送った人の写真付き風船が誕生日カードの中を上がり続ける。名前・人数は出さない（もとさん12/18）。
+// 保存は既存GAS fn 'deco' を流用：deco/{端末ID}-bl = {name:送った人, s:'b'+YYYYMMDD}（1端末1日1回、GAS再デプロイ不要）。
+// 誕生日の本人がその日に開くと、全画面で風船が上がる（1日1回、ynu-blov）。
+const BL_C=['#ff6fa8','#ffb84d','#7fd7ff','#a98bff','#7be0a6','#ff8a6b'];
+const blTag=()=>'b'+new Date(Date.now()+9*36e5).toISOString().slice(0,10).replace(/-/g,'');
+const blH=s=>[...s].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,7);
+const blBase=n=>String(n||'').replace(/[（(].*$/,'');
+function blSenders(){const t=blTag(),by={};for(const k in S.DC||{}){if(!k.endsWith('-bl'))continue;const v=S.DC[k];if(!v||v.s!==t||!v.name)continue;
+  if(!by[v.name]||(v.at||'')<by[v.name])by[v.name]=v.at||''}
+  return Object.keys(by).sort((x,y)=>by[x].localeCompare(by[y]))}
+const blSent=()=>{const v=(S.DC||{})[S.uid+'-bl'];return !!(v&&v.s===blTag())};
+function blAv(n){const a=players().find(x=>nk(x.name)===nk(blBase(n)));return a?phHTML(a,'av'):`<div class="av">${esc([...blBase(n)][0]||'')}</div>`}
+const BL_STR='<svg class="blst" viewBox="0 0 12 46" preserveAspectRatio="none" aria-hidden="true"><path d="M6 0 C 1 8, 11 16, 6 24 S 1 38, 6 46"/></svg>';
+function blOne(n,i,o={}){const h=blH(n);const c=BL_C[h%BL_C.length];
+  const x=o.x!=null?o.x:(4+((h>>3)%86));const d=o.d||(10+(h%5)*1.3);const dl=o.dl!=null?o.dl:-((i*2.3+(h%7))%d);const s=o.s||(.78+((h>>5)%4)*.07);
+  return `<div class="blb" style="--c:${c};--x:${x}%;--d:${d}s;--dl:${dl}s;--s:${s};--ry:${10+(i*23)%70}%"><div class="blsw"><div class="blbd">${blAv(n)}</div>${BL_STR}</div></div>`}
+function blDecorate(){const el=$('#bd');if(!el||!el.classList.contains('party'))return;const I=S._bdI;if(!I||!I.today.length)return;
+  const meN=S.me&&S.me.name;const isMe=r=>meN&&nk(blBase(r.name))===nk(blBase(meN));
+  const mine=I.today.some(isMe);const others=I.today.filter(r=>!isMe(r));
+  const who=others.map(r=>esc(r.name)).join('・');const snd=blSenders();
+  el.insertAdjacentHTML('afterbegin',`<div class="blsky" aria-hidden="true">${snd.map(blOne).join('')}</div>`);
+  let bar='';
+  if(others.length){const done=!!meN&&blSent();
+    bar+=done?`<button class="blgo" disabled type="button">${blAv(meN)}風船を飛ばしました！</button><div class="blsm">あなたの風船も空に上がっています</div>`
+      :`<button class="blgo" id="blgo" type="button">${meN?blAv(meN):'🎈 '}風船を飛ばす</button><div class="blsm">${meN?`あなたの写真つきの風船が${who}さんに届きます`:'名前を選ぶと風船を飛ばせます'}</div>`}
+  if(mine)bar+=snd.length?`<button class="blgo blsee" id="blsee" type="button">🎈 みんなの風船をながめる</button>`:`<div class="blsm">みんなからの風船がここに上がります 🎈</div>`;
+  if(bar){const p=el.querySelector('.bdin .bds');if(p)p.insertAdjacentHTML('afterend',`<div class="blbar">${bar}</div>`)}
+  const hh=el.offsetHeight+'px';el.querySelectorAll('.blsky .blb').forEach(b=>b.style.setProperty('--h',hh));
+  const g=el.querySelector('#blgo');if(g)g.onclick=()=>blSend(g);
+  const v=el.querySelector('#blsee');if(v)v.onclick=()=>blShow(blSenders());
+  if(mine&&snd.length&&lsG('ynu-blov')!==blTag()&&!document.querySelector('.blov')&&!document.querySelector('.mep')&&!location.hash.replace('#','')){lsS('ynu-blov',blTag());setTimeout(()=>blShow(blSenders()),600)}}
+async function blSend(btn){if(!S.me){mePick(false);return}if(blSent())return;
+  const k=S.uid+'-bl',old=S.DC[k],me=S.me.name;const r=btn.getBoundingClientRect();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const f=document.createElement('div');f.className='blfly';f.setAttribute('aria-hidden','true');
+    f.style.cssText=`left:${r.left+r.width/2}px;top:${r.top-60}px;--c:${BL_C[blH(me)%BL_C.length]};--y0:${r.top}px;--dx:${(Math.random()*60-30)|0}px`;
+    f.innerHTML=`<div class="blsw"><div class="blbd">${blAv(me)}</div>${BL_STR}</div>`;document.body.appendChild(f);setTimeout(()=>f.remove(),3800)}
+  btn.disabled=true;S.DC={...S.DC,[k]:{name:me,s:blTag(),at:new Date().toISOString()}};setTimeout(()=>render(),700);
+  try{await api('deco',{uid:k,name:me,s:blTag()})}
+  catch(_){const o={...S.DC};if(old)o[k]=old;else delete o[k];S.DC=o;render();const sm=document.querySelector('.blbar .blsm');if(sm)sm.textContent='送れませんでした。時間をおいてもう一度お試しください'}}
+function blShow(snd){if(!snd.length||document.querySelector('.blov'))return;const o=document.createElement('div');o.className='blov';o.setAttribute('role','dialog');o.setAttribute('aria-label','みんなから風船が届きました');
+  o.innerHTML=snd.map((s,i)=>blOne(s,i,{x:4+((i*37+11)%84),d:7+(i%4)*.8,dl:.3+i*Math.min(.42,9/snd.length),s:1.25})).join('')+
+   `<div class="blovt"><div class="big">🎂 お誕生日おめでとう！<br>みんなから<br>風船が届きました 🎈</div><small>タップで閉じる</small></div>`;
+  o.onclick=()=>o.remove();document.body.appendChild(o)}
+{const _bh=bdHome;bdHome=function(L){_bh(L);try{blDecorate()}catch(_){}}}
+// /BL-JS
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
 const pwN=v=>String(v||'').normalize('NFKC').replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s　]/g,'');
