@@ -1606,14 +1606,19 @@ html{overflow-x:hidden}
 .jf-l{stroke-width:1.4;stroke-dasharray:5 4}.jf-l.goal{stroke:#ffb020}.jf-l.avg{stroke:#8296b3}.jf-l.prev{stroke:#a78bfa}
 .jf-lb{font-size:11px;font-weight:700}.jf-lb.goal{fill:#ffb020}.jf-lb.avg{fill:#aab6c8}.jf-lb.prev{fill:#a78bfa}
 .jf-m0{fill:rgba(130,150,179,.35);stroke:rgba(130,150,179,.35)}
-.jf-m1{fill:#22d3ee;stroke:#22d3ee;animation:jfup 1s cubic-bezier(.2,.9,.3,1) .2s both}
-@keyframes jfup{from{transform:translateY(var(--dy))}}
+.jf-m1{fill:#22d3ee;stroke:#22d3ee;transform:translateY(calc(var(--dy) * -1));animation:jfup 3.2s .3s infinite}
+.jp{opacity:0}.jp-air{opacity:1}
+.jf-m1 .jp-st{animation:jpst 3.2s .3s infinite step-end}.jf-m1 .jp-cr{animation:jpcr 3.2s .3s infinite step-end}.jf-m1 .jp-air{animation:jpair 3.2s .3s infinite step-end}
+@keyframes jfup{0%,12%{transform:translateY(0);animation-timing-function:ease-out}30%{transform:translateY(calc(var(--dy) * -1))}48%{transform:translateY(calc(var(--dy) * -1));animation-timing-function:ease-in}64%,100%{transform:translateY(0)}}
+@keyframes jpst{0%{opacity:1}6%{opacity:0}74%{opacity:1}}
+@keyframes jpcr{0%{opacity:0}6%{opacity:1}14%{opacity:0}64%{opacity:1}74%{opacity:0}}
+@keyframes jpair{0%{opacity:0}14%{opacity:1}64%{opacity:0}}
 .jf-ar{stroke:#22d3ee;stroke-width:2}
 .jf-v{font:700 22px "Chakra Petch",sans-serif;fill:#fff}
 .jfk{font-size:12px;color:var(--mute)}.jfn{font:700 40px/1.1 "Chakra Petch",sans-serif;color:#fff}.jfn small{font-size:14px;color:var(--mute);margin-left:3px}
 .jfs p{margin:4px 0;font-size:13px;color:var(--mute)}.jfs b{color:#fff}.jfs b.up{color:#b6f23a}.jfs b.dn{color:#ff5470}
 @media(max-width:760px){.b3top,.jfw{grid-template-columns:1fr}.b3cs{grid-template-columns:1fr}.b3c{grid-template-columns:110px 1fr;text-align:left;column-gap:12px}.b3c>.b3ill{grid-row:1/span 7;width:116px;height:90px}.b3r,.b3h{justify-content:flex-start}.b3lv{justify-items:start}.b3t{font-size:44px}}
-@media(prefers-reduced-motion:reduce){.b3ill,.b3bar i,.b3pb i,.b3bt i,.jf-m1{animation:none}}
+@media(prefers-reduced-motion:reduce){.b3ill,.b3bar i,.b3pb i,.b3bt i,.jf-m1,.jf-m1 .jp{animation:none}}
 @media(max-width:760px){.tabs button{flex:0 0 auto;white-space:nowrap;padding:0 11px}}
 .ibw{display:flex;justify-content:flex-end;margin:0 0 6px}
 .ibb{display:grid;grid-template-columns:64px auto;align-items:center;gap:4px 10px;position:relative;padding:8px 14px 8px 8px;border-radius:14px;background:rgba(6,10,18,.6);border:1px solid var(--rule);border-top:2px solid var(--c)}
@@ -4582,6 +4587,13 @@ function big3HTML(a){const R=roundsFor(a);const hist={};let any=false;
      ${row('ベンチプレス1RM','ベンチ','#22d3ee',.75)}${row('スクワット1RM','スクワット','#b6f23a',1)}${row('デッドリフト1RM','デッド','#ffb020',1.25)}</div>`}
   return `<div class="b3">${top}<div class="b3cs">${cards}</div>${bal}<div class="b3ft">${calc}<p class="hint">1RM＝1回だけ持ち上げられる最大の重さ。計測フォームの記録（第3回〜）です。ランクは1RM計算機と同じ基準。</p></div></div>`}
 
+// 跳ぶ人（しゃがむ→真上に跳ぶ→頂点で止まる→着地、をくり返す）。足の裏の頂点＝ジャンプ高
+function jumper(x,g,dy){const st='fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"';
+  const pose=(cls,hx,hy,d)=>`<g class="jp ${cls}"><circle cx="${hx}" cy="${hy}" r="8"/><path d="${d}" ${st}/></g>`;
+  return `<g transform="translate(${x} ${g})"><g class="jf-m1" style="--dy:${dy.toFixed(1)}px">
+   ${pose('jp-st',0,-66,'M0 -56 L0 -24 M0 -24 L-8 0 M0 -24 L8 0 M0 -52 L-10 -32 M0 -52 L10 -32')}
+   ${pose('jp-cr',6,-48,'M3 -40 L-5 -16 M-5 -16 L9 -10 L1 0 M-5 -16 L5 -8 L-5 0 M3 -36 L-12 -26 M3 -36 L-8 -22')}
+   ${pose('jp-air',0,-66,'M0 -56 L0 -24 M0 -24 L-6 0 M0 -24 L6 0 M0 -52 L-12 -76 M0 -52 L12 -76')}</g></g>`}
 // ジャンプ高：ものさしと選手のシルエットで高さを見せる
 function jumpFig(a,C,ix){const K='ジャンプ高';const h=ix.map(i=>({lb:FORMS[i].lb,v:C[i].v[K]})).filter(x=>isFinite(x.v)&&x.v>0);if(!h.length)return '';
   const me=h[h.length-1].v,pv=h.length>1?h[h.length-2]:null;const tv=b3Team(K);const avg=tv.length>=3?tv.reduce((s,x)=>s+x,0)/tv.length:NaN;
@@ -4596,7 +4608,7 @@ function jumpFig(a,C,ix){const K='ジャンプ高';const h=ix.map(i=>({lb:FORMS[
     <rect x="50" y="${Y(me)}" width="${W-58}" height="${G-Y(me)}" class="jf-a"/>
     ${ru}<line x1="46" x2="46" y1="${T}" y2="${G}" stroke="#8296b3"/><line x1="40" x2="${W-4}" y1="${G}" y2="${G}" class="jf-g"/>
     ${line(goal,'goal','目標',0)}${line(avg,'avg','チーム平均',isFinite(goal)&&Math.abs(Y(avg)-Y(goal))<14?16:0)}${pv?line(pv.v,'prev',pv.lb,0):''}
-    ${man(96,G,0,'jf-m0')}${man(168,Y(me),1,'jf-m1')}
+    ${man(96,G,0,'jf-m0')}${jumper(168,G,G-Y(me))}
     <path d="M196 ${G-2} L196 ${Y(me)+2}" class="jf-ar" marker-end="url(#jfh)" marker-start="url(#jfh)"/><defs><marker id="jfh" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22d3ee"/></marker></defs>
     <text x="204" y="${(G+Y(me))/2+6}" class="jf-v">${fmt(me)}<tspan font-size="12">cm</tspan></text></svg>`;
   const cmp=[];if(isFinite(avg))cmp.push(`チーム平均より <b class="${me>=avg?'up':'dn'}">${me>=avg?'+':'−'}${Math.abs(me-avg).toFixed(1)}cm</b>`);
