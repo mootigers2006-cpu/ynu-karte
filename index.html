@@ -1615,6 +1615,13 @@ html{overflow-x:hidden}
 @media(max-width:760px){.b3top,.jfw{grid-template-columns:1fr}.b3cs{grid-template-columns:1fr}.b3c{grid-template-columns:110px 1fr;text-align:left;column-gap:12px}.b3c>.b3ill{grid-row:1/span 7;width:116px;height:90px}.b3r,.b3h{justify-content:flex-start}.b3lv{justify-items:start}.b3t{font-size:44px}}
 @media(prefers-reduced-motion:reduce){.b3ill,.b3bar i,.b3pb i,.b3bt i,.jf-m1{animation:none}}
 @media(max-width:760px){.tabs button{flex:0 0 auto;white-space:nowrap;padding:0 11px}}
+.ibw{display:flex;justify-content:flex-end;margin:0 0 6px}
+.ibb{display:grid;grid-template-columns:64px auto;align-items:center;gap:4px 10px;position:relative;padding:8px 14px 8px 8px;border-radius:14px;background:rgba(6,10,18,.6);border:1px solid var(--rule);border-top:2px solid var(--c)}
+.ibb svg{width:64px;height:64px;grid-row:1/3}.ibr{animation:ibr 1s cubic-bezier(.2,.8,.2,1) both}@keyframes ibr{from{stroke-dasharray:0 999}}
+.ibn{position:absolute;left:8px;top:8px;width:64px;height:64px;display:grid;place-items:center;font:700 22px "Chakra Petch",sans-serif;color:#fff}.ibn small{font-size:10px;color:var(--mute);margin-left:1px}
+.ibn span{display:inline}.ibn{grid-auto-flow:column;align-content:center;justify-content:center;align-items:baseline}
+.ibt{display:grid;gap:1px;font-size:12px;color:var(--mute)}.ibt b{color:#fff;font-size:13px}.ibt em{font-style:normal;font-weight:700}.ibt em.up{color:#b6f23a}.ibt em.dn{color:#ff5470}.ibh{font-size:10.5px;opacity:.8}
+@media(prefers-reduced-motion:reduce){.ibr{animation:none}}
 /* big3-css-end */
 </style>
 </head>
@@ -1835,7 +1842,7 @@ function bodyFig(a,R,hm,ff){
     <text x="110" y="92" text-anchor="middle" font-family="Chakra Petch" font-size="30" font-weight="600" fill="#fff">${f1(ffv)}</text>
     <text x="30" y="118" text-anchor="middle" font-size="10" fill="#8296b3">15</text><text x="190" y="118" text-anchor="middle" font-size="10" fill="#8296b3">27</text></svg>
     <div class="sub" style="text-align:center">除脂肪体重 ÷ 身長² ・ 一般的な成人男性は18〜20前後</div></div>`;
-  return `<div class="bfig"><div class="side">${card(1,M.ch)}${card(3,M.rt)}${card(5,M.ra)}${card("幹",M.tr)}${card("全",M.mm)}</div><div class="fig0">${fig}</div><div class="side">${card(2,M.hp)}${card(4,M.lt)}${card(6,M.la)}${card("IB",M.ib)}${card("全",M.lbm)}</div></div>
+  return `${ibBadge(M.ib,r0)}<div class="bfig"><div class="side">${card(1,M.ch)}${card(3,M.rt)}${card(5,M.ra)}${card("幹",M.tr)}${card("全",M.mm)}</div><div class="fig0">${fig}</div><div class="side">${card(2,M.hp)}${card(4,M.lt)}${card(6,M.la)}${card("全",M.lbm)}</div></div>
    <div class="comp"><div class="card"><div class="ct">体の中身（体重 = 除脂肪体重 ＋ 体脂肪量）</div>${bars||'<div class="empty">計測フォームに体重と除脂肪体重の記録がありません</div>'}
     <div class="lgd"><span><i style="background:#22d3ee"></i>除脂肪体重 kg</span><span><i style="background:#ffb020"></i>体脂肪量 kg</span></div></div>${gauge}</div>`}
 function feedback(a,bp,R){
@@ -4592,6 +4599,14 @@ function jumpFig(a,C,ix){const K='ジャンプ高';const h=ix.map(i=>({lb:FORMS[
   if(pv)cmp.push(`${esc(pv.lb)}から <b class="${me>pv.v?'up':me<pv.v?'dn':''}">${me>=pv.v?'+':'−'}${Math.abs(me-pv.v).toFixed(1)}cm</b>`);
   if(rk)cmp.push(`チーム ${rk.r}位 / ${rk.n}人`);
   return `<div class="jfw">${svg}<div class="jfs"><div class="jfk">ジャンプ高（その場で真上に跳んだ高さ）</div><div class="jfn"><span class="num">${fmt(me)}</span><small>cm</small></div>${cmp.map(x=>`<p>${x}</p>`).join('')}<p class="hint">左の人が立った位置、右の人が跳んだ高さ（足の裏）です。</p></div></div>`}
+
+// InBody点数：体組成タブの右上にリング型で表示
+function ibBadge(m,r0){if(!m||!isFinite(m.B))return '';const v=m.B,p=Math.max(0,Math.min(1,v/100)),R=30,L=2*Math.PI*R;
+  const c=v>=80?'#b6f23a':v>=70?'#22d3ee':'#ffb020';
+  return `<div class="ibw"><div class="ibb" style="--c:${c}"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="${R}" fill="none" stroke="rgba(130,150,179,.18)" stroke-width="7"/>
+   <circle cx="38" cy="38" r="${R}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(L*p).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 38 38)" class="ibr"/></svg>
+   <div class="ibn"><span class="num" data-n="${v}" data-dp="0">${Math.round(v)}</span><small>点</small></div>
+   <div class="ibt"><b>InBody点数</b><span>${isFinite(m.d)?`${esc(r0.lb)}から <em class="${m.d>0?'up':m.d<0?'dn':''}">${m.d>0?'+':m.d<0?'−':'±'}${Math.abs(Math.round(m.d))}点</em>`:'100点満点'}</span><span class="ibh">80点以上＝筋肉が多いタイプ</span></div></div></div>`}
 // big3-js-end
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
