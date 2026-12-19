@@ -1628,6 +1628,22 @@ html{overflow-x:hidden}
 .ibt{display:grid;gap:1px;font-size:12px;color:var(--mute)}.ibt b{color:#fff;font-size:13px}.ibt em{font-style:normal;font-weight:700}.ibt em.up{color:#b6f23a}.ibt em.dn{color:#ff5470}.ibh{font-size:10.5px;opacity:.8}
 @media(prefers-reduced-motion:reduce){.ibr{animation:none}}
 @media(min-width:601px){.mt .chg{display:grid;grid-template-columns:96px 78px 150px;justify-content:end;justify-items:start;gap:8px}}
+.spw{background:rgba(6,10,18,.55);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;margin:4px 0 12px}
+.spk2{font-size:13px;font-weight:700;color:#fff;margin-bottom:6px}
+.spf{width:100%;display:block}.spsc{overflow-x:auto}@media(max-width:600px){.spf{min-width:580px}}
+.sp-grid{stroke:rgba(130,150,179,.15)}.sp-ax{font:11px "Chakra Petch",sans-serif;fill:#8296b3}.sp-al{font-size:11px;fill:#aab6c8}
+.sp-base{stroke:#8296b3;stroke-width:1.5}.sp-div{stroke:rgba(130,150,179,.25);stroke-dasharray:3 4}
+.sp-ph{font-size:12px;font-weight:800;fill:#04121a}.sp-ph.dim{fill:#aab6c8;font-weight:600}.sp-na{font-size:11px;fill:#8296b3}
+.sp-cur{fill:none;stroke:#ffb020;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;animation:spdraw 1.4s ease-out both;filter:drop-shadow(0 0 6px rgba(255,176,32,.5))}
+@keyframes spdraw{from{stroke-dashoffset:1}}
+.sp-prev{fill:none;stroke:#a78bfa;stroke-width:2;stroke-dasharray:6 5}.sp-avg{fill:none;stroke:#8296b3;stroke-width:2;stroke-dasharray:2 4}
+.sp-seg{stroke:rgba(255,176,32,.35);stroke-width:3}
+.sp-dot{fill:#ffd166;stroke:#7a4a00;stroke-width:1.5}.sp-v{font:700 13px "Chakra Petch",sans-serif;fill:#fff;paint-order:stroke;stroke:#0d1422;stroke-width:4}
+.sp-run{fill:#e8eef8;stroke:#e8eef8;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;animation:b3in .5s ease-out both}
+.sp-run path{fill:none}
+.sp-lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:4px}.sp-lg i{display:inline-block;width:18px;height:0;border-top:3px solid;margin-right:5px;vertical-align:3px}.sp-lg .c{border-color:#ffb020}.sp-lg .p{border-top-style:dashed;border-color:#a78bfa}.sp-lg .a{border-top-style:dotted;border-color:#8296b3}
+.sp-s p{margin:4px 0;font-size:13px;color:var(--mute)}.sp-s b{color:#fff}.sp-s b.up{color:#b6f23a}.sp-s b.dn{color:#ff5470}
+@media(prefers-reduced-motion:reduce){.sp-cur,.sp-run{animation:none}}
 /* big3-css-end */
 </style>
 </head>
@@ -2020,7 +2036,7 @@ function measHTML(a,R){let cnt={g:0,b:0,n:0};
       const lv=ok.length?ok[ok.length-1].v:NaN;const tr=g==='体組成'?null:teamRank(m,lv);
       return `<tr class="${j==='g'||j==='b'?j:''}"><td>${esc(m.lab)}${m.u?` <span class="flag">${esc(m.u)}</span>`:''}</td>${vs.map((x,vi)=>`<td class="num r mv${vi===vs.length-1?' last':''}" data-lb="${FORMS[ix[vi]].lb}">${isFinite(x.v)?(x.bad?`<span class="flag" title="入力ミスの可能性">${fmtU(m,x.v)}?</span>`:x.sub?`${fmtU(m,x.v)}<span class="flag" title="体重管理表 ${esc(x.sub)} の値">※</span>`:fmtU(m,x.v)):'—'}</td>`).join('')}<td class="r">${chg}</td>
         <td class="pbw">${tr?`<div class="pb" title="${tr.n}人中"><i style="width:${Math.round(tr.p*100)}%"></i></div><div class="pbt">チーム <b>${Math.round((tr.n-1)*(1-tr.p))+1}位</b> / ${tr.n}人</div>`:''}</td></tr>`}).join('');
-    return rows?`<div class="grp"><h4>${esc(g)}</h4>${g==='ジャンプ'?jumpFig(a,C,ix):''}<div class="scroll" style="max-height:none"><table class="mt" style="--n:${ix.length}">${hd}<tbody>${rows}</tbody></table></div></div>`:''}).join('');
+    return rows?`<div class="grp"><h4>${esc(g)}</h4>${g==='ジャンプ'?jumpFig(a,C,ix):g==='スピード・アジリティ'?sprintFig(a,C,ix):''}<div class="scroll" style="max-height:none"><table class="mt" style="--n:${ix.length}">${hd}<tbody>${rows}</tbody></table></div></div>`:''}).join('');
   const T=cnt.g+cnt.b+cnt.n;const sum=T?`<div class="sum"><div class="bar" role="img" aria-label="改善${cnt.g} 悪化${cnt.b} 維持${cnt.n}"><i style="width:${cnt.g/T*100}%;background:var(--up)"></i><i style="width:${cnt.n/T*100}%;background:var(--mute);opacity:.45"></i><i style="width:${cnt.b/T*100}%;background:var(--dn)"></i></div>
     <div class="lg"><span class="bd g">▲ 改善 ${cnt.g}項目</span><span class="bd n">→ 維持 ${cnt.n}項目</span><span class="bd b">▼ 悪化 ${cnt.b}項目</span><span class="flag">タイム系は速くなるほど改善として判定。グラフは上向きが改善。</span></div></div>`:'';
   S.lastCnt=cnt;return sum+body}
@@ -4624,6 +4640,51 @@ function ibBadge(m,r0){if(!m||!isFinite(m.B))return '';const v=m.B,p=Math.max(0,
    <circle cx="38" cy="38" r="${R}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(L*p).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 38 38)" class="ibr"/></svg>
    <div class="ibn"><span class="num" data-n="${v}" data-dp="0">${Math.round(v)}</span><small>点</small></div>
    <div class="ibt"><b>InBody点数</b><span>${isFinite(m.d)?`${esc(m.lbA||"前回")}から <em class="${m.d>0?'up':m.d<0?'dn':''}">${m.d>0?'+':m.d<0?'−':'±'}${Math.abs(Math.round(m.d))}点</em>`:'体組成の総合評価'}</span><span class="ibh">80点以上＝筋肉が多いタイプ</span></div></div></div>`}
+
+// 疾走速度の図：5m・10m・30m走のタイムから区間ごとの平均速度を出し、局面と走る人の絵を重ねる
+function sprintSeg(v){const t5=v['5メートル走'],t10=v['10メートル走'],t30=v['30メートル走'];const P=[];
+  if(isFinite(t5)&&t5>0)P.push({a:0,b:5,s:5/t5});
+  if(isFinite(t10)&&t10>0){if(isFinite(t5)&&t10>t5)P.push({a:5,b:10,s:5/(t10-t5)});else if(!isFinite(t5))P.push({a:0,b:10,s:10/t10})}
+  if(isFinite(t10)&&isFinite(t30)&&t30>t10)P.push({a:10,b:30,s:20/(t30-t10)});
+  return P.filter(p=>p.s>1&&p.s<13)}
+function monoPath(pts,X,Y){// なめらかで行き過ぎない曲線（単調3次）
+  const n=pts.length;if(n<2)return '';const dx=[],m=[],t=[];for(let i=0;i<n-1;i++){dx[i]=pts[i+1][0]-pts[i][0];m[i]=(pts[i+1][1]-pts[i][1])/dx[i]}
+  t[0]=m[0];t[n-1]=m[n-2];for(let i=1;i<n-1;i++)t[i]=m[i-1]*m[i]<=0?0:3*(dx[i-1]+dx[i])/((2*dx[i]+dx[i-1])/m[i-1]+(dx[i]+2*dx[i-1])/m[i]);
+  let d=`M${X(pts[0][0]).toFixed(1)} ${Y(pts[0][1]).toFixed(1)}`;for(let i=0;i<n-1;i++){const h=dx[i];
+    d+=` C${X(pts[i][0]+h/3).toFixed(1)} ${Y(pts[i][1]+t[i]*h/3).toFixed(1)} ${X(pts[i+1][0]-h/3).toFixed(1)} ${Y(pts[i+1][1]-t[i+1]*h/3).toFixed(1)} ${X(pts[i+1][0]).toFixed(1)} ${Y(pts[i+1][1]).toFixed(1)}`}return d}
+const RUN={// 走る人（足元が0）
+ st:'<circle cx="16" cy="-14" r="6"/><path d="M11 -12 L-6 -16 M-6 -16 L-2 -2 L-14 0 M-6 -16 L4 -4 L2 4 M9 -12 L10 2 M5 -13 L4 2"/>',
+ d1:'<circle cx="14" cy="-40" r="6"/><path d="M9 -35 L-6 -20 M-6 -20 L4 -10 L2 0 M-6 -20 L-16 -14 L-22 -22 M6 -32 L16 -24 M6 -32 L-4 -38"/>',
+ d2:'<circle cx="8" cy="-50" r="6"/><path d="M5 -44 L-3 -24 M-3 -24 L9 -14 L5 0 M-3 -24 L-13 -14 L-19 -20 M3 -40 L13 -32 L15 -38 M3 -40 L-7 -34 L-11 -40"/>',
+ tp:'<circle cx="3" cy="-54" r="6"/><path d="M2 -47 L0 -24 M0 -24 L11 -14 L7 -1 M0 -24 L-9 -12 L-17 -16 M1 -42 L10 -34 L13 -40 M1 -42 L-8 -34 L-11 -40"/>'};
+function sprintFig(a,C,ix){const rows=ix.map(i=>({lb:FORMS[i].lb,P:sprintSeg(C[i].v)})).filter(r=>r.P.length>=2);if(!rows.length)return '';
+  const cur=rows[rows.length-1],prv=rows.length>1?rows[rows.length-2]:null;
+  // チーム平均（最新の記録で3区間そろう人）
+  const tm={};for(const by of S.fr||[])if(by)for(const n in by){const P=sprintSeg(by[n].v);if(P.length===3)tm[n]=P}
+  const tv=Object.values(tm);const avg=tv.length>=3?[0,1,2].map(k=>({a:tv[0][k].a,b:tv[0][k].b,s:tv.reduce((x,P)=>x+P[k].s,0)/tv.length})):null;
+  const W=680,H=330,L=46,R=14,T=56,B=40,XM=34,top=Math.max(10,Math.ceil(Math.max(...cur.P.map(p=>p.s))+1));
+  const X=d=>L+d/XM*(W-L-R),Y=s=>H-B-s/top*(H-T-B);
+  const curve=P=>monoPath([[0,0],...P.map(p=>[(p.a+p.b)/2,p.s])],X,Y);
+  let g='';for(let s=0;s<=top;s+=2)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(s)}" y2="${Y(s)}" class="sp-grid"/><text x="${L-8}" y="${Y(s)+4}" text-anchor="end" class="sp-ax">${s}</text>`;
+  for(let d=0;d<=30;d+=5)g+=`<text x="${X(d)}" y="${H-B+18}" text-anchor="middle" class="sp-ax">${d}</text>`;
+  g+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" class="sp-al">到達距離（m）</text><text x="12" y="${(T+H-B)/2}" transform="rotate(-90 12 ${(T+H-B)/2})" text-anchor="middle" class="sp-al">区間の平均速度（m/秒）</text>`;
+  // 局面
+  const PH=[[0,5,'スタート','#38bdf8'],[5,10,'1次加速','#ffb020'],[10,30,'2次加速','#facc15']];
+  const ph=PH.map(([a,b,t,c])=>`<rect x="${X(a)+1}" y="${T-40}" width="${X(b)-X(a)-2}" height="20" rx="4" fill="${c}"/><text x="${(X(a)+X(b))/2}" y="${T-26}" text-anchor="middle" class="sp-ph">${t}</text><line x1="${X(b)}" x2="${X(b)}" y1="${T-18}" y2="${H-B}" class="sp-div"/>`).join('')
+    +`<rect x="${X(30)+1}" y="${T-40}" width="${X(XM)-X(30)-2}" height="20" rx="4" fill="rgba(130,150,179,.25)"/><text x="${(X(30)+X(XM))/2}" y="${T-26}" text-anchor="middle" class="sp-ph dim">30m〜</text><rect x="${X(30)}" y="${T-18}" width="${X(XM)-X(30)}" height="${H-B-T+18}" fill="rgba(130,150,179,.07)"/><text x="${(X(30)+X(XM))/2}" y="${(T+H-B)/2}" text-anchor="middle" class="sp-na" transform="rotate(-90 ${(X(30)+X(XM))/2} ${(T+H-B)/2})">未計測</text>`;
+  const dots=P=>P.map(p=>{const x=X((p.a+p.b)/2),y=Y(p.s);return `<line x1="${X(p.a)}" x2="${X(p.b)}" y1="${y}" y2="${y}" class="sp-seg"/><circle cx="${x}" cy="${y}" r="6" class="sp-dot"/><text x="${x}" y="${y-12}" text-anchor="middle" class="sp-v">${p.s.toFixed(2)}</text>`}).join('');
+  const runners=cur.P.length?[['st',0,0],['d1',5,cur.P[0].s],['d2',10,cur.P[Math.min(1,cur.P.length-1)].s],['tp',30,cur.P[cur.P.length-1].s]].map(([k,d,s],i)=>`<g class="sp-run" style="animation-delay:${.2+i*.25}s" transform="translate(${X(d)+(d===30?-14:d===0?26:0)} ${Math.min(H-B,Y(s)+66)})">${RUN[k]}</g>`).join(''):'';
+  const svg=`<div class="spsc"><svg viewBox="0 0 ${W} ${H}" class="spf" role="img" aria-label="5m・10m・30m走のタイムから出した区間ごとの平均速度">${ph}${g}
+    <line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" class="sp-base"/>
+    ${avg?`<path d="${curve(avg)}" class="sp-avg"/>`:''}${prv?`<path d="${curve(prv.P)}" class="sp-prev"/>`:''}
+    <path d="${curve(cur.P)}" class="sp-cur" pathLength="1"/>${dots(cur.P)}${runners}</svg></div>`;
+  const top3=cur.P[cur.P.length-1].s;const cmp=[];
+  cmp.push(`10〜30mの平均 <b>${top3.toFixed(2)}m/秒</b>（時速 ${(top3*3.6).toFixed(1)}km）`);
+  if(avg)cmp.push(`チーム平均より ${cur.P.length===3?`<b class="${top3>=avg[2].s?'up':'dn'}">${top3>=avg[2].s?'+':'−'}${Math.abs(top3-avg[2].s).toFixed(2)}m/秒</b>（10〜30m）`:''}`);
+  if(cur.P.length===3&&avg){const k=cur.P[0].s/avg[0].s;cmp.push(`スタート（0〜5m）は チーム平均の <b>${Math.round(k*100)}%</b>`)}
+  return `<div class="spw"><div class="spk2">走りの局面（5m・10m・30m走のタイムから）</div>${svg}
+   <div class="sp-lg"><span><i class="c"></i>${esc(cur.lb)}</span>${prv?`<span><i class="p"></i>${esc(prv.lb)}</span>`:''}${avg?`<span><i class="a"></i>チーム平均</span>`:''}</div>
+   <div class="sp-s">${cmp.map(x=>`<p>${x}</p>`).join('')}<p class="hint">点は区間の平均速度（区間の距離 ÷ かかった時間）です。30mより先（トップスピード・減速）はまだ測っていないので出せません。</p></div></div>`}
 // big3-js-end
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
