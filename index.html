@@ -4606,7 +4606,7 @@ function ibBadge(m,r0){if(!m||!isFinite(m.B))return '';const v=m.B,p=Math.max(0,
   return `<div class="ibw"><div class="ibb" style="--c:${c}"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="${R}" fill="none" stroke="rgba(130,150,179,.18)" stroke-width="7"/>
    <circle cx="38" cy="38" r="${R}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(L*p).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 38 38)" class="ibr"/></svg>
    <div class="ibn"><span class="num" data-n="${v}" data-dp="0">${Math.round(v)}</span><small>点</small></div>
-   <div class="ibt"><b>InBody点数</b><span>${isFinite(m.d)?`${esc(r0.lb)}から <em class="${m.d>0?'up':m.d<0?'dn':''}">${m.d>0?'+':m.d<0?'−':'±'}${Math.abs(Math.round(m.d))}点</em>`:'100点満点'}</span><span class="ibh">80点以上＝筋肉が多いタイプ</span></div></div></div>`}
+   <div class="ibt"><b>InBody点数</b><span>${isFinite(m.d)?`${esc(r0.lb)}から <em class="${m.d>0?'up':m.d<0?'dn':''}">${m.d>0?'+':m.d<0?'−':'±'}${Math.abs(Math.round(m.d))}点</em>`:'体組成の総合評価'}</span><span class="ibh">80点以上＝筋肉が多いタイプ</span></div></div></div>`}
 // big3-js-end
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
