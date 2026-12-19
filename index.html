@@ -2611,7 +2611,7 @@ $('#q').addEventListener('input',e=>{S.q=e.target.value;render()});
 $('#hseg').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b){S.hv=b.dataset.h;render()}});
 $('#bnav').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b&&(b.dataset.b==='p'||b.dataset.b==='t'||b.dataset.b==='w'||b.dataset.b==='f'||b.dataset.b==='r')){const same=S.hv===b.dataset.b&&(!location.hash||location.hash==='#');S.hv=b.dataset.b;if(!location.hash||location.hash==='#'){e.preventDefault();if(!same){render();scrollTo({top:0})}}}});
 
-{let sx=0,sy=0,st=0;const kv=$('#kv');kv.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();if(e.target.closest('.fig,.scroll,.badges,.tabs,select,input'))st=0},{passive:true});
+{let sx=0,sy=0,st=0;const kv=$('#kv');kv.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();if(e.target.closest('.fig,.scroll,.spsc,.badges,.tabs,select,input'))st=0},{passive:true});
  kv.addEventListener('touchend',e=>{if(!st)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st<600&&Math.abs(dx)>70&&Math.abs(dy)<Math.abs(dx)*.5)step(dx<0?1:-1,1)},{passive:true});}
 addEventListener('keydown',e=>{if($('#kv').hidden||e.target.closest&&e.target.closest('input,select,textarea')||document.querySelector('.ix'))return;if(e.key==='ArrowLeft')step(-1,1);else if(e.key==='ArrowRight')step(1,1)});
 addEventListener('hashchange',()=>{render();scrollTo({top:0})});
