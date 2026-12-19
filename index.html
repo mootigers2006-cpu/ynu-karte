@@ -1565,6 +1565,57 @@ html{overflow-x:hidden}
 @media(max-width:400px){.yrm .yrmlv{font-size:18px}.yrm .yrmr .v{font-size:46px}}
 @media(prefers-reduced-motion:reduce){.yrm *{animation:none!important}}
 /* rm-css-end */
+/* big3-css-start */
+.b3{display:grid;gap:14px}
+.b3top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px}
+.b3sb,.b3mix,.b3c,.b3bal,.jfw{background:rgba(6,10,18,.55);border:1px solid var(--rule);border-radius:14px;padding:14px 16px}
+.b3sb{background:linear-gradient(160deg,#101b2e,#060a12);border-color:rgba(255,176,32,.35);text-align:center}
+.b3k{font:700 12px "Chakra Petch",sans-serif;letter-spacing:.25em;color:#ffb020}
+.b3t{font:700 52px/1.05 "Chakra Petch",sans-serif;color:#fff;text-shadow:0 0 18px rgba(255,176,32,.35)}.b3t small{font-size:16px;color:var(--mute);margin-left:4px}
+.b3s{font-size:13px;color:var(--mute)}.b3s b{color:#fff}
+.b3k2{font-size:13px;font-weight:700;color:#fff;margin-bottom:8px}.b3k2 small{font-weight:400;color:var(--mute);font-size:11px;margin-left:4px}
+.b3bar{display:flex;height:30px;border-radius:8px;overflow:hidden;background:rgba(130,150,179,.15)}
+.b3bar i{display:grid;place-items:center;font:700 12px "Chakra Petch",sans-serif;color:#04121a;animation:b3grow .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+.b3lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12px;color:var(--mute)}.b3lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.b3cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.b3c{position:relative;border-top:3px solid var(--c);text-align:center;display:grid;gap:6px;align-content:start}
+.b3ill{width:150px;height:116px;margin:0 auto;display:block}
+.b3c h4{margin:0;font-size:14px;color:var(--mute);letter-spacing:.08em}
+.b3v{font:700 40px/1 "Chakra Petch",sans-serif;color:#fff}.b3v small{font-size:14px;color:var(--mute);margin-left:3px}
+.b3r{font-size:12px;color:var(--mute);display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.b3r b{color:var(--c)}
+.b3lv{display:grid;gap:6px;justify-items:center}
+.b3lvn{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--c);color:#04121a;font-weight:800;font-size:13px}
+.b3lad{display:flex;gap:4px}.b3lad span{width:16px;height:6px;border-radius:3px;background:rgba(130,150,179,.25)}.b3lad .ok{background:var(--c);opacity:.55}.b3lad .now{background:var(--c);box-shadow:0 0 8px var(--c)}
+.b3pb{height:8px;border-radius:4px;background:rgba(130,150,179,.18);overflow:hidden}.b3pb i{display:block;height:100%;background:var(--c);border-radius:4px;animation:b3grow 1s .2s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+.b3d{margin:0;font-size:12px;color:var(--mute)}.b3d b{color:#fff}
+.b3h{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.b3h span{font-size:11px;padding:2px 8px;border-radius:6px;background:rgba(130,150,179,.12);color:var(--mute)}.b3h .on{color:#fff;background:rgba(130,150,179,.22)}.b3h .up{color:#b6f23a}.b3h .dn{color:#ff5470}
+.b3br{display:grid;grid-template-columns:72px 1fr 44px;align-items:center;gap:8px;font-size:12px;color:var(--mute);margin:6px 0}
+.b3bt{position:relative;height:12px;border-radius:6px;background:rgba(130,150,179,.15)}.b3bt i{display:block;height:100%;border-radius:6px;animation:b3grow 1s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+.b3bt b{position:absolute;top:-4px;bottom:-4px;width:2px;background:#ffb020;margin-left:-1px}
+.b3br em{font-style:normal;color:#fff;text-align:right}
+.b3ft{display:grid;gap:6px;justify-items:start}
+.b3calc{border:1px solid rgba(255,176,32,.5);background:rgba(255,176,32,.12);color:#ffb020;font-weight:700;border-radius:10px;min-height:40px;padding:0 14px}
+.b3none{text-align:center;justify-items:center;padding:18px;background:rgba(6,10,18,.55);border:1px dashed var(--rule);border-radius:14px;color:var(--mute)}.b3ills{display:flex;gap:6px;opacity:.7}
+.b3ill{animation:b3in .6s ease-out both}@keyframes b3in{from{opacity:0;transform:translateY(6px)}}
+@keyframes b3dl{0%,100%{transform:rotate(0)}50%{transform:rotate(-10deg)}}
+@keyframes b3grow{from{transform:scaleX(0)}}
+.jfw{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:center;margin:4px 0 12px}
+.jf{width:100%;max-height:340px}
+.jf-t{font:11px "Chakra Petch",sans-serif;fill:#8296b3}.jf-g{stroke:#8296b3;stroke-width:2}
+.jf-a{fill:rgba(34,211,238,.08)}
+.jf-l{stroke-width:1.4;stroke-dasharray:5 4}.jf-l.goal{stroke:#ffb020}.jf-l.avg{stroke:#8296b3}.jf-l.prev{stroke:#a78bfa}
+.jf-lb{font-size:11px;font-weight:700}.jf-lb.goal{fill:#ffb020}.jf-lb.avg{fill:#aab6c8}.jf-lb.prev{fill:#a78bfa}
+.jf-m0{fill:rgba(130,150,179,.35);stroke:rgba(130,150,179,.35)}
+.jf-m1{fill:#22d3ee;stroke:#22d3ee;animation:jfup 1s cubic-bezier(.2,.9,.3,1) .2s both}
+@keyframes jfup{from{transform:translateY(var(--dy))}}
+.jf-ar{stroke:#22d3ee;stroke-width:2}
+.jf-v{font:700 22px "Chakra Petch",sans-serif;fill:#fff}
+.jfk{font-size:12px;color:var(--mute)}.jfn{font:700 40px/1.1 "Chakra Petch",sans-serif;color:#fff}.jfn small{font-size:14px;color:var(--mute);margin-left:3px}
+.jfs p{margin:4px 0;font-size:13px;color:var(--mute)}.jfs b{color:#fff}.jfs b.up{color:#b6f23a}.jfs b.dn{color:#ff5470}
+@media(max-width:760px){.b3top,.jfw{grid-template-columns:1fr}.b3cs{grid-template-columns:1fr}.b3c{grid-template-columns:110px 1fr;text-align:left;column-gap:12px}.b3c>.b3ill{grid-row:1/span 7;width:116px;height:90px}.b3r,.b3h{justify-content:flex-start}.b3lv{justify-items:start}.b3t{font-size:44px}}
+@media(prefers-reduced-motion:reduce){.b3ill,.b3bar i,.b3pb i,.b3bt i,.jf-m1{animation:none}}
+@media(max-width:760px){.tabs button{flex:0 0 auto;white-space:nowrap;padding:0 11px}}
+/* big3-css-end */
 </style>
 </head>
 <body>
@@ -1941,7 +1992,7 @@ function measHTML(a,R){let cnt={g:0,b:0,n:0};
   const ix=R.map((r,i)=>r?i:-1).filter(i=>i>=0);if(!ix.length)return '<div class="empty">計測フォームにこの選手の記録が見つかりません（名前の表記が違う可能性があります）。</div>';
   const C=R.map(r=>r&&{...r,b:cleanBody(a,r)});
   const hd=`<thead><tr><th>項目</th>${ix.map(i=>`<th>${FORMS[i].lb}<br><span class="flag">${C[i].d?C[i].d.getFullYear()+'/'+md(C[i].d):''}</span></th>`).join('')}<th>変化</th><th class="pbw">チーム内の位置</th></tr></thead>`;
-  const body=MET.map(([g,ms])=>{const rows=ms.filter(m=>ix.some(i=>isFinite((g==='体組成'?C[i].b.v:C[i].v)[m.k]))).map(m=>{
+  const body=MET.map(([g,ms])=>{if(g==='ウエイト（1RM）')return '';const rows=ms.filter(m=>ix.some(i=>isFinite((g==='体組成'?C[i].b.v:C[i].v)[m.k]))).map(m=>{
       const vs=ix.map(i=>({v:(g==='体組成'?C[i].b.v:C[i].v)[m.k],bad:g==='体組成'&&C[i].b.bad[m.k],sub:g==='体組成'&&C[i].b.sub[m.k]}));const ok=vs.filter(x=>isFinite(x.v)&&!x.bad);
       let chg='',j='';if(ok.length>1){const a0=ok[0].v,a1=ok[ok.length-1].v,q=goodness(m,a0,a1),d=q.d;j=judge(g,m,q);if(cnt[j]!==undefined)cnt[j]++;
         const dv=`${d>0?'+':d<0?'−':'±'}${fmtU(m,Math.abs(d))}${m.pt?'点':esc(m.u)}${!m.pt&&a0?`（${d>=0?'+':'−'}${Math.abs(d/a0*100).toFixed(1)}%）`:''}`;
@@ -1952,7 +2003,7 @@ function measHTML(a,R){let cnt={g:0,b:0,n:0};
       const lv=ok.length?ok[ok.length-1].v:NaN;const tr=g==='体組成'?null:teamRank(m,lv);
       return `<tr class="${j==='g'||j==='b'?j:''}"><td>${esc(m.lab)}${m.u?` <span class="flag">${esc(m.u)}</span>`:''}</td>${vs.map((x,vi)=>`<td class="num r mv${vi===vs.length-1?' last':''}" data-lb="${FORMS[ix[vi]].lb}">${isFinite(x.v)?(x.bad?`<span class="flag" title="入力ミスの可能性">${fmtU(m,x.v)}?</span>`:x.sub?`${fmtU(m,x.v)}<span class="flag" title="体重管理表 ${esc(x.sub)} の値">※</span>`:fmtU(m,x.v)):'—'}</td>`).join('')}<td class="r">${chg}</td>
         <td class="pbw">${tr?`<div class="pb" title="${tr.n}人中"><i style="width:${Math.round(tr.p*100)}%"></i></div><div class="pbt">チーム <b>${Math.round((tr.n-1)*(1-tr.p))+1}位</b> / ${tr.n}人</div>`:''}</td></tr>`}).join('');
-    return rows?`<div class="grp"><h4>${esc(g)}</h4><div class="scroll" style="max-height:none"><table class="mt" style="--n:${ix.length}">${hd}<tbody>${rows}</tbody></table></div></div>`:''}).join('');
+    return rows?`<div class="grp"><h4>${esc(g)}</h4>${g==='ジャンプ'?jumpFig(a,C,ix):''}<div class="scroll" style="max-height:none"><table class="mt" style="--n:${ix.length}">${hd}<tbody>${rows}</tbody></table></div></div>`:''}).join('');
   const T=cnt.g+cnt.b+cnt.n;const sum=T?`<div class="sum"><div class="bar" role="img" aria-label="改善${cnt.g} 悪化${cnt.b} 維持${cnt.n}"><i style="width:${cnt.g/T*100}%;background:var(--up)"></i><i style="width:${cnt.n/T*100}%;background:var(--mute);opacity:.45"></i><i style="width:${cnt.b/T*100}%;background:var(--dn)"></i></div>
     <div class="lg"><span class="bd g">▲ 改善 ${cnt.g}項目</span><span class="bd n">→ 維持 ${cnt.n}項目</span><span class="bd b">▼ 悪化 ${cnt.b}項目</span><span class="flag">タイム系は速くなるほど改善として判定。グラフは上向きが改善。</span></div></div>`:'';
   S.lastCnt=cnt;return sum+body}
@@ -2386,7 +2437,7 @@ function gameHTML(a){const s=gsOf(a);const ks=Object.keys(GS.g||{}).sort();const
         <div>${gsCnt([['登板',t.g],['投球回',Math.floor(t.OUTS/3),t.OUTS%3?`${t.OUTS%3}/3`:''],['球数',t.NP],['対戦打者',t.BF],['奪三振',t.K],['与四死球',t.BB],['被安打',t.H],['失点',t.R]])}
         <div class="ct gst">対戦打者100人あたりの結果 <small>1マス＝1%</small></div>${gsWaffle([['奪三振',t.K,'#22d3ee'],['打ち取り',t.BF-t.K-t.H-t.BB,'#b6f23a'],['被安打',t.H,'#ffb020'],['与四死球',t.BB,'#ff5470']],t.BF)}</div></div></section>`)}}
   return out.join('')+`<p class="hint">${per}の試合データ（オープン戦・練習試合・紅白戦をふくむ全${ks.length}試合）から集計。自責点の記録がないため、投手は失点で計算しています。</p>`}
-const TABS=[['w','体重'],['b','体組成'],['m','測定'],['g','試合'],['rm','ロードマップ'],['r','記録']];
+const TABS=[['w','体重'],['b','体組成'],['m','測定'],['b3','BIG3'],['g','試合'],['rm','ロードマップ'],['r','記録']];
 
 function introTopic(a){const w=a.w,L=w[w.length-1],P=w[w.length-2],st=streak(a),gp=goalPct(a),T=[];
   if(st>=2)T.push(`🔥 ${st}週連続で記録中`);
@@ -2436,6 +2487,7 @@ function karte(a){
     :T==='b'?`${bodyFig(a,R,hm,ff)}<div class="ct" style="margin:4px 0 8px">推移</div><div class="grid3">${[['筋肉量','mm'],['除脂肪体重','lbm'],['FFMI','ffmi']].map(([t,id])=>`<div class="card"><div class="ct">${t}</div><div class="fig sm" id="f-${id}"></div></div>`).join('')}</div><p class="hint">${bp.length?`計測フォーム ${bp.length}回分の推移です。`:'計測記録がありません。'}</p>`
     :T==='m'?`${radarHTML(a,R)}${benchHTML()}${meas}<p class="hint">※は体重管理表の値。タイム系は速くなると改善。</p>`
     :T==='rm'?rmHTML(a)
+    :T==='b3'?big3HTML(a)
     :T==='g'?gameHTML(a)
     :`<div class="scroll" style="max-height:480px"><table><thead><tr><th>日付</th><th>体重 kg</th><th>前回比</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   const useIx=anim;
@@ -2457,7 +2509,7 @@ function karte(a){
   if(T==='b'){const cs=(fn,fb2)=>{let p=bp.map(x=>({d:x.d,v:fn(x)})).filter(x=>isFinite(x.v)&&x.v>0);return p.length?p:fb2};const one=v=>isFinite(v)&&L?[{d:L.d,v}]:[];
     const sets={lbm:cs(x=>x.lbm,ff?one(ff.lbm):[]),ffmi:cs(x=>hm&&x.lbm>0?x.lbm/hm/hm:NaN,ff&&hm?one(ff.lbm/hm/hm):[]),mm:cs(x=>x.mm,[])};
     for(const id in sets){const el=$('#f-'+id);if(!sets[id].length){el.innerHTML='<div class="empty">記録なし</div>';continue}lineChart(el,[{pts:sets[id],c:'var(--teal)'}],{minSpan:id==='ffmi'?1:2,label:id})}}
-  if(!anim&&T==='g')countUp($('#main').querySelector('.tp'));
+  if(!anim&&(T==='g'||T==='b3'))countUp($('#main').querySelector('.tp'));
   if(anim){if(useIx)intro(a,()=>{const ar=$('#main').querySelector('article');if(ar&&ar.classList)ar.classList.add('anim');countUp($('#main'))});else countUp($('#main'))}
   document.title=a.name+'｜横浜国立大学野球部'}
 function countUp(root){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const els=[...root.querySelectorAll('[data-n]')];const t0=performance.now();
@@ -4463,6 +4515,84 @@ function blShow(snd){if(!snd.length||document.querySelector('.blov'))return;cons
   o.onclick=()=>o.remove();document.body.appendChild(o)}
 {const _bh=bdHome;bdHome=function(L){_bh(L);try{blDecorate()}catch(_){}}}
 // /BL-JS
+// big3-js-start
+// ===== BIG3タブ（ベンチ・スクワット・デッドリフトの1RM）とジャンプ高の図 =====
+const B3K=[['ベンチプレス1RM','ベンチプレス','bp','#22d3ee'],['スクワット1RM','スクワット','sq','#b6f23a'],['デッドリフト1RM','デッドリフト','dl','#ffb020']];
+const B3LV2=[[0,'ルーキー'],[80,'レギュラー'],[100,'クリーンナップ'],[140,'4番打者'],[180,'200kgの壁に挑む者'],[200,'200kgクラブ'],[220,'レジェンド']];
+const B3LV={bp:[[0,'ルーキー'],[60,'レギュラー'],[80,'クリーンナップ'],[100,'100kgクラブ'],[120,'主砲'],[140,'レジェンド']],sq:B3LV2,dl:B3LV2};
+const b3Ball=(x,y,r)=>`<g class="b3ball"><circle cx="${x}" cy="${y}" r="${r}" fill="#fffdf6" stroke="#0d1422" stroke-width="1.4"/><path d="M${x-r*.55} ${y-r*.72}c${r*.5} ${r*.45} ${r*.5} ${r*.99} 0 ${r*1.44}M${x+r*.55} ${y-r*.72}c${-r*.5} ${r*.45} ${-r*.5} ${r*.99} 0 ${r*1.44}" fill="none" stroke="#d8312f" stroke-width="1.3" stroke-dasharray="1.6 1.6"/></g>`;
+// 横から見た姿（バーベルの端＝野球ボール）
+const B3ILL={
+ bp:c=>`<svg viewBox="0 0 130 100" class="b3ill" aria-hidden="true"><path d="M8 94H122" stroke="rgba(130,150,179,.35)" stroke-width="3"/><rect x="18" y="66" width="78" height="7" rx="3.5" fill="rgba(130,150,179,.4)"/><path d="M28 73v20M86 73v20" stroke="rgba(130,150,179,.4)" stroke-width="5"/>
+  <g fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M36 60 L78 62"/><path d="M78 62 L98 50 L104 92 L114 92"/></g><circle cx="26" cy="58" r="7.5" fill="${c}"/>
+  <g class="b3mv"><path d="M42 60 L42 34" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/>${b3Ball(42,24,12)}</g></svg>`,
+ sq:c=>`<svg viewBox="0 0 130 100" class="b3ill" aria-hidden="true"><path d="M8 94H122" stroke="rgba(130,150,179,.35)" stroke-width="3"/>
+  <g fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M70 92 L84 92"/><path d="M70 92 L86 68"/></g>
+  <g class="b3mv sq"><g fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M86 68 L58 64"/><path d="M58 64 L72 36"/><path d="M72 40 L62 48 L60 38"/></g>${b3Ball(62,34,11)}<circle cx="80" cy="24" r="7.5" fill="${c}"/></g></svg>`,
+ dl:c=>`<svg viewBox="0 0 130 100" class="b3ill" aria-hidden="true"><path d="M8 94H122" stroke="rgba(130,150,179,.35)" stroke-width="3"/>
+  <g fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M64 92 L78 92"/><path d="M64 92 L70 70"/></g>
+  <g class="b3mv dl"><g fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M70 70 L46 54"/><path d="M46 54 L78 38"/><path d="M78 38 L78 66"/></g><circle cx="90" cy="30" r="7.5" fill="${c}"/>${b3Ball(78,74,12)}</g></svg>`};
+function b3Lv(k,v){const L=B3LV[k];let a=L[0],n=null;for(const x of L){if(v>=x[0])a=x;else{n=x;break}}return {a,n,i:L.indexOf(a),L}}
+function b3Team(key){const lt={};for(const by of S.fr||[])if(by)for(const n in by){const y=by[n].v[key];if(isFinite(y)&&y>0)lt[n]=y}return Object.values(lt)}
+function b3Rank(vals,x){if(vals.length<3||!isFinite(x))return null;return {r:vals.filter(y=>y>x).length+1,n:vals.length}}
+function big3HTML(a){const R=roundsFor(a);const hist={};let any=false;
+  B3K.forEach(([k])=>{hist[k]=[];R.forEach((r,i)=>{const v=r&&r.v[k];if(isFinite(v)&&v>0){hist[k].push({lb:FORMS[i].lb,d:r.d,v});any=true}})});
+  const calc=`<button type="button" class="b3calc" onclick="window.ynuRmOpen&&ynuRmOpen()">1RM計算機で計算する ›</button>`;
+  if(!any)return `<div class="b3 b3none"><div class="b3ills">${B3K.map(([,,id,c])=>B3ILL[id](c)).join('')}</div><p>BIG3（ベンチプレス・スクワット・デッドリフト）の記録はまだありません。第3回の計測（2026/12〜）から計測フォームで記録しています。</p>${calc}</div>`;
+  const L=a.w[a.w.length-1],bw=L?L.v:NaN;
+  const last=k=>{const h=hist[k];return h.length?h[h.length-1].v:NaN};
+  const tot=B3K.reduce((s,[k])=>s+(isFinite(last(k))?last(k):0),0),full=B3K.every(([k])=>isFinite(last(k)));
+  // チームの合計（3種目とも記録がある人）
+  const tt={};for(const by of S.fr||[])if(by)for(const n in by){const v=by[n].v;B3K.forEach(([k])=>{if(isFinite(v[k])&&v[k]>0)(tt[n]=tt[n]||{})[k]=v[k]})}
+  const tots=Object.values(tt).filter(o=>Object.keys(o).length===3).map(o=>o['ベンチプレス1RM']+o['スクワット1RM']+o['デッドリフト1RM']);
+  const tr=full?b3Rank(tots,tot):null;
+  const seg=B3K.map(([k,,id,c])=>isFinite(last(k))?`<i style="width:${last(k)/tot*100}%;background:${c}"><span>${Math.round(last(k)/tot*100)}%</span></i>`:'').join('');
+  const top=`<div class="b3top"><div class="b3sb"><div class="b3k">BIG3 TOTAL</div><div class="b3t"><span class="num" data-n="${tot}" data-dp="${Number.isInteger(tot)?0:1}">${fmt(tot)}</span><small>kg</small></div>
+     <div class="b3s">${isFinite(bw)&&full?`体重 ${f1(bw)}kg の <b>${(tot/bw).toFixed(1)}倍</b>`:full?'':'3種目そろうと合計が出ます'}${tr?`　チーム <b>${tr.r}位</b> / ${tr.n}人`:''}</div></div>
+     <div class="b3mix"><div class="b3k2">合計の内わけ</div><div class="b3bar">${seg}</div><div class="b3lg">${B3K.map(([k,n,,c])=>`<span><i style="background:${c}"></i>${n} ${isFinite(last(k))?fmt(last(k))+'kg':'—'}</span>`).join('')}</div></div></div>`;
+  const cards=B3K.map(([k,n,id,c])=>{const h=hist[k],v=last(k);if(!isFinite(v))return `<div class="b3c" style="--c:${c}">${B3ILL[id](c)}<h4>${n}</h4><div class="b3v">—</div><p class="b3d">記録なし</p></div>`;
+    const lv=b3Lv(id,v),L=lv.L,lo=lv.a[0],hi=lv.n?lv.n[0]:lo,pr=lv.n?(v-lo)/(hi-lo):1;const rk=b3Rank(b3Team(k),v);
+    const prev=h.length>1?h[h.length-2]:null,dv=prev?v-prev.v:NaN;
+    const ladder=`<div class="b3lad">${L.map((x,i)=>`<span class="${i<lv.i?'ok':i===lv.i?'now':''}" title="${x[0]}kg〜 ${esc(x[1])}"></span>`).join('')}</div>`;
+    return `<div class="b3c" style="--c:${c}">${B3ILL[id](c)}<h4>${n}</h4>
+      <div class="b3v"><span class="num" data-n="${v}" data-dp="${Number.isInteger(v)?0:1}">${fmt(v)}</span><small>kg</small></div>
+      <div class="b3r">${isFinite(bw)?`体重の <b>${(v/bw).toFixed(2)}倍</b>`:''}${rk?`<span>チーム ${rk.r}位 / ${rk.n}人</span>`:''}</div>
+      <div class="b3lv"><span class="b3lvn">${esc(lv.a[1])}</span>${ladder}</div>
+      <div class="b3pb"><i style="width:${Math.round(pr*100)}%"></i></div>
+      <p class="b3d">${lv.n?`次の「${esc(lv.n[1])}」（${lv.n[0]}kg）まで あと <b>${fmt(+(lv.n[0]-v).toFixed(1))}kg</b>`:'最高ランクに到達！'}</p>
+      <div class="b3h">${h.map((x,i)=>`<span class="${i===h.length-1?'on':''}">${esc(x.lb)} <b class="num">${fmt(x.v)}</b></span>`).join('')}${isFinite(dv)?`<span class="${dv>0?'up':dv<0?'dn':''}">${dv>0?'▲':dv<0?'▼':'±'}${fmt(Math.abs(+dv.toFixed(1)))}kg</span>`:''}</div></div>`}).join('');
+  // バランス（スクワットを1としたとき。一般的な目安 ベンチ0.75・デッドリフト1.25＝3:4:5）
+  let bal='';const sq=last('スクワット1RM');
+  if(isFinite(sq)&&(isFinite(last('ベンチプレス1RM'))||isFinite(last('デッドリフト1RM')))){
+    const row=(k,n,c,g)=>{const v=last(k);if(!isFinite(v))return '';const r=v/sq,mx=1.6;
+      return `<div class="b3br"><span>${n}</span><div class="b3bt"><i style="width:${Math.min(r/mx,1)*100}%;background:${c}"></i><b style="left:${g/mx*100}%" title="目安 ${g}"></b></div><em class="num">${r.toFixed(2)}</em></div>`};
+    bal=`<div class="b3bal"><div class="b3k2">3種目のバランス <small>スクワットを1としたとき（金の線＝一般的な目安 3:4:5）</small></div>
+     ${row('ベンチプレス1RM','ベンチ','#22d3ee',.75)}${row('スクワット1RM','スクワット','#b6f23a',1)}${row('デッドリフト1RM','デッド','#ffb020',1.25)}</div>`}
+  return `<div class="b3">${top}<div class="b3cs">${cards}</div>${bal}<div class="b3ft">${calc}<p class="hint">1RM＝1回だけ持ち上げられる最大の重さ。計測フォームの記録（第3回〜）です。ランクは1RM計算機と同じ基準。</p></div></div>`}
+
+// ジャンプ高：ものさしと選手のシルエットで高さを見せる
+function jumpFig(a,C,ix){const K='ジャンプ高';const h=ix.map(i=>({lb:FORMS[i].lb,v:C[i].v[K]})).filter(x=>isFinite(x.v)&&x.v>0);if(!h.length)return '';
+  const me=h[h.length-1].v,pv=h.length>1?h[h.length-2]:null;const tv=b3Team(K);const avg=tv.length>=3?tv.reduce((s,x)=>s+x,0)/tv.length:NaN;
+  const b=bench(K),goal=b?b[0]:NaN;const rk=b3Rank(tv,me);
+  const top=Math.max(80,Math.ceil((Math.max(me,isFinite(goal)?goal:0,isFinite(avg)?avg:0)+10)/10)*10);
+  const W=320,H=318,G=296,T=98,Y=cm=>G-(G-T)*cm/top;
+  let ru='';for(let c=0;c<=top;c+=5){const y=Y(c);ru+=`<line x1="${c%10?40:34}" x2="46" y1="${y}" y2="${y}" stroke="#8296b3" stroke-width="${c%10?.8:1.4}"/>${c%10?'':`<text x="30" y="${y+4}" text-anchor="end" class="jf-t">${c}</text>`}`}
+  const line=(v,cls,lab,dx)=>isFinite(v)?`<line x1="50" x2="${W-8}" y1="${Y(v)}" y2="${Y(v)}" class="jf-l ${cls}"/><text x="${W-8}" y="${Y(v)-5+(dx||0)}" text-anchor="end" class="jf-lb ${cls}">${lab} ${fmt(+v.toFixed(1))}cm</text>`:'';
+  // シルエット（立っている姿と、跳んだ姿）。足の裏の高さ＝ジャンプ高
+  const man=(x,y,up,cls)=>`<g transform="translate(${x} ${y})"><g class="${cls}" style="--dy:${G-y}px"><circle cx="0" cy="-66" r="8"/><path d="M0 -56 L0 -24 M0 -24 L-8 0 M0 -24 L8 0 ${up?'M0 -52 L-12 -76 M0 -52 L12 -76':'M0 -52 L-10 -32 M0 -52 L10 -32'}" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;
+  const svg=`<svg viewBox="0 0 ${W} ${H}" class="jf" role="img" aria-label="ジャンプ高 ${fmt(me)}cm のイメージ">
+    <rect x="50" y="${Y(me)}" width="${W-58}" height="${G-Y(me)}" class="jf-a"/>
+    ${ru}<line x1="46" x2="46" y1="${T}" y2="${G}" stroke="#8296b3"/><line x1="40" x2="${W-4}" y1="${G}" y2="${G}" class="jf-g"/>
+    ${line(goal,'goal','目標',0)}${line(avg,'avg','チーム平均',isFinite(goal)&&Math.abs(Y(avg)-Y(goal))<14?16:0)}${pv?line(pv.v,'prev',pv.lb,0):''}
+    ${man(96,G,0,'jf-m0')}${man(168,Y(me),1,'jf-m1')}
+    <path d="M196 ${G-2} L196 ${Y(me)+2}" class="jf-ar" marker-end="url(#jfh)" marker-start="url(#jfh)"/><defs><marker id="jfh" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22d3ee"/></marker></defs>
+    <text x="204" y="${(G+Y(me))/2+6}" class="jf-v">${fmt(me)}<tspan font-size="12">cm</tspan></text></svg>`;
+  const cmp=[];if(isFinite(avg))cmp.push(`チーム平均より <b class="${me>=avg?'up':'dn'}">${me>=avg?'+':'−'}${Math.abs(me-avg).toFixed(1)}cm</b>`);
+  if(isFinite(goal))cmp.push(me>=goal?'<b class="up">目標クリア</b>':`目標 ${fmt(goal)}cm まで あと <b>${(goal-me).toFixed(1)}cm</b>`);
+  if(pv)cmp.push(`${esc(pv.lb)}から <b class="${me>pv.v?'up':me<pv.v?'dn':''}">${me>=pv.v?'+':'−'}${Math.abs(me-pv.v).toFixed(1)}cm</b>`);
+  if(rk)cmp.push(`チーム ${rk.r}位 / ${rk.n}人`);
+  return `<div class="jfw">${svg}<div class="jfs"><div class="jfk">ジャンプ高（その場で真上に跳んだ高さ）</div><div class="jfn"><span class="num">${fmt(me)}</span><small>cm</small></div>${cmp.map(x=>`<p>${x}</p>`).join('')}<p class="hint">左の人が立った位置、右の人が跳んだ高さ（足の裏）です。</p></div></div>`}
+// big3-js-end
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
 const pwN=v=>String(v||'').normalize('NFKC').replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s　]/g,'');
