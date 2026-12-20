@@ -4556,16 +4556,33 @@ const B3LV2=[[0,'ルーキー'],[80,'レギュラー'],[100,'クリーンナッ�
 const B3LV={bp:[[0,'ルーキー'],[60,'レギュラー'],[80,'クリーンナップ'],[100,'100kgクラブ'],[120,'主砲'],[140,'レジェンド']],sq:B3LV2,dl:B3LV2};
 const b3Ball=(x,y,r)=>`<g class="b3ball"><circle cx="${x}" cy="${y}" r="${r}" fill="#fffdf6" stroke="#0d1422" stroke-width="1.4"/><path d="M${x-r*.55} ${y-r*.72}c${r*.5} ${r*.45} ${r*.5} ${r*.99} 0 ${r*1.44}M${x+r*.55} ${y-r*.72}c${-r*.5} ${r*.45} ${-r*.5} ${r*.99} 0 ${r*1.44}" fill="none" stroke="#d8312f" stroke-width="1.3" stroke-dasharray="1.6 1.6"/></g>`;
 // 横から見た姿（バーベルの端＝野球ボール）
+// 3種目のイラスト：関節がつながったまま2つの姿勢の間を動く（SMILで d を変形）。バーベルの端＝野球ボール
+const B3RM=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function b3Anim(c,o){const P=o.pose,f=P.f,A=P.a,B=P.b,dur=o.dur||2.6,still=B3RM();
+  const sp='keyTimes="0;0.45;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"';
+  const path=q=>f(q);const seq=(x,y)=>`${x};${y};${x}`;
+  const an=(attr,x,y)=>still?'':`<animate attributeName="${attr}" values="${seq(x,y)}" dur="${dur}s" repeatCount="indefinite" ${sp}/>`;
+  const tr=(x,y)=>still?'':`<animateTransform attributeName="transform" type="translate" values="${seq(x,y)}" dur="${dur}s" repeatCount="indefinite" ${sp}/>`;
+  const S=o.start==='b'?[B,A]:[A,B];
+  return `<svg viewBox="0 0 130 100" class="b3ill" aria-hidden="true"><path d="M8 94H122" stroke="rgba(130,150,179,.35)" stroke-width="3"/>${o.bg||''}
+   <path d="${path(S[0])}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${an('d',path(S[0]),path(S[1]))}</path>
+   <circle cx="${S[0].hd[0]}" cy="${S[0].hd[1]}" r="7.5" fill="${c}">${an('cx',S[0].hd[0],S[1].hd[0])}${an('cy',S[0].hd[1],S[1].hd[1])}</circle>
+   <g transform="translate(${S[0].bl[0]} ${S[0].bl[1]})">${tr(S[0].bl.join(' '),S[1].bl.join(' '))}${b3Ball(0,0,o.r||11)}
+    ${still?'':`<circle r="${(o.r||11)+2}" fill="none" stroke="${c}" stroke-width="2" opacity="0"><animate attributeName="r" values="${(o.r||11)+2};${(o.r||11)+12}" keyTimes="0;1" dur="${dur}s" begin="${dur*(o.start==='b'?.45:0)}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0;0" keyTimes="0;.02;.25;1" dur="${dur}s" begin="${dur*(o.start==='b'?.45:0)}s" repeatCount="indefinite"/></circle>`}</g></svg>`}
+const J=p=>p.join(' ');
+const B3POSE={
+ bp:{f:q=>`M36 60 L78 62 L98 50 L104 92 L114 92 M42 60 L${J(q.el)} L${J(q.hn)}`,
+   a:{el:[42,46],hn:[42,34],hd:[26,58],bl:[42,24]},b:{el:[55,54],hn:[42,47],hd:[26,58],bl:[42,37]}},
+ sq:{f:q=>`M86 92 L72 92 L${J(q.kn)} L${J(q.hp)} L${J(q.sh)} M${J(q.sh)} L${J(q.el)} L${J(q.hn)}`,
+   a:{kn:[76,68],hp:[70,46],sh:[76,22],el:[64,30],hn:[67,20],hd:[81,11],bl:[69,20]},
+   b:{kn:[90,70],hp:[60,68],sh:[74,40],el:[62,48],hn:[65,38],hd:[81,29],bl:[67,38]}},
+ dl:{f:q=>`M80 92 L66 92 L${J(q.kn)} L${J(q.hp)} L${J(q.sh)} L${J(q.hn)}`,
+   a:{kn:[68,70],hp:[64,48],sh:[70,24],hn:[69,50],hd:[74,13],bl:[70,56]},
+   b:{kn:[78,72],hp:[48,58],sh:[78,40],hn:[78,70],hd:[89,33],bl:[78,79]}}};
 const B3ILL={
- bp:c=>`<svg viewBox="0 0 130 100" class="b3ill" aria-hidden="true"><path d="M8 94H122" stroke="rgba(130,150,179,.35)" stroke-width="3"/><rect x="18" y="66" width="78" height="7" rx="3.5" fill="rgba(130,150,179,.4)"/><path d="M28 73v20M86 73v20" stroke="rgba(130,150,179,.4)" stroke-width="5"/>
-  <g fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M36 60 L78 62"/><path d="M78 62 L98 50 L104 92 L114 92"/></g><circle cx="26" cy="58" r="7.5" fill="${c}"/>
-  <g class="b3mv"><path d="M42 60 L42 34" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/>${b3Ball(42,24,12)}</g></svg>`,
- sq:c=>`<svg viewBox="0 0 130 100" class="b3ill" aria-hidden="true"><path d="M8 94H122" stroke="rgba(130,150,179,.35)" stroke-width="3"/>
-  <g fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M70 92 L84 92"/><path d="M70 92 L86 68"/></g>
-  <g class="b3mv sq"><g fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M86 68 L58 64"/><path d="M58 64 L72 36"/><path d="M72 40 L62 48 L60 38"/></g>${b3Ball(62,34,11)}<circle cx="80" cy="24" r="7.5" fill="${c}"/></g></svg>`,
- dl:c=>`<svg viewBox="0 0 130 100" class="b3ill" aria-hidden="true"><path d="M8 94H122" stroke="rgba(130,150,179,.35)" stroke-width="3"/>
-  <g fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M64 92 L78 92"/><path d="M64 92 L70 70"/></g>
-  <g class="b3mv dl"><g fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M70 70 L46 54"/><path d="M46 54 L78 38"/><path d="M78 38 L78 66"/></g><circle cx="90" cy="30" r="7.5" fill="${c}"/>${b3Ball(78,74,12)}</g></svg>`};
+ bp:c=>b3Anim(c,{pose:B3POSE.bp,r:12,bg:`<rect x="18" y="66" width="78" height="7" rx="3.5" fill="rgba(130,150,179,.4)"/><path d="M28 73v20M86 73v20" stroke="rgba(130,150,179,.4)" stroke-width="5"/>`}),
+ sq:c=>b3Anim(c,{pose:B3POSE.sq,r:11,dur:2.8}),
+ dl:c=>b3Anim(c,{pose:B3POSE.dl,r:12,dur:2.8,start:'b'})};
 function b3Lv(k,v){const L=B3LV[k];let a=L[0],n=null;for(const x of L){if(v>=x[0])a=x;else{n=x;break}}return {a,n,i:L.indexOf(a),L}}
 function b3Team(key){const lt={};for(const by of S.fr||[])if(by)for(const n in by){const y=by[n].v[key];if(isFinite(y)&&y>0)lt[n]=y}return Object.values(lt)}
 function b3Rank(vals,x){if(vals.length<3||!isFinite(x))return null;return {r:vals.filter(y=>y>x).length+1,n:vals.length}}
