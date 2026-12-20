@@ -473,6 +473,7 @@ label.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;
 .lob h1{margin:6px 0 0;font-size:clamp(26px,7vw,36px);font-family:"Chakra Petch","Zen Kaku Gothic New",sans-serif;background:linear-gradient(180deg,#fff 30%,#a5f3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lob-s{margin:0 0 14px;color:var(--mute);font-size:13px}
 #lobin{display:grid;gap:10px;width:100%}
+.pwm{-webkit-text-security:disc;text-security:disc}
 .lob input{width:100%;text-align:center;font-size:20px;letter-spacing:.2em;min-height:52px;border-radius:12px;background:rgba(3,5,10,.7);border-color:rgba(34,211,238,.45)}
 .lob button{min-height:52px;border-radius:12px;font-weight:700;font-size:17px;background:linear-gradient(90deg,#22d3ee,#5eead4);color:#04121a;border:0;letter-spacing:.1em}
 .lob-msg{font-size:13px;color:var(--mute);min-height:1.4em}.lob-msg.err{color:var(--dn)}
@@ -4723,12 +4724,13 @@ document.body.classList.add('locked');
 function lobRender(msg){if(LOB.done)return;try{window.ldrOff()}catch(_){}const c=LOB.cfg,box=$('#lobin');
   if(msg||c===null){box.innerHTML=`<div class="lob-msg err">${esc(msg||'サーバーに接続できません。電波を確認して、ページを再読み込みしてください。')}</div>`;return}
   if(c===undefined){box.innerHTML='<div class="lob-msg">接続中…</div>';return}
-  if(!c.adm){box.innerHTML='<input type="password" id="lobpw" placeholder="管理者パスワードを決める" aria-label="管理者パスワード" autocomplete="new-password"><button type="submit">決定 ▶</button><div class="lob-msg" id="lobm">はじめに、もとさん用の管理者パスワードを決めてください（部員には教えません）</div>';return}
-  if(!box.querySelector('input'))box.innerHTML='<input type="password" id="lobpw" placeholder="合言葉" aria-label="合言葉" autocomplete="off"><button type="submit">ENTER ▶</button><div class="lob-msg" id="lobm">チームの合言葉を入力してください</div>'}
+  if(!c.adm){box.innerHTML='<input type="text" class="pwm" autocapitalize="off" autocorrect="off" spellcheck="false" lang="ja" id="lobpw" placeholder="管理者パスワードを決める" aria-label="管理者パスワード" autocomplete="new-password"><button type="submit">決定 ▶</button><div class="lob-msg" id="lobm">はじめに、もとさん用の管理者パスワードを決めてください（部員には教えません）</div>';return}
+  if(!box.querySelector('input'))box.innerHTML='<input type="text" class="pwm" autocapitalize="off" autocorrect="off" spellcheck="false" lang="ja" id="lobpw" placeholder="合言葉" aria-label="合言葉" autocomplete="off"><button type="submit">ENTER ▶</button><div class="lob-msg" id="lobm">チームの合言葉を入力してください</div>'}
 function lobOpen(){if(LOB.done)return;LOB.done=true;S.lobPrev=false;$('#lobx').hidden=true;const l=$('#lobby');document.body.classList.remove('locked');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){l.hidden=true}else if(LOB.sub&&!l.hidden){LOB.sub=false;l.classList.add('pass');setTimeout(()=>{l.classList.add('out');setTimeout(()=>{l.hidden=true;l.classList.remove('pass')},750)},780)}else{l.classList.add('out');setTimeout(()=>{l.hidden=true},750)}}
-function lobPreview(){S.lobPrev=true;LOB.done=false;const l=$('#lobby');l.hidden=false;l.classList.remove('out');document.body.classList.add('locked');$('#lobin').innerHTML='<input type="password" placeholder="合言葉" aria-label="合言葉" disabled><button type="button" disabled>ENTER ▶</button><div class="lob-msg">（ロビーのプレビュー）</div>';$('#lobx').hidden=false}
+function lobPreview(){S.lobPrev=true;LOB.done=false;const l=$('#lobby');l.hidden=false;l.classList.remove('out');document.body.classList.add('locked');$('#lobin').innerHTML='<input type="text" class="pwm" autocapitalize="off" autocorrect="off" spellcheck="false" lang="ja" placeholder="合言葉" aria-label="合言葉" disabled><button type="button" disabled>ENTER ▶</button><div class="lob-msg">（ロビーのプレビュー）</div>';$('#lobx').hidden=false}
 const lobBad=t=>{LOB.sub=false;const f=$('#lobf');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');const m=$('#lobm');if(m){m.textContent=t;m.className='lob-msg err'}const p=$('#lobpw');if(p)p.select()};
+$('#lobf').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.isComposing||e.keyCode===229))e.preventDefault()});
 $('#lobf').addEventListener('submit',async e=>{e.preventDefault();if(S.lobPrev)return;const c=LOB.cfg;if(!c)return;
   const v=($('#lobpw')||{}).value||'';if(!v)return;LOB.sub=true;const b=$('#lobf button[type=submit]');if(b)b.disabled=true;
   try{
