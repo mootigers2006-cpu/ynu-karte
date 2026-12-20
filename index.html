@@ -4882,7 +4882,7 @@ $('#lobpv').addEventListener('click',lobPreview);$('#lobpv2').addEventListener('
 if(location.hash==='#lobby')setTimeout(()=>{if(S.own)lobPreview()},2500);
 
 // ===== haptics: Android uses vibrate(); iPhone (iOS 18+) gets a tick via a hidden switch toggle =====
-const HAPT={t:0};const buzz=(p)=>{try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(navigator.vibrate&&navigator.vibrate(p))return;if(performance.now()-HAPT.t<900)return;const l=document.getElementById('hapl');if(l)l.click()}catch(_){}};
+const HAPT={t:0};const buzz=(p)=>{try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(navigator.vibrate&&navigator.vibrate(p))return;if(performance.now()-HAPT.t<900)return;const ae=document.activeElement;if(ae&&/^(SELECT|INPUT|TEXTAREA)$/.test(ae.tagName)&&!ae.closest('#hapl'))return;/* iPhone：選択欄・入力欄を触っている間に隠しスイッチを押すと、選択肢が開かずに閉じてしまう */const l=document.getElementById('hapl');if(l)l.click()}catch(_){}};
 // iPhone（iOS 26.5以降はプログラムからの切替では振動しない）：主なボタンの上に透明なスイッチを重ね、指で押したときに本物の触覚を出す（ios-haptics と同じ方式）
 (()=>{const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(!iOS||navigator.vibrate)return;
   const SEL='#bnav a,#hseg button,#pos button,#prev,#next,#main .tabs [data-tab],.gtab,.pin-x,#pins,.pin-go,#rf';
@@ -4910,7 +4910,7 @@ $('#src').addEventListener('change',e=>{S.src=e.target.value;pickMain();render()
     if(!rm()){const r=document.createElement('i');r.className='trp';r.setAttribute('aria-hidden','true');r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),520)}},{passive:true,capture:true});
   for(const ev of ['pointerup','pointercancel','pointerleave','dragstart'])document.addEventListener(ev,up,{passive:true,capture:true});
   addEventListener('scroll',up,{passive:true,capture:true});
-  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest(TAP);if(!t||t.matches(OLD)||t.closest('.pin-g'))return;buzz(8)},true);
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest(TAP);if(!t||t.matches(OLD)||t.matches('select')||t.closest('.pin-g'))return;buzz(8)},true);
   // カウントアップ：まだ動きの付いていない主な数字（ホームの人数・記録率、選手カードの体重など）
   const SEL='#thst b,.pc .wt,.pc .w b,.kps .num:not([data-n]),.stats .num:not([data-n]),.st b';
   const done=new Set();const NUM=/\d+(?:,\d{3})*(?:\.\d+)?/;
