@@ -101,7 +101,28 @@ html.ldo::before,html.ldo::after{opacity:0;visibility:hidden;pointer-events:none
 .blfly.pre{animation:blpre 1.9s cubic-bezier(.3,.1,.5,1) forwards}
 @keyframes blpre{0%{transform:translate(-50%,0) scale(.3);opacity:0}25%{transform:translate(-50%,-50px) scale(1);opacity:1}70%{transform:translate(-50%,-80px) scale(.9);opacity:1}100%{transform:translate(-50%,-30px) scale(.2);opacity:0}}
 .bdy:not(.party) .blbar{margin-top:14px}
-/* /BL-CSS */</style>
+/* /BL-CSS */
+/* ===== 2026ふり返りムービー ===== */
+.yrc{margin:0 0 16px}
+.yrcb{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:10px;border-radius:16px;cursor:pointer;color:#f4f1e8;font:inherit;
+  border:1px solid rgba(216,178,90,.55);background:linear-gradient(120deg,#0e1d45,#0b1838 60%,#16285a)}
+.yrcp{position:relative;flex:0 0 auto;width:132px;aspect-ratio:16/9;border-radius:10px;background:#eee center/cover no-repeat;display:grid;place-items:center;overflow:hidden}
+.yrcp i{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(5,11,28,.78);color:#d8b25a;font-size:15px;padding-left:3px;box-shadow:0 0 0 2px rgba(216,178,90,.8)}
+.yrct{display:grid;gap:2px;min-width:0}
+.yrck{font:600 10px "Chakra Petch",sans-serif;letter-spacing:.28em;color:#d8b25a}
+.yrct b{font:800 17px "Shippori Mincho B1",serif;letter-spacing:.06em}
+.yrct small{font-size:11px;color:#8f9bba}
+.yrcm{position:fixed;inset:0;z-index:9999;background:rgba(2,6,18,.92);display:grid;place-items:center;padding:16px}
+.yrcw{position:relative;width:min(100%,1100px)}
+.yrcv{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;display:grid;place-items:center}
+.yrcv video{width:100%;height:100%;display:block;background:#000}
+.yrcs{color:#c9cfe0;font-size:14px}
+.yrcx{position:absolute;right:0;top:-46px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(216,178,90,.6);background:#0b1838;color:#f4f1e8;font-size:22px;line-height:1;cursor:pointer}
+html.yrc-open{overflow:hidden}
+#home[data-hv]:not([data-hv="p"]) #yrc{display:none!important}
+@media (max-width:420px){.yrcp{width:112px}.yrct b{font-size:15px}}
+/* ===== /rc */
+</style>
 <script>window.ldrOff=function(){document.documentElement.classList.add('ldo')};setTimeout(window.ldrOff,15000)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>横浜国立大学野球部</title>
@@ -1693,6 +1714,7 @@ body:has(#home:not([hidden])) .segw{position:sticky;top:var(--hh,64px)}
   <div class="bdy" id="bd" hidden></div>
   <div class="wkh" id="wkh" hidden></div>
   <div class="ywr" id="ywr" hidden></div>
+  <div class="yrc" id="yrc" hidden></div>
   <div class="pwa" id="pwarn" hidden></div>
   <div class="seg" id="hseg" role="tablist" aria-label="表示の切り替え"><button type="button" role="tab" data-h="p" aria-selected="true">選手<small id="segc"></small></button><button type="button" role="tab" data-h="g" aria-selected="false">学年・強化</button><button type="button" role="tab" data-h="w" aria-selected="false">ペアトレ</button><button type="button" role="tab" data-h="t" aria-selected="false">チーム状況</button><button type="button" role="tab" data-h="f" aria-selected="false">速報</button><button type="button" role="tab" data-h="r" aria-selected="false">練習</button><button type="button" role="tab" data-h="a" aria-selected="false" hidden>管理</button></div>
   <div id="secW" class="hsec" hidden><div id="pw"></div></div>
@@ -2089,6 +2111,7 @@ function render(){
   if(S.main)try{bdHome(L)}catch(_){}
   if(S.main)try{hlHome(L)}catch(_){}
   if(S.main)try{wrHome(L)}catch(_){}
+  try{rcHome()}catch(_){}
   pwWarn();
   S.hv=S.hv||'p';$('#home').dataset.hv=S.hv;for(const [id,k] of [['#secP','p'],['#secG','g'],['#secT','t'],['#secW','w'],['#secF','f'],['#secR','r'],['#secA','a']])$(id).hidden=S.hv!==k;
   for(const b of $('#hseg').querySelectorAll('button'))b.setAttribute('aria-selected',b.dataset.h===S.hv);$('#segc').textContent=L.length?L.length+'人':'';
@@ -2668,7 +2691,7 @@ const DOCH={};
 function applyDocs(D){D=D||{};
   S.P=D.players||{};
   const C=D.config||{};const F={};for(const k in C)if(k.startsWith('pfb_'))F[k]=C[k];S.pwFb=F;S.bench=C.bench?C.bench.m:null;
-  S.PL=D.pairlog||{};S.RM=D.roadmaps||{};
+  S.RC26=C.rc26||null;S.PL=D.pairlog||{};S.RM=D.roadmaps||{};
   const st=D.static||{};if(st.themes&&st.themes.m)THEMES=st.themes.m;if(st.spr&&st.spr.m){SPR=st.spr.m;SPRID=st.spr.id||''}
   if(st.gs&&st.gs.m){GS=st.gs.m;mkGSI()}
   S.TT=C.tt||null;S.PUSHC=C.push||null;S.BD=C.bday||null;S.heroVid=C.herovid&&C.herovid.id||null;S.salonBg=C.salonbg&&C.salonbg.d||null;(function(){const e=document.getElementById('ysl');if(!e)return;const d=S.salonBg;if(d&&/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(d)){e.style.setProperty('--ysb','url('+d+')');e.classList.add('yph')}else{e.classList.remove('yph');e.style.removeProperty('--ysb')}})();/*salon*/setTimeout(()=>{try{heroVid()}catch(_){}},0);
@@ -4725,6 +4748,31 @@ function sprintFig(a,C,ix){const rows=ix.map(i=>({lb:FORMS[i].lb,P:sprintSeg(C[i
    <div class="sp-lg"><span><i class="c"></i>${esc(cur.lb)}</span>${prv?`<span><i class="p"></i>${esc(prv.lb)}</span>`:''}${avg?`<span><i class="a"></i>チーム平均</span>`:''}</div>
    <div class="sp-s">${cmp.map(x=>`<p>${x}</p>`).join('')}<p class="hint">点は区間の平均速度（区間の距離 ÷ かかった時間）です。</p></div></div>`}
 // big3-js-end
+// ===== 2026ふり返りムービー
+// 2026ふり返りムービー（もとさん提供の動画、12/20）。動画は暗号化して assets/rc26.bin に置き、鍵はシート config/rc26 {k} から（合言葉で入った人だけが受け取れる）。
+// 2027/1/1 0:00(JST)以降は表示しない（もとさん：2027年が始まったら消して良い）。
+const RC={end:Date.parse('2027-01-01T00:00:00+09:00'),url:null,busy:0};
+function rcOn(){return !!(S.RC26&&S.RC26.k)&&Date.now()<RC.end}
+function rcHome(){const el=$('#yrc');if(!el)return;if(!rcOn()){el.hidden=true;el.innerHTML='';return}if(el.innerHTML){el.hidden=false;return}
+  el.hidden=false;el.innerHTML=`<button type="button" class="yrcb" data-rc="1"><span class="yrcp" style="background-image:url(assets/rc26-poster.webp)"><i>▶</i></span><span class="yrct"><span class="yrck">RECAP 2026</span><b>2026年 ふり返りムービー</b><small>音楽つき・約20秒 ／ 12/31まで公開</small></span></button>`}
+async function rcBlob(say){if(RC.url)return RC.url;
+  const r=await fetch('assets/rc26.bin');if(!r.ok)throw new Error('dl');const tot=+r.headers.get('content-length')||0;
+  let buf;if(r.body&&tot&&say){const rd=r.body.getReader(),out=new Uint8Array(tot);let n=0;for(;;){const {done,value}=await rd.read();if(done)break;out.set(value,n);n+=value.length;say('読み込み中… '+Math.min(99,Math.floor(n/tot*100))+'%')}buf=out.subarray(0,n)}
+  else buf=new Uint8Array(await r.arrayBuffer());
+  const raw=Uint8Array.from(atob(S.RC26.k),c=>c.charCodeAt(0));const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  const dec=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.subarray(0,12)},key,buf.subarray(12));
+  RC.url=URL.createObjectURL(new Blob([dec],{type:'video/mp4'}));return RC.url}
+async function rcOpen(){if(!rcOn()||RC.busy)return;RC.busy=1;
+  const m=document.createElement('div');m.className='yrcm';m.innerHTML=`<div class="yrcw"><button type="button" class="yrcx" aria-label="閉じる">×</button><div class="yrcv"><p class="yrcs">読み込み中…</p></div></div>`;document.body.appendChild(m);document.documentElement.classList.add('yrc-open');
+  const close=()=>{const v=m.querySelector('video');if(v)v.pause();m.remove();document.documentElement.classList.remove('yrc-open');RC.busy=0};
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.yrcx'))close()});
+  const say=t=>{const p=m.querySelector('.yrcs');if(p)p.textContent=t};
+  try{const u=await rcBlob(say);if(!m.isConnected)return;const v=document.createElement('video');v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster='assets/rc26-poster.webp';v.src=u;
+    const box=m.querySelector('.yrcv');box.innerHTML='';box.appendChild(v);const p=v.play();if(p&&p.catch)p.catch(()=>{})}
+  catch(_){say('うまく読み込めませんでした。電波を確認してもう一度開いてください。')}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;e.preventDefault();rcOpen()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const x=document.querySelector('.yrcm .yrcx');if(x)x.click()}});
+// ===== /rc
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
 const pwN=v=>String(v||'').normalize('NFKC').replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s　]/g,'');
