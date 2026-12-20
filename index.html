@@ -1648,6 +1648,14 @@ html{overflow-x:hidden}
 /* big3-css-end */
 
 @media(max-width:560px){.seg{flex-wrap:wrap;gap:4px}.seg button{flex:1 1 22%;min-height:38px;font-size:13px;padding:0 6px}}
+
+/* segtop-start */
+.segw{max-width:1240px;margin:0 auto;padding:12px max(3vw,14px) 0;position:relative;z-index:4}
+.segw .seg{position:static;margin:0}
+body:has(#home:not([hidden])) .segw{position:sticky;top:var(--hh,64px)}
+#home.band{padding-top:14px}
+#gv.band,#kv.band{padding-top:14px}
+/* segtop-end */
 </style>
 </head>
 <body>
@@ -4916,6 +4924,19 @@ $('#src').addEventListener('change',e=>{S.src=e.target.value;pickMain();render()
       const k=key(el);if(done.has(k))continue;done.add(k);io.observe(el)}};
   new MutationObserver(()=>{clearTimeout(scan.t);scan.t=setTimeout(scan,60)}).observe(document.body,{childList:true,subtree:true});scan()})();
 
+
+/* segtop-start */
+(()=>{const hs=document.getElementById('hseg'),top=document.querySelector('header.top');if(!hs||!top)return;
+ const w=document.createElement('div');w.className='segw';top.after(w);w.appendChild(hs);
+ hs.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const h=location.hash;
+  if(h&&h!=='#'){e.stopImmediatePropagation();S.hv=b.dataset.h;location.hash='';}
+  else scrollTo({top:0});},true);
+ const mark=()=>{const h=(location.hash||'').slice(1);let k=null;
+  if(!h)k=S.hv||'p';else if(/^g[123]$/.test(h)||h==='phys')k='g';
+  for(const b of hs.querySelectorAll('button'))b.setAttribute('aria-selected',String(b.dataset.h===k));};
+ const _r=render;render=function(){const x=_r.apply(this,arguments);try{mark()}catch(_){}return x};
+ addEventListener('hashchange',()=>setTimeout(mark,0));mark();})();
+/* segtop-end */
 boot();
 }
 </script>
