@@ -334,7 +334,7 @@ pre.share{white-space:pre-wrap;background:rgba(6,10,18,.7);border:1px solid var(
 .bfig{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,260px) minmax(0,1fr);gap:14px;align-items:center;margin:4px 0 18px}
 .bfig .side{display:grid;gap:10px}
 .bsvg{width:100%;height:auto;max-height:440px;display:block;margin:0 auto;overflow:visible}
-.bsvg .sil{fill:rgba(34,211,238,.05);stroke:rgba(34,211,238,.55);stroke-width:1.2}
+.bsvg .sil{fill:rgba(34,211,238,.05);stroke:rgba(34,211,238,.55);stroke-width:1.2;stroke-linejoin:round}.bsvg .mdef{fill:none;stroke:rgba(34,211,238,.42);stroke-width:.9;stroke-linecap:round}
 .bsvg .part{stroke-width:1.4;transition:fill .4s}
 .bsvg .lvl{fill:url(#mgrad)}
 .bsvg .scanl{stroke:#22d3ee;stroke-width:1;opacity:.6}
@@ -1830,25 +1830,26 @@ function bodyFig(a,R,hm,ff){
   const share=isFinite(M.mm.B)&&wt?M.mm.B/wt:isFinite(M.lbm.B)&&wt?M.lbm.B/wt:ff&&wt?ff.lbm/wt:NaN;const shLab=isFinite(M.mm.B)?'筋肉率':'除脂肪率';
   const lv=isFinite(share)?Math.max(.05,Math.min(1,share)):0;const top=24,bot=392,ly=bot-(bot-top)*lv;
   const pc=m=>isFinite(m.B)?m.c:'rgba(130,150,179,.25)';
-  const HD='M100 66 C92 66 88 72 88 78 L66 84 Q54 88 50 100 L42 150 L34 208 Q32 222 38 224 L44 222 L52 168 L58 132 L62 150 L60 200 L60 222 L62 228 L64 300 L70 372 L72 388 L94 388 L94 372 L96 300 L98 236 L100 236 Z',mir=d=>d.replace(/(-?[\d.]+) (-?[\d.]+)/g,(m,x,y)=>(200-x)+' '+y);
+  const HD='M100 60 L89 60 Q88 68 80 72 Q66 75 56 79 Q38 84 33 100 Q28 114 29 128 Q26 142 30 154 Q31 160 30 166 Q22 186 27 206 L30 222 Q28 232 35 237 Q44 239 45 230 L44 216 Q48 196 47 176 Q48 168 47 160 Q52 148 52 136 Q54 124 59 116 Q61 134 63 152 Q65 172 68 192 Q63 204 61 218 Q48 250 55 288 Q59 300 58 308 Q52 330 58 352 L64 372 L64 388 L94 388 L93 372 Q90 352 92 330 Q95 312 94 302 Q98 280 97 256 L100 240 Z',mir=d=>d.replace(/(-?[\d.]+) (-?[\d.]+)/g,(m,x,y)=>(200-x)+' '+y);
   const half=`<path d="${HD}"/>`,full=`<path d="${HD}"/><path d="${mir(HD)}"/>`;
   const head='<ellipse cx="100" cy="40" rx="18" ry="22"/>';
-  const thighL='M62 230 Q80 238 98 236 L96 300 Q82 306 66 300 Z',armR='M55 91 Q50 95 50 102 L42 150 L35 206 Q34 221 39 223 L44 221 L52 168 L58 132 L60 104 Z';
+  const thighL='M60 232 Q80 240 98 240 Q99 268 95 298 Q78 304 58 298 Q52 264 60 232 Z',armR='M55 82 Q38 86 33 100 Q28 114 29 128 Q26 142 30 154 Q31 160 30 166 Q22 186 27 206 L30 222 Q36 226 44 222 L44 216 Q48 196 47 176 Q48 168 47 160 Q52 148 52 136 Q54 124 59 116 Q58 98 55 82 Z';
+  const MDEF=['M58 118 Q78 132 100 124','M100 88 L100 128','M57 80 Q52 96 58 116','M38 132 Q44 124 50 134','M31 166 Q38 172 46 166','M34 186 Q38 200 36 214','M88 140 Q100 137 112 140','M88 158 Q100 155 112 158','M89 176 Q100 173 111 176','M100 132 L100 196','M66 140 Q76 150 80 176 Q82 190 90 200','M84 246 Q76 272 86 296','M70 240 Q64 268 70 292','M66 312 Q62 330 68 350','M90 316 Q86 334 88 352'].map(d=>`<path d="${d}"/><path d="${mir(d)}"/>`).join('');
   const fig=`<svg class="bsvg" viewBox="20 10 160 390" role="img" aria-label="体の部位ごとの変化（胸囲・尻囲・左右の太もも・左右の腕・体幹）">
     <defs><clipPath id="bclip">${head}${full}</clipPath>
     <linearGradient id="mgrad" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".55"/><stop offset="1" stop-color="#0e7490" stop-opacity=".25"/></linearGradient></defs>
     <g clip-path="url(#bclip)"><rect x="0" y="0" width="200" height="400" fill="rgba(34,211,238,.05)"/><rect class="lvl" x="0" y="${ly}" width="200" height="${400-ly}"/>
      <line class="scanl" x1="0" x2="200" y1="14" y2="14"/></g>
-    <g class="sil">${head}${full}</g>
-    ${isFinite(M.tr.B)?`<path class="part" d="M62 130 Q100 140 138 130 L138 202 Q100 210 62 202 Z" fill="${pc(M.tr)}" fill-opacity=".16" stroke="${pc(M.tr)}" stroke-opacity=".5"/>`:''}
+    <g class="sil">${head}${full}</g><g class="mdef">${MDEF}</g>
+    ${isFinite(M.tr.B)?`<path class="part" d="M62 132 Q100 142 138 132 L134 200 Q100 208 66 200 Z" fill="${pc(M.tr)}" fill-opacity=".16" stroke="${pc(M.tr)}" stroke-opacity=".5"/>`:''}
     <path class="part glow" d="${armR}" fill="${pc(M.ra)}" fill-opacity=".4" stroke="${pc(M.ra)}" style="animation-delay:1.2s"/>
     <g transform="translate(200 0) scale(-1 1)"><path class="part glow" d="${armR}" fill="${pc(M.la)}" fill-opacity=".4" stroke="${pc(M.la)}" style="animation-delay:1.5s"/></g>
-    <path class="part glow" d="M60 96 Q100 86 140 96 L142 128 Q100 138 58 128 Z" fill="${pc(M.ch)}" fill-opacity=".35" stroke="${pc(M.ch)}"/>
-    <path class="part glow" d="M62 204 Q100 212 138 204 L139 230 Q100 240 61 230 Z" fill="${pc(M.hp)}" fill-opacity=".35" stroke="${pc(M.hp)}" style="animation-delay:.3s"/>
+    <path class="part glow" d="M56 92 Q78 84 100 92 Q122 84 144 92 L147 126 Q124 138 100 130 Q76 138 53 126 Z" fill="${pc(M.ch)}" fill-opacity=".35" stroke="${pc(M.ch)}"/>
+    <path class="part glow" d="M64 202 Q100 210 136 202 L141 230 Q100 240 59 230 Z" fill="${pc(M.hp)}" fill-opacity=".35" stroke="${pc(M.hp)}" style="animation-delay:.3s"/>
     <path class="part glow" d="${thighL}" fill="${pc(M.rt)}" fill-opacity=".4" stroke="${pc(M.rt)}" style="animation-delay:.6s"/>
     <g transform="translate(200 0) scale(-1 1)"><path class="part glow" d="${thighL}" fill="${pc(M.lt)}" fill-opacity=".4" stroke="${pc(M.lt)}" style="animation-delay:.9s"/></g>
     ${isFinite(share)?`<text class="pct" x="100" y="170">${Math.round(share*100)}<tspan font-size="12">%</tspan></text><text class="pctl" x="100" y="186">${shLab}</text>`:''}
-    ${[[1,100,112,M.ch],[2,100,220,M.hp],[3,80,270,M.rt],[4,120,270,M.lt],[5,46,170,M.ra],[6,154,170,M.la]].map(([n,x,y,m])=>`<g class="mk"><circle cx="${x}" cy="${y}" r="8" stroke="${pc(m)}"/><text x="${x}" y="${y}" fill="${isFinite(m.B)?m.c:'#8296b3'}">${n}</text></g>`).join('')}
+    ${[[1,100,110,M.ch],[2,100,219,M.hp],[3,78,268,M.rt],[4,122,268,M.lt],[5,38,176,M.ra],[6,162,176,M.la]].map(([n,x,y,m])=>`<g class="mk"><circle cx="${x}" cy="${y}" r="8" stroke="${pc(m)}"/><text x="${x}" y="${y}" fill="${isFinite(m.B)?m.c:'#8296b3'}">${n}</text></g>`).join('')}
     <text x="100" y="398" text-anchor="middle" font-size="8" fill="#8296b3" letter-spacing=".1em">FRONT VIEW・右＝選手の右</text>
   </svg>`;
   // composition bars
