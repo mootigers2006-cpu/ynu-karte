@@ -5285,7 +5285,7 @@ function syFlush(){clearTimeout(SYT);if(!SYPEND)return;const d=SYPEND;SYPEND=nul
 addEventListener('pagehide',()=>{try{syFlush()}catch(_){}});
 function syReact(b){const s=sySeg();if(!s)return;const r=b.dataset.rx;const now=syMyRx(s.k)===r?'':r;syMark(s.k,now);
   SYV.root.querySelectorAll('.syrx button').forEach(x=>x.classList.toggle('qon',x.dataset.rx===now));
-  if(now){const f=document.createElement('div');f.className='syfly';f.textContent=r;const br=b.getBoundingClientRect(),pr=SYV.root.querySelector('.syf').getBoundingClientRect();f.style.left=(br.left-pr.left)+'px';f.style.top=(br.top-pr.top-10)+'px';SYV.root.querySelector('.syf').appendChild(f);setTimeout(()=>f.remove(),1200);syToast(r+' を送りました（相手には名前も数も出ません）')}}
+  if(now){const f=document.createElement('div');f.className='syfly';f.textContent=r;const br=b.getBoundingClientRect(),pr=SYV.root.querySelector('.syf').getBoundingClientRect();f.style.left=(br.left-pr.left)+'px';f.style.top=(br.top-pr.top-10)+'px';SYV.root.querySelector('.syf').appendChild(f);setTimeout(()=>f.remove(),1200);syToast(r+' を送りました')}}
 function sySeenBy(k){const by={};for(const [id,d] of Object.entries(S.RM||{})){if(!/^sv-/.test(id)||!d||d.k!=='sv'||!d.n||!d.v||!d.v[k])continue;const e=d.v[k];const o=by[nk(d.n)];
     if(!o||e[0]<o.at)by[nk(d.n)]={n:d.n,at:e[0],rx:(o&&o.rx)||e[1]||''};else if(e[1]&&!o.rx)o.rx=e[1]}
   return Object.values(by).sort((a,b)=>String(b.at).localeCompare(String(a.at)))}
