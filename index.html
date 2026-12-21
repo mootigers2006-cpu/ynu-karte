@@ -112,7 +112,6 @@ html.ldo::before,html.ldo::after{opacity:0;visibility:hidden;pointer-events:none
 @keyframes blpre{0%{transform:translate(-50%,0) scale(.3);opacity:0}25%{transform:translate(-50%,-50px) scale(1);opacity:1}70%{transform:translate(-50%,-80px) scale(.9);opacity:1}100%{transform:translate(-50%,-30px) scale(.2);opacity:0}}
 .bdy:not(.party) .blbar{margin-top:14px}
 /* /BL-CSS */
-
 /* ===== 2026ふり返りムービー ===== */
 .yrc{margin:0 0 16px}
 .yrcb{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:10px;border-radius:16px;cursor:pointer;color:#f4f1e8;font:inherit;
@@ -132,16 +131,6 @@ html.ldo::before,html.ldo::after{opacity:0;visibility:hidden;pointer-events:none
 html.yrc-open{overflow:hidden}
 #home[data-hv]:not([data-hv="p"]) #yrc{display:none!important}
 @media (max-width:420px){.yrcp{width:112px}.yrct b{font-size:15px}}
-.yrcst{margin-top:8px;border:1px dashed rgba(216,178,90,.5);border-radius:12px;background:rgba(14,29,69,.06);font-size:13px}
-.yrcst summary{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 12px;cursor:pointer}
-.yrcst summary b{font-variant-numeric:tabular-nums}
-.yrcst summary em{font-style:normal;font-size:11px;opacity:.65;margin-left:auto}
-.yrcn{margin:6px 12px;line-height:1.6}
-.yrctw{max-height:320px;overflow:auto;margin:4px 12px}
-.yrctb{width:100%;border-collapse:collapse}
-.yrctb th,.yrctb td{padding:4px 6px;border-bottom:1px solid rgba(128,128,128,.25);text-align:left;white-space:nowrap}
-.yrctb td:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
-.yrctb small{opacity:.65}
 /* ===== /rc */
 </style>
 <script>window.ldrOff=function(){document.documentElement.classList.add('ldo')};setTimeout(window.ldrOff,15000)</script>
@@ -2712,7 +2701,7 @@ const DOCH={};
 function applyDocs(D){D=D||{};
   S.P=D.players||{};
   const C=D.config||{};const F={};for(const k in C)if(k.startsWith('pfb_'))F[k]=C[k];S.pwFb=F;S.bench=C.bench?C.bench.m:null;
-  S.RC26=C.rc26||null;S.RCP=D.rcplay||{};S.PL=D.pairlog||{};S.RM=D.roadmaps||{};
+  S.RC26=C.rc26||null;S.PL=D.pairlog||{};S.RM=D.roadmaps||{};
   const st=D.static||{};if(st.themes&&st.themes.m)THEMES=st.themes.m;if(st.spr&&st.spr.m){SPR=st.spr.m;SPRID=st.spr.id||''}
   if(st.gs&&st.gs.m){GS=st.gs.m;mkGSI()}
   S.TT=C.tt||null;S.PUSHC=C.push||null;S.BD=C.bday||null;S.heroVid=C.herovid&&C.herovid.id||null;S.salonBg=C.salonbg&&C.salonbg.d||null;(function(){const e=document.getElementById('ysl');if(!e)return;const d=S.salonBg;if(d&&/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(d)){e.style.setProperty('--ysb','url('+d+')');e.classList.add('yph')}else{e.classList.remove('yph');e.style.removeProperty('--ysb')}})();/*salon*/setTimeout(()=>{try{heroVid()}catch(_){}},0);
@@ -4790,23 +4779,8 @@ function sprintFig(a,C,ix){const rows=ix.map(i=>({lb:FORMS[i].lb,P:sprintSeg(C[i
 // 2027/1/1 0:00(JST)以降は表示しない（もとさん：2027年が始まったら消して良い）。
 const RC={end:Date.parse('2027-01-01T00:00:00+09:00'),url:null,busy:0};
 function rcOn(){return !!(S.RC26&&S.RC26.k)&&Date.now()<RC.end}
-function rcHome(){const el=$('#yrc');if(!el)return;if(!rcOn()){el.hidden=true;el.innerHTML='';return}if(el.innerHTML){el.hidden=false;rcStats();return}
-  el.hidden=false;el.innerHTML=`<button type="button" class="yrcb" data-rc="1"><span class="yrcp" style="background-image:url(assets/rc26-poster.webp)"><i>▶</i></span><span class="yrct"><span class="yrck">RECAP 2026</span><b>2026年 ふり返りムービー</b><small>音楽つき・約20秒 ／ 12/31まで公開</small></span></button><div class="yrcst" id="yrcst" hidden></div>`;rcStats()}
-// 再生の記録（12/21 もとさん希望）。部員が再生ボタンを押すと、端末ID・選んだ名前・回数・最終日時をサーバーに送る（もとさん自身の再生は数えない）。
-// 見られるのはもとさん（管理者）だけ：サーバーは rcplay を管理者にしか配らず、表示も S.own のときだけ。部員の画面には何も出ない。
-let rcLogged=null;
-function rcLog(m){if(S.own||!AUTH||rcLogged===m)return;rcLogged=m;api('rcplay',{uid:S.uid||'',name:(S.me&&S.me.name)||''}).catch(()=>{})}
-function rcStats(){const el=$('#yrcst');if(!el)return;if(!S.own){el.hidden=true;el.innerHTML='';return}
-  const R=S.RCP||{};const by={};
-  for(const id in R){const v=R[id];if(!v||!v.name)continue;const o=by[v.name]=by[v.name]||{name:v.name,n:0,last:'',dev:0};o.n+=v.n||0;o.dev++;if((v.last||'')>o.last)o.last=v.last}
-  const rows=Object.values(by).sort((a,b)=>b.n-a.n||b.last.localeCompare(a.last));const tot=rows.reduce((t,r)=>t+r.n,0);
-  const seen=new Set(rows.map(r=>r.name));const L=players();const never=L.filter(a=>!seen.has(a.name)).map(a=>a.name);const watched=L.length-never.length;
-  const fmt=s=>{if(!s)return '—';const d=new Date(s);return `${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`};
-  const open=el.querySelector('details')&&el.querySelector('details').open;
-  el.hidden=false;el.innerHTML=`<details${open?' open':''}><summary><span>🔒 再生の記録</span><b>${tot}回</b><b>${rows.length}人</b><em>あなただけに表示</em></summary>
-   <p class="yrcn">合計 <b>${tot}</b>回 ／ 再生した人 <b>${rows.length}</b>人（選手${L.length}人中 <b>${watched}</b>人）。再生ボタンを押した回数で、名前は本人が選んだものです（厳密な本人確認ではありません）。もとさんの再生は数えていません。</p>
-   <div class="yrctw"><table class="yrctb"><thead><tr><th>名前</th><th>回数</th><th>最後に再生</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.name)}${r.dev>1?`<small>（${r.dev}台）</small>`:''}</td><td>${r.n}</td><td>${fmt(r.last)}</td></tr>`).join('')||'<tr><td colspan="3">まだ記録がありません</td></tr>'}</tbody></table></div>
-   ${never.length?`<p class="yrcn"><b>まだ見ていない選手（${never.length}人）</b>：${never.map(esc).join('、')}</p>`:'<p class="yrcn">選手全員が見ました 🎉</p>'}</details>`}
+function rcHome(){const el=$('#yrc');if(!el)return;if(!rcOn()){el.hidden=true;el.innerHTML='';return}if(el.innerHTML){el.hidden=false;return}
+  el.hidden=false;el.innerHTML=`<button type="button" class="yrcb" data-rc="1"><span class="yrcp" style="background-image:url(assets/rc26-poster.webp)"><i>▶</i></span><span class="yrct"><span class="yrck">RECAP 2026</span><b>2026年 ふり返りムービー</b><small>音楽つき・約20秒 ／ 12/31まで公開</small></span></button>`}
 async function rcBlob(say){if(RC.url)return RC.url;
   const r=await fetch('assets/rc26.bin');if(!r.ok)throw new Error('dl');const tot=+r.headers.get('content-length')||0;
   let buf;if(r.body&&tot&&say){const rd=r.body.getReader(),out=new Uint8Array(tot);let n=0;for(;;){const {done,value}=await rd.read();if(done)break;out.set(value,n);n+=value.length;say('読み込み中… '+Math.min(99,Math.floor(n/tot*100))+'%')}buf=out.subarray(0,n)}
@@ -4820,7 +4794,7 @@ async function rcOpen(){if(!rcOn()||RC.busy)return;RC.busy=1;
   m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.yrcx'))close()});
   const say=t=>{const p=m.querySelector('.yrcs');if(p)p.textContent=t};
   try{const u=await rcBlob(say);if(!m.isConnected)return;const v=document.createElement('video');v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster='assets/rc26-poster.webp';v.src=u;
-    const box=m.querySelector('.yrcv');box.innerHTML='';box.appendChild(v);const mark={};v.addEventListener('play',()=>rcLog(mark));const p=v.play();if(p&&p.catch)p.catch(()=>{})}
+    const box=m.querySelector('.yrcv');box.innerHTML='';box.appendChild(v);const p=v.play();if(p&&p.catch)p.catch(()=>{})}
   catch(_){say('うまく読み込めませんでした。電波を確認してもう一度開いてください。')}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;e.preventDefault();rcOpen()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const x=document.querySelector('.yrcm .yrcx');if(x)x.click()}});
