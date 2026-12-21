@@ -5253,12 +5253,13 @@ async function syDelete(p){try{await S.db.doc('roadmaps/'+p.key).delete();SYA.ke
 
 // ---------- 見た記録・リアクション（roadmaps/sv-{端末ID}） ----------
 let SYPEND=null,SYT=0;
-const syMyDoc=()=>{const d=S.RM&&S.RM['sv-'+S.uid];return d&&d.k==='sv'?d:null};
+// 部員には自分の見た記録もサーバーから配られない（管理者だけ）→自分のリアクションはこの端末に控えておく
+const syMyDoc=()=>{const d=S.RM&&S.RM['sv-'+S.uid];if(d&&d.k==='sv')return d;try{const l=JSON.parse(lsG('ynu-svd')||'null');return l&&l.k==='sv'?l:null}catch(_){return null}};
 function syMyRx(k){const d=SYPEND||syMyDoc();const e=d&&d.v&&d.v[k];return e&&e[1]||''}
 function syMark(k,rx){syMarkLocal(k);if(S.own||!syMe()||!S.uid)return;const cur=SYPEND||syMyDoc()||{k:'sv',v:{}};
   const v={...(cur.v||{})};const old=v[k];if(old&&rx===undefined)return;v[k]=[old?old[0]:new Date().toISOString(),rx===undefined?(old?old[1]:''):rx];
   const lim=syNow()-4*864e5;for(const x in v)if(Date.parse(v[x][0])<lim)delete v[x];
-  SYPEND={k:'sv',n:syMe(),v};clearTimeout(SYT);SYT=setTimeout(syFlush,2500)}
+  SYPEND={k:'sv',n:syMe(),v};try{lsS('ynu-svd',JSON.stringify(SYPEND))}catch(_){}clearTimeout(SYT);SYT=setTimeout(syFlush,2500)}
 function syFlush(){clearTimeout(SYT);if(!SYPEND)return;const d=SYPEND;SYPEND=null;S.db.doc('roadmaps/sv-'+S.uid).set(d).catch(()=>{SYPEND=SYPEND||d})}
 addEventListener('pagehide',()=>{try{syFlush()}catch(_){}});
 function syReact(b){const s=sySeg();if(!s)return;const r=b.dataset.rx;const now=syMyRx(s.k)===r?'':r;syMark(s.k,now);
