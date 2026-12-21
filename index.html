@@ -796,6 +796,7 @@ a.wsr:hover{border-color:var(--cy)}.wsr .av{width:40px;height:40px;font-size:15p
 .fbpu{align-self:flex-end;margin:1cqw 4cqw 0 0;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;color:#fff;font-size:5.2cqw}
 .fbi .fbd{bottom:auto;top:116cqw}
 .fbch{position:absolute;left:50%;top:124cqw;width:11cqw;transform:translateX(-50%)}
+/*fbm*/.fbmh{margin-top:28px;padding-top:18px;border-top:1px solid var(--rule)}.fbmno{text-align:center;font-size:12px;color:var(--mute);margin:6px 0 0}/*/fbm*/
 .fbdots{display:flex;justify-content:center;gap:8px;margin:10px 0 4px}.fbdots button{width:9px;height:9px;border-radius:50%;border:0;background:#33405a;padding:0}.fbdots button.on{background:var(--cy)}
 @media(min-width:900px){.fbdots{display:none}}
 .seg button,.bnav a{position:relative}
@@ -2804,7 +2805,7 @@ const FB_IC={avg:`<svg viewBox="0 0 64 64"><rect x="5" y="5" width="54" height="
  min:`<svg viewBox="0 0 64 64"><path d="M4 14 L22 30 L32 18 L54 40" fill="none" stroke="#4a5578" stroke-width="7" stroke-linejoin="miter"/><path d="M58 30 L58 46 L42 46z" fill="#4a5578"/></svg>`};
 function fbRankCard(title,head,rows,dl,seed){
   const crown=['#e8d36b','#a6aac4','#c4b27a'];
-  const sv=[['swing','field'],['field','swing'],['swing','field']][({11:0,23:1,37:2})[seed]||0];
+  const sv=[['swing','field'],['field','swing'],['swing','field']][({11:0,23:1,37:2})[seed]??(seed%3)];
   return `<article class="fbc fbr">${fbBgRank(seed)}<img class="fbsil tl s-${sv[0]}" src="assets/sil-${sv[0]}.webp" alt="" aria-hidden="true"><img class="fbsil br s-${sv[1]}" src="assets/sil-${sv[1]}.webp" alt="" aria-hidden="true"><h3 class="fbt">${esc(title)}</h3><table class="fbtb"><thead><tr><th>順位</th><th>名前</th><th>${esc(head)}</th></tr></thead><tbody>${rows.map(x=>x?`<tr><td class="rk">${x.rk<=3?FB_CROWN(crown[x.rk-1]):''}<b>${x.rk}</b></td><td class="nm${x.small?' sm':''}">${x.html}</td><td class="vl">${esc(x.val)}</td></tr>`:'<tr><td class="rk"><b>-</b></td><td class="nm">-</td><td class="vl">-</td></tr>').join('')}</tbody></table><div class="fbd">${dl}</div></article>`}
 function fbTeamCard(title,unit,a,mx,mn,dl,seed){
   const pan=(h,ic,v)=>`<div class="fbp"><div class="fbph">${h}</div><div class="fbpi">${ic}</div><div class="fbpv">${v}</div><div class="fbpu">${unit}</div></div>`;
@@ -2822,10 +2823,41 @@ function fbPage(L){const el=$('#fb');if(!S.main||!L.length){el.innerHTML='<div c
     fbTeamCard('チーム体重データ','kg',W.length?av(W).toFixed(2):'—',W.length?f1(Math.max(...W)):'—',W.length?f1(Math.min(...W)):'—',dl,53)];
   const opts=Ds.slice(0,24).map(k=>{const d=new Date(k);return `<option value="${k}"${k===D?' selected':''}>${d.getMonth()+1}/${d.getDate()}(${FBW[d.getDay()]})${k===Ds[0]?' 最新':''}</option>`}).join('');
   el.innerHTML=`${FB_DEFS}<div class="fbh"><div><b>計測フィードバック</b><span>体重管理表に数字が入ると自動で更新されます（4年生を除く・${R.length}人）</span></div><select id="fbsel" aria-label="計測日">${opts}</select></div>
-   <div class="fbs" id="fbs">${cards.join('')}</div><div class="fbdots" id="fbdots">${cards.map((_,i)=>`<button type="button" data-fi="${i}" aria-label="${i+1}枚目"${i===0?' class="on"':''}></button>`).join('')}</div>`;
+   <div class="fbs" id="fbs">${cards.join('')}</div><div class="fbdots" id="fbdots">${cards.map((_,i)=>`<button type="button" data-fi="${i}" aria-label="${i+1}枚目"${i===0?' class="on"':''}></button>`).join('')}</div>${fbmHTML(L)}`;
   $('#fbsel').onchange=e=>{S.fbD=+e.target.value;fbPage(L)};
   const sc=$('#fbs');sc.onscroll=()=>{const i=Math.round(sc.scrollLeft/sc.clientWidth);document.querySelectorAll('#fbdots button').forEach((b,j)=>b.classList.toggle('on',j===i))};
-  $('#fbdots').onclick=e=>{const b=e.target.closest('[data-fi]');if(b)sc.scrollTo({left:+b.dataset.fi*sc.clientWidth,behavior:'smooth'})}}
+  $('#fbdots').onclick=e=>{const b=e.target.closest('[data-fi]');if(b)sc.scrollTo({left:+b.dataset.fi*sc.clientWidth,behavior:'smooth'})};fbmBind(L)}
+/*fbm*/// ===== 速報：計測ランキング（計測フォームの回ごとに自動。もとさん12/21） =====
+// [フォームの列, カードの題, 表の見出し, 小さいほど上位, 入力ミスとみなさない範囲]
+const FBM=[['InBody点数','InBody点数','点数',0,[40,130]],['FFMI','FFMI','FFMI',0,[14,32]],
+ ['5メートル走','5メートル走','秒数',1,[.7,2]],['10メートル走','10メートル走','秒数',1,[1.3,2.6]],['30メートル走','30メートル走','秒数',1,[3.4,6]],
+ ['ジャンプ高','ジャンプ高','高さ(cm)',0,[20,110]],['立ち幅跳び','立ち幅跳び','距離(m)',0,[1.5,3.6]],['立ち三段跳び','立ち3段跳び','距離(m)',0,[5,11]],
+ ['メディシン（3キロ）前方','メディシン前','距離(m)',0,[4,25]],['メディシン（3キロ）後方','メディシン後','距離(m)',0,[4,25]],
+ ['打球速度（ ラプソード  ）','打球速度','km/h',0,[70,190]],['プルダウン','プルダウン','km/h',0,[70,170]],['対角スロー','対角スロー','秒数',1,[1.3,3.5]],
+ ['スクワット1RM','スクワット','1RM(kg)',0,[40,350]],['ベンチプレス1RM','ベンチプレス','1RM(kg)',0,[30,250]],['デッドリフト1RM','デッドリフト','1RM(kg)',0,[40,400]]];
+function fbmRounds(L){const out=[];const RF=L.map(a=>[a,roundsFor(a)]);
+  (S.fr||[]).forEach((by,i)=>{if(!by)return;const R={},ds=[];
+    for(const [a,rs] of RF){const r=rs[i];if(!r)continue;if(r.d)ds.push(+r.d);let b=null;
+      for(const [k,,,lo,rg] of FBM){let v;
+        if(k==='FFMI'){b=b||cleanBody(a,r);const lbm=b&&!b.bad['除脂肪体重']?b.v['除脂肪体重']:NaN;const hm=a.ht/100;v=lbm>0&&hm>1?Math.round(lbm/hm/hm*10)/10:NaN}else v=r.v[k];
+        if(isFinite(v)&&v>=rg[0]&&v<=rg[1])(R[k]=R[k]||[]).push({name:a.name,v,s:lo?-v:v})}}
+    if(Object.keys(R).length)out.push({i,lb:(FORMS[i]&&FORMS[i].lb)||`第${i+1}回`,d0:ds.length?Math.min(...ds):0,d1:ds.length?Math.max(...ds):0,R})});
+  return out}
+function fbmHTML(L){let Rs;try{Rs=fbmRounds(L)}catch(_){return ''}if(!Rs.length)return '';
+  if(S.fbmR==null||!Rs.some(r=>r.i===S.fbmR))S.fbmR=Rs[Rs.length-1].i;const rd=Rs.find(r=>r.i===S.fbmR);
+  const dd=(a,b)=>!a?'':md(new Date(a))+(b&&md(new Date(b))!==md(new Date(a))?'〜'+md(new Date(b)):'');
+  const dl=`${esc(rd.lb)}計測　${dd(rd.d0,rd.d1)}`;const cards=[],miss=[],who=new Set();
+  FBM.forEach(([k,t,h],j)=>{const A=rd.R[k]||[];if(A.length<3){miss.push(t);return}A.forEach(x=>who.add(x.name));
+    const tt=t.length>7?`<span style="font-size:${Math.min(9.2,72/t.length).toFixed(1)}cqw">${esc(t)}</span>`:'';
+    let c=fbRankCard(t,h,fbRank(A,'s',x=>k==='FFMI'?x.v.toFixed(1):fmt(x.v)),dl,101+j*13);if(tt)c=c.replace(`<h3 class="fbt">${esc(t)}</h3>`,`<h3 class="fbt">${tt}</h3>`);cards.push(c)});
+  if(!cards.length)return '';
+  const opts=Rs.slice().reverse().map(r=>`<option value="${r.i}"${r.i===rd.i?' selected':''}>${esc(r.lb)}（${dd(r.d0,r.d1)}）${r===Rs[Rs.length-1]?' 最新':''}</option>`).join('');
+  return `<div class="fbh fbmh"><div><b>計測ランキング</b><span>計測フォームに回答が入ると自動で更新されます（4年生を除く・${who.size}人）</span></div><select id="fbmsel" aria-label="計測の回">${opts}</select></div>
+   <div class="fbs" id="fbms">${cards.join('')}</div><div class="fbdots" id="fbmdots">${cards.map((_,i)=>`<button type="button" data-fi="${i}" aria-label="${i+1}枚目"${i===0?' class="on"':''}></button>`).join('')}</div>${miss.length?`<p class="hint fbmno">この回に記録がない項目：${miss.map(esc).join('・')}</p>`:''}`}
+function fbmBind(L){const s=$('#fbmsel');if(!s)return;s.onchange=e=>{S.fbmR=+e.target.value;const y=scrollY;fbPage(L);scrollTo(0,y)};
+  const sc=$('#fbms');sc.onscroll=()=>{const i=Math.round(sc.scrollLeft/sc.clientWidth);document.querySelectorAll('#fbmdots button').forEach((b,j)=>b.classList.toggle('on',j===i))};
+  $('#fbmdots').onclick=e=>{const b=e.target.closest('[data-fi]');if(b)sc.scrollTo({left:+b.dataset.fi*sc.clientWidth,behavior:'smooth'})}}
+/*/fbm*/
 // ===== 未読の赤い点（端末ごとに既読を覚える） =====
 function nbSigs(L){const s={};try{const D=fbDates(L);if(D.length)s.f=String(D[0])}catch(_){}
   try{const ld=lastDate(S.main||[]);if(ld)s.t=String(ld)}catch(_){}
