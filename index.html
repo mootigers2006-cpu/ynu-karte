@@ -256,11 +256,11 @@ html.yrc-open{overflow:hidden}
 .syk .qoni .qwho b{display:block;font-family:"Kaisei Tokumin",serif;font-weight:800;font-size:7cqw;color:#fff;letter-spacing:.04em;margin-top:1cqw;line-height:1.25}
 .syk .qsub{position:relative;text-align:center;margin:6cqw 0 0;font-size:5.4cqw;letter-spacing:.1em}
 .syk .qsub:before,.syk .qsub:after{content:"";display:inline-block;width:10cqw;height:.5cqw;background:#c9a24a;vertical-align:middle;margin:0 2.5cqw}
-.syk .qms{position:relative;margin:5cqw 6cqw 0;display:flex;flex-direction:column;gap:3cqw}
-.syk .qmi{background:#fff;border:.5cqw solid #111;padding:2.4cqw 3cqw 2.6cqw}
-.syk .qmi h3{margin:0 0 1.6cqw;font-size:5cqw;display:flex;justify-content:space-between;align-items:baseline;border-bottom:.4cqw solid #c9a24a;padding-bottom:1cqw}
+.syk .qms{position:relative;margin:4cqw 6cqw 0;display:flex;flex-direction:column;gap:2.4cqw}
+.syk .qmi{background:#fff;border:.5cqw solid #111;padding:1.8cqw 3cqw 2cqw}
+.syk .qmi h3{margin:0 0 1cqw;font-size:5cqw;display:flex;justify-content:space-between;align-items:baseline;border-bottom:.4cqw solid #c9a24a;padding-bottom:1cqw}
 .syk .qmi h3 small{font-family:"Zen Kaku Gothic New";font-weight:700;font-size:3cqw;color:#777}
-.syk .qmr{display:grid;grid-template-columns:8cqw 1fr auto;align-items:center;font-size:4.4cqw;line-height:1.55}
+.syk .qmr{display:grid;grid-template-columns:8cqw 1fr auto;align-items:center;font-size:4.4cqw;line-height:1.36}
 .syk .qmr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .syk .qmr i{font-style:normal;font-family:Anton,sans-serif;font-weight:400;font-size:5cqw;color:#a87d1e}
 .syk .qmr.qo i{color:#6b7280}
@@ -313,6 +313,16 @@ html.yrc-open{overflow:hidden}
 .syk .qwxp{position:relative;margin:4cqw 8cqw 0;background:#fff;border:.5cqw solid #111;padding:3cqw 4cqw;display:flex;flex-direction:column;gap:2cqw;font-family:"Zen Kaku Gothic New";font-weight:700;font-size:4cqw;line-height:1.5}
 .syk .qwxp div{display:flex;gap:2cqw}.syk .qwxp i{font-style:normal;color:#c9a24a}
 /* /ストーリー */
+.syk .qbl{display:inline-block;filter:blur(1.4cqw);color:#14213d;letter-spacing:.1em;user-select:none;opacity:.85}
+.syk .qrr.r1 .qbl{color:#14213d}
+.syk .qme{font-style:normal;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:2.8cqw;color:#fff;background:#c0392b;border-radius:99px;padding:.3cqw 1.6cqw;margin-left:1.6cqw;vertical-align:.4cqw;letter-spacing:0}
+.syk .qhint{position:relative;text-align:center;margin-top:4cqw;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:3.8cqw;color:#14213d}
+.syk .qhint b{color:#a87d1e;font-size:4.4cqw}
+.syk .qgo{position:relative;display:flex;align-items:center;gap:2cqw;margin:4.5cqw auto 0;padding:2.4cqw 4.5cqw 2.4cqw 5.5cqw;border:0;border-radius:99px;background:linear-gradient(180deg,#f0d78a,#c99a2e);color:#14213d;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:4cqw;box-shadow:0 1.2cqw 3cqw rgba(20,33,61,.35),inset 0 .4cqw 0 rgba(255,255,255,.6);cursor:pointer;animation:qgo 2.2s ease-in-out infinite}
+.syk .qgo b{font-size:5.4cqw;line-height:1}
+.syk .qgo+.qnt{margin-top:2.4cqw}
+@keyframes qgo{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@media (prefers-reduced-motion:reduce){.syk .qgo{animation:none}}
 /* /SY-CSS */</style>
 <script>window.ldrOff=function(){document.documentElement.classList.add('ldo')};setTimeout(window.ldrOff,15000)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -5059,8 +5069,18 @@ const SY_IC={
 const SY_BG=`<svg class="qbg" viewBox="0 0 900 1600" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="syRough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="38"/></filter></defs><g filter="url(#syRough)"><path d="M520 -20 L940 -20 L940 120 L430 300 Z" fill="#1c2a55"/><path d="M640 -20 L760 -20 L380 220 L330 210 Z" fill="#c9a24a" opacity=".85"/><path d="M-40 1380 L380 1250 L420 1300 L-40 1500 Z" fill="#c9a24a" opacity=".8"/><path d="M-40 1460 L520 1330 L560 1390 L-40 1640 Z" fill="#1c2a55"/><path d="M700 1500 L940 1380 L940 1460 L760 1560 Z" fill="#c9a24a" opacity=".7"/></g><g fill="#1c2a55" opacity=".5"><circle cx="820" cy="230" r="10"/><circle cx="770" cy="270" r="6"/><circle cx="860" cy="300" r="4"/><circle cx="60" cy="1180" r="8"/></g></svg>`;
 const SY_BGD=`<svg class="qbg" viewBox="0 0 900 1600" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="syRough2"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="9"/><feDisplacementMap in="SourceGraphic" scale="38"/></filter><radialGradient id="sySp"><stop offset="0" stop-color="#e7c873" stop-opacity=".55"/><stop offset="1" stop-color="#e7c873" stop-opacity="0"/></radialGradient></defs><circle cx="450" cy="760" r="420" fill="url(#sySp)"/><g filter="url(#syRough2)"><path d="M560 -20 L940 -20 L940 90 L470 260 Z" fill="#c9a24a" opacity=".75"/><path d="M-40 1420 L460 1290 L500 1350 L-40 1560 Z" fill="#c9a24a" opacity=".7"/></g><g fill="#e7c873">${Array.from({length:26},(_,i)=>`<circle cx="${(i*137)%900}" cy="${(i*263)%1600}" r="${2+(i%4)}" opacity="${.25+(i%5)/10}"/>`).join('')}</g></svg>`;
 const SY_CONF=`<svg class="qbg" viewBox="0 0 900 1600" preserveAspectRatio="none" aria-hidden="true" style="opacity:.9">${Array.from({length:40},(_,i)=>`<rect x="${(i*173)%880}" y="${380+(i*211)%900}" width="${8+i%3*4}" height="${16+i%4*4}" fill="${['#c9a24a','#1c2a55','#e7c873','#c0392b'][i%4]}" transform="rotate(${i*37} ${(i*173)%880} ${380+(i*211)%900})" opacity=".55"/>`).join('')}</svg>`;
+// ---------- ランキングの名前ぼかし（もとさん12/22：ランキングを見に行きたくなる仕掛け。1位だけ見せて2位以下をぼかす） ----------
+const SY_BL='a'; // もとさん12/22「そのまま導入」：1位だけ見せて2位以下はぼかす（自分の名前はいつも見える）
+const syIsMe=n=>!!syMe()&&nk(n)===nk(syMe());
+// 名前を出すか（自分の名前はいつも出す）。かくす名前は本物の文字を入れない
+function syNm(n,rank){if(!SY_BL||syIsMe(n))return esc(sySp(n))+(SY_BL&&syIsMe(n)?'<em class="qme">あなた</em>':'');
+  if(SY_BL==='a'&&rank===1)return esc(sySp(n));return `<span class="qbl" aria-label="ランキングで公開">${'●'.repeat(Math.min(5,Math.max(3,nk(n).length)))}</span>`}
+function syHint(n){try{const a=players().find(x=>nk(x.name)===nk(n));if(!a)return '';const g=num(a.gr),p=String(a.pos||'').trim();return (g?g+'年生':'')+(p?'の'+p:'')}catch(_){return ''}}
+const syGoBtn=w=>SY_BL?`<button type="button" class="qgo" data-a="go" data-go="${w}">${w==='m'?'全16項目のランキングを見る':'ランキングで名前を見る'}<b>›</b></button>`:'';
+function syGoRank(w){S.hv='f';render();setTimeout(()=>{if(w==='m'){const e=document.getElementById('fbmsel');if(e)(e.closest('.fbh')||e).scrollIntoView({behavior:'smooth',block:'start'})}
+  else{const e=document.getElementById('fb');if(e)e.scrollIntoView({behavior:'smooth',block:'start'});const sc=document.getElementById('fbs');if(sc)setTimeout(()=>sc.scrollTo({left:sc.clientWidth,behavior:'smooth'}),500)}},80)}
 const syFt=()=>`<div class="qft"><img src="assets/emblem-s.webp" alt="">横浜国立大学野球部</div>`;
-const syRow=(r,nm,v,u)=>`<div class="qrr r${r}"><div class="qn">${r<=3?SY_CR(SY_CC[r-1]):''}<b>${r}</b></div><div class="qnm">${esc(nm)}</div><div class="qv">${esc(v)}<small>${esc(u)}</small></div></div>`;
+const syRow=(r,nm,v,u)=>`<div class="qrr r${r}"><div class="qn">${r<=3?SY_CR(SY_CC[r-1]):''}<b>${r}</b></div><div class="qnm">${nm}</div><div class="qv">${esc(v)}<small>${esc(u)}</small></div></div>`;
 // 競技順位（1,2,2,4…）。n位までに入る人を全員（同率は全員）
 function syRank(A,key,n){const L=A.filter(x=>isFinite(x[key])).sort((a,b)=>b[key]-a[key]);const out=[];
   for(let i=0;i<L.length;i++){const r=1+L.filter(x=>x[key]>L[i][key]+1e-9).length;if(r>n)break;out.push({...L[i],rank:r})}return out}
@@ -5072,7 +5092,7 @@ function syW(L){const Ds=fbDates(L);if(!Ds.length)return null;const D=Ds[0];cons
   if(syNow()-D>4.5*864e5)return null;
   const T=syRank(R.filter(r=>isFinite(r.d)&&r.d>0),'d',5).slice(0,6);if(!T.length)return null;
   return {k:'w'+syDay(D+12*36e5)+'-'+T.map(r=>r.name+r.d).join(','),time:syMD(dt)+' 更新',html:`<div class="syk">${SY_BG}<div class="qkk">YNU STORY ／ 体重</div><div class="qtt">増加量<br>ランキング</div><div class="qdt">${syMD(dt)} 計測 ・ 前回の記録との差</div>
-   <div class="qrk">${T.map(r=>syRow(r.rank,sySp(r.name),'+'+r.d.toFixed(1),'kg')).join('')}</div><div class="qnt">体重そのものの数字は出していません</div>${syFt()}</div>`}}
+   <div class="qrk">${T.map(r=>syRow(r.rank,syNm(r.name,r.rank),'+'+r.d.toFixed(1),'kg')).join('')}</div>${SY_BL==='b'&&T[0]&&!syIsMe(T[0].name)&&syHint(T[0].name)?`<div class="qhint">ヒント：1位は<b>${esc(syHint(T[0].name))}</b></div>`:''}${syGoBtn('w')}<div class="qnt">体重そのものの数字は出していません</div>${syFt()}</div>`}}
 function syP(){const pw=pwParse();if(!pw)return null;const W=pw.weeks.filter(w=>w.L.length).pop();if(!W)return null;const sun=W.sun;
   const done=!W.miss.length||syNow()>+sun+2.5*864e5;if(!done)return null;if(syNow()>+sun+8*864e5)return null;
   const P=[];for(const x of W.L){P.push({n:x.p.lead,v:x.ld});if(x.p.mem)P.push({n:x.p.mem,v:x.md})}
@@ -5081,15 +5101,15 @@ function syP(){const pw=pwParse();if(!pw)return null;const W=pw.weeks.filter(w=>
   const mon=new Date(sun.getFullYear(),sun.getMonth(),sun.getDate()-6);
   return {k:'p'+W.k+'-'+W.L.length,time:syMD(sun)+'の週',html:`<div class="syk">${SY_BG}<div class="qkk">YNU STORY ／ ペアウェイト</div><div class="qtt">トレーニング<br>の鬼</div><div class="qdt">${syMD(mon)}〜${syMD(sun)} ・ ${W.L.length}ペア提出</div>
    <div class="qoni"><div class="qbig">${mx}<small>日</small></div><div class="qwho">今週の実施日数 1位<b>${top.map(p=>esc(sySp(p.n))).join('<br>')}</b></div></div>
-   <div class="qsub">ペア合計</div><div class="qrk qp">${PR.map(r=>syRow(r.rank,r.nm,String(r.v),'日')).join('')}</div>${syFt()}</div>`}}
+   <div class="qsub">ペア合計</div><div class="qrk qp">${PR.map(r=>syRow(r.rank,esc(r.nm),String(r.v),'日')).join('')}</div>${syFt()}</div>`}}
 const SY_MI=[['ベンチプレス1RM','ベンチプレス 1RM','kg'],['10メートル走','10m 走','秒・速い順'],['ジャンプ高','ジャンプ高','cm']];
 function syM(L){let Rs;try{Rs=fbmRounds(L)}catch(_){return null}if(!Rs||!Rs.length)return null;const rd=Rs[Rs.length-1];
   if(!rd.d1||syNow()-rd.d1>21*864e5)return null;
-  const blk=[];let cnt=0;for(const [k,lab,u] of SY_MI){const A=(rd.R[k]||[]);cnt+=A.length;if(A.length<3)continue;const T=syRank(A,'s',3).slice(0,4);
-    blk.push(`<div class="qmi"><h3>${esc(lab)}<small>${esc(u)}</small></h3>${T.map(r=>`<div class="qmr${r.rank>1?' qo':''}"><i>${r.rank}</i><span>${esc(sySp(r.name))}</span><em>${esc(String(r.v))}</em></div>`).join('')}</div>`)}
+  const blk=[];let cnt=0;for(const [k,lab,u] of SY_MI){const A=(rd.R[k]||[]);cnt+=A.length;if(A.length<3)continue;const T=syRank(A,'s',3).slice(0,3);
+    blk.push(`<div class="qmi"><h3>${esc(lab)}<small>${esc(u)}</small></h3>${T.map(r=>`<div class="qmr${r.rank>1?' qo':''}"><i>${r.rank}</i><span>${syNm(r.name,r.rank)}</span><em>${esc(String(r.v))}</em></div>`).join('')}</div>`)}
   if(!blk.length)return null;
   return {k:'m'+rd.i+'-'+cnt,time:syMD(new Date(rd.d1))+' 更新',html:`<div class="syk">${SY_BG}<div class="qkk">YNU STORY ／ 計測</div><div class="qtt qs">計測ランキング</div><div class="qdt">${esc(rd.lb)} ・ ${syMD(new Date(rd.d1))} までの回答</div>
-   <div class="qms">${blk.join('')}</div><div class="qnt qpill">全16項目は「速報」の計測ランキングで</div>${syFt()}</div>`}}
+   <div class="qms">${blk.join('')}</div>${SY_BL?syGoBtn('m'):'<div class="qnt qpill">全16項目は「速報」の計測ランキングで</div>'+syFt()}</div>`}}
 function syG(L){const out=[];const now=syNow();const all=L.filter(a=>{try{return !!c3Ach(a)}catch(_){return false}}).length;
   for(const a of L){let x;try{x=c3Ach(a)}catch(_){x=null}if(!x||!a.w.length)continue;const last=a.w[a.w.length-1];if(x!==last)continue;if(now-(+x.d)>4*864e5)continue;
     const im=c3Img(a.name);const no=c3Num(a.name);
@@ -5118,7 +5138,7 @@ function syB(){let I;try{I=bdInfo()}catch(_){I=null}if(!I||!I.today||!I.today.le
    <div class="qbdm">おめでとうございます！</div>${nx}${syFt()}</div>`}}
 function syL(){const A=Object.entries(S.ST||{}).map(([n,s])=>({n,v:s&&s.cur||0})).filter(x=>x.v>=2);if(A.length<3)return null;const T=syRank(A,'v',5).slice(0,6);const d=new Date();
   return {k:'l'+syDay(),time:syMD(d)+' 更新',html:`<div class="syk">${SY_BG}<div class="qkk">YNU STORY ／ ログイン</div><div class="qtt qs">連続ログイン</div><div class="qdt">${syMD(d)} 時点 ・ 何日続けてカルテを開いたか</div>
-   <div class="qrk">${T.map(r=>syRow(r.rank,sySp(r.n),String(r.v),'日')).join('')}</div><div class="qnt">7日で「一週間皆勤」・14日で「習慣の鬼」の称号</div>${syFt()}</div>`}}
+   <div class="qrk">${T.map(r=>syRow(r.rank,esc(sySp(r.n)),String(r.v),'日')).join('')}</div><div class="qnt">7日で「一週間皆勤」・14日で「習慣の鬼」の称号</div>${syFt()}</div>`}}
 // 天気（Open-Meteo・横浜。端末から直接取得、2時間キャッシュ）
 const SY_WX={d:null,busy:false};
 function syWxLoad(){try{const c=JSON.parse(lsG('ynu-syw')||'null');if(c&&c.day===syDay()&&syNow()-c.t<2*36e5){SY_WX.d=c;return}}catch(_){}
@@ -5231,6 +5251,7 @@ function syWire(o){
     if(b){const a=b.dataset.a;
       if(b.dataset.rx){syReact(b);return}
       if(a==='x'){syClose();return}
+      if(a==='go'){const w=b.dataset.go;syClose();syGoRank(w);return}
       if(a==='mute'&&SYV.vid){SYV.vid.muted=false;SYV.vid.play().catch(()=>{});b.remove();return}
       if(a==='seen'){syPause(true);sySheet();return}
       if(a==='shx'){o.querySelector('.sysh').remove();syPause(false);return}
