@@ -132,7 +132,188 @@ html.yrc-open{overflow:hidden}
 #home[data-hv]:not([data-hv="p"]) #yrc{display:none!important}
 @media (max-width:420px){.yrcp{width:112px}.yrct b{font-size:15px}}
 /* ===== /rc */
-</style>
+/* SY-CSS *//* ===== ストーリー（もとさん12/21） ===== */
+#stbar{display:flex;gap:12px;overflow-x:auto;padding:10px 6px 16px;margin:-4px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#stbar::-webkit-scrollbar{display:none}
+#stbar[hidden]{display:none}
+#home[data-hv]:not([data-hv="p"]) #stbar{display:none!important}
+.syc{flex:none;width:68px;height:68px;border:0;background:none;padding:0;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.syr{width:68px;height:68px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#e7c873,#c9a24a,#8a6a22,#e7c873)}
+.syc.seen .syr{background:#3a4660}
+.syc:not(.seen):not(.empty) .syr{animation:syglow 2.4s ease-in-out infinite}
+@keyframes syglow{0%,100%{box-shadow:0 0 0 0 rgba(231,200,115,0)}50%{box-shadow:0 0 14px 2px rgba(231,200,115,.55)}}
+.syc.empty .syr{background:#2a3756}
+.syi{width:100%;height:100%;border-radius:50%;border:3px solid #050b1c;background:#14213d;display:grid;place-items:center;overflow:hidden;color:#e7c873;font-family:"Kaisei Tokumin",serif;font-weight:800;font-size:22px}
+.syi svg{width:30px;height:30px}
+.syi .syph,.syi img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.syi div.syph{display:grid;place-items:center}
+.syplus{position:absolute;right:-1px;bottom:-1px;width:23px;height:23px;border-radius:50%;background:#2f80ff;border:3px solid #050b1c;color:#fff;font-size:16px;line-height:16px;text-align:center;font-weight:900}
+@media (prefers-reduced-motion:reduce){.syc .syr{animation:none!important}}
+/* 全画面 */
+.syv{position:fixed;inset:0;z-index:9000;background:#000;display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:contain}
+.syf{position:relative;width:100%;height:100%;max-width:min(480px,calc(100vh*0.5));overflow:hidden;background:#000}
+.syf:before{content:"";position:absolute;left:0;right:0;top:0;height:92px;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,0));z-index:4;pointer-events:none}
+.sybars{position:absolute;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 10px);display:flex;gap:4px;z-index:6}
+.sybars i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.sybars b{display:block;height:100%;width:0;background:#fff}
+.syh{position:absolute;left:10px;right:6px;top:calc(env(safe-area-inset-top,0px) + 20px);display:flex;align-items:center;gap:8px;z-index:6;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);font-family:"Zen Kaku Gothic New",sans-serif}
+.syh .sya{flex:none;width:34px;height:34px;border-radius:50%;background:#14213d;border:2px solid #c9a24a;display:grid;place-items:center;overflow:hidden;color:#e7c873;font-family:"Kaisei Tokumin",serif;font-weight:800;font-size:15px}
+.syh .sya svg{width:20px;height:20px}.syh .sya img,.syh .sya .syph{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.syh b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.syh small{font-size:11.5px;opacity:.8;white-space:nowrap}
+.syh .syx{margin-left:auto;background:none;border:0;color:#fff;font-size:28px;line-height:1;padding:4px 8px;cursor:pointer}
+.syh .sydel{flex:none;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;font-size:11px;padding:3px 8px;cursor:pointer}
+.syh .sydel.adm{background:rgba(192,57,43,.85);border-color:#e57373}
+.syst{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.syft{position:absolute;left:0;right:0;bottom:0;padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 14px);z-index:6;color:#fff;font-size:12px;display:flex;gap:6px;align-items:center;background:linear-gradient(transparent,rgba(0,0,0,.8));font-family:"Zen Kaku Gothic New",sans-serif}
+.syft .sychip{background:rgba(255,255,255,.18);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.syft .qsym{opacity:.75;font-size:11px}
+.syrx{margin-left:auto;display:flex;gap:6px}
+.syrx button{width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.35);font-size:20px;line-height:1;display:grid;place-items:center;padding:0;cursor:pointer;transition:transform .15s}
+.syrx button.qon{background:rgba(231,200,115,.35);border-color:#e7c873;transform:scale(1.12)}
+.syseen{margin-left:auto;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.sy-hold .sybars,.sy-hold .syh,.sy-hold .syft{opacity:0;transition:opacity .2s}
+.sybars,.syh,.syft{transition:opacity .2s}
+.syfly{position:absolute;font-size:34px;z-index:8;pointer-events:none;animation:syfly 1.1s ease-out forwards}
+@keyframes syfly{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1;transform:translateY(-20px) scale(1.2)}100%{transform:translateY(-260px) scale(1);opacity:0}}
+.syload{color:#9fb0cf;font-size:13px;font-family:"Zen Kaku Gothic New",sans-serif;text-align:center}
+.symute{position:absolute;right:12px;top:calc(env(safe-area-inset-top,0px) + 66px);z-index:7;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer}
+.sytoast{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);background:#fff;color:#14213d;border-radius:999px;padding:8px 16px;font-size:12.5px;font-weight:700;z-index:12;white-space:nowrap;font-family:"Zen Kaku Gothic New",sans-serif;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+/* 見た人（管理者だけ） */
+.sysh{position:absolute;left:0;right:0;bottom:0;max-height:64%;background:#0d1526;border-radius:18px 18px 0 0;z-index:10;display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.6);font-family:"Zen Kaku Gothic New",sans-serif;color:#e8f1ff}
+.sysh .qshh{padding:14px 16px 8px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #1c2742;font-weight:700;font-size:14px}
+.sysh .qshh small{color:#8a94a8;font-weight:500;font-size:11px}
+.sysh .qshh button{margin-left:auto;background:none;border:0;color:#9fb0cf;font-size:24px;cursor:pointer}
+.sysh .qshn{padding:6px 16px 0;font-size:11px;color:#ffb4a8}
+.sysh .qshl{overflow-y:auto;padding:4px 0 calc(env(safe-area-inset-bottom,0px) + 14px)}
+.sysh .qshl div{display:flex;align-items:center;gap:10px;padding:8px 16px;font-size:13.5px}
+.sysh .qshl i{flex:none;width:30px;height:30px;border-radius:50%;overflow:hidden;background:#14213d;display:grid;place-items:center;font-style:normal;color:#e7c873;font-size:13px}
+.sysh .qshl i .syph,.sysh .qshl i img{width:100%;height:100%;object-fit:cover}
+.sysh .qshl b{font-size:17px}.sysh .qshl span{margin-left:auto;color:#8a94a8;font-size:11.5px}
+.sysh .qshe{padding:18px 16px;color:#8a94a8;font-size:13px}
+/* 確認 */
+.sycf{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:14;display:flex;align-items:center;justify-content:center;font-family:"Zen Kaku Gothic New",sans-serif}
+.sycf>div{width:290px;max-width:88%;background:#0d1526;border:1px solid #2a3756;border-radius:16px;padding:18px 16px 14px;text-align:center;font-size:14px;color:#fff;line-height:1.6}
+.sycf small{display:block;color:#8a94a8;font-size:11.5px;margin-top:4px}
+.sycf p{display:flex;gap:8px;margin:14px 0 0}
+.sycf button{flex:1;border-radius:10px;padding:10px;border:1px solid #2a3756;background:#111a2c;color:#dfe8f7;font-weight:700;font-size:14px;cursor:pointer}
+.sycf button.qr{background:#c0392b;border-color:#c0392b;color:#fff}
+/* 投稿画面 */
+.sycp{position:fixed;inset:0;z-index:9001;background:#0a1020;display:flex;justify-content:center;font-family:"Zen Kaku Gothic New",sans-serif;color:#e8f1ff}
+.sycp>div{width:100%;max-width:480px;display:flex;flex-direction:column;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom,0px)}
+.sycp .qcph{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px 8px;font-weight:700}
+.sycp .qcph button{background:none;border:0;color:#9fb0cf;font-size:14px;cursor:pointer;min-width:70px;text-align:left}
+.sycp .qcpb{padding:6px 14px 18px;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.sycp .qcpl{font-size:11.5px;color:#8a94a8;margin-bottom:-4px}
+.sycp .qpick{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;border:1.5px dashed #3a4a70;border-radius:14px;min-height:170px;color:#9fb0cf;cursor:pointer;position:relative;overflow:hidden;background:#0d1526}
+.sycp .qpick b{font-size:15px;color:#fff}
+.sycp .qpick img,.sycp .qpick video{width:100%;max-height:52vh;object-fit:contain;background:#000;display:block}
+.sycp .qchips{display:flex;flex-wrap:wrap;gap:6px}
+.sycp .qchips button{background:#111a2c;border:1px solid #2a3756;color:#dfe8f7;border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer}
+.sycp .qchips button.qon{background:#c9a24a;color:#14213d;border-color:#c9a24a;font-weight:700}
+.sycp textarea{width:100%;height:64px;border-radius:10px;background:#111a2c;border:1px solid #2a3756;color:#fff;padding:8px;font:inherit;font-size:16px;resize:none;box-sizing:border-box}
+.sycp .qrule{background:#111a2c;border-radius:10px;padding:8px 10px;font-size:11.5px;color:#9fb0cf;line-height:1.6}
+.sycp .qgo{background:linear-gradient(90deg,#c9a24a,#e7c873);color:#14213d;border:0;border-radius:12px;padding:14px;font-weight:700;font-size:15px;cursor:pointer}
+.sycp .qgo:disabled{opacity:.4}
+.sycp .qerr{color:#ffb4a8;font-size:12.5px}
+.sypv{position:fixed;inset:0;z-index:9002;background:#000;display:flex;justify-content:center}
+.sypv .syf .qlb{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 14px);text-align:center;z-index:6;color:#fff;font-weight:700;font-size:13px;text-shadow:0 1px 4px #000;font-family:"Zen Kaku Gothic New",sans-serif}
+.sypv .qbt{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);display:flex;gap:10px;z-index:6}
+.sypv .qbt button{flex:1;border-radius:12px;padding:14px;font-weight:700;font-size:14px;border:0;cursor:pointer;font-family:"Zen Kaku Gothic New",sans-serif}
+.sypv .qbt .qb1{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.sypv .qbt .qb2{background:linear-gradient(90deg,#c9a24a,#e7c873);color:#14213d}
+.sypv .qbt button:disabled{opacity:.6}
+/* 部員の投稿 */
+.syup{width:100%;height:100%;position:relative;overflow:hidden;background:#0b1426;container-type:inline-size;color:#fff}
+.syup>img,.syup>video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.syup .qcap{position:absolute;left:5cqw;right:5cqw;bottom:24cqw;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:6cqw;line-height:1.4;text-shadow:0 1px 8px rgba(0,0,0,.8);word-break:break-word;z-index:2}
+/* 自動ストーリーのカード（速報の紺×金） */
+.syk{width:100%;height:100%;position:relative;overflow:hidden;background:#f5f2ea;color:#111;container-type:inline-size;font-family:"Kaisei Tokumin","Shippori Mincho B1",serif;font-weight:800}
+.syk .qbg{position:absolute;inset:0;width:100%;height:100%}
+.syk .qkk{position:relative;margin:30cqw 0 0;text-align:center;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:3.6cqw;letter-spacing:.25em;color:#8a6a22}
+.syk .qtt{position:relative;text-align:center;font-size:11cqw;line-height:1.08;letter-spacing:.04em;margin-top:2cqw;transform:rotate(-2deg)}
+.syk .qtt.qs{font-size:9.5cqw}
+.syk .qdt{position:relative;text-align:center;margin-top:3cqw;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:4cqw;color:#333}
+.syk .qft{position:absolute;left:0;right:0;bottom:19cqw;display:flex;align-items:center;justify-content:center;gap:2cqw;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:3.4cqw;color:#222;width:max-content;margin:0 auto;padding:1.2cqw 4cqw;border-radius:99px;background:rgba(245,242,234,.92)}
+.syk .qft img{width:7cqw}
+.syk.dk .qft{background:rgba(11,20,38,.85);color:#c9d3e6}
+.syk .qrk{position:relative;margin:8cqw 7cqw 0;display:flex;flex-direction:column;gap:2.4cqw}
+.syk .qrr{display:grid;grid-template-columns:14cqw 1fr auto;align-items:center;background:#fff;border:.5cqw solid #111;height:13.5cqw;padding:0 4cqw 0 0}
+.syk .qrr .qn{position:relative;height:100%;display:grid;place-items:center;background:#1c1c1c;color:#fff;font-size:8cqw}
+.syk .qrr .qn svg{position:absolute;left:12%;top:8%;width:76%}.syk .qrr .qn b{position:relative}
+.syk .qrr.r1 .qn,.syk .qrr.r2 .qn,.syk .qrr.r3 .qn{background:#fff;color:#111}
+.syk .qrr .qnm{font-size:6.2cqw;padding-left:4cqw;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.syk .qrr .qv{font-family:Anton,sans-serif;font-weight:400;font-size:8cqw;color:#14213d}
+.syk .qrr .qv small{font-size:4cqw;margin-left:.6cqw}
+.syk .qrr.r1{border-color:#b8902f;box-shadow:0 0 0 1cqw rgba(201,162,74,.25)}
+.syk .qrr.r1 .qv{color:#a87d1e}
+.syk .qrk.qp .qrr{height:12cqw}.syk .qrk.qp .qrr .qnm{font-size:4.4cqw;letter-spacing:0}.syk .qrk.qp .qrr .qv{font-size:6.6cqw}
+.syk .qnt{position:relative;text-align:center;margin-top:4cqw;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:3.4cqw;color:#555}
+.syk .qnt.qpill{display:table;margin:4cqw auto 0;padding:.8cqw 3cqw;border-radius:99px;background:rgba(245,242,234,.92)}
+.syk .qoni{position:relative;margin:6cqw auto 0;width:78cqw;background:#14213d;color:#fff;border-radius:4cqw;padding:5cqw 4cqw;display:flex;align-items:center;gap:4cqw;box-shadow:0 0 0 .8cqw #c9a24a;box-sizing:border-box}
+.syk .qoni .qbig{font-family:Anton,sans-serif;font-weight:400;font-size:21cqw;line-height:.9;color:#e7c873;white-space:nowrap}
+.syk .qoni .qbig small{font-family:"Zen Kaku Gothic New";font-weight:700;font-size:5cqw;margin-left:1cqw}
+.syk .qoni .qwho{font-size:4cqw;font-family:"Zen Kaku Gothic New";font-weight:700;color:#c9d3e6;min-width:0}
+.syk .qoni .qwho b{display:block;font-family:"Kaisei Tokumin",serif;font-weight:800;font-size:7cqw;color:#fff;letter-spacing:.04em;margin-top:1cqw;line-height:1.25}
+.syk .qsub{position:relative;text-align:center;margin:6cqw 0 0;font-size:5.4cqw;letter-spacing:.1em}
+.syk .qsub:before,.syk .qsub:after{content:"";display:inline-block;width:10cqw;height:.5cqw;background:#c9a24a;vertical-align:middle;margin:0 2.5cqw}
+.syk .qms{position:relative;margin:5cqw 6cqw 0;display:flex;flex-direction:column;gap:3cqw}
+.syk .qmi{background:#fff;border:.5cqw solid #111;padding:2.4cqw 3cqw 2.6cqw}
+.syk .qmi h3{margin:0 0 1.6cqw;font-size:5cqw;display:flex;justify-content:space-between;align-items:baseline;border-bottom:.4cqw solid #c9a24a;padding-bottom:1cqw}
+.syk .qmi h3 small{font-family:"Zen Kaku Gothic New";font-weight:700;font-size:3cqw;color:#777}
+.syk .qmr{display:grid;grid-template-columns:8cqw 1fr auto;align-items:center;font-size:4.4cqw;line-height:1.55}
+.syk .qmr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.syk .qmr i{font-style:normal;font-family:Anton,sans-serif;font-weight:400;font-size:5cqw;color:#a87d1e}
+.syk .qmr.qo i{color:#6b7280}
+.syk .qmr em{font-style:normal;font-family:Anton,sans-serif;font-weight:400;font-size:5.2cqw;color:#14213d;padding-left:2cqw}
+.syk.dk{background:radial-gradient(120% 80% at 50% 35%,#22345e 0%,#0b1426 70%);color:#fff}
+.syk.dk .qkk{color:#e7c873}.syk.dk .qtt{color:#fff;text-shadow:0 0 6cqw rgba(231,200,115,.5)}
+.syk .qgl{position:absolute;left:0;right:0;top:66cqw;height:90cqw;display:flex;justify-content:center;align-items:flex-end}
+.syk .qgl img{height:100%;max-width:92%;object-fit:contain;filter:drop-shadow(0 0 5cqw rgba(231,200,115,.55))}
+.syk .qgl .syph{width:62cqw;height:62cqw;border-radius:50%;border:1.6cqw solid #e7c873;box-shadow:0 0 8cqw rgba(231,200,115,.5);margin-bottom:14cqw}
+.syk .qgl .qno{position:absolute;right:6cqw;top:0;font-family:Anton,sans-serif;font-weight:400;font-size:40cqw;color:rgba(231,200,115,.22);line-height:1}
+.syk .qgn{position:absolute;left:0;right:0;top:148cqw;text-align:center}
+.syk .qgn b{display:inline-block;white-space:nowrap;max-width:94%;overflow:hidden;font-size:10cqw;letter-spacing:.14em;padding:1cqw 6cqw;background:linear-gradient(90deg,transparent,rgba(11,20,38,.9) 20%,rgba(11,20,38,.9) 80%,transparent)}
+.syk .qgn div{margin-top:2cqw;font-family:"Zen Kaku Gothic New";font-weight:700;font-size:4.2cqw;color:#e7c873;letter-spacing:.12em}
+.syk .qnew{position:absolute;left:7cqw;top:76cqw;background:#c0392b;color:#fff;font-family:Anton,sans-serif;font-weight:400;font-size:6cqw;padding:.5cqw 3cqw;transform:rotate(-8deg);letter-spacing:.08em}
+.syk .qcal{position:relative;margin:6cqw auto 0;width:58cqw;aspect-ratio:1}
+.syk .qcal svg{width:100%;height:100%}
+.syk .qcal .qc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.syk .qcal .qc b{font-family:Anton,sans-serif;font-weight:400;font-size:20cqw;line-height:1;color:#14213d}
+.syk .qcal .qc b small{font-size:8cqw;color:#666}
+.syk .qcal .qc span{font-family:"Zen Kaku Gothic New";font-weight:700;font-size:4cqw;color:#333}
+.syk .qkp{position:relative;display:flex;justify-content:center;gap:4cqw;margin-top:4cqw}
+.syk .qkp div{background:#fff;border:.5cqw solid #111;padding:2cqw 4cqw;text-align:center;min-width:36cqw;box-sizing:border-box}
+.syk .qkp small{display:block;font-family:"Zen Kaku Gothic New";font-weight:700;font-size:3.2cqw;color:#666}
+.syk .qkp b{font-family:Anton,sans-serif;font-weight:400;font-size:8cqw;color:#14213d}
+.syk .qkp b small{display:inline;font-size:3.6cqw;color:#14213d}
+.syk .qwk{position:relative;margin:5cqw 9cqw 0;display:flex;align-items:flex-end;gap:2cqw;height:22cqw;border-bottom:.5cqw solid #111}
+.syk .qwk div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.syk .qwk i{display:block;width:100%;background:#9aa3b8;border-radius:1cqw 1cqw 0 0}
+.syk .qwk div.qlast i{background:#c9a24a}
+.syk .qwk u{text-decoration:none;font-family:Anton,sans-serif;font-weight:400;font-size:3.6cqw;color:#14213d}
+.syk .qwkl{position:relative;margin:1cqw 9cqw 0;display:flex;gap:2cqw;font-family:"Zen Kaku Gothic New";font-weight:700;font-size:2.8cqw;color:#555}
+.syk .qwkl span{flex:1;text-align:center}
+.syk .qbda{position:relative;margin:8cqw auto 0;width:44cqw;height:44cqw;border-radius:50%;padding:1.6cqw;background:conic-gradient(from 200deg,#e7c873,#c9a24a,#8a6a22,#e7c873);box-sizing:border-box}
+.syk .qbda>*{width:100%;height:100%;border-radius:50%;background:#14213d;display:grid;place-items:center;font-size:20cqw;color:#e7c873;border:1.2cqw solid #f5f2ea;box-sizing:border-box;object-fit:cover;overflow:hidden}
+.syk .qbds{position:relative;display:flex;justify-content:center;gap:4cqw;margin-top:8cqw}
+.syk .qbds .qbda{margin:0;width:32cqw;height:32cqw}.syk .qbds .qbda>*{font-size:14cqw}
+.syk .qbdn{position:relative;text-align:center;margin-top:4cqw;font-size:8.4cqw;letter-spacing:.1em;line-height:1.3}
+.syk .qbdr{position:relative;text-align:center;margin-top:1cqw;font-family:"Zen Kaku Gothic New";font-weight:700;font-size:4.4cqw;color:#8a6a22;letter-spacing:.2em}
+.syk .qbdm{position:relative;text-align:center;margin-top:5cqw;font-size:6cqw}
+.syk .qbdx{position:relative;margin:7cqw auto 0;width:max-content;max-width:84cqw;background:#fff;border:.5cqw solid #111;padding:2cqw 5cqw;font-family:"Zen Kaku Gothic New";font-weight:700;font-size:3.6cqw;text-align:center}
+.syk .qbdx b{display:block;font-family:"Kaisei Tokumin",serif;font-size:4.8cqw;margin-top:.5cqw}
+.syk .qwxh{position:relative;display:flex;align-items:center;justify-content:center;gap:4cqw;margin-top:6cqw}
+.syk .qwxh svg{width:30cqw;height:30cqw}
+.syk .qwxt{font-family:Anton,sans-serif;font-weight:400;font-size:15cqw;line-height:1;color:#c0392b}
+.syk .qwxt small{font-size:6cqw;margin-left:.5cqw}
+.syk .qwxt.qlo{color:#2f5fae;font-size:11cqw;margin-top:2cqw}
+.syk .qwxt span{display:block;font-family:"Zen Kaku Gothic New";font-weight:700;font-size:3.2cqw;color:#555;margin-bottom:-1cqw}
+.syk .qwxg{position:relative;margin:6cqw auto 0;width:max-content;background:#2f5fae;color:#fff;font-family:"Zen Kaku Gothic New";font-weight:700;font-size:5cqw;padding:1.4cqw 6cqw;border-radius:99px;letter-spacing:.1em}
+.syk .qwxg.qhot{background:#c0392b}.syk .qwxg.qrain{background:#4b5b78}.syk .qwxg.qgood{background:#2e7d4f}
+.syk .qwxp{position:relative;margin:4cqw 8cqw 0;background:#fff;border:.5cqw solid #111;padding:3cqw 4cqw;display:flex;flex-direction:column;gap:2cqw;font-family:"Zen Kaku Gothic New";font-weight:700;font-size:4cqw;line-height:1.5}
+.syk .qwxp div{display:flex;gap:2cqw}.syk .qwxp i{font-style:normal;color:#c9a24a}
+/* /ストーリー */
+/* /SY-CSS */</style>
 <script>window.ldrOff=function(){document.documentElement.classList.add('ldo')};setTimeout(window.ldrOff,15000)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>横浜国立大学野球部</title>
@@ -4831,6 +5012,312 @@ async function rcOpen(){if(!rcOn()||RC.busy)return;RC.busy=1;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;e.preventDefault();rcOpen()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const x=document.querySelector('.yrcm .yrcx');if(x)x.click()}});
 // ===== /rc
+// SY-JS
+// ===== ストーリー（もとさん12/21） =====
+// ・投稿できるのは SY_POST の4人（名前えらび ynu-me で判定）。見るのは部員全員。投稿は24時間で表示されなくなる。
+// ・自動ストーリー8種（天気・体重・ペアウェイト・計測・目標達成・カロリー・誕生日・連続ログイン）は、読み込んだデータから端末で作る。
+// ・見た人・リアクションした人は管理者だけに表示（部員にも投稿した本人にも名前・人数は出さない）。
+// ・保存はGASの再デプロイ不要：写真・動画は既存 fn 'put'（動画は4MBずつに分けて保存し、端末でつなぎ直す）、
+//   投稿は roadmaps/st-{id}、見た記録は roadmaps/sv-{端末ID}（roadmaps は部員も書ける。ロードマップの読み取りは player がある文書だけなので干渉しない）。
+const SY_POST=['守田隼','田中太智','松下直紀','鈴木幹康'];
+const SY_CATS=['筋トレ','スピード','食事','体のケア','柔軟','計測','その他'];
+const SY_RX=['🔥','💪','👏','🍚'];
+const SY_DUR=6500,SY_TTL=864e5,SY_VMAX=25*1048576,SY_VSEC=60,SY_CHUNK=4*1048576;
+const SY_FBW=['日','月','火','水','木','金','土'];
+const syNow=()=>Date.now();
+const syJ=t=>new Date((t==null?Date.now():t)+9*36e5);
+const syDay=t=>syJ(t).toISOString().slice(0,10).replace(/-/g,'');
+const syMD=d=>`${d.getMonth()+1}/${d.getDate()}`;
+const syMDW=d=>`${d.getMonth()+1}/${d.getDate()}（${SY_FBW[d.getDay()]}）`;
+const syMe=()=>S.me&&S.me.name||'';
+const syIsPoster=n=>SY_POST.some(x=>nk(x)===nk(n));
+const syCanPost=()=>!S.own&&!!syMe()&&syIsPoster(syMe());
+const syPl=n=>players(true).find(a=>nk(a.name)===nk(n))||null;
+const syFace=(n,cls)=>{const a=syPl(n);if(a)return phHTML(a,cls||'syph');return `<div class="${cls||'syph'}">${esc([...String(n||'').replace(/[（(].*$/,'')][0]||'')}</div>`};
+const sySp=n=>{const a=nk(n);return a.length>=4?a.slice(0,2)+' '+a.slice(2):a.length===3?a.slice(0,1)+' '+a.slice(1):a};
+// 見た記録（このブラウザ）
+let SYSEEN={};try{SYSEEN=JSON.parse(lsG('ynu-sys')||'{}')||{}}catch(_){SYSEEN={}}
+const sySeen=k=>!!SYSEEN[k];
+function syMarkLocal(k){if(SYSEEN[k])return;SYSEEN[k]=syNow();const lim=syNow()-30*864e5;for(const x in SYSEEN)if(SYSEEN[x]<lim)delete SYSEEN[x];lsS('ynu-sys',JSON.stringify(SYSEEN))}
+
+// ---------- アイコン・背景 ----------
+const SY_CR=c=>`<svg viewBox="0 0 100 70"><path d="M8 62 L4 18 L28 38 L50 6 L72 38 L96 18 L92 62 Z" fill="${c}" opacity=".9"/><circle cx="4" cy="16" r="5" fill="${c}"/><circle cx="50" cy="5" r="5" fill="${c}"/><circle cx="96" cy="16" r="5" fill="${c}"/></svg>`;
+const SY_CC=['#e2c25c','#aab2c8','#c4a06a'];
+const SY_IC={
+ crown:SY_CR('#e7c873'),
+ db:`<svg viewBox="0 0 24 24" fill="#e7c873"><rect x="1" y="9" width="3" height="6" rx="1"/><rect x="4" y="7" width="3" height="10" rx="1"/><rect x="7" y="11" width="10" height="2"/><rect x="17" y="7" width="3" height="10" rx="1"/><rect x="20" y="9" width="3" height="6" rx="1"/></svg>`,
+ bars:`<svg viewBox="0 0 24 24" fill="#e7c873"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="5" width="4" height="16"/><rect x="17" y="9" width="4" height="12"/></svg>`,
+ star:`<svg viewBox="0 0 24 24" fill="#e7c873"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.6 5.7 21.5l1.7-7.2L2 9.6 9 9z"/></svg>`,
+ fire:`<svg viewBox="0 0 24 24" fill="#e7c873"><path d="M12 2c1 4 6 6 6 12a6 6 0 01-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg>`,
+ cake:`<svg viewBox="0 0 24 24" fill="#e7c873"><rect x="3" y="12" width="18" height="9" rx="2"/><rect x="5" y="9" width="14" height="4" rx="1" opacity=".7"/><rect x="11" y="4" width="2" height="5"/><circle cx="12" cy="3" r="1.5"/></svg>`,
+ streak:`<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="#e7c873" stroke-width="2"/><rect x="3" y="5" width="18" height="4" fill="#e7c873"/><path d="M8 14l3 3 5-6" fill="none" stroke="#e7c873" stroke-width="2.2"/></svg>`,
+ sun:`<svg viewBox="0 0 24 24" fill="#e7c873"><circle cx="12" cy="12" r="5"/><g stroke="#e7c873" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>`,
+ cloud:`<svg viewBox="0 0 24 24" fill="#9aa3b8"><path d="M7 19a5 5 0 01-.5-10A6 6 0 0118 8a4.5 4.5 0 01-.5 11z"/></svg>`,
+ rain:`<svg viewBox="0 0 24 24"><path d="M7 15a5 5 0 01-.5-10A6 6 0 0118 4a4.5 4.5 0 01-.5 11z" fill="#9aa3b8"/><g stroke="#2f5fae" stroke-width="2" stroke-linecap="round"><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></g></svg>`,
+ snow:`<svg viewBox="0 0 24 24"><path d="M7 14a5 5 0 01-.5-10A6 6 0 0118 3a4.5 4.5 0 01-.5 11z" fill="#9aa3b8"/><g fill="#2f5fae"><circle cx="8" cy="18" r="1.4"/><circle cx="12" cy="20" r="1.4"/><circle cx="16" cy="18" r="1.4"/></g></svg>`
+};
+const SY_BG=`<svg class="qbg" viewBox="0 0 900 1600" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="syRough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="38"/></filter></defs><g filter="url(#syRough)"><path d="M520 -20 L940 -20 L940 120 L430 300 Z" fill="#1c2a55"/><path d="M640 -20 L760 -20 L380 220 L330 210 Z" fill="#c9a24a" opacity=".85"/><path d="M-40 1380 L380 1250 L420 1300 L-40 1500 Z" fill="#c9a24a" opacity=".8"/><path d="M-40 1460 L520 1330 L560 1390 L-40 1640 Z" fill="#1c2a55"/><path d="M700 1500 L940 1380 L940 1460 L760 1560 Z" fill="#c9a24a" opacity=".7"/></g><g fill="#1c2a55" opacity=".5"><circle cx="820" cy="230" r="10"/><circle cx="770" cy="270" r="6"/><circle cx="860" cy="300" r="4"/><circle cx="60" cy="1180" r="8"/></g></svg>`;
+const SY_BGD=`<svg class="qbg" viewBox="0 0 900 1600" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="syRough2"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="9"/><feDisplacementMap in="SourceGraphic" scale="38"/></filter><radialGradient id="sySp"><stop offset="0" stop-color="#e7c873" stop-opacity=".55"/><stop offset="1" stop-color="#e7c873" stop-opacity="0"/></radialGradient></defs><circle cx="450" cy="760" r="420" fill="url(#sySp)"/><g filter="url(#syRough2)"><path d="M560 -20 L940 -20 L940 90 L470 260 Z" fill="#c9a24a" opacity=".75"/><path d="M-40 1420 L460 1290 L500 1350 L-40 1560 Z" fill="#c9a24a" opacity=".7"/></g><g fill="#e7c873">${Array.from({length:26},(_,i)=>`<circle cx="${(i*137)%900}" cy="${(i*263)%1600}" r="${2+(i%4)}" opacity="${.25+(i%5)/10}"/>`).join('')}</g></svg>`;
+const SY_CONF=`<svg class="qbg" viewBox="0 0 900 1600" preserveAspectRatio="none" aria-hidden="true" style="opacity:.9">${Array.from({length:40},(_,i)=>`<rect x="${(i*173)%880}" y="${380+(i*211)%900}" width="${8+i%3*4}" height="${16+i%4*4}" fill="${['#c9a24a','#1c2a55','#e7c873','#c0392b'][i%4]}" transform="rotate(${i*37} ${(i*173)%880} ${380+(i*211)%900})" opacity=".55"/>`).join('')}</svg>`;
+const syFt=()=>`<div class="qft"><img src="assets/emblem-s.webp" alt="">横浜国立大学野球部</div>`;
+const syRow=(r,nm,v,u)=>`<div class="qrr r${r}"><div class="qn">${r<=3?SY_CR(SY_CC[r-1]):''}<b>${r}</b></div><div class="qnm">${esc(nm)}</div><div class="qv">${esc(v)}<small>${esc(u)}</small></div></div>`;
+// 競技順位（1,2,2,4…）。n位までに入る人を全員（同率は全員）
+function syRank(A,key,n){const L=A.filter(x=>isFinite(x[key])).sort((a,b)=>b[key]-a[key]);const out=[];
+  for(let i=0;i<L.length;i++){const r=1+L.filter(x=>x[key]>L[i][key]+1e-9).length;if(r>n)break;out.push({...L[i],rank:r})}return out}
+
+// ---------- 自動ストーリー ----------
+function syW(L){const Ds=fbDates(L);if(!Ds.length)return null;const D=Ds[0];const dt=new Date(D);
+  const R=fbData(L,D);const prev=Ds[1]?fbData(L,Ds[1]).length:0;const today=+new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate());
+  if(D>=today&&R.length<prev*.8)return null; // 当日の入力途中は待つ
+  if(syNow()-D>4.5*864e5)return null;
+  const T=syRank(R.filter(r=>isFinite(r.d)&&r.d>0),'d',5).slice(0,6);if(!T.length)return null;
+  return {k:'w'+syDay(D+12*36e5)+'-'+T.map(r=>r.name+r.d).join(','),time:syMD(dt)+' 更新',html:`<div class="syk">${SY_BG}<div class="qkk">YNU STORY ／ 体重</div><div class="qtt">増加量<br>ランキング</div><div class="qdt">${syMD(dt)} 計測 ・ 前回の記録との差</div>
+   <div class="qrk">${T.map(r=>syRow(r.rank,sySp(r.name),'+'+r.d.toFixed(1),'kg')).join('')}</div><div class="qnt">体重そのものの数字は出していません</div>${syFt()}</div>`}}
+function syP(){const pw=pwParse();if(!pw)return null;const W=pw.weeks.filter(w=>w.L.length).pop();if(!W)return null;const sun=W.sun;
+  const done=!W.miss.length||syNow()>+sun+2.5*864e5;if(!done)return null;if(syNow()>+sun+8*864e5)return null;
+  const P=[];for(const x of W.L){P.push({n:x.p.lead,v:x.ld});if(x.p.mem)P.push({n:x.p.mem,v:x.md})}
+  const mx=Math.max(...P.map(p=>p.v));if(!(mx>0))return null;const top=P.filter(p=>p.v===mx);
+  const PR=syRank(W.L.map(x=>({nm:x.p.lead+(x.p.mem?'・'+x.p.mem:''),v:x.tot})),'v',3).slice(0,5);
+  const mon=new Date(sun.getFullYear(),sun.getMonth(),sun.getDate()-6);
+  return {k:'p'+W.k+'-'+W.L.length,time:syMD(sun)+'の週',html:`<div class="syk">${SY_BG}<div class="qkk">YNU STORY ／ ペアウェイト</div><div class="qtt">トレーニング<br>の鬼</div><div class="qdt">${syMD(mon)}〜${syMD(sun)} ・ ${W.L.length}ペア提出</div>
+   <div class="qoni"><div class="qbig">${mx}<small>日</small></div><div class="qwho">今週の実施日数 1位<b>${top.map(p=>esc(sySp(p.n))).join('<br>')}</b></div></div>
+   <div class="qsub">ペア合計</div><div class="qrk qp">${PR.map(r=>syRow(r.rank,r.nm,String(r.v),'日')).join('')}</div>${syFt()}</div>`}}
+const SY_MI=[['ベンチプレス1RM','ベンチプレス 1RM','kg'],['10メートル走','10m 走','秒・速い順'],['ジャンプ高','ジャンプ高','cm']];
+function syM(L){let Rs;try{Rs=fbmRounds(L)}catch(_){return null}if(!Rs||!Rs.length)return null;const rd=Rs[Rs.length-1];
+  if(!rd.d1||syNow()-rd.d1>21*864e5)return null;
+  const blk=[];let cnt=0;for(const [k,lab,u] of SY_MI){const A=(rd.R[k]||[]);cnt+=A.length;if(A.length<3)continue;const T=syRank(A,'s',3).slice(0,4);
+    blk.push(`<div class="qmi"><h3>${esc(lab)}<small>${esc(u)}</small></h3>${T.map(r=>`<div class="qmr${r.rank>1?' qo':''}"><i>${r.rank}</i><span>${esc(sySp(r.name))}</span><em>${esc(String(r.v))}</em></div>`).join('')}</div>`)}
+  if(!blk.length)return null;
+  return {k:'m'+rd.i+'-'+cnt,time:syMD(new Date(rd.d1))+' 更新',html:`<div class="syk">${SY_BG}<div class="qkk">YNU STORY ／ 計測</div><div class="qtt qs">計測ランキング</div><div class="qdt">${esc(rd.lb)} ・ ${syMD(new Date(rd.d1))} までの回答</div>
+   <div class="qms">${blk.join('')}</div><div class="qnt qpill">全16項目は「速報」の計測ランキングで</div>${syFt()}</div>`}}
+function syG(L){const out=[];const now=syNow();const all=L.filter(a=>{try{return !!c3Ach(a)}catch(_){return false}}).length;
+  for(const a of L){let x;try{x=c3Ach(a)}catch(_){x=null}if(!x||!a.w.length)continue;const last=a.w[a.w.length-1];if(x!==last)continue;if(now-(+x.d)>4*864e5)continue;
+    const im=c3Img(a.name);const no=c3Num(a.name);
+    const pic=im?`<img src="${bu(im)}" alt="">`:phHTML(a,'syph');
+    out.push({k:'g'+nk(a.name)+syDay(+x.d+12*36e5),time:syMD(x.d)+' 更新',html:`<div class="syk dk">${SY_BGD}<div class="qkk">YNU STORY ／ 目標体重</div><div class="qtt">目標体重<br>達成</div>
+     <div class="qgl">${no?`<div class="qno">${esc(no)}</div>`:''}${pic}</div><div class="qnew">NEW</div>
+     <div class="qgn"><b>${esc(sySp(a.name))}</b><div>${im?'3Dカード 解放 ・ ':''}現在の達成者 ${all}人</div></div>${syFt()}</div>`})}
+  return out}
+function syC(){const c=S.cal;if(!c||!c.P||!c.P.length)return null;let days;try{days=calStats(c)}catch(_){return null}
+  const full=days.filter(x=>x.n>=c.P.length&&x.n>0);const last=full[full.length-1];if(!last)return null;if(syNow()-(+last.d)>2.6*864e5)return null;
+  const rec=c.P.map(p=>({p,e:p.d.find(x=>+x.d===+last.d)})).filter(o=>o.e&&isFinite(o.p.tgt)&&o.p.tgt>0);const pct=rec.length?Math.round(rec.reduce((s,o)=>s+o.e.v/o.p.tgt,0)/rec.length*100):NaN;
+  const wk=days.filter(x=>x.n>0&&+x.d<=+last.d).slice(-7);const C=2*Math.PI*42;const fr=last.ok/Math.max(1,last.n);
+  return {k:'c'+syDay(+last.d+12*36e5)+'-'+last.ok,time:syMD(last.d)+' 更新',html:`<div class="syk">${SY_BG}<div class="qkk">YNU STORY ／ フィジカル強化指定</div><div class="qtt qs">摂取カロリー</div><div class="qdt">${syMD(last.d)} の結果 ・ チーム全体</div>
+   <div class="qcal"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#fff" stroke="#ddd6c6" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="#c9a24a" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C*fr).toFixed(1)} 999" transform="rotate(-90 50 50)"/></svg><div class="qc"><b>${last.ok}<small>/${last.n}</small></b><span>人が目標カロリー達成</span></div></div>
+   <div class="qkp"><div><small>平均摂取</small><b>${Math.round(last.avg).toLocaleString()}<small>kcal</small></b></div><div><small>目標に対して平均</small><b>${isFinite(pct)?pct:'—'}<small>%</small></b></div></div>
+   <div class="qsub" style="margin-top:5cqw;font-size:4.4cqw">この1週間の達成人数</div>
+   <div class="qwk">${wk.map((x,i)=>`<div class="${i===wk.length-1?'qlast':''}"><u>${x.ok}</u><i style="height:${Math.max(2,x.ok/Math.max(1,c.P.length)*80)}%"></i></div>`).join('')}</div>
+   <div class="qwkl">${wk.map(x=>`<span>${syMD(x.d)}</span>`).join('')}</div>${syFt()}</div>`}}
+function syB(){let I;try{I=bdInfo()}catch(_){I=null}if(!I||!I.today||!I.today.length)return null;const T=I.today;const td=syJ();const d=new Date(td.getUTCFullYear(),td.getUTCMonth(),td.getUTCDate());
+  const role=n=>(/[（(](.*?)[）)]/.exec(n)||[])[1]||'';const base=n=>String(n).replace(/[（(].*$/,'');
+  const av=r=>`<div class="qbda">${r.a?phHTML(r.a,'syph'):`<div>${esc([...base(r.name)][0]||'')}</div>`}</div>`;
+  const one=T.length===1;const nx=I.next&&I.next.length?`<div class="qbdx">次の誕生日 ・ ${I.next[0].m}/${I.next[0].d}<b>${I.next.slice(0,3).map(r=>esc(sySp(base(r.name)))).join(' ・ ')}</b></div>`:'';
+  return {k:'b'+syDay()+'-'+T.map(r=>nk(r.name)).join(','),time:syMD(d),html:`<div class="syk">${SY_BG}${SY_CONF}<div class="qkk">HAPPY BIRTHDAY</div><div class="qtt qs">今日の誕生日</div><div class="qdt">${syMDW(d)}</div>
+   ${one?av(T[0]):`<div class="qbds">${T.slice(0,3).map(av).join('')}</div>`}
+   <div class="qbdn">${T.map(r=>esc(sySp(base(r.name)))).join('<br>')}</div>${T.some(r=>role(r.name))?`<div class="qbdr">${esc([...new Set(T.map(r=>role(r.name)||'選手'))].join('・'))}</div>`:''}
+   <div class="qbdm">おめでとうございます！</div>${nx}${syFt()}</div>`}}
+function syL(){const A=Object.entries(S.ST||{}).map(([n,s])=>({n,v:s&&s.cur||0})).filter(x=>x.v>=2);if(A.length<3)return null;const T=syRank(A,'v',5).slice(0,6);const d=new Date();
+  return {k:'l'+syDay(),time:syMD(d)+' 更新',html:`<div class="syk">${SY_BG}<div class="qkk">YNU STORY ／ ログイン</div><div class="qtt qs">連続ログイン</div><div class="qdt">${syMD(d)} 時点 ・ 何日続けてカルテを開いたか</div>
+   <div class="qrk">${T.map(r=>syRow(r.rank,sySp(r.n),String(r.v),'日')).join('')}</div><div class="qnt">7日で「一週間皆勤」・14日で「習慣の鬼」の称号</div>${syFt()}</div>`}}
+// 天気（Open-Meteo・横浜。端末から直接取得、2時間キャッシュ）
+const SY_WX={d:null,busy:false};
+function syWxLoad(){try{const c=JSON.parse(lsG('ynu-syw')||'null');if(c&&c.day===syDay()&&syNow()-c.t<2*36e5){SY_WX.d=c;return}}catch(_){}
+  if(SY_WX.busy)return;SY_WX.busy=true;
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=35.4437&longitude=139.638&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=1')
+   .then(r=>r.json()).then(j=>{const D=j&&j.daily;if(!D||!D.time)return;const c={day:syDay(),t:syNow(),code:+D.weather_code[0],hi:Math.round(D.temperature_2m_max[0]),lo:Math.round(D.temperature_2m_min[0]),pp:+(D.precipitation_probability_max||[0])[0]||0};
+     lsS('ynu-syw',JSON.stringify(c));SY_WX.d=c;syBar(true)}).catch(()=>{}).finally(()=>{SY_WX.busy=false})}
+function syX(){const w=SY_WX.d;if(!w||w.day!==syDay())return null;const c=w.code;
+  const kind=c>=71&&c<=77||c===85||c===86?'snow':(c>=51&&c<=67)||(c>=80&&c<=82)||c>=95?'rain':c>=2?'cloud':'sun';
+  let tag,cls,tips;
+  if(w.hi>=31){tag='熱中症 警戒';cls='qhot';tips=['練習前から水分と塩分をこまめに','20〜30分ごとに日陰で休憩を','頭痛・めまい・吐き気はすぐ指導者へ']}
+  else if(w.hi>=28){tag='熱中症 注意';cls='qhot';tips=['のどが渇く前に水分補給','休憩は日陰で、帽子を忘れずに','練習後は体を冷やしてから帰る']}
+  else if(kind==='rain'||kind==='snow'||w.pp>=60){tag=kind==='snow'?'雪の日':'雨の予報';cls='qrain';tips=['室内メニューの準備をしておく','濡れた体はすぐ拭いて冷やさない','足元のすべりに注意']}
+  else if(w.lo<=5||w.hi<=10){tag='寒さ注意';cls='';tips=[`朝は${w.lo}℃。アップを長めにして、体が温まってから全力で`,'首・手首・足首を冷やさない。練習後はすぐ着替える','寒くても汗はかく。練習の前後に水分を']}
+  else{tag='良いコンディション';cls='qgood';tips=['気温差に合わせて重ね着で調整','練習の前後に水分補給を','しっかり食べて、しっかり寝る']}
+  const td=syJ();const d=new Date(td.getUTCFullYear(),td.getUTCMonth(),td.getUTCDate());
+  return {k:'x'+syDay(),time:syMD(d),icon:kind,html:`<div class="syk">${SY_BG}<div class="qkk">YNU STORY ／ コンディション</div><div class="qtt qs">今日の横浜</div><div class="qdt">${syMDW(d)}${w.pp?` ・ 降水確率 ${w.pp}%`:''}</div>
+   <div class="qwxh">${SY_IC[kind]}<div><div class="qwxt"><span>最高</span>${w.hi}<small>℃</small></div><div class="qwxt qlo"><span>最低</span>${w.lo}<small>℃</small></div></div></div>
+   <div class="qwxg ${cls}">${tag}</div><div class="qwxp">${tips.map(t=>`<div><i>●</i>${esc(t)}</div>`).join('')}</div>${syFt()}</div>`}}
+let SYA={key:null,v:[]};
+function syAuto(){const L=players();const key=[S.main,S.fr,S.PL,S.ST,S.cal,S.BD,S.C3,S.pr,S.pw,L.length,SY_WX.d,syDay()];
+  if(SYA.key&&SYA.key.every((x,i)=>x===key[i]))return SYA.v;
+  const G=[];const add=(id,ic,lab,f)=>{let r;try{r=f()}catch(e){r=null}if(!r)return;const segs=Array.isArray(r)?r:[r];if(segs.length)G.push({id:'a:'+id,auto:1,icon:segs[0].icon||ic,label:lab,segs:segs.map(s=>({...s,cat:'自動更新'}))})};
+  add('x','sun','天気',syX);add('w','crown','体重',()=>syW(L));add('p','db','ペアウェイト',syP);add('m','bars','計測',()=>syM(L));
+  add('g','star','目標達成',()=>syG(L));add('c','fire','カロリー',syC);add('b','cake','誕生日',syB);add('l','streak','連続ログイン',syL);
+  SYA={key,v:G};return G}
+
+// ---------- 部員の投稿 ----------
+function syPosts(){const out=[];const now=syNow();
+  for(const [k,d] of Object.entries(S.RM||{})){if(!/^st-/.test(k)||!d||d.k!=='st'||!d.n||!Array.isArray(d.f)||!d.f.length)continue;
+    const t=Date.parse(d.at||'');if(!isFinite(t)||now-t>=SY_TTL||t>now+36e5)continue;if(!syIsPoster(d.n))continue;out.push({...d,key:k,t})}
+  return out.sort((a,b)=>a.t-b.t)}
+const syAgo=t=>{const m=Math.max(0,Math.round((syNow()-t)/6e4));return m<1?'たった今':m<60?`${m}分前`:`${Math.floor(m/60)}時間前`};
+function syUser(){const P=syPosts();const by={};for(const p of P){const n=SY_POST.find(x=>nk(x)===nk(p.n))||p.n;(by[n]=by[n]||[]).push(p)}
+  return Object.entries(by).map(([n,L])=>({id:'u:'+n,name:n,last:L[L.length-1].t,segs:L.map(p=>({k:p.key,post:p,time:syAgo(p.t),cat:p.c||'その他'}))})).sort((a,b)=>b.last-a.last)}
+function syGroups(){const U=syUser();const me=syCanPost()?U.find(g=>nk(g.name)===nk(syMe())):null;
+  return [...(me?[me]:[]),...syAuto(),...U.filter(g=>g!==me)]}
+const syGSeen=g=>g.segs.every(s=>sySeen(s.k));
+
+// ---------- ホームの丸いアイコン ----------
+let SYB='';
+function syBar(force){const home=document.getElementById('home');if(!home)return;let el=document.getElementById('stbar');
+  if(!el){el=document.createElement('div');el.id='stbar';el.setAttribute('role','list');el.setAttribute('aria-label','ストーリー');home.insertBefore(el,home.firstChild);
+    el.addEventListener('click',syBarClick)}
+  if(!SY_WX.d)syWxLoad();
+  const G=syGroups();const can=syCanPost();const meG=can?G.find(g=>g.id==='u:'+syMe()):null;
+  let h='';
+  if(can)h+=`<button type="button" class="syc${meG?(syGSeen(meG)?' seen':''):' empty'}" data-sy="${meG?'u:'+esc(syMe()):'+'}" aria-label="${meG?'あなたのストーリー':'ストーリーを追加'}"><div class="syr"><div class="syi">${syFace(syMe())}</div></div><span class="syplus" data-sy="+">+</span></button>`;
+  for(const g of G){if(meG&&g===meG)continue;
+    const inner=g.auto?SY_IC[g.icon]||'':syFace(g.name);
+    h+=`<button type="button" class="syc${syGSeen(g)?' seen':''}" data-sy="${esc(g.id)}" aria-label="${esc(g.auto?g.label:g.name+'さんのストーリー')}"><div class="syr"><div class="syi">${inner}</div></div></button>`}
+  if(!force&&h===SYB)return;SYB=h;el.innerHTML=h;el.hidden=!h}
+function syBarClick(e){const b=e.target.closest('[data-sy]');if(!b)return;const id=b.dataset.sy;
+  if(id==='+'||e.target.classList.contains('syplus')){syCompose();return}syOpen(id)}
+
+// ---------- 全画面ビュー ----------
+const SYV={Q:[],qi:0,si:0,t0:0,el:0,dur:SY_DUR,paused:false,held:false,pt:0,raf:0,root:null,vid:null,wait:false};
+function syOpen(id){SYA.key=null;const G=syGroups();const qi=G.findIndex(g=>g.id===id);if(qi<0)return;
+  SYV.Q=G;SYV.qi=qi;SYV.si=Math.max(0,G[qi].segs.findIndex(s=>!sySeen(s.k)));
+  const o=document.createElement('div');o.className='syv';o.setAttribute('role','dialog');o.setAttribute('aria-label','ストーリー');
+  o.innerHTML=`<div class="syf"><div class="sybars"></div><div class="syh"></div><div class="syst"></div><div class="syft"></div></div>`;
+  document.body.appendChild(o);document.body.style.overflow='hidden';SYV.root=o;syWire(o);syShow();
+  try{history.pushState({sy:1},'')}catch(_){}}
+function syClose(fromPop){const o=SYV.root;if(!o)return;cancelAnimationFrame(SYV.raf);if(SYV.vid){try{SYV.vid.pause()}catch(_){}}SYV.vid=null;o.remove();SYV.root=null;document.body.style.overflow='';syFlush();syBar(true);
+  if(!fromPop){try{if(history.state&&history.state.sy)history.back()}catch(_){}}}
+addEventListener('popstate',()=>{if(SYV.root)syClose(true)});
+const sySeg=()=>{const g=SYV.Q[SYV.qi];return g&&g.segs[SYV.si]};
+function syHead(g,s){const adm=S.own;const mine=!g.auto&&syCanPost()&&nk(g.name)===nk(syMe());
+  const av=g.auto?SY_IC[g.icon]||'':syFace(g.name);const nm=g.auto?'YNU速報・'+g.label:g.name;
+  return `<div class="sya">${av}</div><b>${esc(nm)}</b><small>${esc(s.time||'')}</small>${mine?'<button type="button" class="sydel" data-a="del">削除</button>':''}${adm&&!g.auto?'<button type="button" class="sydel adm" data-a="adel">管理者として削除</button>':''}<button type="button" class="syx" data-a="x" aria-label="閉じる">×</button>`}
+function syShow(){const o=SYV.root;if(!o)return;const g=SYV.Q[SYV.qi];const s=sySeg();if(!g||!s){syClose();return}
+  cancelAnimationFrame(SYV.raf);if(SYV.vid){try{SYV.vid.pause()}catch(_){}SYV.vid=null}
+  o.querySelector('.sysh')&&o.querySelector('.sysh').remove();o.querySelector('.sycf')&&o.querySelector('.sycf').remove();o.querySelector('.symute')&&o.querySelector('.symute').remove();
+  SYV.paused=false;SYV.held=false;o.classList.remove('sy-hold');
+  o.querySelector('.sybars').innerHTML=g.segs.map((_,i)=>`<i><b style="width:${i<SYV.si?100:0}%"></b></i>`).join('');
+  o.querySelector('.syh').innerHTML=syHead(g,s);
+  const st=o.querySelector('.syst');const mine=!g.auto&&syCanPost()&&nk(g.name)===nk(syMe());
+  const rx=!S.own&&!mine&&!!syMe();const my=syMyRx(s.k);
+  o.querySelector('.syft').innerHTML=`<span class="sychip">${esc(g.auto?'自動更新':'#'+(s.cat||''))}</span>${g.auto?'':'<span class="qsym">24時間で消えます</span>'}${S.own?`<button type="button" class="syseen" data-a="seen">見た人 ${sySeenBy(s.k).length}人</button>`:rx?`<span class="syrx">${SY_RX.map(r=>`<button type="button" data-rx="${r}" class="${my===r?'qon':''}" aria-label="${r}を送る">${r}</button>`).join('')}</span>`:''}`;
+  SYV.dur=SY_DUR;SYV.wait=false;
+  if(g.auto){st.innerHTML=s.html}
+  else{const p=s.post;st.innerHTML=`<div class="syup"><div class="syload" style="position:absolute;inset:0;display:grid;place-items:center">読み込み中…</div><div class="qcap">${esc(p.cap||'')}</div></div>`;SYV.wait=true;syMedia(p,st.firstChild)}
+  syMark(s.k);SYV.t0=performance.now();SYV.el=0;syTick()}
+async function syMedia(p,box){const k=p.key;try{
+    if(p.m==='v'){const parts=[];for(const id of p.f){const b=await blobOf(id);if(!b)throw new Error('nf');parts.push(b)}
+      if(!SYV.root||sySeg().k!==k)return;const url=URL.createObjectURL(new Blob(parts,{type:p.mt||'video/mp4'}));
+      const v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';v.src=url;
+      box.querySelector('.syload').replaceWith(v);SYV.vid=v;
+      v.addEventListener('loadedmetadata',()=>{if(isFinite(v.duration)&&v.duration>0)SYV.dur=Math.min(SY_VSEC,v.duration)*1000});
+      v.addEventListener('ended',()=>{if(SYV.vid===v)syNext()});
+      const go=()=>{SYV.wait=false;SYV.t0=performance.now();SYV.el=0};
+      v.addEventListener('playing',go,{once:true});
+      try{await v.play()}catch(_){v.muted=true;try{await v.play()}catch(__){}const m=document.createElement('button');m.type='button';m.className='symute';m.textContent='🔇 タップで音を出す';m.dataset.a='mute';SYV.root&&SYV.root.querySelector('.syf').appendChild(m)}
+    }else{const b=await blobOf(p.f[0]);if(!b)throw new Error('nf');if(!SYV.root||sySeg().k!==k)return;const im=new Image();im.alt='';im.src=URL.createObjectURL(b);await im.decode().catch(()=>{});box.querySelector('.syload').replaceWith(im);SYV.wait=false;SYV.t0=performance.now();SYV.el=0}
+  }catch(_){const l=box.querySelector('.syload');if(l)l.textContent='読み込めませんでした';SYV.wait=false;SYV.t0=performance.now();SYV.el=0}}
+function syTick(){cancelAnimationFrame(SYV.raf);const f=now=>{if(!SYV.root)return;
+    if(!SYV.paused&&!SYV.wait){let p;if(SYV.vid&&isFinite(SYV.vid.duration)&&SYV.vid.duration>0)p=Math.min(1,SYV.vid.currentTime*1000/SYV.dur);else p=Math.min(1,(SYV.el+(now-SYV.t0))/SYV.dur);
+      const b=SYV.root.querySelectorAll('.sybars b')[SYV.si];if(b)b.style.width=(p*100)+'%';if(p>=1&&!(SYV.vid&&!SYV.vid.ended&&SYV.vid.currentTime*1000<SYV.dur-50)){syNext();return}}
+    else SYV.t0=now;SYV.raf=requestAnimationFrame(f)};SYV.raf=requestAnimationFrame(f)}
+function syNext(){const g=SYV.Q[SYV.qi];if(g&&SYV.si<g.segs.length-1){SYV.si++;return syShow()}if(SYV.qi<SYV.Q.length-1){SYV.qi++;SYV.si=0;return syShow()}syClose()}
+function syPrev(){if(SYV.si>0){SYV.si--;return syShow()}if(SYV.qi>0){SYV.qi--;SYV.si=0;return syShow()}syShow()}
+function syPause(on){if(on===SYV.paused)return;if(on){SYV.paused=true;SYV.el+=performance.now()-SYV.t0;if(SYV.vid)try{SYV.vid.pause()}catch(_){}}
+  else{SYV.paused=false;SYV.t0=performance.now();if(SYV.vid)SYV.vid.play().catch(()=>{})}}
+function syWire(o){
+  // 長押ししている間は止まる（指を離すと続きから）。短いタップだけ前後に移る
+  o.addEventListener('pointerdown',e=>{if(e.target.closest('button,.sysh,.sycf'))return;SYV.pt=performance.now();if(!SYV.paused){syPause(true);SYV.held=true;o.classList.add('sy-hold')}});
+  const rel=()=>{if(SYV.held){SYV.held=false;o.classList.remove('sy-hold');syPause(false)}};
+  o.addEventListener('pointercancel',rel);o.addEventListener('contextmenu',e=>e.preventDefault());
+  o.addEventListener('pointerup',e=>{const b=e.target.closest('button');
+    if(b){const a=b.dataset.a;
+      if(b.dataset.rx){syReact(b);return}
+      if(a==='x'){syClose();return}
+      if(a==='mute'&&SYV.vid){SYV.vid.muted=false;SYV.vid.play().catch(()=>{});b.remove();return}
+      if(a==='seen'){syPause(true);sySheet();return}
+      if(a==='shx'){o.querySelector('.sysh').remove();syPause(false);return}
+      if(a==='del'||a==='adel'){syPause(true);const s=sySeg();const g=SYV.Q[SYV.qi];
+        syConfirm(a==='del'?'このストーリーを削除しますか？':`${g.name}さんのストーリーを削除しますか？`,a==='del'?'削除すると元に戻せません。':'管理者として削除します。本人とほかの部員の画面からも消えます。',()=>syDelete(s.post));return}
+      if(a==='cfn'){o.querySelector('.sycf').remove();syPause(false);return}
+      return}
+    if(e.target.closest('.sysh,.sycf'))return;
+    const long=performance.now()-SYV.pt>250;const was=SYV.held;rel();if(!was&&SYV.paused)return;if(long)return;
+    const r=o.querySelector('.syf').getBoundingClientRect();(e.clientX-r.left<r.width*.33)?syPrev():syNext()});
+  o.addEventListener('keydown',e=>{if(e.key==='Escape')syClose()});
+  document.addEventListener('keydown',syKey)}
+function syKey(e){if(!SYV.root){document.removeEventListener('keydown',syKey);return}if(e.key==='Escape')syClose();else if(e.key==='ArrowRight')syNext();else if(e.key==='ArrowLeft')syPrev()}
+function syToast(t){const f=SYV.root&&SYV.root.querySelector('.syf');if(!f)return;let el=f.querySelector('.sytoast');if(!el){el=document.createElement('div');el.className='sytoast';f.appendChild(el)}el.textContent=t;clearTimeout(el._t);el._t=setTimeout(()=>el.remove(),2200)}
+function syConfirm(a,b,ok){const f=SYV.root.querySelector('.syf');const c=document.createElement('div');c.className='sycf';c.innerHTML=`<div>${esc(a)}<small>${esc(b)}</small><p><button type="button" data-a="cfn">やめる</button><button type="button" class="qr" data-cf="1">削除する</button></p></div>`;
+  c.querySelector('[data-cf]').addEventListener('click',async ev=>{ev.stopPropagation();ev.target.disabled=true;ev.target.textContent='削除中…';await ok()});f.appendChild(c)}
+async function syDelete(p){try{await S.db.doc('roadmaps/'+p.key).delete();SYA.key=null;const g=SYV.Q[SYV.qi];g.segs.splice(SYV.si,1);
+    if(!g.segs.length){SYV.Q.splice(SYV.qi,1);SYV.si=0;if(SYV.qi>=SYV.Q.length){syClose();return}}else if(SYV.si>=g.segs.length)SYV.si=g.segs.length-1;syShow();syToast('削除しました')}
+  catch(_){const c=SYV.root&&SYV.root.querySelector('.sycf');if(c)c.remove();syToast('削除できませんでした。電波の良い所でもう一度');syPause(false)}}
+
+// ---------- 見た記録・リアクション（roadmaps/sv-{端末ID}） ----------
+let SYPEND=null,SYT=0;
+const syMyDoc=()=>{const d=S.RM&&S.RM['sv-'+S.uid];return d&&d.k==='sv'?d:null};
+function syMyRx(k){const d=SYPEND||syMyDoc();const e=d&&d.v&&d.v[k];return e&&e[1]||''}
+function syMark(k,rx){syMarkLocal(k);if(S.own||!syMe()||!S.uid)return;const cur=SYPEND||syMyDoc()||{k:'sv',v:{}};
+  const v={...(cur.v||{})};const old=v[k];if(old&&rx===undefined)return;v[k]=[old?old[0]:new Date().toISOString(),rx===undefined?(old?old[1]:''):rx];
+  const lim=syNow()-4*864e5;for(const x in v)if(Date.parse(v[x][0])<lim)delete v[x];
+  SYPEND={k:'sv',n:syMe(),v};clearTimeout(SYT);SYT=setTimeout(syFlush,2500)}
+function syFlush(){clearTimeout(SYT);if(!SYPEND)return;const d=SYPEND;SYPEND=null;S.db.doc('roadmaps/sv-'+S.uid).set(d).catch(()=>{SYPEND=SYPEND||d})}
+addEventListener('pagehide',()=>{try{syFlush()}catch(_){}});
+function syReact(b){const s=sySeg();if(!s)return;const r=b.dataset.rx;const now=syMyRx(s.k)===r?'':r;syMark(s.k,now);
+  SYV.root.querySelectorAll('.syrx button').forEach(x=>x.classList.toggle('qon',x.dataset.rx===now));
+  if(now){const f=document.createElement('div');f.className='syfly';f.textContent=r;const br=b.getBoundingClientRect(),pr=SYV.root.querySelector('.syf').getBoundingClientRect();f.style.left=(br.left-pr.left)+'px';f.style.top=(br.top-pr.top-10)+'px';SYV.root.querySelector('.syf').appendChild(f);setTimeout(()=>f.remove(),1200);syToast(r+' を送りました（相手には名前も数も出ません）')}}
+function sySeenBy(k){const by={};for(const [id,d] of Object.entries(S.RM||{})){if(!/^sv-/.test(id)||!d||d.k!=='sv'||!d.n||!d.v||!d.v[k])continue;const e=d.v[k];const o=by[nk(d.n)];
+    if(!o||e[0]<o.at)by[nk(d.n)]={n:d.n,at:e[0],rx:(o&&o.rx)||e[1]||''};else if(e[1]&&!o.rx)o.rx=e[1]}
+  return Object.values(by).sort((a,b)=>String(b.at).localeCompare(String(a.at)))}
+function sySheet(){const s=sySeg();const L=sySeenBy(s.k);const f=SYV.root.querySelector('.syf');const h=document.createElement('div');h.className='sysh';
+  h.innerHTML=`<div class="qshh">見た人 ${L.length}人 ・ リアクション ${L.filter(x=>x.rx).length}<small>／ 新しい順</small><button type="button" data-a="shx" aria-label="閉じる">×</button></div><div class="qshn">管理者だけに表示。部員にも投稿した本人にも、名前・人数は出ません</div>
+   <div class="qshl">${L.length?L.map(x=>`<div><i>${syFace(x.n)}</i>${esc(x.n)}${x.rx?`<b>${esc(x.rx)}</b>`:''}<span>${esc(syAgo(Date.parse(x.at)))}</span></div>`).join(''):'<div class="qshe">まだ誰も見ていません</div>'}</div>`;
+  f.appendChild(h)}
+
+// ---------- 投稿（4人だけ） ----------
+const SYC={file:null,url:'',kind:'',cat:'',cap:'',msg:'',busy:false,dur:0};
+function syCompose(){if(!syCanPost())return;Object.assign(SYC,{file:null,url:'',kind:'',cat:'',cap:'',msg:'',busy:false,dur:0});
+  const o=document.createElement('div');o.className='sycp';o.id='sycp';document.body.appendChild(o);document.body.style.overflow='hidden';syCDraw();
+  o.addEventListener('click',syCClick);o.addEventListener('change',syCChange);o.addEventListener('input',e=>{if(e.target.id==='sytx')SYC.cap=e.target.value})}
+function syCClose(){const o=document.getElementById('sycp');if(o)o.remove();if(SYC.url)URL.revokeObjectURL(SYC.url);document.body.style.overflow=SYV.root?'hidden':''}
+function syCDraw(){const o=document.getElementById('sycp');if(!o)return;const ok=SYC.file&&SYC.cat&&!SYC.busy;
+  const pv=SYC.file?(SYC.kind==='v'?`<video src="${SYC.url}" playsinline muted loop autoplay></video>`:`<img src="${SYC.url}" alt="">`):`<b>＋ 写真・動画を選ぶ</b><span>動画は${SY_VSEC}秒・25MBまで</span>`;
+  o.innerHTML=`<div><div class="qcph"><button type="button" data-c="x">キャンセル</button><span>ストーリーに追加</span><span style="min-width:70px"></span></div>
+   <div class="qcpb"><label class="qpick">${pv}<input type="file" id="syfile" accept="image/*,video/*" hidden></label>${SYC.file?'<button type="button" data-c="re" style="background:none;border:0;color:#9fb0cf;font-size:12.5px;text-decoration:underline;cursor:pointer">選び直す</button>':''}
+   <div class="qcpl">何についての投稿？（フィジカル強化の内容だけ）</div><div class="qchips">${SY_CATS.map(c=>`<button type="button" data-cat="${c}" class="${c===SYC.cat?'qon':''}">${c}</button>`).join('')}</div>
+   <div class="qcpl">ひとこと（40字まで）</div><textarea id="sytx" maxlength="40" placeholder="例：今日はベンチ 5×5。フォーム重視">${esc(SYC.cap)}</textarea>
+   <div class="qrule">・24時間で自動的に消えます　・ほかの部員の顔が写るときは本人にひとこと確認を　・体重の数字は書かない</div>
+   ${SYC.msg?`<div class="qerr">${esc(SYC.msg)}</div>`:''}<button type="button" class="qgo" data-c="pv" ${ok?'':'disabled'}>プレビューを見る</button></div></div>`}
+function syCClick(e){const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c==='x'){syCClose();return}
+  if(b.dataset.c==='re'){document.getElementById('syfile').click();return}
+  if(b.dataset.cat){SYC.cat=b.dataset.cat;syCDraw();return}
+  if(b.dataset.c==='pv'){syPreview();return}}
+async function syCChange(e){if(e.target.id!=='syfile')return;const f=e.target.files&&e.target.files[0];if(!f)return;SYC.msg='';
+  const isV=/^video\//.test(f.type)||/\.(mov|mp4|m4v|webm)$/i.test(f.name||'');
+  if(isV){if(f.size>SY_VMAX){SYC.msg=`動画が大きすぎます（${(f.size/1048576).toFixed(0)}MB）。25MBまで・${SY_VSEC}秒までにしてください`;syCDraw();return}
+    const url=URL.createObjectURL(f);const d=await new Promise(ok=>{const v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>ok(v.duration);v.onerror=()=>ok(NaN);v.src=url});
+    if(isFinite(d)&&d>SY_VSEC+0.5){URL.revokeObjectURL(url);SYC.msg=`動画は${SY_VSEC}秒までです（いまは${Math.round(d)}秒）`;syCDraw();return}
+    if(SYC.url)URL.revokeObjectURL(SYC.url);Object.assign(SYC,{file:f,url,kind:'v',dur:d})}
+  else{if(SYC.url)URL.revokeObjectURL(SYC.url);Object.assign(SYC,{file:f,url:URL.createObjectURL(f),kind:'p'})}
+  syCDraw()}
+function syPreview(){const o=document.createElement('div');o.className='sypv';const med=SYC.kind==='v'?`<video src="${SYC.url}" playsinline autoplay loop></video>`:`<img src="${SYC.url}" alt="">`;
+  o.innerHTML=`<div class="syf"><div class="qlb">プレビュー（まだ投稿されていません）</div><div class="syst"><div class="syup">${med}<div class="qcap">${esc(SYC.cap)}</div></div></div>
+   <div class="syft" style="bottom:70px;background:none"><span class="sychip">#${esc(SYC.cat)}</span><span class="qsym">24時間で消えます</span></div>
+   <div class="qbt"><button type="button" class="qb1" data-p="back">戻って直す</button><button type="button" class="qb2" data-p="go">この内容で投稿</button></div></div>`;
+  document.body.appendChild(o);
+  o.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p==='back'){o.remove();return}
+    if(b.dataset.p==='go'){if(SYC.busy)return;SYC.busy=true;const B=o.querySelectorAll('button');B.forEach(x=>x.disabled=true);
+      try{await syUpload(t=>{b.textContent=t});o.remove();syCClose();syBar(true);const me=syMe();setTimeout(()=>syOpen('u:'+(SY_POST.find(x=>nk(x)===nk(me))||me)),50)}
+      catch(err){SYC.busy=false;B.forEach(x=>x.disabled=false);b.textContent='この内容で投稿';const l=o.querySelector('.qlb');l.textContent='投稿できませんでした。電波の良い所でもう一度お試しください';}}})}
+async function syUpload(prog){const f=SYC.file;let ids=[],mt='';
+  if(SYC.kind==='p'){prog('写真を送っています…');const b=await imgBlob(f,1440);ids=[(await S.up.upload(b)).id];mt='image/jpeg'}
+  else{mt=f.type||'video/mp4';const n=Math.ceil(f.size/SY_CHUNK);for(let i=0;i<n;i++){prog(`動画を送っています… ${i+1}/${n}`);const part=f.slice(i*SY_CHUNK,Math.min(f.size,(i+1)*SY_CHUNK),mt);ids.push((await S.up.upload(part)).id)}}
+  prog('仕上げています…');const id='st-'+[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(36).padStart(2,'0')).join('').slice(0,12);
+  const doc={k:'st',n:syMe(),c:SYC.cat,cap:String(SYC.cap||'').trim().slice(0,40),m:SYC.kind,f:ids,mt,at:new Date().toISOString(),u:S.uid};
+  await S.db.doc('roadmaps/'+id).set(doc);syMarkLocal(id);SYA.key=null}
+
+window.__sy={get SYV(){return SYV},syOpen,syNext,syClose,syGroups,syAuto,get M(){try{return fbmRounds(players())}catch(e){return String(e)}}};
+{const _r=render;render=function(){_r.apply(this,arguments);try{syBar()}catch(e){console.warn('story',e)}}}
+// /SY-JS
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
 const pwN=v=>String(v||'').normalize('NFKC').replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s　]/g,'');
