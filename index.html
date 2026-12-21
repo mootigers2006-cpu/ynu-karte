@@ -5046,9 +5046,12 @@ const syPl=n=>players(true).find(a=>nk(a.name)===nk(n))||null;
 const syFace=(n,cls)=>{const a=syPl(n);if(a)return phHTML(a,cls||'syph');return `<div class="${cls||'syph'}">${esc([...String(n||'').replace(/[（(].*$/,'')][0]||'')}</div>`};
 const sySp=n=>{const a=nk(n);return a.length>=4?a.slice(0,2)+' '+a.slice(2):a.length===3?a.slice(0,1)+' '+a.slice(1):a};
 // 見た記録（このブラウザ）
-let SYSEEN={};try{SYSEEN=JSON.parse(lsG('ynu-sys')||'{}')||{}}catch(_){SYSEEN={}}
-const sySeen=k=>!!SYSEEN[k];
-function syMarkLocal(k){if(SYSEEN[k])return;SYSEEN[k]=syNow();const lim=syNow()-30*864e5;for(const x in SYSEEN)if(SYSEEN[x]<lim)delete SYSEEN[x];lsS('ynu-sys',JSON.stringify(SYSEEN))}
+// 見た記録はこの端末（ynu-sys）＋自分の閲覧記録（sv）の両方を見る。
+// 読み込みは初めて使うときに（このスクリプトは lsG より先に動くので、最初に読むと毎回空になっていた＝12/22の不具合）
+let SYSEEN=null;
+function sySS(){if(SYSEEN)return SYSEEN;try{SYSEEN=JSON.parse(localStorage.getItem('ynu-sys')||'{}')||{}}catch(_){SYSEEN={}}return SYSEEN}
+const sySeen=k=>{if(sySS()[k])return true;try{const d=syMyDoc();return !!(d&&d.v&&d.v[k])}catch(_){return false}};
+function syMarkLocal(k){const SYSEEN=sySS();if(SYSEEN[k])return;SYSEEN[k]=syNow();const lim=syNow()-30*864e5;for(const x in SYSEEN)if(SYSEEN[x]<lim)delete SYSEEN[x];try{localStorage.setItem('ynu-sys',JSON.stringify(SYSEEN))}catch(_){}}
 
 // ---------- アイコン・背景 ----------
 const SY_CR=c=>`<svg viewBox="0 0 100 70"><path d="M8 62 L4 18 L28 38 L50 6 L72 38 L96 18 L92 62 Z" fill="${c}" opacity=".9"/><circle cx="4" cy="16" r="5" fill="${c}"/><circle cx="50" cy="5" r="5" fill="${c}"/><circle cx="96" cy="16" r="5" fill="${c}"/></svg>`;
