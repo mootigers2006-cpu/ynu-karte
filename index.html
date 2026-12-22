@@ -5186,6 +5186,8 @@ let SYB='';
 function syBar(force){const home=document.getElementById('home');if(!home)return;let el=document.getElementById('stbar');
   if(!el){el=document.createElement('div');el.id='stbar';el.setAttribute('role','list');el.setAttribute('aria-label','ストーリー');home.insertBefore(el,home.firstChild);
     el.addEventListener('click',syBarClick)}
+  // 置き場所：YNUサロンのボタンのすぐ上（もとさん12/22）。ボタンが無いときはホームの先頭
+  {const an=home.querySelector('.ysl');if(an&&el.nextElementSibling!==an)an.parentNode.insertBefore(el,an)}
   if(!SY_WX.d)syWxLoad();
   const G=syGroups();const can=syCanPost();const meG=can?G.find(g=>g.id==='u:'+syMe()):null;
   let h='';
