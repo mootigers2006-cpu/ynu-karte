@@ -5630,45 +5630,50 @@ $('#src').addEventListener('change',e=>{S.src=e.target.value;pickMain();render()
  addEventListener('hashchange',()=>setTimeout(mark,0));mark();})();
 /* segtop-end */
 boot();
-// ===== 元日スペシャル（日本時間 2027/1/1 0:00〜23:59 の1日だけ。1/2 0:00 に自動で終わる） gt-start
-// 判定は gtDay() の1か所だけ。確認用（管理者の端末だけ）：?gt=1&season=ny で日付に関係なく表示。確認しても当日の自動再生・おみくじは消費しない
-const GT={DAY:'2027-01-01',KEY:'ynu-gt27',on:false,play:false,DUR:11.2};
+// ===== 元日スペシャル（日本時間 2027/1/1 の1日だけ。おみくじだけは 1/1〜1/5 の5日間、1人1回） gt-start
+// 日付の判定は gtIs（元日の演出）と gtOn5（おみくじ）。確認用（管理者の端末だけ）：?gt=1&season=ny で日付に関係なく表示。確認しても当日の自動再生・おみくじは消費しない
+const GT={DAY:'2027-01-01',OMI:'2027-01-05',KEY:'ynu-gt27',on:false,play:false,DUR:11.2};
 const gtDay=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10); // 端末の地域設定に関係なく日本時間の日付
 const gtAdm=()=>{try{return !!localStorage.getItem('ynu-auth-a')||(JSON.parse(localStorage.getItem('ynu-auth')||'null')||{}).r==='a'}catch(_){return false}};
 const gtForce=new URLSearchParams(location.search).get('gt')==='1'&&gtAdm();if(gtForce&&gtDay()!==GT.DAY)GT.KEY='ynu-gt27t';
 const gtIs=()=>gtForce||gtDay()===GT.DAY;
+const gtOn5=()=>{const d=gtDay();return gtForce||(d>=GT.DAY&&d<=GT.OMI)};
 const gtLS={g:k=>{try{return localStorage.getItem(k)}catch(_){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}};
 const gtMe=()=>{try{return(JSON.parse(gtLS.g('ynu-me')||'null')||{}).name||''}catch(_){return''}};
 const gtStill=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function gtFont(){if(!document.getElementById('gtfont')){const l=document.createElement('link');l.id='gtfont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap';document.head.appendChild(l)}}
 function gtApply(){const v=gtIs();clearTimeout(GT.tm);
  // 次の日本時間0時ちょうどにもう一度判定（開きっぱなしでも切り替わる）
  const ms=864e5-(Date.now()+9*3600e3)%864e5;GT.tm=setTimeout(gtApply,ms+30);
- if(v===GT.on)return;GT.on=v;const R=document.documentElement;const mt=document.querySelector('meta[name="theme-color"]');
+ if(v===GT.on)return gtOmiSync();GT.on=v;const R=document.documentElement;const mt=document.querySelector('meta[name="theme-color"]');
  document.querySelectorAll('.gt-x').forEach(e=>e.remove());
- if(!v){delete R.dataset.gt;clearInterval(GT.wait);gtEnd();SSN.day=null;ssnApply();return}
+ if(!v){delete R.dataset.gt;clearInterval(GT.wait);gtEnd();SSN.day=null;ssnApply();gtOmiSync();return}
  R.dataset.gt='1';if(mt)mt.content='#17123a';
- if(!document.getElementById('gtfont')){const l=document.createElement('link');l.id='gtfont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap';document.head.appendChild(l)}
+ gtFont();
  const add=(p,c,h,ref)=>{if(!p)return;const e=document.createElement('div');e.className=c+' gt-x';e.innerHTML=h;ref===undefined?p.appendChild(e):p.insertBefore(e,ref);return e};
  const fx=add(document.body,'gt-bg','<i class="gt-sun"></i>'+Array.from({length:12},(_,i)=>`<b style="left:${(i*41+6)%100}%;animation-delay:${-i*1.7}s;animation-duration:${11+i%4*3}s;--s:${.6+i%3*.35}"></b>`).join(''));fx.setAttribute('aria-hidden','true');
  add(document.querySelector('.top'),'gt-nawa','').setAttribute('aria-hidden','true');
  const th=document.getElementById('th');
  add(th,'gt-hd','<b>謹賀新年</b><small>二〇二七年 元日</small>');
  add(th,'gt-hz','').setAttribute('aria-hidden','true');
- const cd=document.getElementById('cd');if(cd)gtOmi(add(cd.parentNode,'gt-om','',cd));
+ gtOmiSync();
  GT.wait=setInterval(()=>{if(!GT.on)return clearInterval(GT.wait);
   // ロビー・名前えらび・ほかの全画面表示が出ている間は待つ
   if(document.hidden||!LOB.done||S.lobPrev||!S.main||document.querySelector('.mep,.syv,.yrcm,.wkhm,.s3o,.blov'))return;
   clearInterval(GT.wait);if(gtLS.g(GT.KEY)!=='1')gtOpen()},250)}
-// ---- おみくじ（名前から決まるので、何度引いても同じ結果。凶は無し） ----
+// ---- おみくじ（1/1〜1/5。引いた結果を端末に控え、あとは見るだけ。結果は名前から決まるので別の端末でも同じ。凶は無し） ----
+function gtOmiSync(){const on=gtOn5(),k=on?(GT.on?'a':'b'):'';if(k===GT.ok)return;GT.ok=k;document.querySelectorAll('.gt-om').forEach(e=>e.remove());if(!on)return;
+ const cd=document.getElementById('cd');if(!cd)return;gtFont();const e=document.createElement('div');e.className='gt-om';cd.parentNode.insertBefore(e,cd);gtOmi(e)}
+const gtDrawn=()=>{try{const r=JSON.parse(gtLS.g(GT.KEY+'o')||'null');return r&&r.k?r:null}catch(_){return null}};
 const GTO={r:[['大吉','全部かみ合う一年。迷ったら、振れ。'],['中吉','積み上げた分だけ、夏に返ってくる。'],['吉','あと一回、あと一杯が効く年。'],['末吉','伸びしろ日本一。後半に化ける。']],
  a:['右中間へ、強い打球が増える','追い込まれてからが、しぶとい','初球を仕留める、準備が吉','低めを、ひと伸びさせる'],b:['朝の一杯が、体を変える','補食を忘れぬ者に、福あり','白米は、裏切らない','寝る前の一品が、効く'],c:['スクワット','デッドリフト','ベンチプレス','メディシンボール投げ','10m走'],d:['ペアの相棒','同じポジションの先輩','いちばん声の大きい人','マネージャー']};
 function gtRes(){const n=gtMe()||'ゲスト';let h=2166136261;for(const c of n+GT.DAY)h=Math.imul(h^c.codePointAt(0),16777619)>>>0;h=Math.imul(h^h>>>15,2246822507)>>>0;const p=(A,s)=>A[(h>>>s)%A.length];const w=h%10;return{n,k:GTO.r[w<4?0:w<7?1:w<9?2:3],a:p(GTO.a,4),b:p(GTO.b,8),c:p(GTO.c,12),d:p(GTO.d,17)}}
-function gtOmi(el){const dn=gtLS.g(GT.KEY+'o')==='1';const r=gtRes();
- el.innerHTML=dn?`<div class="gt-pp"><div class="gt-ppk"><small>${gtEs(r.n)} さんの<br>二〇二七年</small><b>${r.k[0]}</b></div><div class="gt-ppb"><p>${r.k[1]}</p><dl><dt>野球</dt><dd>${r.a}</dd><dt>食事</dt><dd>${r.b}</dd><dt>吉の種目</dt><dd>${r.c}</dd><dt>待ち人</dt><dd>${r.d}</dd></dl></div></div>`
- :`<button type="button" class="gt-dr"><span class="gt-tb" aria-hidden="true"><i></i></span><span><small>元日だけの</small><b><span>YNU</span>おみくじ</b><em>タップして引く</em></span></button>`;
- el.insertAdjacentHTML('beforeend','<button type="button" class="gt-re">▶ オープニングをもう一度見る</button>');
- el.querySelector('.gt-re').onclick=()=>gtOpen();const b=el.querySelector('.gt-dr');
- if(b)b.onclick=()=>{if(b.classList.contains('go'))return;b.classList.add('go');setTimeout(()=>{gtLS.s(GT.KEY+'o','1');gtOmi(el);const p=el.querySelector('.gt-pp');if(p)p.classList.add('in')},gtStill()?0:1500)}}
+function gtOmi(el){const r=gtDrawn();
+ el.innerHTML=r?`<div class="gt-pp"><div class="gt-ppk"><small>${gtEs(r.n)} さんの<br>二〇二七年</small><b>${r.k[0]}</b></div><div class="gt-ppb"><p>${r.k[1]}</p><dl><dt>野球</dt><dd>${r.a}</dd><dt>食事</dt><dd>${r.b}</dd><dt>吉の種目</dt><dd>${r.c}</dd><dt>待ち人</dt><dd>${r.d}</dd></dl></div></div>`
+ :`<button type="button" class="gt-dr"><span class="gt-tb" aria-hidden="true"><i></i></span><span><small>1月5日まで・1人1回だけ</small><b><span>YNU</span>おみくじ</b><em>タップして引く</em></span></button>`;
+ if(GT.on){el.insertAdjacentHTML('beforeend','<button type="button" class="gt-re">▶ オープニングをもう一度見る</button>');el.querySelector('.gt-re').onclick=()=>gtOpen()}
+ const b=el.querySelector('.gt-dr');
+ if(b)b.onclick=()=>{if(b.classList.contains('go'))return;b.classList.add('go');setTimeout(()=>{if(!gtOn5())return gtOmiSync();if(!gtDrawn())gtLS.s(GT.KEY+'o',JSON.stringify(gtRes()));gtOmi(el);const p=el.querySelector('.gt-pp');if(p)p.classList.add('in')},gtStill()?0:1500)}}
 const gtEs=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 // ---- オープニング：横浜の夜明け → ボールの初日の出 → 2026が2027に → 謹賀新年 → 左右に開いてホームへ ----
 function gtEnd(){GT.play=false;document.documentElement.classList.remove('gt-cv');cancelAnimationFrame(GT.raf);const o=document.getElementById('gtop');if(o){o.remove();document.body.style.overflow=''}}
