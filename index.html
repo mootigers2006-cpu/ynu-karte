@@ -1872,6 +1872,75 @@ body:has(#home:not([hidden])) .segw{position:sticky;top:var(--hh,64px)}
 #home.band{padding-top:14px}
 #gv.band,#kv.band{padding-top:14px}
 /* segtop-end */
+
+/* gt-start 元日スペシャル（2027/1/1だけ html[data-gt] が付く。正月デザインの上に重なる） */
+#gtop{position:fixed;inset:0;z-index:2147483000;cursor:pointer;touch-action:none}
+#gtop canvas{width:100%;height:100%;display:block}
+#gtop button{position:absolute;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,226,160,.6);background:rgba(14,10,40,.5);color:#fff4dc;font:500 13px "Zen Kaku Gothic New",sans-serif}
+html[data-gt]{--bg:#17123a;--panel:#1c153f;--panel2:#271c50;--rule:#6a4a5c;--mute:#dcc3c4;--ink:#fff8ec;--cy:#ffd257;--teal:#ffd257;--tealbg:rgba(255,210,87,.16);--up:#ffe08a}
+html[data-gt]{background:#17123a!important}html[data-gt] body{background:transparent!important}
+html[data-gt] #ssnfx .ssn-ume{display:none}
+.gt-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 97' width='56' height='97'%3E%3Cpath d='M0 0L28 16.200 56 0M28 16.200V48.500M0 0V32.300L28 48.500 56 32.300V0M0 32.300L28 16.200 56 32.300M0 0L28 48.500 56 0M0 64.700L28 48.500 56 64.700M28 48.500V97M0 32.300V97L28 80.800 56 97V32.300M0 64.700L28 80.800 56 64.700M0 97L28 48.500 56 97' fill='none' stroke='%23ffd98a' stroke-opacity='.1'/%3E%3C/svg%3E"),linear-gradient(180deg,#17123a 0%,#3a1c56 34%,#7c2849 64%,#b8412f 86%,#d9702f 100%)}
+.gt-sun{position:absolute;left:50%;bottom:-34vmax;width:80vmax;height:80vmax;margin-left:-40vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.55),rgba(255,150,60,.22) 45%,transparent 68%)}
+.gt-bg b{position:absolute;top:0;width:calc(9px*var(--s));height:calc(7px*var(--s));background:linear-gradient(135deg,#fff0b8,#e5a336);animation:gtFall 14s linear infinite;will-change:transform}
+.gt-bg b:nth-of-type(4n){background:#e23a3f}
+@keyframes gtFall{from{transform:translate3d(0,-6vh,0) rotate3d(1,.4,.2,0)}to{transform:translate3d(6vw,106vh,0) rotate3d(1,.4,.2,1400deg)}}
+html[data-gt] .top{background:linear-gradient(180deg,#120e30,#211747)}
+html[data-gt] .top::after{display:none}
+.gt-nawa{position:absolute;left:0;right:0;top:calc(100% - 7px);height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 46' width='180' height='46'%3E%3Cpath d='M18 15h9v9h6v9h6v10l-9-3v-8h-6v-9h-6z' fill='%23fffdf7' stroke='%23cfc4ae' stroke-width='.6'/%3E%3Cpath d='M82 15l-4 19h12l-4-19z' fill='%23d9ab52' stroke='%238a6420' stroke-width='.6'/%3E%3Cpath d='M81.2 20h5.6' stroke='%23d6262f' stroke-width='2'/%3E%3Cpath d='M112 15h9v9h6v9h6v10l-9-3v-8h-6v-9h-6z' fill='%23fffdf7' stroke='%23cfc4ae' stroke-width='.6'/%3E%3Cpath d='M166 15l-4 19h12l-4-19z' fill='%23d9ab52' stroke='%238a6420' stroke-width='.6'/%3E%3Cpath d='M165.2 20h5.6' stroke='%23d6262f' stroke-width='2'/%3E%3Cpath d='M-12 13q9-12 20-9-4 12-20 12z' fill='%23ecc877' stroke='%238a6420' stroke-width='.7'/%3E%3Cpath d='M0 13q9-12 20-9-4 12-20 12z' fill='%23dcae55' stroke='%238a6420' stroke-width='.7'/%3E%3Cpath d='M12 13q9-12 20-9-4 12-20 12z' fill='%23ecc877' stroke='%238a6420' stroke-width='.7'/%3E%3Cpath d='M24 13q9-12 20-9-4 12-20 12z' fill='%23dcae55' stroke='%238a6420' stroke-width='.7'/%3E%3Cpath d='M36 13q9-12 20-9-4 12-20 12z' fill='%23ecc877' stroke='%238a6420' stroke-width='.7'/%3E%3Cpath d='M48 13q9-12 20-9-4 12-20 12z' fill='%23dcae55' stroke='%238a6420' stroke-width='.7'/%3E%3Cpath d='M60 13q9-12 20-9-4 12-20 12z' fill='%23ecc877' stroke='%238a6420' stroke-width='.7'/%3E%3Cpath d='M72 13q9-12 20-9-4 12-20 12z' fill='%23dcae55' stroke='%238a6420' stroke-width='.7'/%3E%3Cpath d='M84 13q9-12 20-9-4 12-20 12z' fill='%23ecc877' stroke='%238a6420' stroke-width='.7'/%3E%3Cpath d='M96 13q9-12 20-9-4 12-20 12z' fill='%23dcae55' stroke='%238a6420' stroke-width='.7'/%3E%3Cpath d='M108 13q9-12 20-9-4 12-20 12z' fill='%23ecc877' stroke='%238a6420' stroke-width='.7'/%3E%3Cpath d='M120 13q9-12 20-9-4 12-20 12z' fill='%23dcae55' stroke='%238a6420' stroke-width='.7'/%3E%3Cpath d='M132 13q9-12 20-9-4 12-20 12z' fill='%23ecc877' stroke='%238a6420' stroke-width='.7'/%3E%3Cpath d='M144 13q9-12 20-9-4 12-20 12z' fill='%23dcae55' stroke='%238a6420' stroke-width='.7'/%3E%3Cpath d='M156 13q9-12 20-9-4 12-20 12z' fill='%23ecc877' stroke='%238a6420' stroke-width='.7'/%3E%3Cpath d='M168 13q9-12 20-9-4 12-20 12z' fill='%23dcae55' stroke='%238a6420' stroke-width='.7'/%3E%3C/svg%3E") 50% 0/180px 46px repeat-x;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.4))}
+html[data-gt] .segw{padding-top:34px}
+html[data-gt] .seg{background:rgba(28,21,63,.95);border-color:rgba(243,197,92,.55)}
+html[data-gt] #home.band{padding-top:30px}
+html[data-gt] #kv .knav{background:rgba(28,21,63,.92)}
+html[data-gt] .bnav{background:linear-gradient(180deg,#a51a28,#6d0d1c);border-top:3px solid #f3c55c;box-shadow:0 -6px 24px rgba(0,0,0,.35)}
+html[data-gt] .bnav *{color:#ffe9d2}
+html[data-gt] .bnav [aria-current],html[data-gt] .bnav [aria-current] *,html[data-gt] .bnav [aria-selected=true],html[data-gt] .bnav [aria-selected=true] *{color:#ffd95e}
+html.gt-cv body>*:not(#gtop){visibility:hidden!important} /* オープニング中は後ろを描かない（軽くするため） */
+/* 集合写真：金屏風のふち */
+html[data-gt] .th{border:0;box-shadow:0 0 0 3px #b01824,0 0 0 9px #e9bb55,0 0 0 11px #8d6420,0 14px 44px rgba(0,0,0,.45);border-radius:4px}
+html[data-gt] .th::before{background:linear-gradient(180deg,rgba(23,18,58,.94) 0%,rgba(58,28,86,.62) 24%,rgba(124,40,73,0) 44%,rgba(124,40,73,0) 66%,rgba(140,40,40,.72) 90%,rgba(110,24,40,.95) 100%)}
+html[data-gt] .th .ssn-b,html[data-gt] .th .ssn-daruma.s,html[data-gt] .th .ssn-kite{display:none}
+.gt-hd{position:absolute;z-index:3;top:16px;right:max(3vw,18px);pointer-events:none;display:flex;flex-direction:row-reverse;gap:8px}
+.gt-hd b{writing-mode:vertical-rl;font:400 clamp(40px,5.6vw,78px)/1 "Yuji Boku","Shippori Mincho B1",serif;color:#fffaf0;text-shadow:0 0 22px rgba(255,170,60,.75),0 3px 8px rgba(80,8,24,.9)}
+.gt-hd small{writing-mode:vertical-rl;font:500 14px/1.3 "Shippori Mincho B1",serif;letter-spacing:.22em;color:#ffe3a0;text-shadow:0 1px 5px #000;padding-top:6px}
+.gt-hz{position:absolute;z-index:3;right:calc(max(3vw,14px) + clamp(50px,6.6vw,96px));bottom:8px;width:clamp(74px,9vw,130px);aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 130'%3E%3Cpath d='M104 74L122 18' stroke='%238a5a2a' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M112 50L122 17' stroke='%23d9a45c' stroke-width='9' stroke-linecap='round'/%3E%0A%3Cg fill='%233a2c33'%3E%3Crect x='42' y='100' width='11' height='24' rx='5'/%3E%3Crect x='74' y='100' width='11' height='24' rx='5'/%3E%3C/g%3E%0A%3Ccircle cx='97.0' cy='82.0' r='12' fill='%23fffaf0'/%3E%3Ccircle cx='93.7' cy='92.0' r='12' fill='%23fffaf0'/%3E%3Ccircle cx='84.6' cy='100.0' r='12' fill='%23fffaf0'/%3E%3Ccircle cx='71.3' cy='104.4' r='12' fill='%23fffaf0'/%3E%3Ccircle cx='56.7' cy='104.4' r='12' fill='%23fffaf0'/%3E%3Ccircle cx='43.4' cy='100.0' r='12' fill='%23fffaf0'/%3E%3Ccircle cx='34.3' cy='92.0' r='12' fill='%23fffaf0'/%3E%3Ccircle cx='31.0' cy='82.0' r='12' fill='%23fffaf0'/%3E%3Ccircle cx='34.3' cy='72.0' r='12' fill='%23fffaf0'/%3E%3Ccircle cx='43.4' cy='64.0' r='12' fill='%23fffaf0'/%3E%3Ccircle cx='56.7' cy='59.6' r='12' fill='%23fffaf0'/%3E%3Ccircle cx='71.3' cy='59.6' r='12' fill='%23fffaf0'/%3E%3Ccircle cx='84.6' cy='64.0' r='12' fill='%23fffaf0'/%3E%3Ccircle cx='93.7' cy='72.0' r='12' fill='%23fffaf0'/%3E%3Cellipse cx='64' cy='82' rx='36' ry='25' fill='%23fffaf0'/%3E%0A%3Cellipse cx='102' cy='76' rx='8' ry='6' fill='%233a2c33'/%3E%0A%3Cpath d='M34 46c-14-6-22 4-18 13 4 6 13 3 11-3M92 46c14-6 22 4 18 13-4 6-13 3-11-3' fill='none' stroke='%23e0b45c' stroke-width='6' stroke-linecap='round'/%3E%0A%3Ccircle cx='87.0' cy='46.0' r='9' fill='%23fff'/%3E%3Ccircle cx='83.8' cy='56.0' r='9' fill='%23fff'/%3E%3Ccircle cx='75.0' cy='63.3' r='9' fill='%23fff'/%3E%3Ccircle cx='63.0' cy='66.0' r='9' fill='%23fff'/%3E%3Ccircle cx='51.0' cy='63.3' r='9' fill='%23fff'/%3E%3Ccircle cx='42.2' cy='56.0' r='9' fill='%23fff'/%3E%3Ccircle cx='39.0' cy='46.0' r='9' fill='%23fff'/%3E%3Ccircle cx='42.2' cy='36.0' r='9' fill='%23fff'/%3E%3Ccircle cx='51.0' cy='28.7' r='9' fill='%23fff'/%3E%3Ccircle cx='63.0' cy='26.0' r='9' fill='%23fff'/%3E%3Ccircle cx='75.0' cy='28.7' r='9' fill='%23fff'/%3E%3Ccircle cx='83.8' cy='36.0' r='9' fill='%23fff'/%3E%3Cellipse cx='63' cy='54' rx='22' ry='21' fill='%23f6dcc6'/%3E%0A%3Ccircle cx='54' cy='53' r='3' fill='%232a1a22'/%3E%3Ccircle cx='72' cy='53' r='3' fill='%232a1a22'/%3E%3Ccircle cx='49' cy='61' r='4' fill='%23f39a94' opacity='.7'/%3E%3Ccircle cx='77' cy='61' r='4' fill='%23f39a94' opacity='.7'/%3E%3Cpath d='M58 62q5 6 10 0' fill='none' stroke='%232a1a22' stroke-width='2.2' stroke-linecap='round'/%3E%0A%3Cpath d='M39 38c0-32 48-32 48 0z' fill='%2316245c'/%3E%3Cpath d='M37 37q26-9 57 1 4 5-4 5-28-6-53 0z' fill='%230d1740'/%3E%3Ccircle cx='63' cy='26' r='6' fill='%23ffd257'/%3E%3Cpath d='M59.500 23l3.500 4 3.500-4M63 27v4' stroke='%2316245c' stroke-width='1.6' fill='none'/%3E%0A%3Cpath d='M46 84q18 10 36 0' fill='none' stroke='%23d6262f' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='91' r='6' fill='%23ffd257' stroke='%23a87718'/%3E%3C/svg%3E") center/contain no-repeat;transform-origin:50% 96%;animation:gtHop 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes gtHop{0%,60%,100%{transform:none}70%{transform:translateY(-9px) rotate(-3deg)}80%{transform:none}90%{transform:translateY(-5px) rotate(2deg)}}
+/* 選手カード：金のふちと水引 */
+html[data-gt] .pc{border:1.5px solid #d9a94a;background:linear-gradient(165deg,#33225f,#1c153f 62%)}
+html[data-gt] .pc::after{height:4px;opacity:1;background:linear-gradient(90deg,#e23a3f 0 48%,#ffd257 48% 52%,#fff 52%)}
+html[data-gt] .pc:not([class*=" dc-"])::before{left:4px;top:4px;width:36px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cg fill='none' stroke-width='2.2'%3E%3Cpath d='M30 20C12-2 0 10 6 20s16 8 24 0M30 20C48-2 60 10 54 20s-16 8-24 0' stroke='%23e23a3f'/%3E%3Cpath d='M30 20C16 4 6 12 10 19s13 6 20 1M30 20C44 4 54 12 50 19s-13 6-20 1' stroke='%23ffe3a0'/%3E%3Cpath d='M30 20L20 38M30 20L40 38' stroke='%23e23a3f'/%3E%3Cpath d='M30 20L24 38M30 20L36 38' stroke='%23ffe3a0'/%3E%3C/g%3E%3Ccircle cx='30' cy='20' r='4' fill='%23ffd257'/%3E%3C/svg%3E") center/contain no-repeat}
+html[data-gt] .cd{background:linear-gradient(150deg,#3a1636,#1c153f 70%);border-color:#d9a94a}
+html[data-gt] .seg button[aria-selected=true],html[data-gt] .chips button[aria-pressed=true]{background:linear-gradient(180deg,#ffe28c,#e2a43c);color:#3a0d18}
+/* おみくじ */
+.gt-om{max-width:1240px;margin:20px auto 16px;text-align:center}
+.gt-dr{display:flex;align-items:center;justify-content:center;gap:20px;width:100%;padding:18px;border:2px solid #f3c55c;border-radius:10px;cursor:pointer;color:#fff8ec;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 97' width='56' height='97'%3E%3Cpath d='M0 0L28 16.200 56 0M28 16.200V48.500M0 0V32.300L28 48.500 56 32.300V0M0 32.300L28 16.200 56 32.300M0 0L28 48.500 56 0M0 64.700L28 48.500 56 64.700M28 48.500V97M0 32.300V97L28 80.800 56 97V32.300M0 64.700L28 80.800 56 64.700M0 97L28 48.500 56 97' fill='none' stroke='%23ffd98a' stroke-opacity='.1'/%3E%3C/svg%3E"),linear-gradient(135deg,#c4202e,#7f101f);text-align:left}
+.gt-dr small,.gt-dr b,.gt-dr em{display:block;font-style:normal}
+.gt-dr small{font-size:13px;color:#ffe3a0}.gt-dr b{font:400 29px/1.3 "Yuji Boku","Shippori Mincho B1",serif}.gt-dr em{font-size:14px;margin-top:2px}
+.gt-dr b span{font:800 27px "Shippori Mincho B1",serif;margin-right:3px}
+.gt-tb{position:relative;flex:none;width:44px;height:72px;border-radius:5px;background:linear-gradient(90deg,#a8742c,#edc67a 30% 62%,#a8742c);border:1.5px solid #5e3c12;transform-origin:50% 60%}
+.gt-tb::after{content:"御\A籤";white-space:pre;position:absolute;inset:13px 9px;display:grid;place-items:center;background:#fffaf0;color:#b01824;font:800 15px/1.2 "Shippori Mincho B1",serif}
+.gt-tb i{position:absolute;z-index:-1;left:18px;top:2px;width:8px;height:40px;background:#fff1cf;border-top:8px solid #d6262f;transition:transform .35s .95s}
+.gt-dr{isolation:isolate}.gt-dr.go .gt-tb{animation:gtShk .16s linear 7 alternate}.gt-dr.go .gt-tb i{transform:translateY(-26px)}
+@keyframes gtShk{from{transform:rotate(-15deg) translateY(-3px)}to{transform:rotate(15deg) translateY(3px)}}
+.gt-pp{display:flex;align-items:stretch;max-width:640px;margin:0 auto;color:#3a1a20;background:linear-gradient(#fffaf0,#fbeed6);border:2px solid #d6262f;outline:2px solid #f3c55c;border-radius:4px;text-align:left}
+.gt-pp.in{animation:gtPp .7s cubic-bezier(.2,.9,.3,1)}
+@keyframes gtPp{from{transform:scaleY(.05);opacity:.3}}
+.gt-ppk{flex:none;width:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 8px;border-right:1px solid rgba(214,38,47,.4);text-align:center}
+.gt-ppk small{font-size:11.5px;line-height:1.4}.gt-ppk b{font:400 50px/1.02 "Yuji Boku","Shippori Mincho B1",serif;color:#c81d2a;writing-mode:vertical-rl}
+.gt-ppb{padding:12px 12px;flex:1;min-width:0}.gt-ppb p{margin:0 0 8px;font:800 16px/1.5 "Shippori Mincho B1",serif}
+.gt-ppb dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13.5px;line-height:1.5}.gt-ppb dt{color:#b01824;font-weight:700}.gt-ppb dd{margin:0}
+.gt-re{margin-top:10px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,226,160,.55);background:rgba(23,18,58,.55);color:#ffe9c0;font-size:13px;cursor:pointer}
+@media(max-width:600px){
+ .gt-nawa{background-size:126px 32px;height:32px;top:calc(100% - 5px)}
+ html[data-gt] .segw{padding-top:25px}
+ html[data-gt] .th-in p{font-size:12px;letter-spacing:0;white-space:nowrap}
+ html[data-gt] .th h1{font-size:min(8.6vw,36px);letter-spacing:0;white-space:nowrap}
+ .gt-hd{top:128px;left:16px;right:auto;flex-direction:row;align-items:flex-end;gap:10px}
+ .gt-hd b,.gt-hd small{writing-mode:horizontal-tb}.gt-hd b{font-size:46px}.gt-hd small{font-size:12px;letter-spacing:.08em;padding:0 0 5px;color:#fff6dc;text-shadow:0 0 3px #1a0b20,0 0 8px #1a0b20}
+ .gt-hz{right:12px;width:76px}html[data-gt] .th .ssn-daruma{display:none}
+ html[data-gt] .th{margin-left:9px;margin-right:9px}}
+@media(prefers-reduced-motion:reduce){.gt-bg b,.gt-hz,.gt-tb,.gt-pp{animation:none!important}}
+/* gt-end */
 </style>
 </head>
 <body>
@@ -5561,6 +5630,123 @@ $('#src').addEventListener('change',e=>{S.src=e.target.value;pickMain();render()
  addEventListener('hashchange',()=>setTimeout(mark,0));mark();})();
 /* segtop-end */
 boot();
+// ===== 元日スペシャル（日本時間 2027/1/1 0:00〜23:59 の1日だけ。1/2 0:00 に自動で終わる） gt-start
+// 判定は gtDay() の1か所だけ。確認用（管理者の端末だけ）：?gt=1&season=ny で日付に関係なく表示。確認しても当日の自動再生・おみくじは消費しない
+const GT={DAY:'2027-01-01',KEY:'ynu-gt27',on:false,play:false,DUR:11.2};
+const gtDay=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10); // 端末の地域設定に関係なく日本時間の日付
+const gtAdm=()=>{try{return !!localStorage.getItem('ynu-auth-a')||(JSON.parse(localStorage.getItem('ynu-auth')||'null')||{}).r==='a'}catch(_){return false}};
+const gtForce=new URLSearchParams(location.search).get('gt')==='1'&&gtAdm();if(gtForce&&gtDay()!==GT.DAY)GT.KEY='ynu-gt27t';
+const gtIs=()=>gtForce||gtDay()===GT.DAY;
+const gtLS={g:k=>{try{return localStorage.getItem(k)}catch(_){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}};
+const gtMe=()=>{try{return(JSON.parse(gtLS.g('ynu-me')||'null')||{}).name||''}catch(_){return''}};
+const gtStill=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function gtApply(){const v=gtIs();clearTimeout(GT.tm);
+ // 次の日本時間0時ちょうどにもう一度判定（開きっぱなしでも切り替わる）
+ const ms=864e5-(Date.now()+9*3600e3)%864e5;GT.tm=setTimeout(gtApply,ms+30);
+ if(v===GT.on)return;GT.on=v;const R=document.documentElement;const mt=document.querySelector('meta[name="theme-color"]');
+ document.querySelectorAll('.gt-x').forEach(e=>e.remove());
+ if(!v){delete R.dataset.gt;clearInterval(GT.wait);gtEnd();SSN.day=null;ssnApply();return}
+ R.dataset.gt='1';if(mt)mt.content='#17123a';
+ if(!document.getElementById('gtfont')){const l=document.createElement('link');l.id='gtfont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap';document.head.appendChild(l)}
+ const add=(p,c,h,ref)=>{if(!p)return;const e=document.createElement('div');e.className=c+' gt-x';e.innerHTML=h;ref===undefined?p.appendChild(e):p.insertBefore(e,ref);return e};
+ const fx=add(document.body,'gt-bg','<i class="gt-sun"></i>'+Array.from({length:12},(_,i)=>`<b style="left:${(i*41+6)%100}%;animation-delay:${-i*1.7}s;animation-duration:${11+i%4*3}s;--s:${.6+i%3*.35}"></b>`).join(''));fx.setAttribute('aria-hidden','true');
+ add(document.querySelector('.top'),'gt-nawa','').setAttribute('aria-hidden','true');
+ const th=document.getElementById('th');
+ add(th,'gt-hd','<b>謹賀新年</b><small>二〇二七年 元日</small>');
+ add(th,'gt-hz','').setAttribute('aria-hidden','true');
+ const cd=document.getElementById('cd');if(cd)gtOmi(add(cd.parentNode,'gt-om','',cd));
+ GT.wait=setInterval(()=>{if(!GT.on)return clearInterval(GT.wait);
+  // ロビー・名前えらび・ほかの全画面表示が出ている間は待つ
+  if(document.hidden||!LOB.done||S.lobPrev||!S.main||document.querySelector('.mep,.syv,.yrcm,.wkhm,.s3o,.blov'))return;
+  clearInterval(GT.wait);if(gtLS.g(GT.KEY)!=='1')gtOpen()},250)}
+// ---- おみくじ（名前から決まるので、何度引いても同じ結果。凶は無し） ----
+const GTO={r:[['大吉','全部かみ合う一年。迷ったら、振れ。'],['中吉','積み上げた分だけ、夏に返ってくる。'],['吉','あと一回、あと一杯が効く年。'],['末吉','伸びしろ日本一。後半に化ける。']],
+ a:['右中間へ、強い打球が増える','追い込まれてからが、しぶとい','初球を仕留める、準備が吉','低めを、ひと伸びさせる'],b:['朝の一杯が、体を変える','補食を忘れぬ者に、福あり','白米は、裏切らない','寝る前の一品が、効く'],c:['スクワット','デッドリフト','ベンチプレス','メディシンボール投げ','10m走'],d:['ペアの相棒','同じポジションの先輩','いちばん声の大きい人','マネージャー']};
+function gtRes(){const n=gtMe()||'ゲスト';let h=2166136261;for(const c of n+GT.DAY)h=Math.imul(h^c.codePointAt(0),16777619)>>>0;h=Math.imul(h^h>>>15,2246822507)>>>0;const p=(A,s)=>A[(h>>>s)%A.length];const w=h%10;return{n,k:GTO.r[w<4?0:w<7?1:w<9?2:3],a:p(GTO.a,4),b:p(GTO.b,8),c:p(GTO.c,12),d:p(GTO.d,17)}}
+function gtOmi(el){const dn=gtLS.g(GT.KEY+'o')==='1';const r=gtRes();
+ el.innerHTML=dn?`<div class="gt-pp"><div class="gt-ppk"><small>${gtEs(r.n)} さんの<br>二〇二七年</small><b>${r.k[0]}</b></div><div class="gt-ppb"><p>${r.k[1]}</p><dl><dt>野球</dt><dd>${r.a}</dd><dt>食事</dt><dd>${r.b}</dd><dt>吉の種目</dt><dd>${r.c}</dd><dt>待ち人</dt><dd>${r.d}</dd></dl></div></div>`
+ :`<button type="button" class="gt-dr"><span class="gt-tb" aria-hidden="true"><i></i></span><span><small>元日だけの</small><b><span>YNU</span>おみくじ</b><em>タップして引く</em></span></button>`;
+ el.insertAdjacentHTML('beforeend','<button type="button" class="gt-re">▶ オープニングをもう一度見る</button>');
+ el.querySelector('.gt-re').onclick=()=>gtOpen();const b=el.querySelector('.gt-dr');
+ if(b)b.onclick=()=>{if(b.classList.contains('go'))return;b.classList.add('go');setTimeout(()=>{gtLS.s(GT.KEY+'o','1');gtOmi(el);const p=el.querySelector('.gt-pp');if(p)p.classList.add('in')},gtStill()?0:1500)}}
+const gtEs=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+// ---- オープニング：横浜の夜明け → ボールの初日の出 → 2026が2027に → 謹賀新年 → 左右に開いてホームへ ----
+function gtEnd(){GT.play=false;document.documentElement.classList.remove('gt-cv');cancelAnimationFrame(GT.raf);const o=document.getElementById('gtop');if(o){o.remove();document.body.style.overflow=''}}
+async function gtOpen(){if(GT.play)return;GT.play=true;gtLS.s(GT.KEY,'1');
+ const o=document.createElement('div');o.id='gtop';o.setAttribute('role','dialog');o.setAttribute('aria-label','謹賀新年 2027 あけましておめでとうございます');o.innerHTML='<canvas></canvas><button type="button">スキップ</button>';document.body.appendChild(o);document.body.style.overflow='hidden';
+ const cv=o.firstChild,nm=gtMe();const out=()=>{o.style.transition='opacity .4s';o.style.opacity=0;setTimeout(gtEnd,400)};
+ o.onclick=out;
+ const T='謹賀新年あけましておめでとうございます最高の一年にしよう。さん0123456789'+nm;
+ await Promise.race([Promise.all([document.fonts.load('40px "Yuji Boku"','謹賀新年'),document.fonts.load('800 40px "Shippori Mincho B1"',T),document.fonts.load('500 40px "Shippori Mincho B1"',T)]).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);
+ if(!GT.play||!o.isConnected)return;
+ const sc=gtScene(cv,nm);GT.sc=sc;
+ if(gtStill()){sc(9);setTimeout(out,4500);return}
+ if(window.__gtStep){window.__gt={sc,end:gtEnd};window.__gtReady=1;return} // 動画の書き出し用
+ let t0=0,k=0,dr=sc;const HC=document.documentElement.classList;HC.add('gt-cv');
+ const f=n=>{if(!GT.play)return;t0=t0||n;const t=(n-t0)/1000;if(t>=GT.DUR)return gtEnd();
+  if(++k===24&&t>.9)dr=gtScene(cv,nm,1); // 遅い端末では解像度を落として滑らかさを優先
+  if(t>9.7)HC.remove('gt-cv');dr(t);if(t>9.9)o.lastChild.hidden=true;GT.raf=requestAnimationFrame(f)};GT.raf=requestAnimationFrame(f)}
+function gtScene(cv,nm,D){D=D||Math.min(devicePixelRatio||1,2);const W=innerWidth,H=innerHeight,P=H>W;cv.width=W*D;cv.height=H*D;const g=cv.getContext('2d');
+ const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),io=x=>x*x*(3-2*x),ou=x=>1-(1-x)**3,mix=(a,b,p)=>a.map((v,i)=>v+(b[i]-v)*p),rgb=(c,a=1)=>`rgba(${c.map(v=>v|0)},${a})`,rnd=i=>{const x=Math.sin(i*127.1+3.7)*43758.5453;return x-Math.floor(x)};
+ const hz=H*(P?.63:.68),u=P?W:Math.min(W*.62,H*1.02),R=u*(P?.2:.17),cx=W/2,TAU=Math.PI*2;
+ const K=[[[4,6,24],[10,15,48],[28,30,78]],[[18,18,62],[86,38,100],[214,84,66]],[[40,42,112],[214,78,62],[255,205,110]]];
+ const off=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w*D;c.height=h*D;const x=c.getContext('2d');x.scale(D,D);fn(x);return c};
+ // ボールの太陽
+ const ball=off(R*2+4,R*2+4,x=>{x.translate(R+2,R+2);const q=x.createRadialGradient(-R*.25,-R*.3,R*.1,0,0,R);q.addColorStop(0,'#fffdf2');q.addColorStop(.6,'#ffeebc');q.addColorStop(1,'#ffc862');x.fillStyle=q;x.beginPath();x.arc(0,0,R,0,TAU);x.fill();x.clip();x.strokeStyle='#d6262f';x.lineCap='round';
+  for(const s of[-1,1]){const X=s*R*1.32,r=R*.98;x.lineWidth=R*.028;x.beginPath();x.arc(X,0,r,0,TAU);x.stroke();x.lineWidth=R*.034;const m=s<0?0:Math.PI;for(let i=-9;i<=9;i++){const a=m+i*.105;for(const v of[-1,1]){const rr=r+v*R*.075;x.beginPath();x.moveTo(X+Math.cos(a)*r,Math.sin(a)*r);x.lineTo(X+Math.cos(a+.05)*rr,Math.sin(a+.05)*rr);x.stroke()}}}});
+ // 横浜の街（塔・帆の形のホテル・観覧車）
+ const k=P?W/390:Math.min(W/1000,1.3),wx=W-78*k,wr=44*k,wy=hz-56*k;
+ const ch=156*k,city=off(W,ch,x=>{x.translate(0,ch-hz);x.fillStyle='#0b0b26';const B=(X,w,h)=>x.fillRect(X,hz-h,w,h);
+  const t=28*k;x.beginPath();x.moveTo(t,hz);x.lineTo(t+4*k,hz-142*k);x.lineTo(t+9*k,hz-150*k);x.lineTo(t+31*k,hz-150*k);x.lineTo(t+36*k,hz-142*k);x.lineTo(t+40*k,hz);x.fill();
+  [[0,24,58],[70,20,92],[92,20,80],[114,20,68]].forEach(b=>B(b[0]*k,b[1]*k,b[2]*k));
+  x.beginPath();x.moveTo(140*k,hz);x.lineTo(140*k,hz-66*k);x.quadraticCurveTo(172*k,hz-44*k,176*k,hz);x.fill();
+  B(W-150*k,24*k,30*k);B(W-34*k,40*k,34*k);if(!P){for(let i=0;i<9;i++)B(W-(190+i*26)*k,22*k,(14+rnd(i)*24)*k)}
+  x.fillRect(0,hz-7*k,W*(P?.5:.24),7*k);x.fillRect(W-(P?170:420)*k,hz-7*k,(P?170:420)*k,7*k);
+  x.fillStyle='rgba(255,214,130,.75)';for(let i=0;i<70;i++){const c=[[33,30,136],[72,16,84],[94,16,72],[116,16,60]][i%4];const X=(c[0]+Math.floor(rnd(i)*c[1]/5)*5)*k,Y=hz-(10+Math.floor(rnd(i+99)*(c[2]-14)/7)*7)*k;x.fillRect(X,Y,2*k,2.6*k)}});
+ const vig=g.createLinearGradient(0,hz,0,H);vig.addColorStop(0,'rgba(10,8,34,0)');vig.addColorStop(.35,'rgba(10,8,34,.5)');vig.addColorStop(1,'rgba(10,8,34,.86)');
+ const F=(s,f='"Shippori Mincho B1",serif',w=800)=>`${w} ${s}px ${f}`;
+ // 筆文字は影つきで1回だけ描いておく
+ const ks=u*(P?.225:.2),KJ=[...'謹賀新年'].map(c=>off(ks*1.6,ks*1.6,x=>{x.translate(ks*.8,ks*.8);x.textAlign='center';x.textBaseline='middle';x.font=F(ks,'"Yuji Boku","Shippori Mincho B1",serif',400);x.fillStyle='#fffaf0';x.shadowColor='rgba(96,8,24,.9)';x.shadowOffsetY=ks*.03*D;for(const b of[.14,.05]){x.shadowBlur=ks*b*D;x.fillText(c,0,0)}}));
+ const gold=(y,s)=>{const q=g.createLinearGradient(0,y-s*.55,0,y+s*.5);q.addColorStop(0,'#fffbe6');q.addColorStop(.5,'#ffe08a');q.addColorStop(1,'#d9952e');return q};
+ return t=>{const sp=seg(t,2.2,5.4),d=seg(t,1.4,5),C=d<.5?K[0].map((c,i)=>mix(c,K[1][i],io(d*2))):K[1].map((c,i)=>mix(c,K[2][i],io(d*2-1)));
+  g.setTransform(D,0,0,D,0,0);g.textAlign='center';g.textBaseline='middle';g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);
+  const zi=1+.05*io(seg(t,0,9.8));g.save();g.translate(cx,hz);g.scale(zi,zi);g.translate(-cx,-hz);
+  let q=g.createLinearGradient(0,0,0,hz);q.addColorStop(0,rgb(C[0]));q.addColorStop(.62,rgb(C[1]));q.addColorStop(1,rgb(C[2]));g.fillStyle=q;g.fillRect(-W*.1,-H*.1,W*1.2,hz+H*.1);
+  if(d<1){g.fillStyle='#fff';for(let i=0;i<130;i++){g.globalAlpha=(1-d)*(.35+.65*Math.abs(Math.sin(t*1.6+i)))*(.4+rnd(i+7)*.6);const s=.7+rnd(i+50)*1.5;g.fillRect(rnd(i)*W,rnd(i+200)*hz*.86,s,s)}g.globalAlpha=1}
+  const sy=hz+R*1.15-io(sp)*(P?R*2.3:R*1.95),fl=Math.exp(-(((t-4.95)/.28)**2));
+  // 光と日輪の線
+  if(sp>0){g.save();g.beginPath();g.rect(-W*.1,-H*.1,W*1.2,hz+H*.1);g.clip();
+   g.globalAlpha=.24*io(seg(t,3.2,5.2));g.fillStyle='#ffe9b0';g.translate(cx,sy);g.rotate(t*.05);g.beginPath();const L=Math.hypot(W,H);for(let i=0;i<20;i++){const a=i/20*TAU;g.moveTo(0,0);g.lineTo(Math.cos(a)*L,Math.sin(a)*L);g.lineTo(Math.cos(a+.15)*L,Math.sin(a+.15)*L)}g.fill();g.rotate(-t*.05);
+   g.globalAlpha=1;const G=R*(2.6+fl*2);q=g.createRadialGradient(0,0,R*.6,0,0,G);q.addColorStop(0,`rgba(255,240,190,${.95*io(sp)})`);q.addColorStop(.4,`rgba(255,190,90,${.4*io(sp)})`);q.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=q;g.fillRect(-G,-G,G*2,G*2);
+   g.rotate(-.5+io(sp)*.75);g.drawImage(ball,-R-2,-R-2,R*2+4,R*2+4);g.restore()}
+  // 街と観覧車
+  g.drawImage(city,0,hz-ch,W,ch);g.save();g.strokeStyle='#0b0b26';g.lineWidth=2.2*k;g.beginPath();g.moveTo(wx-22*k,hz);g.lineTo(wx,wy);g.lineTo(wx+22*k,hz);g.stroke();
+  g.translate(wx,wy);g.rotate(t*.12);g.lineWidth=1.1*k;g.beginPath();g.arc(0,0,wr,0,TAU);g.arc(0,0,wr*.86,0,TAU);for(let i=0;i<20;i++){const a=i/20*TAU;g.moveTo(0,0);g.lineTo(Math.cos(a)*wr,Math.sin(a)*wr)}g.stroke();
+  for(let i=0;i<20;i++){const a=i/20*TAU;g.fillStyle=`hsl(${t>4.95?40+i%3*20:200+i*9},95%,${62+20*Math.sin(t*5+i)}%)`;g.beginPath();g.arc(Math.cos(a)*wr,Math.sin(a)*wr,2.5*k,0,TAU);g.fill()}g.restore();
+  g.fillStyle='#0b0b26';g.fillRect(wx-17*k,wy-8*k,34*k,16*k);g.fillStyle='#ffd257';g.textAlign='center';g.textBaseline='middle';g.font=F(11*k,'"Chakra Petch",monospace',700);const s0=Math.floor(t-4.95);g.fillText(s0<0?'23:59':'0:00',wx,wy+.5*k);
+  // 海と光の道
+  q=g.createLinearGradient(0,hz,0,H);q.addColorStop(0,rgb(mix(C[2],[20,14,50],.45)));q.addColorStop(.4,rgb(mix(C[1],[14,12,48],.62)));q.addColorStop(1,rgb(mix(C[0],[8,8,30],.6)));g.fillStyle=q;g.fillRect(-W*.1,hz,W*1.2,H*1.1-hz);
+  if(sp>0){g.fillStyle='#ffe2a0';for(let i=0;i<64;i++){const v=i/64,y=hz+3+v**1.25*(H-hz)*.9,w=R*(1.5-.5*v+v*1.2)*(.35+.65*Math.abs(Math.sin(i*2.4+t*1.7)));g.globalAlpha=io(sp)*(.85-v*.72);g.fillRect(cx-w/2+Math.sin(i*1.9+t*1.3)*R*.24*(.4+v),y,w,1.4+v*3.4)}g.globalAlpha=1}
+  g.fillStyle=vig;g.fillRect(0,hz,W,H-hz);g.restore();
+  // 2026 → 2027
+  {const up=io(seg(t,5.6,6.3)),S1=u*(P?.3:.24),s=S1*(1-up*.62),y=H*(P?.235:.24)-up*H*(P?.125:.165),a=ou(seg(t,.4,1.5));g.globalAlpha=a;g.font=F(s);g.textBaseline='middle';const w=g.measureText('0').width*1.04,x0=cx-w*1.5;g.shadowColor='rgba(255,170,60,.65)';g.shadowBlur=s*.16;g.fillStyle=gold(y,s);
+   ['2','0','2'].forEach((c,i)=>g.fillText(c,x0+w*i,y));const r=io(seg(t,4.55,5.05));g.save();g.beginPath();g.rect(x0+w*2.45,y-s*.62,w*1.4,s*1.2);g.clip();if(r<1)g.fillText('6',x0+w*3,y-r*s*1.2);if(r>0)g.fillText('7',x0+w*3,y+(1-r)*s*1.2);g.restore();
+   const m=seg(t,.9,1.7)*(1-seg(t,4.3,4.7));if(m>0){g.globalAlpha=m;g.font=F(u*.04,undefined,500);g.fillStyle='#fff4dc';g.shadowBlur=0;g.fillText('最高の仲間と走った一年',cx,y+s*.74)}g.shadowBlur=0;g.globalAlpha=1}
+  // 謹賀新年
+  {const s=u*(P?.225:.2),y=H*(P?.265:.245);for(let i=0;i<4;i++){const h=5.95+i*.3,p=seg(t,h-.22,h);if(p<=0)continue;const z=1+(1-ou(p))*1.5,j=Math.exp(-Math.max(0,t-h)*9)*(t>h?1:0)*u*.012;g.save();g.translate(cx+(i-1.5)*s*1.04,y+j);g.scale(z,z);g.globalAlpha=p;g.drawImage(KJ[i],-s*.8,-s*.8,s*1.6,s*1.6);g.restore()}}
+  // あいさつ
+  {const y=hz+(H-hz)*(P?.36:.38),L=[['あけましておめでとうございます',u*(P?.056:.05),7.4],[nm?nm+' さん、最高の一年にしよう。':'最高の一年にしよう。',u*(P?.044:.038),7.9]];L.forEach(([x,s,h],i)=>{const p=ou(seg(t,h,h+.7));if(p<=0)return;g.globalAlpha=p;g.font=F(s,undefined,i?500:800);g.fillStyle=i?'#fff4e2':gold(y,s);g.shadowColor='rgba(10,6,30,.9)';g.shadowBlur=8;g.fillText(x,cx,y+i*u*.092+(1-p)*14)});g.shadowBlur=0;g.globalAlpha=1}
+  // 金箔
+  if(t>4.95)for(let i=0;i<110;i++){const a=rnd(i)*TAU,v=(.35+rnd(i+31))*u*.95,q2=t-4.95-(i%11)*.12;if(q2<0)continue;const e=1-Math.exp(-q2*1.7),x=cx+Math.cos(a)*v*e+Math.sin(q2*1.5+i)*10,y=sy+Math.sin(a)*v*e*.95-u*.1*e+q2*q2*u*.022,s=(2+rnd(i+9)*5)*(P?1:1.3);g.save();g.translate(x,y);g.rotate(q2*(1+rnd(i+5)*3)+i);g.scale(1,Math.abs(Math.cos(q2*3+i))*.85+.15);g.globalAlpha=cl(q2*4)*.95;g.fillStyle=i%9===0?'#e23a3f':i%7===0?'#fff':i%2?'#ffd769':'#f0ad3a';g.fillRect(-s/2,-s/2,s,s*.8);g.restore()}
+  if(fl>.01){g.globalAlpha=fl*.75;g.fillStyle='#fff6d8';g.fillRect(0,0,W,H);g.globalAlpha=1}
+  if(t<.5){g.globalAlpha=1-t/.5;g.fillStyle='#05071a';g.fillRect(0,0,W,H);g.globalAlpha=1}
+  // 左右に開く
+  const op=seg(t,9.9,11.1);if(op>0){const m=io(op)*W*.56,I=cv;if(!gtScene.b){gtScene.b=document.createElement('canvas')}const b=gtScene.b;if(b.width!==I.width||b.height!==I.height){b.width=I.width;b.height=I.height}const bx=b.getContext('2d');bx.clearRect(0,0,b.width,b.height);bx.drawImage(I,0,0);g.clearRect(0,0,W,H);const hw=I.width/2;
+   g.drawImage(b,0,0,hw,I.height,-m,0,W/2,H);g.drawImage(b,hw,0,hw,I.height,W/2+m,0,W/2,H);g.fillStyle='#f3c55c';g.fillRect(W/2-m-5,0,5,H);g.fillRect(W/2+m,0,5,H);g.fillStyle='#b01824';g.fillRect(W/2-m-8,0,3,H);g.fillRect(W/2+m+5,0,3,H)}}}
+// 週1アドバイスの小窓は、オープニングが終わってから出す
+{const o=advPop;advPop=m=>{if(!GT.on)return o(m);const w=()=>GT.play||(GT.on&&gtLS.g(GT.KEY)!=='1')?setTimeout(w,800):o(m);w()}}
+gtApply();document.addEventListener('visibilitychange',()=>{if(!document.hidden)gtApply()});
+// gt-end
 }
 </script>
 <label id="hapl" aria-hidden="true" style="position:fixed;left:-9999px;top:0;opacity:0;pointer-events:none"><input type="checkbox" switch tabindex="-1"></label>
