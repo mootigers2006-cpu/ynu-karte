@@ -1941,6 +1941,20 @@ html[data-gt] .seg button[aria-selected=true],html[data-gt] .chips button[aria-p
  html[data-gt] .th{margin-left:9px;margin-right:9px}}
 @media(prefers-reduced-motion:reduce){.gt-bg b,.gt-hz,.gt-tb,.gt-pp{animation:none!important}}
 /* gt-end */
+
+/* PH-CSS */
+/* フィロソフィ：画面いっぱいに出す。上のバーはこの画面ではスクロールで流す（中のタブが上に残る） */
+#home.band[data-hv="y"]{max-width:none;padding:14px 0 0}
+body:has(#home[data-hv="y"]:not([hidden])) .segw{position:relative;top:0}
+#phi .empty{margin:0 max(3vw,14px) 90px}#phi .empty button{margin-top:14px;min-height:46px;padding:0 20px}
+@media(max-width:760px){#home.band[data-hv="y"]{padding-bottom:64px}}
+/* スマホの下メニューは4つ。上のバーは下に無いものだけ（もとさん12/25）。PCは全部の項目のまま */
+@media(max-width:760px){
+ #hseg [data-h="p"],#hseg [data-h="f"],#hseg [data-h="w"],#hseg [data-h="r"]{display:none}
+ #hseg{flex-wrap:nowrap}#hseg button:not([hidden]){flex:1 1 auto;min-height:44px;white-space:nowrap}
+ .bnav a{font-size:12.5px;font-weight:700;gap:3px;min-height:54px}.bnav svg{width:25px;height:25px}
+}
+/* /PH-CSS */
 </style>
 </head>
 <body>
@@ -1980,11 +1994,12 @@ html[data-gt] .seg button[aria-selected=true],html[data-gt] .chips button[aria-p
   <div class="ywr" id="ywr" hidden></div>
   <div class="yrc" id="yrc" hidden></div>
   <div class="pwa" id="pwarn" hidden></div>
-  <div class="seg" id="hseg" role="tablist" aria-label="表示の切り替え"><button type="button" role="tab" data-h="p" aria-selected="true">選手<small id="segc"></small></button><button type="button" role="tab" data-h="g" aria-selected="false">学年・強化</button><button type="button" role="tab" data-h="w" aria-selected="false">ペアトレ</button><button type="button" role="tab" data-h="t" aria-selected="false">チーム状況</button><button type="button" role="tab" data-h="f" aria-selected="false">速報</button><button type="button" role="tab" data-h="r" aria-selected="false">練習</button><button type="button" role="tab" data-h="a" aria-selected="false" hidden>管理</button></div>
+  <div class="seg" id="hseg" role="tablist" aria-label="表示の切り替え"><button type="button" role="tab" data-h="p" aria-selected="true">選手<small id="segc"></small></button><button type="button" role="tab" data-h="g" aria-selected="false">学年・強化</button><button type="button" role="tab" data-h="w" aria-selected="false">ペアトレ</button><button type="button" role="tab" data-h="t" aria-selected="false">チーム状況</button><button type="button" role="tab" data-h="f" aria-selected="false">速報</button><button type="button" role="tab" data-h="r" aria-selected="false">練習</button><button type="button" role="tab" data-h="y" aria-selected="false">フィロソフィ</button><button type="button" role="tab" data-h="a" aria-selected="false" hidden>管理</button></div>
   <div id="secW" class="hsec" hidden><div id="pw"></div></div>
   <div id="secT" class="hsec" hidden><div class="hl" id="hl"></div></div>
   <div id="secF" class="hsec" hidden><div id="fb"></div></div>
   <div id="secR" class="hsec" hidden><div id="pr"></div></div>
+  <div id="secY" class="hsec" hidden><div id="phi"></div></div>
   <div id="secA" class="hsec" hidden><div id="adm"></div></div>
   <div id="secG" class="hsec" hidden><div class="gs" id="grades"></div></div>
   <div id="secP" class="hsec psec">
@@ -2009,7 +2024,7 @@ html[data-gt] .seg button[aria-selected=true],html[data-gt] .chips button[aria-p
   <p class="swipeh">← 左右にスワイプで前後の選手 →</p>
   <div id="main"></div>
 </section>
-<nav class="bnav" id="bnav" aria-label="メニュー"><a href="#" data-b="p"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>選手</a><a href="#g3" data-b="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM1 20c0-4 4-6 8-6s8 2 8 6zm17 0c0-2-.6-3.6-1.8-4.8C20 15.5 23 17 23 20z"/></svg>学年</a><a href="#phys" data-b="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5 1-1 1-2 0-8z"/></svg>強化指定</a><a href="#" data-b="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 20V10h3v10zm6 0V4h3v16zm6 0v-7h3v7z"/></svg>チーム</a><a href="#" data-b="w"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 10h2v4H2zm3-2h3v8H5zm4 3h6v2H9zm7-3h3v8h-3zm4 2h2v4h-2z"/></svg>ペアトレ</a><a href="#" data-b="f"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 18 2 7l5 4 5-7 5 7 5-4-1 11zm0 2h18v2H3z"/></svg>速報</a><a href="#" data-b="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3zm-2 7v10h14V9zm2 2h4v3H7zm6 0h4v3h-4zm-6 5h4v2H7z"/></svg>練習</a></nav>
+<nav class="bnav" id="bnav" aria-label="メニュー"><a href="#" data-b="p"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>選手</a><a href="#" data-b="f"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 18 2 7l5 4 5-7 5 7 5-4-1 11zm0 2h18v2H3z"/></svg>速報</a><a href="#" data-b="w"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 10h2v4H2zm3-2h3v8H5zm4 3h6v2H9zm7-3h3v8h-3zm4 2h2v4h-2z"/></svg>ペアトレ</a><a href="#" data-b="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3zm-2 7v10h14V9zm2 2h4v3H7zm6 0h4v3h-4zm-6 5h4v2H7z"/></svg>練習</a></nav>
 <script>
 {
 const COMP='体組成記録';
@@ -2354,7 +2369,7 @@ async function saveP(id,patch){if(!S.db||!S.own)throw new Error('nodb');const cu
 function render(){
   if(S.main||S.mainErr)try{window.ldrOff()}catch(_){}
   try{const hh=document.querySelector('.top').offsetHeight;if(hh)document.documentElement.style.setProperty('--hh',hh+'px')}catch(_){}
-  try{const cur0=location.hash.slice(1),bk=cur0==='phys'?'ph':/^g[123]$/.test(cur0)?'g':cur0?'':(S.hv==='t'||S.hv==='w'||S.hv==='f'||S.hv==='r'?S.hv:'p');for(const x of document.querySelectorAll('#bnav [data-b]'))x.classList.toggle('on',x.dataset.b===bk)}catch(_){}
+  try{const cur0=location.hash.slice(1),bk=cur0==='phys'?'ph':/^g[123]$/.test(cur0)?'g':cur0?'':(S.hv||'p');for(const x of document.querySelectorAll('#bnav [data-b]'))x.classList.toggle('on',x.dataset.b===bk)}catch(_){}
   try{nbBadge(players())}catch(_){}
   setTimeout(()=>{try{advBadge()}catch(_){}},0);
   const st=$('#status');
@@ -2377,13 +2392,14 @@ function render(){
   if(S.main)try{wrHome(L)}catch(_){}
   try{rcHome()}catch(_){}
   pwWarn();
-  S.hv=S.hv||'p';$('#home').dataset.hv=S.hv;for(const [id,k] of [['#secP','p'],['#secG','g'],['#secT','t'],['#secW','w'],['#secF','f'],['#secR','r'],['#secA','a']])$(id).hidden=S.hv!==k;
+  S.hv=S.hv||'p';$('#home').dataset.hv=S.hv;for(const [id,k] of [['#secP','p'],['#secG','g'],['#secT','t'],['#secW','w'],['#secF','f'],['#secR','r'],['#secY','y'],['#secA','a']])$(id).hidden=S.hv!==k;
   for(const b of $('#hseg').querySelectorAll('button'))b.setAttribute('aria-selected',b.dataset.h===S.hv);$('#segc').textContent=L.length?L.length+'人':'';
   if(!S.main)return;$('#cnt').textContent=`${vis.length}人`;
   if(S.hv==='t'){teamPage(L);try{const h=$('#hl');if(h&&S.main)h.insertAdjacentHTML('afterbegin',ttlBoard())}catch(_){}}
   if(S.hv==='w')pairPage();
   if(S.hv==='f')fbPage(L);
   if(S.hv==='r')pracPage(L);
+  if(S.hv==='y')phiPage();
   if(S.hv==='a')admPage(L);
   $('#grades').innerHTML=[3,2,1].map(g=>{const m=L.filter(x=>num(x.gr)===g);return `<a class="gc" href="#g${g}"><img src="${bu(GPHI[g])}" alt="" loading="lazy"><div class="gco"><b>${g}年生</b><span>${m.length}人・学年のフィードバックを見る ›</span></div></a>`}).join('')+(S.cal?`<a class="gc pcal" href="#phys"><div class="calart" aria-hidden="true">${calArt()}</div><div class="gco"><b>フィジカル強化指定</b><span>${S.cal.P.length}人・毎日の摂取カロリー ›</span></div></a>`:'');
   $('#roster').innerHTML=pinSort(vis).map(cardHTML).join('')||'<div class="empty">該当する選手がいません</div>';}
@@ -2955,7 +2971,7 @@ const DOCH={};
 function applyDocs(D){D=D||{};
   S.P=D.players||{};
   const C=D.config||{};const F={};for(const k in C)if(k.startsWith('pfb_'))F[k]=C[k];S.pwFb=F;S.bench=C.bench?C.bench.m:null;
-  S.RC26=C.rc26||null;S.PL=D.pairlog||{};S.RM=D.roadmaps||{};
+  S.RC26=C.rc26||null;S.PHK=C.ph||null;S.PL=D.pairlog||{};S.RM=D.roadmaps||{};
   const st=D.static||{};if(st.themes&&st.themes.m)THEMES=st.themes.m;if(st.spr&&st.spr.m){SPR=st.spr.m;SPRID=st.spr.id||''}
   if(st.gs&&st.gs.m){GS=st.gs.m;mkGSI()}
   S.TT=C.tt||null;S.PUSHC=C.push||null;S.BD=C.bday||null;S.heroVid=C.herovid&&C.herovid.id||null;S.salonBg=C.salonbg&&C.salonbg.d||null;(function(){const e=document.getElementById('ysl');if(!e)return;const d=S.salonBg;if(d&&/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(d)){e.style.setProperty('--ysb','url('+d+')');e.classList.add('yph')}else{e.classList.remove('yph');e.style.removeProperty('--ysb')}})();/*salon*/setTimeout(()=>{try{heroVid()}catch(_){}},0);
@@ -5417,6 +5433,33 @@ async function syUpload(prog){const f=SYC.file;let ids=[],mt='';
 window.__sy={get SYV(){return SYV},syOpen,syNext,syClose,syGroups,syAuto,get M(){try{return fbmRounds(players())}catch(e){return String(e)}}};
 {const _r=render;render=function(){_r.apply(this,arguments);try{syBar()}catch(e){console.warn('story',e)}}}
 // /SY-JS
+// PH-JS
+// フィロソフィ212か条（もとさん12/25）。中身（文章・写真・画面の作り）は暗号化して assets/ph.bin に置き、
+// 鍵はシート config/ph {k} から（合言葉で入った人だけが受け取れる）。作り直しは karte/philosophy/src/bundle.py。
+// サイト全体のCSSと混ざらないよう Shadow DOM の中に表示する。読み込むのは最初に開いたときだけ。
+const PHI={app:null,busy:0,sig:''};
+function phiMeas(){const nm=S.me&&S.me.name;const a=nm&&S.main?players().find(x=>nk(x.name)===nk(nm)):null;if(!a)return null;const v={};
+  // 計測ランキングと同じ範囲で入力ミスらしい値を外し、項目ごとに一番新しい回の値を使う
+  const RG=Object.fromEntries(FBM.map(f=>[f[0],f[4]]));RG['スイングスピード（ブラスト）']=[60,190];
+  roundsFor(a).forEach((r,i)=>{if(r)for(const k in RG){const x=r.v[k];if(isFinite(x)&&x>=RG[k][0]&&x<=RG[k][1])v[k]=[+fmt(x),FORMS[i]&&FORMS[i].lb||`第${i+1}回`]}});
+  const w=a.w[a.w.length-1];if(w)v.WT=[+w.v.toFixed(1),md(w.d)];return {name:a.name,ht:+a.ht||0,v}}
+async function phiLoad(box){
+  const r=await fetch('assets/ph.bin');if(!r.ok)throw new Error('dl');const buf=new Uint8Array(await r.arrayBuffer());
+  const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(S.PHK.k),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+  const d=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.subarray(0,12)},key,buf.subarray(12));
+  const n=new DataView(d).getUint32(0),H=JSON.parse(new TextDecoder().decode(new Uint8Array(d,4,n)));
+  const host=document.createElement('div'),sh=host.attachShadow({mode:'open'}),st=document.createElement('style'),app=document.createElement('div'),root=document.createElement('main');
+  st.textContent=H.css;app.className='app in';root.id='fy';app.append(root);sh.append(st,app);
+  let o=4+n;for(const [k,l] of H.img){app.style.setProperty('--'+k,`url("${URL.createObjectURL(new Blob([new Uint8Array(d,o,l)],{type:'image/webp'}))}")`);o+=l}
+  app.style.setProperty('--emb',`url("${new URL('assets/emblem.webp',location.href).href}")`);
+  box.replaceChildren(host);PHI.app=new Function(H.js)()(H.fy,{meas:phiMeas},root)}
+function phiPage(){const el=$('#phi');if(!el)return;
+  if(PHI.app){const s=JSON.stringify(phiMeas());if(s!==PHI.sig){PHI.sig=s;PHI.app.update()}return}
+  if(PHI.busy)return;const say=(t,b)=>{el.innerHTML=`<div class="empty">${t}${b?'<br><button type="button" id="phirt">もう一度読み込む</button>':''}</div>`;if(b)$('#phirt').onclick=()=>phiPage()};
+  if(!S.PHK||!S.PHK.k)return say('まだ読み込めていません。上の「最新に更新」を押すか、少し待ってから開いてください。');
+  PHI.busy=1;PHI.sig=JSON.stringify(phiMeas());say('<i class="ldb"></i>フィロソフィを読み込み中…');
+  phiLoad(el).catch(()=>{PHI.app=null;say('うまく読み込めませんでした。電波を確認してもう一度お試しください。',1)}).finally(()=>{PHI.busy=0})}
+// /PH-JS
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
 const pwN=v=>String(v||'').normalize('NFKC').replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s　]/g,'');
