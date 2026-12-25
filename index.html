@@ -1954,6 +1954,25 @@ body:has(#home[data-hv="y"]:not([hidden])) .segw{position:relative;top:0}
  #hseg{flex-wrap:nowrap}#hseg button:not([hidden]){flex:1 1 auto;min-height:44px;white-space:nowrap}
  .bnav a{font-size:12.5px;font-weight:700;gap:3px;min-height:54px}.bnav svg{width:25px;height:25px}
 }
+.phnt{margin:0;padding:18px max(3vw,14px) 90px;font-size:12px;line-height:1.7;color:var(--mute);text-align:center}
+/* 管理：フィロソフィの取り組み */
+.paseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 16px;border:1px solid var(--rule);border-radius:12px;background:var(--panel);max-width:520px}
+.paseg button{border:0;background:none;color:var(--mute);min-height:44px;border-radius:9px;font-weight:700;font-size:13.5px;padding:0 6px}.paseg button[aria-pressed=true]{background:var(--panel2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--cy)}
+.pabar{display:block;height:7px;border-radius:4px;background:var(--rule);overflow:hidden}.pabar i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--cy)}
+.pagr{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px 24px}.pagr p{display:flex;justify-content:space-between;gap:8px;margin:0 0 6px;font-size:14px}.pagr p span,.pagr li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pagr ul{list-style:none;margin:8px 0 0;padding:0;font-size:12.5px;color:var(--mute)}.pagr li{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.paoff{margin:0;font-size:13.5px;line-height:1.9}.pacp{margin-left:auto;min-height:36px;padding:0 14px;border-radius:999px;font-size:12.5px}
+.pachips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.pachips button{min-height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--rule);background:none;color:var(--mute);font-size:12.5px}.pachips button[aria-pressed=true]{border-color:var(--cy);color:var(--ink);background:var(--tealbg)}
+.papl{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px;align-items:start}.pap,.pac{border:1px solid var(--rule);border-radius:10px;background:var(--panel2);min-width:0}.pap.op{grid-column:1/-1}.pap.op,.pac.op{border-color:var(--cy)}
+.papb,.pac>button{width:100%;display:flex;align-items:center;gap:10px;padding:9px 11px;border:0;background:none;color:var(--ink);text-align:left;min-height:60px;font-weight:400}
+.pan{flex:1;min-width:0;display:grid;gap:3px}.pan b{font-size:14px}.pan small{font-size:11px;color:var(--mute)}
+.pav{text-align:right;font-variant-numeric:tabular-nums;min-width:72px}.pav b{font-size:20px}.pav small,.pacv small{font-size:11px;color:var(--mute);margin-left:3px}.pav em{display:block;font-style:normal;font-size:11.5px;color:var(--up)}
+.pad{padding:12px 13px 14px;border-top:1px solid var(--rule)}.pah{font-size:13px;font-weight:700;margin:18px 0 6px}.pali{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.65}.pali li{display:flex;gap:10px;padding:5px 0;border-top:1px solid var(--rule)}.pali b{min-width:28px;color:var(--mute);font-variant-numeric:tabular-nums}
+.palk{display:inline-block;margin-top:12px;font-size:13px;color:var(--cy)}
+.pacl{display:grid;gap:6px}.pano{min-width:30px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}.pat{flex:1;min-width:0;font-size:13px;line-height:1.6}.pacv{width:92px;flex:none;text-align:right;font-variant-numeric:tabular-nums}.pacv b{font-size:17px}.pacv .pabar{margin-top:4px}
+.pag{margin:0 0 10px;font-size:13px;line-height:1.8}.pag b{display:block;color:var(--mute);font-size:12px}.pamo{margin-top:10px;width:100%;min-height:44px}
+@media(min-width:900px){.pagr{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.papl{grid-template-columns:1fr}.pagr{grid-template-columns:1fr}.pac:not(.op) .pat{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 /* /PH-CSS */
 </style>
 </head>
@@ -2971,7 +2990,7 @@ const DOCH={};
 function applyDocs(D){D=D||{};
   S.P=D.players||{};
   const C=D.config||{};const F={};for(const k in C)if(k.startsWith('pfb_'))F[k]=C[k];S.pwFb=F;S.bench=C.bench?C.bench.m:null;
-  S.RC26=C.rc26||null;S.PHK=C.ph||null;S.PL=D.pairlog||{};S.RM=D.roadmaps||{};
+  S.RC26=C.rc26||null;S.PHK=C.ph||null;S.PHP=C.phpub||null;S.PL=D.pairlog||{};S.RM=D.roadmaps||{};
   const st=D.static||{};if(st.themes&&st.themes.m)THEMES=st.themes.m;if(st.spr&&st.spr.m){SPR=st.spr.m;SPRID=st.spr.id||''}
   if(st.gs&&st.gs.m){GS=st.gs.m;mkGSI()}
   S.TT=C.tt||null;S.PUSHC=C.push||null;S.BD=C.bday||null;S.heroVid=C.herovid&&C.herovid.id||null;S.salonBg=C.salonbg&&C.salonbg.d||null;(function(){const e=document.getElementById('ysl');if(!e)return;const d=S.salonBg;if(d&&/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(d)){e.style.setProperty('--ysb','url('+d+')');e.classList.add('yph')}else{e.classList.remove('yph');e.style.removeProperty('--ysb')}})();/*salon*/setTimeout(()=>{try{heroVid()}catch(_){}},0);
@@ -2996,7 +3015,7 @@ function useAll(j,fromCache){
   if(j.at)S.at=stamp(new Date(j.at));
   if(typeof j.team==='boolean'&&LOB.cfg)LOB.cfg={...LOB.cfg,hash:j.team?'set':null};
   if(j.streaks)S.ST=j.streaks;S.VIS=(j.docs&&j.docs.visits)||S.VIS||{};
-  render();lobSetUI();fillStatic();accRender();meCheck()}
+  render();lobSetUI();fillStatic();accRender();meCheck();if(!fromCache)phSync()}
 function loadAll(){if(loading)return loading;
   loading=api('all').then(j=>{lastLoad=Date.now();useAll(j);try{localStorage.setItem('ynu-cache',JSON.stringify(j))}catch(_){}return j})
     .catch(e=>{if(e.code==='auth'){logout();return}if(!S.main){S.mainErr='データを読み込めませんでした。電波の良い所で「最新に更新」を押してください。';render()}throw e})
@@ -5443,22 +5462,109 @@ function phiMeas(){const nm=S.me&&S.me.name;const a=nm&&S.main?players().find(x=
   const RG=Object.fromEntries(FBM.map(f=>[f[0],f[4]]));RG['スイングスピード（ブラスト）']=[60,190];
   roundsFor(a).forEach((r,i)=>{if(r)for(const k in RG){const x=r.v[k];if(isFinite(x)&&x>=RG[k][0]&&x<=RG[k][1])v[k]=[+fmt(x),FORMS[i]&&FORMS[i].lb||`第${i+1}回`]}});
   const w=a.w[a.w.length-1];if(w)v.WT=[+w.v.toFixed(1),md(w.d)];return {name:a.name,ht:+a.ht||0,v}}
-async function phiLoad(box){
+// 暗号を解いた中身（部員の画面と、管理者の取り組み一覧で共用。1回だけ読み込む）
+let PHDEC=null;
+function phiDec(){return PHDEC||(PHDEC=(async()=>{
   const r=await fetch('assets/ph.bin');if(!r.ok)throw new Error('dl');const buf=new Uint8Array(await r.arrayBuffer());
   const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(S.PHK.k),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
   const d=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.subarray(0,12)},key,buf.subarray(12));
-  const n=new DataView(d).getUint32(0),H=JSON.parse(new TextDecoder().decode(new Uint8Array(d,4,n)));
+  const n=new DataView(d).getUint32(0);return {H:JSON.parse(new TextDecoder().decode(new Uint8Array(d,4,n))),d,o:4+n}})().catch(e=>{PHDEC=null;throw e}))}
+async function phiLoad(box){
+  const X=await phiDec(),H=X.H,d=X.d;
   const host=document.createElement('div'),sh=host.attachShadow({mode:'open'}),st=document.createElement('style'),app=document.createElement('div'),root=document.createElement('main');
   st.textContent=H.css;app.className='app in';root.id='fy';app.append(root);sh.append(st,app);
-  let o=4+n;for(const [k,l] of H.img){app.style.setProperty('--'+k,`url("${URL.createObjectURL(new Blob([new Uint8Array(d,o,l)],{type:'image/webp'}))}")`);o+=l}
+  let o=X.o;for(const [k,l] of H.img){app.style.setProperty('--'+k,`url("${URL.createObjectURL(new Blob([new Uint8Array(d,o,l)],{type:'image/webp'}))}")`);o+=l}
   app.style.setProperty('--emb',`url("${new URL('assets/emblem.webp',location.href).href}")`);
-  box.replaceChildren(host);PHI.app=new Function(H.js)()(H.fy,{meas:phiMeas},root)}
+  const nt=document.createElement('p');nt.className='phnt';nt.textContent='「できる・もう少し・まだ」の記録は、本人と管理者（もとさん）だけが見られます。ほかの部員には見えません。';box.replaceChildren(host,nt);PHI.app=new Function(H.js)()(H.fy,{meas:phiMeas},root);phSync(true)}
 function phiPage(){const el=$('#phi');if(!el)return;
   if(PHI.app){const s=JSON.stringify(phiMeas());if(s!==PHI.sig){PHI.sig=s;PHI.app.update()}return}
   if(PHI.busy)return;const say=(t,b)=>{el.innerHTML=`<div class="empty">${t}${b?'<br><button type="button" id="phirt">もう一度読み込む</button>':''}</div>`;if(b)$('#phirt').onclick=()=>phiPage()};
   if(!S.PHK||!S.PHK.k)return say('まだ読み込めていません。上の「最新に更新」を押すか、少し待ってから開いてください。');
   PHI.busy=1;PHI.sig=JSON.stringify(phiMeas());say('<i class="ldb"></i>フィロソフィを読み込み中…');
   phiLoad(el).catch(()=>{PHI.app=null;say('うまく読み込めませんでした。電波を確認してもう一度お試しください。',1)}).finally(()=>{PHI.busy=0})}
+// ===== フィロソフィの取り組み状況（管理者だけ・「管理」の中） =====
+// 保存：roadmaps/fy-{端末ID} {k:'fy',e}。roadmaps は部員全員に配られるので、中身（名前・記録・日時）は
+// 公開鍵 config/phpub {k} で暗号化して送る。開ける秘密鍵は visits/phkey {k}（visits は管理者にしか配られない）。GASの変更は不要。
+const phB=u=>{let s='';for(const b of new Uint8Array(u))s+=String.fromCharCode(b);return btoa(s)},phU=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const PHEC={name:'ECDH',namedCurve:'P-256'},PHN=212,phDay=()=>Math.floor((Date.now()+324e5)/864e5);
+const phLs=(k,d)=>{try{return JSON.parse(lsG('ynu-fy-'+k))??d}catch(_){return d}};
+async function phAes(priv,pub,use){return crypto.subtle.importKey('raw',await crypto.subtle.deriveBits({name:'ECDH',public:pub},priv,256),'AES-GCM',false,[use])}
+async function phSeal(pubB64,o){const pub=await crypto.subtle.importKey('raw',phU(pubB64),PHEC,false,[]),me=await crypto.subtle.generateKey(PHEC,true,['deriveBits']);
+  const iv=crypto.getRandomValues(new Uint8Array(12)),ep=new Uint8Array(await crypto.subtle.exportKey('raw',me.publicKey));
+  // 長さから進み具合が分からないよう、いつも同じ長さにそろえる
+  const t=new TextEncoder().encode(JSON.stringify(o)),pad=new Uint8Array(1400).fill(32);pad.set(t);
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await phAes(me.privateKey,pub,'encrypt'),pad)),all=new Uint8Array(77+ct.length);
+  all.set(ep);all.set(iv,65);all.set(ct,77);return phB(all)}
+async function phOpen(priv,e){const b=phU(e),pub=await crypto.subtle.importKey('raw',b.subarray(0,65),PHEC,false,[]);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(65,77)},await phAes(priv,pub,'decrypt'),b.subarray(77))))}
+// ---------- 部員の端末から送る（変わったときだけ・押し終わって5秒後にまとめて） ----------
+let PHT=0,PHBUSY=0;
+const phStr=()=>{const c=phLs('chk',{});let s='';for(let i=1;i<=PHN;i++)s+=c[i]===2?'3':c[i]===1?'2':c[i]===0?'1':'0';return s};
+const phSig=()=>S.PHP&&S.PHP.k&&S.me&&S.me.name?[S.PHP.k.slice(0,12),nk(S.me.name),phStr(),phLs('mypos','')||''].join('|'):'';
+async function phSync(opened){clearTimeout(PHT);PHT=0;const sig=phSig();if(!sig||PHBUSY||!S.db||sig===lsG('ynu-fy-sent'))return;
+  const c=phStr();if(!opened&&!/[123]/.test(c)&&!lsG('ynu-fy-sent'))return; // 一度も開いていない端末は送らない
+  PHBUSY=1;let ok=0;try{const t=c.split('3').length-1,d=phDay(),h=phLs('hist',[]).filter(x=>x[0]<d).slice(-39);h.push([d,t]);
+    const e=await phSeal(S.PHP.k,{n:S.me.name,c,p:phLs('mypos','')||'',h,at:Date.now()});
+    await S.db.doc('roadmaps/fy-'+S.uid).set({k:'fy',e});lsS('ynu-fy-hist',JSON.stringify(h));lsS('ynu-fy-sent',sig);ok=1}catch(_){}finally{PHBUSY=0}
+  if(ok&&phSig()!==sig)phLater()} // 送っている間に押した分。失敗したときは次に押したとき・次に開いたときに送り直す
+const phLater=()=>{clearTimeout(PHT);PHT=setTimeout(()=>phSync(true),5000)};
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#phi'))setTimeout(()=>{const s=phSig();if(s&&s!==lsG('ynu-fy-sent'))phLater()},0)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&PHT)phSync(true)});
+// ---------- 管理者の一覧 ----------
+const PHA={v:'a',R:{},sort:'hi',cs:'lo',ch:'all',more:0,all:0,who:null,n:null,FY:null,busy:0,err:''};
+async function phaLoad(){if(PHA.busy)return;PHA.busy=1;let ch=0;try{
+    if(!PHA.FY){const H=(await phiDec()).H;const A=[],C=H.fy.ch.map((c,ci)=>({t:c.t,s:c.s.map(s=>{const o={t:s.t,a:s.i[0][0],b:s.i[s.i.length-1][0]};s.i.forEach(([n,x])=>A[n]={n,x,c:ci,s:s.t});return o})}));C.forEach(c=>{c.a=c.s[0].a;c.b=c.s[c.s.length-1].b});PHA.FY={A,C};ch=1}
+    const sk=(S.VIS||{}).phkey;if(sk&&sk.k){const priv=await crypto.subtle.importKey('pkcs8',phU(sk.k),PHEC,false,['deriveBits']);const N={};
+      for(const [id,d] of Object.entries(S.RM||{})){if(!/^fy-/.test(id)||!d||d.k!=='fy'||!d.e)continue;const o=PHA.R[id];if(o&&o.e===d.e){N[id]=o;continue}
+        ch=1;let v=null;try{v=await phOpen(priv,d.e);if(!v||typeof v.n!=='string'||!/^[0-3]{212}$/.test(v.c))v=null}catch(_){}N[id]={e:d.e,v}}
+      if(Object.keys(N).length!==Object.keys(PHA.R).length)ch=1;PHA.R=N}
+    if(PHA.err){PHA.err='';ch=1}
+  }catch(_){if(!PHA.err)ch=1;PHA.err='読み込めませんでした。「最新に更新」を押してください。'}finally{PHA.busy=0}
+  if(ch&&S.hv==='a'&&PHA.v==='y')phaPage(players())}
+// 1人が何台か使っているときは、か条ごとに一番進んでいる記録をとる
+function phaData(L){const by={},d7=phDay()-7;for(const {v} of Object.values(PHA.R)){if(!v)continue;const k=nk(v.n),o=by[k]=by[k]||{l:Array(PHN+1).fill(0),at:0,wk:0,p:''};
+    [...v.c].forEach((x,i)=>{if(+x>o.l[i+1])o.l[i+1]=+x});const h=Array.isArray(v.h)?v.h:[],old=h.filter(x=>x[0]<=d7).pop();
+    o.wk=Math.max(o.wk,(h.length?h[h.length-1][0]>d7?h[h.length-1][1]:old?old[1]:0:0)-(old?old[1]:0));if(v.at>o.at){o.at=v.at;o.p=typeof v.p==='string'?v.p:''}}
+  const P=L.map(a=>{const o=by[nk(a.name)];return {a,on:!!o,l:o?o.l:Array(PHN+1).fill(0),at:o?o.at:0,wk:o?o.wk:0,p:o?o.p:'',t:o?o.l.filter(x=>x===3).length:0,m:o?o.l.filter(x=>x===2).length:0}});
+  return {P,on:P.filter(p=>p.on)}}
+const phaCnt=(p,a,b)=>{let k=0;for(let i=a;i<=b;i++)k+=p.l[i]===3;return k};
+const phaAvg=(P,a,b)=>P.length?P.reduce((t,p)=>t+phaCnt(p,a,b),0)/P.length/(b-a+1)*100:0;
+const phaPc=v=>v>0&&v<1?'1%未満':Math.round(v)+'%';
+const phaBar=(v,c)=>`<span class="pabar ${c||''}" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></span>`;
+const phaSeg=()=>`<div class="paseg" role="group" aria-label="管理の表示切り替え"><button type="button" data-pa="v" data-k="a" aria-pressed="${PHA.v==='a'}">気にかけたい選手</button><button type="button" data-pa="v" data-k="y" aria-pressed="${PHA.v==='y'}">フィロソフィの取り組み</button></div>`;
+const phaChips=(t,cur,L)=>`<div class="pachips">${L.map(([k,n])=>`<button type="button" data-pa="${t}" data-k="${k}" aria-pressed="${cur===k}">${esc(n)}</button>`).join('')}</div>`;
+const phaAgo=t=>{if(!t)return '';const d=phDay()-Math.floor((t+324e5)/864e5);return d<=0?'今日':d===1?'昨日':d+'日前'};
+function phaPlayer(p){const F=PHA.FY,o=PHA.who===p.a.name,half=p.l.map((x,i)=>x===2?i:0).filter(Boolean);
+  return `<div class="pap ${o?'op':''}"><button type="button" class="papb" data-pa="who" data-k="${esc(p.a.name)}" aria-expanded="${o}">${phHTML(p.a,'adav')}<span class="pan"><b>${esc(p.a.name)}</b><small>${esc([p.a.gr?String(p.a.gr).replace(/[^\d]/g,'')+'年':'',p.a.pos].filter(Boolean).join('・'))}　最後の記録 ${phaAgo(p.at)}</small>${phaBar(p.t/PHN*100)}</span><span class="pav"><b>${p.t}</b><small>/ ${PHN}</small>${p.wk>0?`<em>今週 +${p.wk}</em>`:''}</span></button>
+  ${o?`<div class="pad"><div class="pagr">${F.C.map(c=>`<div><p><b>${esc(c.t)}</b><span>${phaCnt(p,c.a,c.b)} / ${c.b-c.a+1}</span></p>${phaBar(phaCnt(p,c.a,c.b)/(c.b-c.a+1)*100)}${c.s.length>1?`<ul>${c.s.map(s=>`<li><span>${esc(s.t)}</span><span>${phaCnt(p,s.a,s.b)} / ${s.b-s.a+1}</span></li>`).join('')}</ul>`:''}</div>`).join('')}</div>
+   <p class="pah">「もう少し」と答えたか条　${half.length}</p>${half.length?`<ol class="pali">${half.map(n=>`<li><b>${n}</b>${esc(F.A[n].x)}</li>`).join('')}</ol>`:'<p class="adnt">ありません</p>'}
+   <a class="palk" href="#${hid(p.a.name)}">${esc(p.a.name)}のカルテを開く ›</a></div>`:''}</div>`}
+function phaClause(x,D){const o=PHA.n===x.n,g=k=>D.on.filter(p=>k==='0'?p.l[x.n]<2:p.l[x.n]===+k).map(p=>p.a.name),N=D.P.length;
+  const G=o?[['できる',g('3')],['もう少し',g('2')],['まだ・未回答',g('0')]]:[];
+  return `<div class="pac ${o?'op':''}"><button type="button" data-pa="n" data-k="${x.n}" aria-expanded="${o}"><span class="pano">${x.n}</span><span class="pat">${esc(PHA.FY.A[x.n].x)}</span><span class="pacv"><b>${x.k}</b><small>/ ${N}人</small>${phaBar(N?x.k/N*100:0)}</span></button>
+  ${o?`<div class="pad">${G.map(([t,l])=>`<p class="pag"><b>${t}　${l.length}人</b>${l.length?l.map(esc).join('、'):'—'}</p>`).join('')}<p class="adnt">まだ始めていない${N-D.on.length}人は含みません。</p></div>`:''}</div>`}
+function phaPage(L){const el=$('#adm');if(!el||!S.own)return;phaLoad();
+  const F=PHA.FY,top=phaSeg();
+  if(PHA.err&&!F){el.innerHTML=top+`<p class="empty">${PHA.err}</p>`;return}
+  if(!F){el.innerHTML=top+'<p class="sub"><i class="ldb"></i>読み込み中…</p>';return}
+  const D=phaData(L),N=D.P.length,sum=D.P.reduce((t,p)=>t+p.t,0),off=D.P.filter(p=>!p.on),wk=D.on.filter(p=>p.wk>0).length;
+  const so={hi:(a,b)=>b.t-a.t,lo:(a,b)=>a.t-b.t,wk:(a,b)=>b.wk-a.wk||b.t-a.t,old:(a,b)=>a.at-b.at}[PHA.sort],PL=D.on.slice().sort(so);
+  const c=PHA.ch==='all'?null:F.C[+PHA.ch];let Q=F.A.filter(a=>a&&(!c||a.n>=c.a&&a.n<=c.b)).map(a=>({n:a.n,k:D.on.filter(p=>p.l[a.n]===3).length,m:D.on.filter(p=>p.l[a.n]===2).length}));
+  Q.sort({lo:(a,b)=>a.k-b.k||a.n-b.n,hi:(a,b)=>b.k-a.k||a.n-b.n,mid:(a,b)=>b.m-a.m||a.n-b.n,no:(a,b)=>a.n-b.n}[PHA.cs]);const lim=PHA.more?Q.length:10;
+  const kp=(v,u,t)=>`<div class="adk" style="--c:var(--cy)"><b>${v}<small>${u}</small></b><span>${t}</span></div>`;
+  el.innerHTML=top+`<div class="adh"><div><b>フィロソフィの取り組み</b><span>管理者だけに表示・部員には見えません。本人が「できる・もう少し・まだ」を押した記録です</span></div></div>
+  ${(S.VIS||{}).phkey?'':'<p class="adnt">記録を開く鍵がまだ届いていません。「最新に更新」を押してください。</p>'}
+  <div class="adks">${kp(phaPc(N?sum/N/PHN*100:0).replace('%',''),'%',`チーム全体の達成率（${N}人の平均）`)}${kp(D.on.length,`/ ${N}人`,'始めた人')}${kp(wk,'人','この7日でクリアが増えた人')}${kp(off.length,'人','まだ始めていない人')}</div>
+  <section class="adb"><h3>章ごとの達成率</h3><p class="adnt">${N}人全員の平均。始めていない人は0として数えます。</p><div class="pagr">${F.C.map(c=>{const v=phaAvg(D.P,c.a,c.b);return `<div><p><b>${esc(c.t)}</b><span>${phaPc(v)}</span></p>${phaBar(v)}${c.s.length>1?`<ul>${c.s.map(s=>`<li><span>${esc(s.t)}</span><span>${phaPc(phaAvg(D.P,s.a,s.b))}</span></li>`).join('')}</ul>`:''}</div>`}).join('')}</div></section>
+  <section class="adb"><h3>まだ始めていない人<em>${off.length}人</em>${off.length?'<button type="button" class="pacp" data-pa="copy">名前をコピー（LINE用）</button>':''}</h3>${off.length?`<p class="paoff">${off.map(p=>esc(p.a.name)).join('、')}</p>`:'<p class="adok">✓ 全員が始めています</p>'}</section>
+  <section class="adb"><h3>選手ごと<em>始めた${D.on.length}人</em></h3><p class="adnt">名前を押すと、章ごとの内訳と「もう少し」のか条が出ます。</p>${phaChips('sort',PHA.sort,[['hi','多い順'],['lo','少ない順'],['wk','今週増えた順'],['old','しばらく動きがない順']])}<div class="papl">${PL.slice(0,PHA.all?PL.length:12).map(phaPlayer).join('')||'<p class="adnt">まだ記録がありません。部員がフィロソフィを開くと、ここに出ます。</p>'}</div>${PL.length>12?`<button type="button" class="pamo" data-pa="all">${PHA.all?'12人だけにする':`残り${PL.length-12}人も見る`}</button>`:''}</section>
+  <section class="adb"><h3>か条ごと</h3><p class="adnt">クリアした人数。か条を押すと、だれがどう答えたかが出ます。</p>${phaChips('cs',PHA.cs,[['lo','クリアが少ない順'],['hi','クリアが多い順'],['mid','「もう少し」が多い順'],['no','番号順']])}${phaChips('ch',PHA.ch,[['all','すべての章'],...F.C.map((c,i)=>[String(i),c.t])])}<div class="pacl">${Q.slice(0,lim).map(x=>phaClause(x,D)).join('')}</div>${Q.length>10?`<button type="button" class="pamo" data-pa="more">${PHA.more?'10件だけにする':`残り${Q.length-10}件も見る`}</button>`:''}</section>`;
+  PHA.off=off.map(p=>p.a.name)}
+{const _a=admPage;admPage=function(L){if(S.own&&S.main&&PHA.v==='y')return phaPage(L);_a(L);const el=$('#adm');if(el&&S.own&&S.main)el.insertAdjacentHTML('afterbegin',phaSeg())}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pa]');if(!b)return;const t=b.dataset.pa,k=b.dataset.k;
+  if(t==='copy'){const x='【フィロソフィをまだ始めていない人】'+(PHA.off||[]).join('、');(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(()=>{b.textContent='コピーしました ✓';setTimeout(()=>b.textContent='名前をコピー（LINE用）',1800)}).catch(()=>prompt('コピーしてください',x));return}
+  if(t==='v')PHA.v=k;else if(t==='sort')PHA.sort=k;else if(t==='cs'){PHA.cs=k;PHA.more=0;PHA.n=null}else if(t==='ch'){PHA.ch=k;PHA.more=0;PHA.n=null}else if(t==='all')PHA.all=!PHA.all;else if(t==='more')PHA.more=!PHA.more;else if(t==='who')PHA.who=PHA.who===k?null:k;else if(t==='n')PHA.n=PHA.n===+k?null:+k;
+  const y=scrollY;admPage(players());scrollTo(0,y);const f=[...document.querySelectorAll(`#adm [data-pa="${t}"]`)].find(x=>x.dataset.k===k);f&&f.focus({preventScroll:true})});
 // /PH-JS
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
