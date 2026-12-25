@@ -5469,13 +5469,14 @@ function phiDec(){return PHDEC||(PHDEC=(async()=>{
   const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(S.PHK.k),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
   const d=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.subarray(0,12)},key,buf.subarray(12));
   const n=new DataView(d).getUint32(0);return {H:JSON.parse(new TextDecoder().decode(new Uint8Array(d,4,n))),d,o:4+n}})().catch(e=>{PHDEC=null;throw e}))}
+const phiPos=()=>{const nm=S.me&&S.me.name,a=nm&&S.main?players().find(x=>nk(x.name)===nk(nm)):null;return a?String(a.pos||'').trim():''};
 async function phiLoad(box){
   const X=await phiDec(),H=X.H,d=X.d;
   const host=document.createElement('div'),sh=host.attachShadow({mode:'open'}),st=document.createElement('style'),app=document.createElement('div'),root=document.createElement('main');
   st.textContent=H.css;app.className='app in';root.id='fy';app.append(root);sh.append(st,app);
   let o=X.o;for(const [k,l] of H.img){app.style.setProperty('--'+k,`url("${URL.createObjectURL(new Blob([new Uint8Array(d,o,l)],{type:'image/webp'}))}")`);o+=l}
   app.style.setProperty('--emb',`url("${new URL('assets/emblem.webp',location.href).href}")`);
-  const nt=document.createElement('p');nt.className='phnt';nt.textContent='「できる・もう少し・まだ」の記録は、本人と管理者（もとさん）だけが見られます。ほかの部員には見えません。';box.replaceChildren(host,nt);PHI.app=new Function(H.js)()(H.fy,{meas:phiMeas},root);phSync(true)}
+  const nt=document.createElement('p');nt.className='phnt';nt.textContent='「できる・もう少し・まだ」の記録は、本人と管理者（もとさん）だけが見られます。ほかの部員には見えません。';box.replaceChildren(host,nt);PHI.app=new Function(H.js)()(H.fy,{meas:phiMeas,pos:phiPos},root);phSync(true)}
 function phiPage(){const el=$('#phi');if(!el)return;
   if(PHI.app){const s=JSON.stringify(phiMeas());if(s!==PHI.sig){PHI.sig=s;PHI.app.update()}return}
   if(PHI.busy)return;const say=(t,b)=>{el.innerHTML=`<div class="empty">${t}${b?'<br><button type="button" id="phirt">もう一度読み込む</button>':''}</div>`;if(b)$('#phirt').onclick=()=>phiPage()};
@@ -5513,7 +5514,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 // ---------- 管理者の一覧 ----------
 const PHA={v:'a',R:{},sort:'hi',cs:'lo',ch:'all',more:0,all:0,who:null,n:null,FY:null,busy:0,err:''};
 async function phaLoad(){if(PHA.busy)return;PHA.busy=1;let ch=0;try{
-    if(!PHA.FY){const H=(await phiDec()).H;const A=[],C=H.fy.ch.map((c,ci)=>({t:c.t,s:c.s.map(s=>{const o={t:s.t,a:s.i[0][0],b:s.i[s.i.length-1][0]};s.i.forEach(([n,x])=>A[n]={n,x,c:ci,s:s.t});return o})}));C.forEach(c=>{c.a=c.s[0].a;c.b=c.s[c.s.length-1].b});PHA.FY={A,C};ch=1}
+    if(!PHA.FY){const H=(await phiDec()).H;const A=[],C=H.fy.ch.map((c,ci)=>({t:c.t,s:c.s.map(s=>{const o={t:s.t,a:s.i[0][0],b:s.i[s.i.length-1][0]};s.i.forEach(([n,x])=>A[n]={n,x,c:ci,s:s.t});return o})}));C.forEach(c=>{c.a=c.s[0].a;c.b=c.s[c.s.length-1].b});const G={};for(const k in H.fy.pos||{})G[k]=new Set(H.fy.pos[k]);PHA.FY={A,C,G};ch=1}
     const sk=(S.VIS||{}).phkey;if(sk&&sk.k){const priv=await crypto.subtle.importKey('pkcs8',phU(sk.k),PHEC,false,['deriveBits']);const N={};
       for(const [id,d] of Object.entries(S.RM||{})){if(!/^fy-/.test(id)||!d||d.k!=='fy'||!d.e)continue;const o=PHA.R[id];if(o&&o.e===d.e){N[id]=o;continue}
         ch=1;let v=null;try{v=await phOpen(priv,d.e);if(!v||typeof v.n!=='string'||!/^[0-3]{212}$/.test(v.c))v=null}catch(_){}N[id]={e:d.e,v}}
@@ -5525,40 +5526,43 @@ async function phaLoad(){if(PHA.busy)return;PHA.busy=1;let ch=0;try{
 function phaData(L){const by={},d7=phDay()-7;for(const {v} of Object.values(PHA.R)){if(!v)continue;const k=nk(v.n),o=by[k]=by[k]||{l:Array(PHN+1).fill(0),at:0,wk:0,p:''};
     [...v.c].forEach((x,i)=>{if(+x>o.l[i+1])o.l[i+1]=+x});const h=Array.isArray(v.h)?v.h:[],old=h.filter(x=>x[0]<=d7).pop();
     o.wk=Math.max(o.wk,(h.length?h[h.length-1][0]>d7?h[h.length-1][1]:old?old[1]:0:0)-(old?old[1]:0));if(v.at>o.at){o.at=v.at;o.p=typeof v.p==='string'?v.p:''}}
-  const P=L.map(a=>{const o=by[nk(a.name)];return {a,on:!!o,l:o?o.l:Array(PHN+1).fill(0),at:o?o.at:0,wk:o?o.wk:0,p:o?o.p:'',t:o?o.l.filter(x=>x===3).length:0,m:o?o.l.filter(x=>x===2).length:0}});
+  // 選んだポジション（まだなら名簿のポジション）の対象か条だけを数える。「全部」は212か条
+  const P=L.map(a=>{const o=by[nk(a.name)],g=phaPos(o&&o.p||a.pos),T=PHA.FY&&PHA.FY.G[g];if(o&&T)o.l=o.l.map((x,i)=>T.has(i)?x:0);return {a,g:T?g:'全部',T,N:T?T.size:PHN,on:!!o,l:o?o.l:Array(PHN+1).fill(0),at:o?o.at:0,wk:o?o.wk:0,p:o?o.p:'',t:o?o.l.filter(x=>x===3).length:0,m:o?o.l.filter(x=>x===2).length:0}});
   return {P,on:P.filter(p=>p.on)}}
+const phaPos=p=>/塁手|遊撃手/.test(p||'')?'内野手':String(p||'').trim();
+const phaSz=(p,a,b)=>{if(!p.T)return b-a+1;let k=0;for(let i=a;i<=b;i++)k+=p.T.has(i);return k};
 const phaCnt=(p,a,b)=>{let k=0;for(let i=a;i<=b;i++)k+=p.l[i]===3;return k};
-const phaAvg=(P,a,b)=>P.length?P.reduce((t,p)=>t+phaCnt(p,a,b),0)/P.length/(b-a+1)*100:0;
+const phaAvg=(P,a,b)=>{const Q=P.filter(p=>phaSz(p,a,b));return Q.length?Q.reduce((t,p)=>t+phaCnt(p,a,b)/phaSz(p,a,b),0)/Q.length*100:0};
 const phaPc=v=>v>0&&v<1?'1%未満':Math.round(v)+'%';
 const phaBar=(v,c)=>`<span class="pabar ${c||''}" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></span>`;
 const phaSeg=()=>`<div class="paseg" role="group" aria-label="管理の表示切り替え"><button type="button" data-pa="v" data-k="a" aria-pressed="${PHA.v==='a'}">気にかけたい選手</button><button type="button" data-pa="v" data-k="y" aria-pressed="${PHA.v==='y'}">フィロソフィの取り組み</button></div>`;
 const phaChips=(t,cur,L)=>`<div class="pachips">${L.map(([k,n])=>`<button type="button" data-pa="${t}" data-k="${k}" aria-pressed="${cur===k}">${esc(n)}</button>`).join('')}</div>`;
 const phaAgo=t=>{if(!t)return '';const d=phDay()-Math.floor((t+324e5)/864e5);return d<=0?'今日':d===1?'昨日':d+'日前'};
 function phaPlayer(p){const F=PHA.FY,o=PHA.who===p.a.name,half=p.l.map((x,i)=>x===2?i:0).filter(Boolean);
-  return `<div class="pap ${o?'op':''}"><button type="button" class="papb" data-pa="who" data-k="${esc(p.a.name)}" aria-expanded="${o}">${phHTML(p.a,'adav')}<span class="pan"><b>${esc(p.a.name)}</b><small>${esc([p.a.gr?String(p.a.gr).replace(/[^\d]/g,'')+'年':'',p.a.pos].filter(Boolean).join('・'))}　最後の記録 ${phaAgo(p.at)}</small>${phaBar(p.t/PHN*100)}</span><span class="pav"><b>${p.t}</b><small>/ ${PHN}</small>${p.wk>0?`<em>今週 +${p.wk}</em>`:''}</span></button>
-  ${o?`<div class="pad"><div class="pagr">${F.C.map(c=>`<div><p><b>${esc(c.t)}</b><span>${phaCnt(p,c.a,c.b)} / ${c.b-c.a+1}</span></p>${phaBar(phaCnt(p,c.a,c.b)/(c.b-c.a+1)*100)}${c.s.length>1?`<ul>${c.s.map(s=>`<li><span>${esc(s.t)}</span><span>${phaCnt(p,s.a,s.b)} / ${s.b-s.a+1}</span></li>`).join('')}</ul>`:''}</div>`).join('')}</div>
+  return `<div class="pap ${o?'op':''}"><button type="button" class="papb" data-pa="who" data-k="${esc(p.a.name)}" aria-expanded="${o}">${phHTML(p.a,'adav')}<span class="pan"><b>${esc(p.a.name)}</b><small>${esc([p.a.gr?String(p.a.gr).replace(/[^\d]/g,'')+'年':'',p.g==='全部'?p.a.pos+'（212か条すべて）':p.g].filter(Boolean).join('・'))}　最後の記録 ${phaAgo(p.at)}</small>${phaBar(p.t/p.N*100)}</span><span class="pav"><b>${p.t}</b><small>/ ${p.N}</small>${p.wk>0?`<em>今週 +${p.wk}</em>`:''}</span></button>
+  ${o?`<div class="pad"><div class="pagr">${F.C.filter(c=>phaSz(p,c.a,c.b)).map(c=>`<div><p><b>${esc(c.t)}</b><span>${phaCnt(p,c.a,c.b)} / ${phaSz(p,c.a,c.b)}</span></p>${phaBar(phaCnt(p,c.a,c.b)/phaSz(p,c.a,c.b)*100)}${c.s.length>1?`<ul>${c.s.filter(s=>phaSz(p,s.a,s.b)).map(s=>`<li><span>${esc(s.t)}</span><span>${phaCnt(p,s.a,s.b)} / ${phaSz(p,s.a,s.b)}</span></li>`).join('')}</ul>`:''}</div>`).join('')}</div>
    <p class="pah">「もう少し」と答えたか条　${half.length}</p>${half.length?`<ol class="pali">${half.map(n=>`<li><b>${n}</b>${esc(F.A[n].x)}</li>`).join('')}</ol>`:'<p class="adnt">ありません</p>'}
    <a class="palk" href="#${hid(p.a.name)}">${esc(p.a.name)}のカルテを開く ›</a></div>`:''}</div>`}
-function phaClause(x,D){const o=PHA.n===x.n,g=k=>D.on.filter(p=>k==='0'?p.l[x.n]<2:p.l[x.n]===+k).map(p=>p.a.name),N=D.P.length;
+function phaClause(x,D){const o=PHA.n===x.n,g=k=>D.on.filter(p=>!p.T||p.T.has(x.n)).filter(p=>k==='0'?p.l[x.n]<2:p.l[x.n]===+k).map(p=>p.a.name),TP=D.P.filter(p=>!p.T||p.T.has(x.n)),N=TP.length;
   const G=o?[['できる',g('3')],['もう少し',g('2')],['まだ・未回答',g('0')]]:[];
   return `<div class="pac ${o?'op':''}"><button type="button" data-pa="n" data-k="${x.n}" aria-expanded="${o}"><span class="pano">${x.n}</span><span class="pat">${esc(PHA.FY.A[x.n].x)}</span><span class="pacv"><b>${x.k}</b><small>/ ${N}人</small>${phaBar(N?x.k/N*100:0)}</span></button>
-  ${o?`<div class="pad">${G.map(([t,l])=>`<p class="pag"><b>${t}　${l.length}人</b>${l.length?l.map(esc).join('、'):'—'}</p>`).join('')}<p class="adnt">まだ始めていない${N-D.on.length}人は含みません。</p></div>`:''}</div>`}
+  ${o?`<div class="pad">${G.map(([t,l])=>`<p class="pag"><b>${t}　${l.length}人</b>${l.length?l.map(esc).join('、'):'—'}</p>`).join('')}<p class="adnt">このか条が対象の${N}人のうち、まだ始めていない${TP.filter(p=>!p.on).length}人は含みません。</p></div>`:''}</div>`}
 function phaPage(L){const el=$('#adm');if(!el||!S.own)return;phaLoad();
   const F=PHA.FY,top=phaSeg();
   if(PHA.err&&!F){el.innerHTML=top+`<p class="empty">${PHA.err}</p>`;return}
   if(!F){el.innerHTML=top+'<p class="sub"><i class="ldb"></i>読み込み中…</p>';return}
-  const D=phaData(L),N=D.P.length,sum=D.P.reduce((t,p)=>t+p.t,0),off=D.P.filter(p=>!p.on),wk=D.on.filter(p=>p.wk>0).length;
-  const so={hi:(a,b)=>b.t-a.t,lo:(a,b)=>a.t-b.t,wk:(a,b)=>b.wk-a.wk||b.t-a.t,old:(a,b)=>a.at-b.at}[PHA.sort],PL=D.on.slice().sort(so);
-  const c=PHA.ch==='all'?null:F.C[+PHA.ch];let Q=F.A.filter(a=>a&&(!c||a.n>=c.a&&a.n<=c.b)).map(a=>({n:a.n,k:D.on.filter(p=>p.l[a.n]===3).length,m:D.on.filter(p=>p.l[a.n]===2).length}));
-  Q.sort({lo:(a,b)=>a.k-b.k||a.n-b.n,hi:(a,b)=>b.k-a.k||a.n-b.n,mid:(a,b)=>b.m-a.m||a.n-b.n,no:(a,b)=>a.n-b.n}[PHA.cs]);const lim=PHA.more?Q.length:10;
+  const D=phaData(L),N=D.P.length,sum=D.P.reduce((t,p)=>t+p.t/p.N,0),off=D.P.filter(p=>!p.on),wk=D.on.filter(p=>p.wk>0).length;
+  const so={hi:(a,b)=>b.t/b.N-a.t/a.N,lo:(a,b)=>a.t/a.N-b.t/b.N,wk:(a,b)=>b.wk-a.wk||b.t-a.t,old:(a,b)=>a.at-b.at}[PHA.sort],PL=D.on.slice().sort(so);
+  const c=PHA.ch==='all'?null:F.C[+PHA.ch];let Q=F.A.filter(a=>a&&(!c||a.n>=c.a&&a.n<=c.b)).map(a=>({n:a.n,k:D.on.filter(p=>p.l[a.n]===3).length,m:D.on.filter(p=>p.l[a.n]===2).length,z:D.P.filter(p=>!p.T||p.T.has(a.n)).length||1}));
+  Q.sort({lo:(a,b)=>a.k/a.z-b.k/b.z||a.n-b.n,hi:(a,b)=>b.k/b.z-a.k/a.z||a.n-b.n,mid:(a,b)=>b.m-a.m||a.n-b.n,no:(a,b)=>a.n-b.n}[PHA.cs]);const lim=PHA.more?Q.length:10;
   const kp=(v,u,t)=>`<div class="adk" style="--c:var(--cy)"><b>${v}<small>${u}</small></b><span>${t}</span></div>`;
   el.innerHTML=top+`<div class="adh"><div><b>フィロソフィの取り組み</b><span>管理者だけに表示・部員には見えません。本人が「できる・もう少し・まだ」を押した記録です</span></div></div>
   ${(S.VIS||{}).phkey?'':'<p class="adnt">記録を開く鍵がまだ届いていません。「最新に更新」を押してください。</p>'}
-  <div class="adks">${kp(phaPc(N?sum/N/PHN*100:0).replace('%',''),'%',`チーム全体の達成率（${N}人の平均）`)}${kp(D.on.length,`/ ${N}人`,'始めた人')}${kp(wk,'人','この7日でクリアが増えた人')}${kp(off.length,'人','まだ始めていない人')}</div>
-  <section class="adb"><h3>章ごとの達成率</h3><p class="adnt">${N}人全員の平均。始めていない人は0として数えます。</p><div class="pagr">${F.C.map(c=>{const v=phaAvg(D.P,c.a,c.b);return `<div><p><b>${esc(c.t)}</b><span>${phaPc(v)}</span></p>${phaBar(v)}${c.s.length>1?`<ul>${c.s.map(s=>`<li><span>${esc(s.t)}</span><span>${phaPc(phaAvg(D.P,s.a,s.b))}</span></li>`).join('')}</ul>`:''}</div>`}).join('')}</div></section>
+  <div class="adks">${kp(phaPc(N?sum/N*100:0).replace('%',''),'%',`チーム全体の達成率（${N}人の平均）`)}${kp(D.on.length,`/ ${N}人`,'始めた人')}${kp(wk,'人','この7日でクリアが増えた人')}${kp(off.length,'人','まだ始めていない人')}</div>
+  <section class="adb"><h3>章ごとの達成率</h3><p class="adnt">${N}人全員の平均。始めていない人は0として数えます。各自のポジションの対象か条だけで計算しています。</p><div class="pagr">${F.C.map(c=>{const v=phaAvg(D.P,c.a,c.b);return `<div><p><b>${esc(c.t)}</b><span>${phaPc(v)}</span></p>${phaBar(v)}${c.s.length>1?`<ul>${c.s.map(s=>`<li><span>${esc(s.t)}</span><span>${phaPc(phaAvg(D.P,s.a,s.b))}</span></li>`).join('')}</ul>`:''}</div>`}).join('')}</div></section>
   <section class="adb"><h3>まだ始めていない人<em>${off.length}人</em>${off.length?'<button type="button" class="pacp" data-pa="copy">名前をコピー（LINE用）</button>':''}</h3>${off.length?`<p class="paoff">${off.map(p=>esc(p.a.name)).join('、')}</p>`:'<p class="adok">✓ 全員が始めています</p>'}</section>
-  <section class="adb"><h3>選手ごと<em>始めた${D.on.length}人</em></h3><p class="adnt">名前を押すと、章ごとの内訳と「もう少し」のか条が出ます。</p>${phaChips('sort',PHA.sort,[['hi','多い順'],['lo','少ない順'],['wk','今週増えた順'],['old','しばらく動きがない順']])}<div class="papl">${PL.slice(0,PHA.all?PL.length:12).map(phaPlayer).join('')||'<p class="adnt">まだ記録がありません。部員がフィロソフィを開くと、ここに出ます。</p>'}</div>${PL.length>12?`<button type="button" class="pamo" data-pa="all">${PHA.all?'12人だけにする':`残り${PL.length-12}人も見る`}</button>`:''}</section>
-  <section class="adb"><h3>か条ごと</h3><p class="adnt">クリアした人数。か条を押すと、だれがどう答えたかが出ます。</p>${phaChips('cs',PHA.cs,[['lo','クリアが少ない順'],['hi','クリアが多い順'],['mid','「もう少し」が多い順'],['no','番号順']])}${phaChips('ch',PHA.ch,[['all','すべての章'],...F.C.map((c,i)=>[String(i),c.t])])}<div class="pacl">${Q.slice(0,lim).map(x=>phaClause(x,D)).join('')}</div>${Q.length>10?`<button type="button" class="pamo" data-pa="more">${PHA.more?'10件だけにする':`残り${Q.length-10}件も見る`}</button>`:''}</section>`;
+  <section class="adb"><h3>選手ごと<em>始めた${D.on.length}人</em></h3><p class="adnt">名前を押すと、章ごとの内訳と「もう少し」のか条が出ます。</p>${phaChips('sort',PHA.sort,[['hi','達成率が高い順'],['lo','低い順'],['wk','今週増えた順'],['old','しばらく動きがない順']])}<div class="papl">${PL.slice(0,PHA.all?PL.length:12).map(phaPlayer).join('')||'<p class="adnt">まだ記録がありません。部員がフィロソフィを開くと、ここに出ます。</p>'}</div>${PL.length>12?`<button type="button" class="pamo" data-pa="all">${PHA.all?'12人だけにする':`残り${PL.length-12}人も見る`}</button>`:''}</section>
+  <section class="adb"><h3>か条ごと</h3><p class="adnt">クリアした人数／そのか条が対象の人数。か条を押すと、だれがどう答えたかが出ます。</p>${phaChips('cs',PHA.cs,[['lo','クリアが少ない順'],['hi','クリアが多い順'],['mid','「もう少し」が多い順'],['no','番号順']])}${phaChips('ch',PHA.ch,[['all','すべての章'],...F.C.map((c,i)=>[String(i),c.t])])}<div class="pacl">${Q.slice(0,lim).map(x=>phaClause(x,D)).join('')}</div>${Q.length>10?`<button type="button" class="pamo" data-pa="more">${PHA.more?'10件だけにする':`残り${Q.length-10}件も見る`}</button>`:''}</section>`;
   PHA.off=off.map(p=>p.a.name)}
 {const _a=admPage;admPage=function(L){if(S.own&&S.main&&PHA.v==='y')return phaPage(L);_a(L);const el=$('#adm');if(el&&S.own&&S.main)el.insertAdjacentHTML('afterbegin',phaSeg())}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pa]');if(!b)return;const t=b.dataset.pa,k=b.dataset.k;
