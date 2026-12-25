@@ -32,43 +32,6 @@ html.ldo::before,html.ldo::after{opacity:0;visibility:hidden;pointer-events:none
 .ywrm .wkhmsg small{color:#8f9bba}
 #home[data-hv]:not([data-hv="p"]) #ywr{display:none!important}
 /* ===== /wr */
-
-/* ===== プッシュ通知 ===== */
-#pushb{border:1px solid var(--rule);background:rgba(255,255,255,.04);color:#e8f1ff;border-radius:999px;padding:4px 9px;font-size:13px;line-height:1.2;flex:none;cursor:pointer}
-#pushb.puon{border-color:rgba(255,176,32,.55)}
-.pup{position:fixed;inset:0;z-index:95;background:rgba(3,6,12,.86);backdrop-filter:blur(6px);display:grid;place-items:center;padding:14px}
-.pupc{width:min(460px,100%);max-height:88vh;overflow:auto;display:flex;flex-direction:column;gap:10px;background:#0d1422;border:1px solid var(--rule);border-radius:18px;padding:18px;color:var(--ink);font-size:14px;line-height:1.65}
-.pupc p{margin:0}.pupt{font-size:18px;font-weight:700}.pusm{font-size:12.5px;color:var(--mute)}.puok{color:#b6f23a;font-weight:700}
-.pupc .row{display:flex;flex-wrap:wrap;gap:8px}.pupc .row button{min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--rule);background:rgba(255,255,255,.05);color:var(--ink);font-weight:700}
-.pupc .row button.pri{background:#ffb020;border-color:#ffb020;color:#1a1200}
-.pusteps{margin:0;padding-left:1.3em;display:grid;gap:6px}.pushr{display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid var(--mute);border-radius:5px;font-size:12px}
-.puask{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:85;width:min(520px,calc(100% - 20px));display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;background:#0d1422;border:1px solid rgba(255,176,32,.5);border-radius:16px;padding:12px 14px;box-shadow:0 12px 40px rgba(0,0,0,.55);color:var(--ink);animation:puin .35s ease-out}
-.puask b{display:block;font-size:14.5px}.puask small{display:block;font-size:12px;color:var(--mute);line-height:1.5}.puai{font-size:26px}
-.puab{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}.puab button{min-height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--rule);background:none;color:var(--ink);font-weight:700}.puab .pri{background:#ffb020;border-color:#ffb020;color:#1a1200}
-@keyframes puin{from{opacity:0;transform:translate(-50%,16px)}}
-@media (min-width:900px){.puask{bottom:24px}}
-@media (prefers-reduced-motion:reduce){.puask{animation:none}}
-#pushad{display:block!important}#pushad>*{margin:0 0 10px}#pushad p,#pudv{display:block}
-#pushad textarea,#pushad input[type=text]{width:100%;box-sizing:border-box;background:#0a101b;color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px;font:inherit;font-size:13px}
-.pudt{border:1px solid var(--rule);border-radius:10px;padding:8px 10px}.pudt summary{cursor:pointer;font-weight:700;font-size:13.5px}.pudt[open]{display:grid;gap:8px}
-.pul{display:grid;gap:4px;font-size:12.5px;color:var(--mute)}.puck{display:flex!important;gap:8px;align-items:center;font-size:13px;margin:4px 0}.puck input{width:auto!important;margin:0;flex:none}.puwarn{color:#ffb020}
-.pusw{display:grid!important;grid-template-columns:1fr!important;gap:6px}.pusw .puck{align-items:flex-start}.pusw .puck input{margin-top:4px}
-#putp{display:grid!important;grid-template-columns:1fr!important;width:100%;gap:2px}.putx textarea{width:100%}
-#pusm{font-weight:700;color:#ffb020;min-height:1em}
-#pudv,.pust{display:block!important}.pust{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;margin:6px 0}.pust p{margin:2px 0 6px}
-.putx{display:grid!important;grid-template-columns:1fr!important;width:100%;gap:4px;padding:8px 0;border-bottom:1px dashed var(--rule)}.putx select{background:#0a101b;color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:2px 6px}
-.pulog{margin:0;padding-left:1.1em;font-size:12px;color:var(--mute)}
-.puto{display:grid;gap:6px}.puto .row{display:flex;gap:8px;align-items:center}.puto .row input{flex:1;min-width:0}
-#pushad input[type=search]{width:100%;box-sizing:border-box;background:#0a101b;color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px;font:inherit;font-size:13px}
-.puto .row button{flex:none;min-height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--rule);background:rgba(255,255,255,.05);color:var(--ink);font-weight:700;font-size:12.5px}
-.putol{max-height:300px;overflow:auto;border:1px solid var(--rule);border-radius:10px;padding:6px 8px;display:block!important}.putol .sub{margin:4px 0}
-.ptns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-.ptn{min-height:34px;padding:0 11px;border-radius:999px;border:1px solid var(--rule);background:rgba(255,255,255,.04);color:var(--ink);font-size:13px;cursor:pointer}
-.ptn small{margin-left:3px;color:var(--mute);font-size:11px}
-.ptn.on{background:#ffb020;border-color:#ffb020;color:#1a1200;font-weight:700}.ptn.on small{color:#1a1200}
-.ptn:disabled{opacity:.4;cursor:default}
-#putoc{color:#ffb020}
-/* push-css-end */
 /* BL-CSS *//* ===== 風船 ===== */
 .bdy.party{padding-bottom:18px}
 .blsky{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
@@ -325,7 +288,57 @@ html.yrc-open{overflow:hidden}
 .syk .qgo+.qnt{margin-top:2.4cqw}
 @keyframes qgo{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 @media (prefers-reduced-motion:reduce){.syk .qgo{animation:none}}
-/* /SY-CSS */</style>
+/* /SY-CSS */
+/* ===== プッシュ通知 ===== */
+#pushb{border:1px solid var(--rule);background:rgba(255,255,255,.04);color:#e8f1ff;border-radius:999px;padding:4px 9px;font-size:13px;line-height:1.2;flex:none;cursor:pointer}
+#pushb.puon{border-color:rgba(255,176,32,.55)}
+.pup{position:fixed;inset:0;z-index:95;background:rgba(3,6,12,.86);backdrop-filter:blur(6px);display:grid;place-items:center;padding:14px}
+.pupc{width:min(460px,100%);max-height:88vh;overflow:auto;display:flex;flex-direction:column;gap:10px;background:#0d1422;border:1px solid var(--rule);border-radius:18px;padding:18px;color:var(--ink);font-size:14px;line-height:1.65}
+.pupc p{margin:0}.pupt{font-size:18px;font-weight:700}.pusm{font-size:12.5px;color:var(--mute)}.puok{color:#b6f23a;font-weight:700}
+.pupc .row{display:flex;flex-wrap:wrap;gap:8px}.pupc .row button{min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--rule);background:rgba(255,255,255,.05);color:var(--ink);font-weight:700}
+.pupc .row button.pri{background:#ffb020;border-color:#ffb020;color:#1a1200}
+.pusteps{margin:0;padding-left:1.3em;display:grid;gap:6px}.pushr{display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid var(--mute);border-radius:5px;font-size:12px}
+.puask{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:85;width:min(520px,calc(100% - 20px));display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;background:#0d1422;border:1px solid rgba(255,176,32,.5);border-radius:16px;padding:12px 14px;box-shadow:0 12px 40px rgba(0,0,0,.55);color:var(--ink);animation:puin .35s ease-out}
+.puask b{display:block;font-size:14.5px}.puask small{display:block;font-size:12px;color:var(--mute);line-height:1.5}.puai{font-size:26px}
+.puab{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}.puab button{min-height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--rule);background:none;color:var(--ink);font-weight:700}.puab .pri{background:#ffb020;border-color:#ffb020;color:#1a1200}
+@keyframes puin{from{opacity:0;transform:translate(-50%,16px)}}
+@media (min-width:900px){.puask{bottom:24px}}
+@media (prefers-reduced-motion:reduce){.puask{animation:none}}
+#pushad{display:block!important}#pushad>*{margin:0 0 10px}#pushad p,#pudv{display:block}
+#pushad textarea,#pushad input[type=text]{width:100%;box-sizing:border-box;background:#0a101b;color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px;font:inherit;font-size:13px}
+.pudt{border:1px solid var(--rule);border-radius:10px;padding:8px 10px}.pudt summary{cursor:pointer;font-weight:700;font-size:13.5px}.pudt[open]{display:grid;gap:8px}
+.pul{display:grid;gap:4px;font-size:12.5px;color:var(--mute)}.puck{display:flex!important;gap:8px;align-items:center;font-size:13px;margin:4px 0}.puck input{width:auto!important;margin:0;flex:none}.puwarn{color:#ffb020}
+.pusw{display:grid!important;grid-template-columns:1fr!important;gap:6px}.pusw .puck{align-items:flex-start}.pusw .puck input{margin-top:4px}
+#putp{display:grid!important;grid-template-columns:1fr!important;width:100%;gap:2px}.putx textarea{width:100%}
+#pusm{font-weight:700;color:#ffb020;min-height:1em}
+#pudv,.pust{display:block!important}.pust{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;margin:6px 0}.pust p{margin:2px 0 6px}
+.putx{display:grid!important;grid-template-columns:1fr!important;width:100%;gap:4px;padding:8px 0;border-bottom:1px dashed var(--rule)}.putx select{background:#0a101b;color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:2px 6px}
+.pulog{margin:0;padding-left:1.1em;font-size:12px;color:var(--mute)}
+.puto{display:grid;gap:6px}.puto .row{display:flex;gap:8px;align-items:center}.puto .row input{flex:1;min-width:0}
+#pushad input[type=search]{width:100%;box-sizing:border-box;background:#0a101b;color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px;font:inherit;font-size:13px}
+.puto .row button{flex:none;min-height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--rule);background:rgba(255,255,255,.05);color:var(--ink);font-weight:700;font-size:12.5px}
+.putol{max-height:300px;overflow:auto;border:1px solid var(--rule);border-radius:10px;padding:6px 8px;display:block!important}.putol .sub{margin:4px 0}
+.ptns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ptn{min-height:34px;padding:0 11px;border-radius:999px;border:1px solid var(--rule);background:rgba(255,255,255,.04);color:var(--ink);font-size:13px;cursor:pointer}
+.ptn small{margin-left:3px;color:var(--mute);font-size:11px}
+.ptn.on{background:#ffb020;border-color:#ffb020;color:#1a1200;font-weight:700}.ptn.on small{color:#1a1200}
+.ptn:disabled{opacity:.4;cursor:default}
+#putoc{color:#ffb020}
+#pushad .puto{display:grid!important;grid-template-columns:minmax(0,1fr)}#pushad .puto>*{margin:0}
+#puttl,#pubd,#purs,#pured,.puto,#purw{margin:0 0 10px!important}
+#pured,#purs,#purw,#purat{display:grid!important;grid-template-columns:minmax(0,1fr);gap:8px}#purw>*,#purat>*,#purs>*{margin:0!important}#pured[hidden],#purw[hidden],#purat[hidden]{display:none!important}
+#pured{display:block!important;border:1px solid #ffb020;border-radius:10px;padding:8px 10px}
+.pursg{display:grid!important;grid-template-columns:1fr 1fr;gap:0!important;padding:0!important;align-items:stretch!important;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.pursg button{height:100%;margin:0;min-height:44px;border:0;border-radius:0;background:none;color:var(--ink);font-weight:700;font-size:14px}.pursg button.on{background:#ffb020;color:#1a1200}
+.purdt{display:grid!important;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+.purdt input,.purdt select{width:100%;min-width:0;box-sizing:border-box;min-height:44px;background:#0a101b;color:var(--ink);color-scheme:dark;border:1px solid var(--rule);border-radius:8px;padding:6px 8px;font:inherit;font-size:16px}
+#pushad .ptns{justify-content:flex-start;padding:0}#pushad .putol{padding:8px 10px}
+.purl{width:100%;list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.purc{display:grid;gap:4px;border:1px solid var(--rule);border-radius:12px;padding:10px 12px;font-size:13px;background:rgba(255,255,255,.03)}.purc.ed{border-color:#ffb020}
+.purt{font-size:15px;color:#ffb020}.purto{color:var(--mute);font-size:12.5px}.purb b{display:block}.purb{line-height:1.55;overflow-wrap:anywhere}.purng{color:#ff8a7a;font-weight:700}
+.purx{display:flex;gap:8px;justify-content:flex-end}.purx button{min-height:40px;padding:0 14px;border-radius:9px;border:1px solid var(--rule);background:rgba(255,255,255,.05);color:var(--ink);font-weight:700;font-size:13px}
+/* push-css-end */
+</style>
 <script>window.ldrOff=function(){document.documentElement.classList.add('ldo')};setTimeout(window.ldrOff,15000)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>横浜国立大学野球部</title>
@@ -4664,138 +4677,6 @@ window.__wr={WR,wrData,wrScenes,wrDraw,wrOpen};
     catch(err){say('うまくいきませんでした。電波を確認してもう一度選んでください。')}});
   if(x)x.addEventListener('click',async()=>{if(!S.own)return;say('外しています…');try{await DBX.doc('config/salonbg').delete();S.salonBg=null;apply();say('外しました。')}catch(_){say('うまくいきませんでした。')}})})();
 // salon-js-end
-// ===== プッシュ通知（Firebase Cloud Messaging）2026-12-12 =====
-// 端末のトークンと選んだ名前だけをGASに登録。通知の文面はGAS側で作る（体重の数字は入れない）。
-// 設定（Firebaseの公開設定）はシート config/push.fb、秘密鍵はGASの Script Properties（公開リポジトリには置かない）。
-const PU={m:null,app:null,ip:null,synced:false,askT:0};
-const puConf=()=>S.PUSHC&&S.PUSHC.fb||null;
-const puIOS=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const puStand=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-const puCan=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
-function puState(){if(!puConf())return 'nocfg';if(puIOS()&&!puStand())return 'ios-add';if(!puCan())return 'unsup';
-  const p=Notification.permission;if(p==='denied')return 'denied';if(p==='granted'&&lsG('ynu-push')==='on')return 'on';return 'off'}
-async function puToken(){const f=puConf();if(!f)throw new Error('nocfg');
-  if(!PU.m)PU.m=await import('./assets/fcm.min.js');const m=PU.m;if(!(await m.isSupported()))throw new Error('unsup');
-  if(!PU.app)PU.app=m.initializeApp({apiKey:f.apiKey,projectId:f.projectId,messagingSenderId:f.messagingSenderId,appId:f.appId},'ynu-push');
-  const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
-  return m.getToken(m.getMessaging(PU.app),{vapidKey:f.vapid,serviceWorkerRegistration:reg})}
-// 部員に🔔を見せるのは「全員に公開」か「先に試す部員」に入っている人だけ
-const puOpen=()=>{const c=S.PUSHC||{};return !!c.pub||!!(S.me&&(c.testers||[]).some(n=>nk(n)===nk(S.me.name)))};
-// 管理者の画面でも、この端末に部員（ynu-me）の登録があれば部員として通知を受ける（もとさん＝鈴木幹康）
-const puMeA=()=>{if(!S.own)return null;try{const m=JSON.parse(lsG('ynu-auth-m')||'null'),me=JSON.parse(lsG('ynu-me')||'null');return m&&me?{auth:m,name:me.name}:null}catch(_){return null}};
-const puWho=()=>{const x=puMeA();return x?x.name:S.own?'管理者':(S.me&&S.me.name)||''};
-async function puReg(t){const x=puMeA();await api('pushReg',{uid:S.uid,name:puWho(),token:t,on:true,...(x?{auth:x.auth}:{})});lsS('ynu-push','on');lsS('ynu-pushk',t+'|'+puWho());lsS('ynu-pushs',String(Date.now()))}
-async function puOn(){if(!puWho())throw new Error('noname');
-  if(Notification.permission!=='granted'){const p=await Notification.requestPermission();if(p!=='granted')throw new Error(p==='denied'?'denied':'dismiss')}
-  await puReg(await puToken())}
-async function puOff(){try{if(PU.m&&PU.app)await PU.m.deleteToken(PU.m.getMessaging(PU.app))}catch(_){}
-  lsS('ynu-push','off');lsS('ynu-pushk','');const x=puMeA();await api('pushReg',{uid:S.uid,on:false,...(x?{auth:x.auth}:{})})}
-function puSync(){if(PU.synced||puState()!=='on'||!puWho())return;PU.synced=true;
-  puToken().then(t=>{const old=lsG('ynu-pushk')||'';const age=Date.now()-(+lsG('ynu-pushs')||0);if(old!==t+'|'+puWho()||age>7*864e5)return puReg(t)}).catch(()=>{PU.synced=false})}
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();PU.ip=e});
-function puHead(){let b=$('#pushb');if(!b){const m=$('#meb');if(!m)return;b=document.createElement('button');b.type='button';b.id='pushb';b.title='通知の設定';m.parentNode.insertBefore(b,m);b.onclick=()=>puPanel()}
-  const st=puState();b.hidden=st==='nocfg'||(!S.own&&(!S.me||!puOpen()));b.textContent=st==='on'?'🔔 通知':'🔕 通知';b.classList.toggle('puon',st==='on');
-  if(!b.hidden){puSync();puAsk()}}
-// 名前を選んだ部員に、通知がオフなら一度だけ（断ったら14日後に）案内
-function puAsk(){if(S.own||PU.askT||document.querySelector('.pup,.puask'))return;const st=puState();if(st!=='off'&&st!=='ios-add')return;
-  if(Date.now()-(+lsG('ynu-pushask')||0)<14*864e5)return;
-  PU.askT=setTimeout(()=>{if(document.querySelector('.mep,.pup'))return;const d=document.createElement('div');d.className='puask';d.setAttribute('role','dialog');
-    d.innerHTML=`<span class="puai" aria-hidden="true">🔔</span><div><b>通知を受け取りませんか？</b><small>体重計測日の前日やフィードバック更新などをスマホにお知らせします。</small></div><div class="puab"><button type="button" class="pri" data-pa="y">設定する</button><button type="button" data-pa="n">あとで</button></div>`;
-    document.body.appendChild(d);d.addEventListener('click',e=>{const x=e.target.closest('[data-pa]');if(!x)return;lsS('ynu-pushask',String(Date.now()));d.remove();if(x.dataset.pa==='y')puPanel()})},12000)}
-const PU_WHAT='届くのは、体重計測日の前日・ペアウェイト取り組み確認日のお知らせと、体重・ペアウェイトのフィードバック更新のお知らせです。通知の文面に体重の数字は出ません。夜22時〜朝6時は届きません。';
-function puPanel(){const old=document.querySelector('.pup');if(old)old.remove();const o=document.createElement('div');o.className='pup';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
-  document.body.appendChild(o);const close=()=>{o.remove();puHead()};
-  const draw=(msg)=>{const st=puState();let h='';
-    if(st==='ios-add')h=`<p>iPhoneでは、<b>ホーム画面に追加したアプリ</b>からだけ通知を受け取れます（iOS 16.4以降）。</p><ol class="pusteps"><li>Safariの <b>共有ボタン</b> <span class="pushr" aria-hidden="true">⬆︎</span> を押す（下のバーの「…」の中にあることもあります）</li><li>出てきたメニューを<b>少し下にスライド</b>して<b>「ホーム画面に追加」</b>を選び、右上の「追加」</li><li>ホーム画面にできた<b>「選手カルテ」</b>から開いて、もう一度 🔕 を押す</li></ol>`;
-    else if(st==='unsup')h=`<p>このブラウザは通知に対応していません。iPhoneはSafariで開いてホーム画面に追加、AndroidはChromeで開いてください。</p>`;
-    else if(st==='denied')h=`<p>このスマホで通知がブロックされています。<br>iPhone：設定 → 通知 → 「選手カルテ」→ 通知を許可<br>Android：Chromeのアドレスバー左のマーク → 権限 → 通知 → 許可</p><p class="pusm">許可したら、ここに戻ってもう一度押してください。</p><div class="row"><button type="button" class="pri" data-pu="on">通知をオンにする</button></div>`;
-    else if(st==='on')h=`<p class="puok">✓ このスマホで通知はオンです（${esc(puWho())}）</p><p class="pusm">${PU_WHAT}</p><div class="row"><button type="button" data-pu="test">テスト通知を送る</button><button type="button" data-pu="off">通知をオフにする</button></div>`;
-    else h=`<p class="pusm">${PU_WHAT}</p>${!S.own&&!S.me?'<p>先に右上で自分の名前を選んでください。</p>':''}<div class="row"><button type="button" class="pri" data-pu="on">通知をオンにする</button></div>`;
-    if(PU.ip&&!puStand())h+=`<div class="row"><button type="button" data-pu="inst">📲 ホーム画面に追加する</button></div>`;
-    o.innerHTML=`<div class="pupc"><div class="pupt">🔔 通知の設定</div>${h}<div class="status" id="pum">${msg||''}</div><button type="button" class="mepx" data-pu="x">閉じる</button></div>`};
-  draw();
-  o.addEventListener('click',async e=>{if(e.target===o)return close();const b=e.target.closest('[data-pu]');if(!b)return;const k=b.dataset.pu;if(k==='x')return close();
-    const say=t=>{const m=o.querySelector('#pum');if(m)m.textContent=t};b.disabled=true;
-    try{if(k==='on'){say('設定しています…');await puOn();draw('通知をオンにしました。テスト通知で届くか確かめられます。')}
-      else if(k==='off'){await puOff();draw('通知をオフにしました。')}
-      else if(k==='test'){say('送っています…');const j=await api('pushTest',{uid:S.uid});draw(j.sent?'送りました。数秒で届きます（アプリを開いたままだと出ない機種もあります）。':'送れませんでした。一度オフにしてからオンにし直してください。')}
-      else if(k==='inst'){PU.ip.prompt();await PU.ip.userChoice.catch(()=>{});PU.ip=null;draw()}}
-    catch(err){const c=err&&(err.message||err.code);draw(c==='denied'?'通知が許可されませんでした。上の手順で許可してください。':c==='dismiss'?'許可の確認が閉じられました。もう一度押してください。':c==='noname'?'先に自分の名前を選んでください。':c==='unsup'?'このブラウザでは通知を使えません。':'うまくいきませんでした（'+esc(String(c||'エラー'))+'）。電波の良い所でもう一度試してください。')}
-    finally{b.disabled=false}})}
-// ---- 管理者：通知の設定・送信 ----
-function puAdmHTML(){return `<div class="adm" id="pushad"><p class="sub"><b>プッシュ通知</b>：<span id="pusst">開くと状況を読み込みます</span></p>
-  <div class="pusw"><label class="puck"><input type="checkbox" id="pupub"> 部員に🔔ボタンを見せる（オフの間は、通知を受け取れるのは管理者の端末だけ）</label><div class="pul">先に試してもらう部員（全員に公開する前でも、この人たちには🔔ボタンが出ます。名前を「、」区切り）<div class="row"><input type="text" id="putst" placeholder="例：鈴木幹康"><button type="button" id="putsts">保存</button></div></div><label class="puck"><input type="checkbox" id="puauto"> 自動の通知を送る（オフの間は何も送りません。「今すぐ実行」で送る予定の内容だけ確認できます）</label></div>
-  <details class="pudt"><summary>Firebaseの設定を入れる・入れ直す</summary><p class="hint">Firebaseのコンソールでコピーしたものを貼り付けて保存します。秘密鍵（JSONファイル）はGoogle Apps Script の中だけに保存され、サイトのリポジトリには入りません。保存が終わったらダウンロードしたJSONファイルは削除してください。</p>
-   <label class="pul">① ウェブアプリの設定（firebaseConfig = { … } の部分をまるごと）<textarea id="pufc" rows="5" placeholder="const firebaseConfig = {&#10;  apiKey: &quot;…&quot;, …&#10;};"></textarea></label>
-   <label class="pul">② ウェブプッシュ証明書の鍵ペア（長い英数字）<input type="text" id="puvk" autocomplete="off" spellcheck="false"></label>
-   <label class="pul">③ サービスアカウントの秘密鍵（ダウンロードしたJSONファイル）<input type="file" id="pusa" accept=".json,application/json"></label>
-   <div class="row"><button type="button" class="pri" id="pusv">保存する</button></div></details>
-  <details class="pudt"><summary>送る通知の種類と文面</summary><p class="hint">文面の <b>{名前}</b> のところに名前が入ります（何人かいるときは「・」でつなぎます）。文面が空の通知は送りません。体重の数字は書かないでください（ロック画面に出ます）。</p><div id="putp"></div><div class="row"><button type="button" id="putsv">種類と文面を保存</button></div></details>
-  <details class="pudt"><summary>みんなに通知を送る</summary><input type="text" id="puttl" placeholder="題名（空なら「横浜国立大学野球部」）" maxlength="40"><textarea id="pubd" rows="3" maxlength="140" placeholder="本文（140字まで）。体重の数字は書かないでください（ロック画面に出ます）"></textarea>
-   <div class="puto"><p class="sub">宛先：<b id="putoc">登録している全員</b></p><p class="hint">名前をタップして選びます（何人でも）。だれも選ばなければ、通知オンの全員に送ります。</p>
-    <div class="row"><input type="search" id="putof" placeholder="名前でしぼりこむ" autocomplete="off"><button type="button" data-pto="clr">全員に戻す</button></div><div id="puto" class="putol"></div></div><div class="row"><button type="button" class="pri" id="pusd">送信する</button><button type="button" id="purn">自動チェックを今すぐ実行</button></div></details>
-  <div id="pudv"></div><div class="status" id="pusm"></div></div>`}
-function puFb(txt,vk){const g=k=>{const m=new RegExp('["\\\']?'+k+'["\\\']?\\s*:\\s*["\\\']([^"\\\']+)').exec(txt);return m?m[1].trim():''};
-  return {apiKey:g('apiKey'),projectId:g('projectId'),messagingSenderId:g('messagingSenderId'),appId:g('appId'),vapid:String(vk||'').trim()}}
-function puAdmDraw(j){const s=$('#pusst');if(!s)return;
-  s.innerHTML=!j.fb||!j.sa?'<b class="puwarn">まだ設定されていません</b>（下の「Firebaseの設定」から）':j.mismatch?'<b class="puwarn">①と③のプロジェクトが違います</b>':!j.trig?'<b class="puwarn">Apps Script で setupPush を一度実行してください</b>（毎時の自動チェックが未設定）':(j.auto?`✓ 動いています（${esc(j.project)}）`:`✓ 準備OK（${esc(j.project)}）・<b class="puwarn">自動の通知はオフ</b>`);
-  $('#pupub').checked=!!j.pub;{const t=$('#putst');if(t&&document.activeElement!==t)t.value=((S.PUSHC&&S.PUSHC.testers)||[]).join('、')}$('#puauto').checked=!!j.auto;
-  $('#putp').innerHTML=Object.entries(j.types||{}).map(([k,v])=>`<div class="putx"><label class="puck"><input type="checkbox" data-pt="${k}"${j.off&&j.off[k]?'':' checked'}> ${esc(v)}</label>${k==='bday'?`<label class="pul">送る時刻 <select data-bh>${[6,7,8,9,10,11,12].map(h=>`<option value="${h}"${(j.bdayH||8)===h?' selected':''}>${h}時</option>`).join('')}</select></label>`:''}<textarea rows="2" maxlength="200" data-tx="${k}" placeholder="（文面を入れてください。空のままだと送りません）">${esc((j.txt||{})[k]||'')}</textarea></div>`).join('');
-  const D=j.devices||[];const n=D.reduce((a,b)=>a+b.n,0);puDev=D;puToDraw();
-  const onK=new Set(D.map(d=>nk(d.name)));let P=[];try{P=players().map(a=>a.name)}catch(_){}
-  const yes=P.filter(x=>onK.has(nk(x))),no=P.filter(x=>!onK.has(nk(x))),other=D.filter(d=>!P.some(x=>nk(x)===nk(d.name)));
-  $('#pudv').innerHTML=`<p class="sub">通知オンの端末：<b>${n}</b>台　<button type="button" id="pudvr" class="lnk">↻ 読み直す</button> <small id="pudvt"></small></p>
-   <div class="pust"><p class="sub">✅ 許可している選手（<b>${yes.length}</b>人）</p><p class="hint">${yes.length?yes.map(esc).join('、'):'まだいません'}</p>
-   <p class="sub">⬜ まだの選手（<b>${no.length}</b>人）</p><p class="hint">${no.length?no.map(esc).join('、'):'全員オンです'}</p>
-   ${other.length?`<p class="sub">選手以外</p><p class="hint">${other.map(d=>esc(d.name)+(d.n>1?'×'+d.n:'')).join('、')}</p>`:''}</div>`+
-   ((j.log||[]).length?`<p class="sub">最近送った通知</p><ul class="pulog">${j.log.slice(0,12).map(x=>`<li>${esc(new Date(x.at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))}　${esc(x.title||x.type)}　→ ${x.err?'失敗':x.n+'台'}</li>`).join('')}</ul>`:'')}
-// 手動送信の宛先：名前を選ぶ（選択は1分ごとの読み直しでも消えない）
-const puSel=new Set();let puDev=[];
-function puToDraw(){const box=$('#puto');if(!box)return;let P=[];try{P=players().map(a=>a.name)}catch(_){}
-  const cnt=new Map();puDev.forEach(d=>cnt.set(nk(d.name),(cnt.get(nk(d.name))||0)+d.n));
-  const on=P.filter(x=>cnt.has(nk(x))),off=P.filter(x=>!cnt.has(nk(x))),other=puDev.map(d=>d.name).filter(x=>!P.some(y=>nk(y)===nk(x)));
-  const q=nk(($('#putof')||{}).value||'');const hit=x=>!q||nk(x).includes(q);
-  const chip=(x,dis)=>`<button type="button" class="ptn${puSel.has(x)?' on':''}"${dis?' disabled':''} data-ptn="${esc(x)}" aria-pressed="${puSel.has(x)}">${esc(x)}${(cnt.get(nk(x))||0)>1?`<small>×${cnt.get(nk(x))}</small>`:''}</button>`;
-  const A=on.concat(other).filter(hit),B=off.filter(hit);
-  box.innerHTML=(A.length?`<p class="sub">🔔 通知オン（${A.length}人）</p><div class="ptns">${A.map(x=>chip(x,false)).join('')}</div>`:'')+
-    (B.length?`<p class="sub">⬜ 通知をまだ許可していない選手（選べません）</p><div class="ptns">${B.map(x=>chip(x,true)).join('')}</div>`:'')+
-    (!A.length&&!B.length?'<p class="hint">見つかりません</p>':'');
-  const c=$('#putoc');if(c)c.textContent=puSel.size?[...puSel].join('、')+`（${puSel.size}人）`:'登録している全員'}
-document.addEventListener('input',e=>{if(e.target&&e.target.id==='putof')puToDraw()});
-document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-ptn],[data-pto]');if(!t||!S.own||!t.closest('.puto'))return;
-  if(t.dataset.pto==='clr'){puSel.clear();const f=$('#putof');if(f)f.value=''}else{const n=t.dataset.ptn;puSel.has(n)?puSel.delete(n):puSel.add(n)}puToDraw()});
-let puAdmT=0,puAdmBusy=false;
-function puAdmLoad(){const m=$('#pusm');if(puAdmBusy||!$('#pushad'))return;puAdmBusy=true;const k=$('#pudvt');if(k)k.textContent='読み込み中…';
-  api('pushInfo').then(j=>{puAdmDraw(j);const t=$('#pudvt');if(t)t.textContent=new Date().toLocaleTimeString('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit'})+' 時点'}).finally(()=>{puAdmBusy=false}).catch(e=>{if(m)m.textContent='読み込めませんでした：'+(e.code||e.message)+'（Apps Script を新しいコードで再デプロイしたか確認してください）'})}
-document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='lobset'&&e.target.open&&S.own)puAdmLoad()},true);
-// 管理欄が開いている間は、開き直し・「最新に更新」・画面に戻ったとき・1分ごとに読み直す（通知を許可した人の一覧を最新に）
-const puAdmOpen=()=>{const d=$('#lobset');return !!(S.own&&d&&d.open&&!d.hidden&&document.visibilityState==='visible')};
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#rf,#pudvr')&&S.own)setTimeout(puAdmLoad,e.target.closest('#rf')?1500:0)});
-document.addEventListener('visibilitychange',()=>{if(puAdmOpen())puAdmLoad()});
-setInterval(()=>{if(puAdmOpen())puAdmLoad()},60000);
-document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#pusv,#putsv,#pusd,#purn,#pupub,#puauto,#putsts');if(!b||!S.own)return;const m=$('#pusm');{const r=b.closest('.row')||b.closest('.puck');if(m&&r)r.after(m)}const say=t=>{if(m)m.textContent=t};b.disabled=true;
-  try{if(b.id==='pusv'){const fb=puFb($('#pufc').value,$('#puvk').value);const f=$('#pusa').files[0];
-      const q={};if($('#pufc').value.trim()||$('#puvk').value.trim()){if(!fb.apiKey||!fb.projectId||!fb.messagingSenderId||!fb.appId)throw new Error('①の貼り付けから apiKey・projectId・messagingSenderId・appId が読み取れません');if(!fb.vapid)throw new Error('②の鍵を入れてください');q.fb=fb}
-      if(f)q.sa=await f.text();if(!q.fb&&!q.sa)throw new Error('①②か③を入れてください');say('保存しています…');
-      const j=await api('pushSetup',q);puAdmDraw(j);if(q.fb){S.PUSHC={...(S.PUSHC||{}),fb:q.fb};puHead()}$('#pusa').value='';say('保存しました。'+(f?'秘密鍵の確認もOKです。ダウンロードしたJSONファイルは削除してください。':''))}
-    else if(b.id==='pupub'||b.id==='puauto'){const k=b.id==='pupub'?'pub':'auto',v=b.checked;
-      if(v&&!confirm(k==='pub'?'部員の画面に🔔ボタンと「通知を受け取りませんか？」の案内が出るようになります。よろしいですか？':'登録している端末に、自動の通知を送り始めます。よろしいですか？')){b.checked=false;return}
-      const j=await api('pushSetup',{[k]:v});puAdmDraw(j);S.PUSHC={...(S.PUSHC||{}),[k]:v};say(k==='pub'?(v?'部員に🔔ボタンを見せます。':'🔔ボタンは管理者だけになりました。'):(v?'自動の通知を始めました。':'自動の通知を止めました。'))}
-    else if(b.id==='putsts'){const L=$('#putst').value.split(/[、,，\s]+/).map(x=>x.trim()).filter(Boolean);
-      const known=players().map(a=>a.name);const bad=L.filter(n=>!known.some(k=>nk(k)===nk(n)));if(bad.length)throw new Error('選手一覧にない名前です：'+bad.join('、'));
-      const d=await api('docs');const cur=(d.docs&&d.docs.config&&d.docs.config.push)||{};const v={...cur,testers:L};await api('set',{p:'config/push',v});S.PUSHC=v;
-      say(L.length?L.join('、')+' さんに🔔ボタンが出るようにしました。本人がカルテを開き直すと表示されます。':'先に試す部員を空にしました。')}
-    else if(b.id==='putsv'){const off={},txt={};document.querySelectorAll('#putp [data-pt]').forEach(c=>{if(!c.checked)off[c.dataset.pt]=true});document.querySelectorAll('#putp [data-tx]').forEach(t=>{txt[t.dataset.tx]=t.value});
-      if(Object.values(txt).some(v=>/\d+(\.\d+)?\s*(kg|キロ)/i.test(v))&&!confirm('文面に体重の数字のようなものがあります（ロック画面に出ます）。このまま保存しますか？'))return;
-      const bh=$('#putp [data-bh]');puAdmDraw(await api('pushSetup',{off,txt,bdayH:bh?+bh.value:undefined}));say('保存しました。')}
-    else if(b.id==='pusd'){const body=$('#pubd').value.trim();if(!body)throw new Error('本文を入れてください');const to=[...puSel];
-      if(!confirm(`${to.length?to.join('、')+' に':'登録している全員に'}送信します。よろしいですか？`))return;const j=await api('pushSend',{title:$('#puttl').value,body,to:to.length?to:null});say(`${j.sent||0}台に送りました。`+(j.failed?`（${j.failed}台は失敗）`:''));$('#pubd').value='';puSel.clear();puToDraw();puAdmLoad()}
-    else if(b.id==='purn'){say('チェックしています…');const j=await api('pushRun');if(j.dry){say(j.would.length?'（自動の通知はオフなので送っていません）今なら送る予定：'+j.would.map(x=>x.title+'→'+x.to).join(' / '):'（自動の通知はオフ）今の時刻に送る予定のものはありません。');return}
-      say(j.skip?{quiet:'夜22時〜朝6時は送りません。','not-ready':'設定がまだです。','no-devices':'通知オンの端末がまだありません。'}[j.skip]||j.skip:(j.sent&&j.sent.length?j.sent.map(x=>x.title+' → '+x.n+'台').join(' / '):'今送るものはありませんでした。'));puAdmLoad()}}
-  catch(err){say(err.code==='sa-auth'?'秘密鍵でFirebaseにつながりませんでした：'+(err.message||''):err.code==='sa-bad'?'③のファイルが秘密鍵のJSONではないようです。':err.code==='fb-bad'?'①②の形が正しくないようです。':'うまくいきませんでした：'+(err.message||err.code))}
-  finally{b.disabled=false}});
-{const x=document.getElementById('pushadw');if(x)x.outerHTML=puAdmHTML()}
-// push-end
 // rm-js-start
 (function(){function init(){
   // 式は FWJ「1RM換算表」：ベンチ＝重さ×回数÷40＋重さ／スクワット・デッドリフト＝÷33.3
@@ -5570,6 +5451,172 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(t==='v')PHA.v=k;else if(t==='sort')PHA.sort=k;else if(t==='cs'){PHA.cs=k;PHA.more=0;PHA.n=null}else if(t==='ch'){PHA.ch=k;PHA.more=0;PHA.n=null}else if(t==='all')PHA.all=!PHA.all;else if(t==='more')PHA.more=!PHA.more;else if(t==='who')PHA.who=PHA.who===k?null:k;else if(t==='n')PHA.n=PHA.n===+k?null:+k;
   const y=scrollY;admPage(players());scrollTo(0,y);const f=[...document.querySelectorAll(`#adm [data-pa="${t}"]`)].find(x=>x.dataset.k===k);f&&f.focus({preventScroll:true})});
 // /PH-JS
+// ===== プッシュ通知（Firebase Cloud Messaging）2026-12-12 =====
+// 端末のトークンと選んだ名前だけをGASに登録。通知の文面はGAS側で作る（体重の数字は入れない）。
+// 設定（Firebaseの公開設定）はシート config/push.fb、秘密鍵はGASの Script Properties（公開リポジトリには置かない）。
+const PU={m:null,app:null,ip:null,synced:false,askT:0};
+const puConf=()=>S.PUSHC&&S.PUSHC.fb||null;
+const puIOS=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const puStand=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const puCan=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+function puState(){if(!puConf())return 'nocfg';if(puIOS()&&!puStand())return 'ios-add';if(!puCan())return 'unsup';
+  const p=Notification.permission;if(p==='denied')return 'denied';if(p==='granted'&&lsG('ynu-push')==='on')return 'on';return 'off'}
+async function puToken(){const f=puConf();if(!f)throw new Error('nocfg');
+  if(!PU.m)PU.m=await import('./assets/fcm.min.js');const m=PU.m;if(!(await m.isSupported()))throw new Error('unsup');
+  if(!PU.app)PU.app=m.initializeApp({apiKey:f.apiKey,projectId:f.projectId,messagingSenderId:f.messagingSenderId,appId:f.appId},'ynu-push');
+  const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+  return m.getToken(m.getMessaging(PU.app),{vapidKey:f.vapid,serviceWorkerRegistration:reg})}
+// 部員に🔔を見せるのは「全員に公開」か「先に試す部員」に入っている人だけ
+const puOpen=()=>{const c=S.PUSHC||{};return !!c.pub||!!(S.me&&(c.testers||[]).some(n=>nk(n)===nk(S.me.name)))};
+// 管理者の画面でも、この端末に部員（ynu-me）の登録があれば部員として通知を受ける（もとさん＝鈴木幹康）
+const puMeA=()=>{if(!S.own)return null;try{const m=JSON.parse(lsG('ynu-auth-m')||'null'),me=JSON.parse(lsG('ynu-me')||'null');return m&&me?{auth:m,name:me.name}:null}catch(_){return null}};
+const puWho=()=>{const x=puMeA();return x?x.name:S.own?'管理者':(S.me&&S.me.name)||''};
+async function puReg(t){const x=puMeA();await api('pushReg',{uid:S.uid,name:puWho(),token:t,on:true,...(x?{auth:x.auth}:{})});lsS('ynu-push','on');lsS('ynu-pushk',t+'|'+puWho());lsS('ynu-pushs',String(Date.now()))}
+async function puOn(){if(!puWho())throw new Error('noname');
+  if(Notification.permission!=='granted'){const p=await Notification.requestPermission();if(p!=='granted')throw new Error(p==='denied'?'denied':'dismiss')}
+  await puReg(await puToken())}
+async function puOff(){try{if(PU.m&&PU.app)await PU.m.deleteToken(PU.m.getMessaging(PU.app))}catch(_){}
+  lsS('ynu-push','off');lsS('ynu-pushk','');const x=puMeA();await api('pushReg',{uid:S.uid,on:false,...(x?{auth:x.auth}:{})})}
+function puSync(){if(PU.synced||puState()!=='on'||!puWho())return;PU.synced=true;
+  puToken().then(t=>{const old=lsG('ynu-pushk')||'';const age=Date.now()-(+lsG('ynu-pushs')||0);if(old!==t+'|'+puWho()||age>7*864e5)return puReg(t)}).catch(()=>{PU.synced=false})}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();PU.ip=e});
+function puHead(){let b=$('#pushb');if(!b){const m=$('#meb');if(!m)return;b=document.createElement('button');b.type='button';b.id='pushb';b.title='通知の設定';m.parentNode.insertBefore(b,m);b.onclick=()=>puPanel()}
+  const st=puState();b.hidden=st==='nocfg'||(!S.own&&(!S.me||!puOpen()));b.textContent=st==='on'?'🔔 通知':'🔕 通知';b.classList.toggle('puon',st==='on');
+  if(!b.hidden){puSync();puAsk()}}
+// 名前を選んだ部員に、通知がオフなら一度だけ（断ったら14日後に）案内
+function puAsk(){if(S.own||PU.askT||document.querySelector('.pup,.puask'))return;const st=puState();if(st!=='off'&&st!=='ios-add')return;
+  if(Date.now()-(+lsG('ynu-pushask')||0)<14*864e5)return;
+  PU.askT=setTimeout(()=>{if(document.querySelector('.mep,.pup'))return;const d=document.createElement('div');d.className='puask';d.setAttribute('role','dialog');
+    d.innerHTML=`<span class="puai" aria-hidden="true">🔔</span><div><b>通知を受け取りませんか？</b><small>体重計測日の前日やフィードバック更新などをスマホにお知らせします。</small></div><div class="puab"><button type="button" class="pri" data-pa="y">設定する</button><button type="button" data-pa="n">あとで</button></div>`;
+    document.body.appendChild(d);d.addEventListener('click',e=>{const x=e.target.closest('[data-pa]');if(!x)return;lsS('ynu-pushask',String(Date.now()));d.remove();if(x.dataset.pa==='y')puPanel()})},12000)}
+const PU_WHAT='届くのは、体重計測日の前日・ペアウェイト取り組み確認日のお知らせと、体重・ペアウェイトのフィードバック更新のお知らせです。通知の文面に体重の数字は出ません。自動のお知らせは夜22時〜朝6時には届きません（管理者からの連絡は夜に届くことがあります）。';
+function puPanel(){const old=document.querySelector('.pup');if(old)old.remove();const o=document.createElement('div');o.className='pup';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  document.body.appendChild(o);const close=()=>{o.remove();puHead()};
+  const draw=(msg)=>{const st=puState();let h='';
+    if(st==='ios-add')h=`<p>iPhoneでは、<b>ホーム画面に追加したアプリ</b>からだけ通知を受け取れます（iOS 16.4以降）。</p><ol class="pusteps"><li>Safariの <b>共有ボタン</b> <span class="pushr" aria-hidden="true">⬆︎</span> を押す（下のバーの「…」の中にあることもあります）</li><li>出てきたメニューを<b>少し下にスライド</b>して<b>「ホーム画面に追加」</b>を選び、右上の「追加」</li><li>ホーム画面にできた<b>「選手カルテ」</b>から開いて、もう一度 🔕 を押す</li></ol>`;
+    else if(st==='unsup')h=`<p>このブラウザは通知に対応していません。iPhoneはSafariで開いてホーム画面に追加、AndroidはChromeで開いてください。</p>`;
+    else if(st==='denied')h=`<p>このスマホで通知がブロックされています。<br>iPhone：設定 → 通知 → 「選手カルテ」→ 通知を許可<br>Android：Chromeのアドレスバー左のマーク → 権限 → 通知 → 許可</p><p class="pusm">許可したら、ここに戻ってもう一度押してください。</p><div class="row"><button type="button" class="pri" data-pu="on">通知をオンにする</button></div>`;
+    else if(st==='on')h=`<p class="puok">✓ このスマホで通知はオンです（${esc(puWho())}）</p><p class="pusm">${PU_WHAT}</p><div class="row"><button type="button" data-pu="test">テスト通知を送る</button><button type="button" data-pu="off">通知をオフにする</button></div>`;
+    else h=`<p class="pusm">${PU_WHAT}</p>${!S.own&&!S.me?'<p>先に右上で自分の名前を選んでください。</p>':''}<div class="row"><button type="button" class="pri" data-pu="on">通知をオンにする</button></div>`;
+    if(PU.ip&&!puStand())h+=`<div class="row"><button type="button" data-pu="inst">📲 ホーム画面に追加する</button></div>`;
+    o.innerHTML=`<div class="pupc"><div class="pupt">🔔 通知の設定</div>${h}<div class="status" id="pum">${msg||''}</div><button type="button" class="mepx" data-pu="x">閉じる</button></div>`};
+  draw();
+  o.addEventListener('click',async e=>{if(e.target===o)return close();const b=e.target.closest('[data-pu]');if(!b)return;const k=b.dataset.pu;if(k==='x')return close();
+    const say=t=>{const m=o.querySelector('#pum');if(m)m.textContent=t};b.disabled=true;
+    try{if(k==='on'){say('設定しています…');await puOn();draw('通知をオンにしました。テスト通知で届くか確かめられます。')}
+      else if(k==='off'){await puOff();draw('通知をオフにしました。')}
+      else if(k==='test'){say('送っています…');const j=await api('pushTest',{uid:S.uid});draw(j.sent?'送りました。数秒で届きます（アプリを開いたままだと出ない機種もあります）。':'送れませんでした。一度オフにしてからオンにし直してください。')}
+      else if(k==='inst'){PU.ip.prompt();await PU.ip.userChoice.catch(()=>{});PU.ip=null;draw()}}
+    catch(err){const c=err&&(err.message||err.code);draw(c==='denied'?'通知が許可されませんでした。上の手順で許可してください。':c==='dismiss'?'許可の確認が閉じられました。もう一度押してください。':c==='noname'?'先に自分の名前を選んでください。':c==='unsup'?'このブラウザでは通知を使えません。':'うまくいきませんでした（'+esc(String(c||'エラー'))+'）。電波の良い所でもう一度試してください。')}
+    finally{b.disabled=false}})}
+// ---- 管理者：通知の設定・送信 ----
+function puAdmHTML(){return `<div class="adm" id="pushad"><p class="sub"><b>プッシュ通知</b>：<span id="pusst">開くと状況を読み込みます</span></p>
+  <div class="pusw"><label class="puck"><input type="checkbox" id="pupub"> 部員に🔔ボタンを見せる（オフの間は、通知を受け取れるのは管理者の端末だけ）</label><div class="pul">先に試してもらう部員（全員に公開する前でも、この人たちには🔔ボタンが出ます。名前を「、」区切り）<div class="row"><input type="text" id="putst" placeholder="例：鈴木幹康"><button type="button" id="putsts">保存</button></div></div><label class="puck"><input type="checkbox" id="puauto"> 自動の通知を送る（オフの間は何も送りません。「今すぐ実行」で送る予定の内容だけ確認できます）</label></div>
+  <details class="pudt"><summary>Firebaseの設定を入れる・入れ直す</summary><p class="hint">Firebaseのコンソールでコピーしたものを貼り付けて保存します。秘密鍵（JSONファイル）はGoogle Apps Script の中だけに保存され、サイトのリポジトリには入りません。保存が終わったらダウンロードしたJSONファイルは削除してください。</p>
+   <label class="pul">① ウェブアプリの設定（firebaseConfig = { … } の部分をまるごと）<textarea id="pufc" rows="5" placeholder="const firebaseConfig = {&#10;  apiKey: &quot;…&quot;, …&#10;};"></textarea></label>
+   <label class="pul">② ウェブプッシュ証明書の鍵ペア（長い英数字）<input type="text" id="puvk" autocomplete="off" spellcheck="false"></label>
+   <label class="pul">③ サービスアカウントの秘密鍵（ダウンロードしたJSONファイル）<input type="file" id="pusa" accept=".json,application/json"></label>
+   <div class="row"><button type="button" class="pri" id="pusv">保存する</button></div></details>
+  <details class="pudt"><summary>送る通知の種類と文面</summary><p class="hint">文面の <b>{名前}</b> のところに名前が入ります（何人かいるときは「・」でつなぎます）。文面が空の通知は送りません。体重の数字は書かないでください（ロック画面に出ます）。</p><div id="putp"></div><div class="row"><button type="button" id="putsv">種類と文面を保存</button></div></details>
+  <details class="pudt"><summary>みんなに通知を送る・予約する<span id="pursn"></span></summary><div id="purs"></div><p class="sub" id="pured" hidden></p><input type="text" id="puttl" placeholder="題名（空なら「横浜国立大学野球部」）" maxlength="40"><textarea id="pubd" rows="3" maxlength="140" placeholder="本文（140字まで）。体重の数字は書かないでください（ロック画面に出ます）"></textarea>
+   <div class="puto"><p class="sub">宛先：<b id="putoc">登録している全員</b></p><p class="hint">名前をタップして選びます（何人でも）。だれも選ばなければ、通知オンの全員に送ります。</p>
+    <div class="row"><input type="search" id="putof" placeholder="名前でしぼりこむ" autocomplete="off"><button type="button" data-pto="clr">全員に戻す</button></div><div id="puto" class="putol"></div></div><div id="purw" hidden><p class="sub">いつ送る</p><div class="pursg" role="group" aria-label="いつ送る"><button type="button" data-prw="now" aria-pressed="true" class="on">今すぐ</button><button type="button" data-prw="at" aria-pressed="false">日時を予約</button></div><div id="purat" hidden><div class="purdt"><input type="date" id="purd" aria-label="送る日"><select id="purh" aria-label="時"></select><select id="purm" aria-label="分"></select></div><p class="hint">届くのは選んだ時刻から5分以内が目安です。夜の時間帯も予約できます。</p></div></div><div class="row"><button type="button" class="pri" id="pusd">送信する</button><button type="button" id="purn">自動チェックを今すぐ実行</button></div></details>
+  <div id="pudv"></div><div class="status" id="pusm"></div></div>`}
+function puFb(txt,vk){const g=k=>{const m=new RegExp('["\\\']?'+k+'["\\\']?\\s*:\\s*["\\\']([^"\\\']+)').exec(txt);return m?m[1].trim():''};
+  return {apiKey:g('apiKey'),projectId:g('projectId'),messagingSenderId:g('messagingSenderId'),appId:g('appId'),vapid:String(vk||'').trim()}}
+function puAdmDraw(j){const s=$('#pusst');if(!s)return;
+  s.innerHTML=!j.fb||!j.sa?'<b class="puwarn">まだ設定されていません</b>（下の「Firebaseの設定」から）':j.mismatch?'<b class="puwarn">①と③のプロジェクトが違います</b>':!j.trig?'<b class="puwarn">Apps Script で setupPush を一度実行してください</b>（毎時の自動チェックが未設定）':(j.auto?`✓ 動いています（${esc(j.project)}）`:`✓ 準備OK（${esc(j.project)}）・<b class="puwarn">自動の通知はオフ</b>`);
+  $('#pupub').checked=!!j.pub;{const t=$('#putst');if(t&&document.activeElement!==t)t.value=((S.PUSHC&&S.PUSHC.testers)||[]).join('、')}$('#puauto').checked=!!j.auto;
+  $('#putp').innerHTML=Object.entries(j.types||{}).map(([k,v])=>`<div class="putx"><label class="puck"><input type="checkbox" data-pt="${k}"${j.off&&j.off[k]?'':' checked'}> ${esc(v)}</label>${k==='bday'?`<label class="pul">送る時刻 <select data-bh>${[6,7,8,9,10,11,12].map(h=>`<option value="${h}"${(j.bdayH||8)===h?' selected':''}>${h}時</option>`).join('')}</select></label>`:''}<textarea rows="2" maxlength="200" data-tx="${k}" placeholder="（文面を入れてください。空のままだと送りません）">${esc((j.txt||{})[k]||'')}</textarea></div>`).join('');
+  const D=j.devices||[];const n=D.reduce((a,b)=>a+b.n,0);puDev=D;puToDraw();pzvSet(j.resv);
+  const onK=new Set(D.map(d=>nk(d.name)));let P=[];try{P=players().map(a=>a.name)}catch(_){}
+  const yes=P.filter(x=>onK.has(nk(x))),no=P.filter(x=>!onK.has(nk(x))),other=D.filter(d=>!P.some(x=>nk(x)===nk(d.name)));
+  $('#pudv').innerHTML=`<p class="sub">通知オンの端末：<b>${n}</b>台　<button type="button" id="pudvr" class="lnk">↻ 読み直す</button> <small id="pudvt"></small></p>
+   <div class="pust"><p class="sub">✅ 許可している選手（<b>${yes.length}</b>人）</p><p class="hint">${yes.length?yes.map(esc).join('、'):'まだいません'}</p>
+   <p class="sub">⬜ まだの選手（<b>${no.length}</b>人）</p><p class="hint">${no.length?no.map(esc).join('、'):'全員オンです'}</p>
+   ${other.length?`<p class="sub">選手以外</p><p class="hint">${other.map(d=>esc(d.name)+(d.n>1?'×'+d.n:'')).join('、')}</p>`:''}</div>`+
+   ((j.log||[]).length?`<p class="sub">最近送った通知</p><ul class="pulog">${j.log.slice(0,12).map(x=>`<li>${esc(new Date(x.at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))}　${esc(x.title||x.type)}　→ ${x.err?'失敗':x.n+'台'}</li>`).join('')}</ul>`:'')}
+// 手動送信の宛先：名前を選ぶ（選択は1分ごとの読み直しでも消えない）
+const puSel=new Set();let puDev=[];
+function puToDraw(){const box=$('#puto');if(!box)return;let P=[];try{P=players().map(a=>a.name)}catch(_){}
+  const cnt=new Map();puDev.forEach(d=>cnt.set(nk(d.name),(cnt.get(nk(d.name))||0)+d.n));
+  const on=P.filter(x=>cnt.has(nk(x))),off=P.filter(x=>!cnt.has(nk(x))),other=puDev.map(d=>d.name).filter(x=>!P.some(y=>nk(y)===nk(x)));
+  const q=nk(($('#putof')||{}).value||'');const hit=x=>!q||nk(x).includes(q);
+  const chip=(x,dis)=>`<button type="button" class="ptn${puSel.has(x)?' on':''}"${dis?' disabled':''} data-ptn="${esc(x)}" aria-pressed="${puSel.has(x)}">${esc(x)}${(cnt.get(nk(x))||0)>1?`<small>×${cnt.get(nk(x))}</small>`:''}</button>`;
+  const A=on.concat(other).filter(hit),B=off.filter(hit);
+  box.innerHTML=(A.length?`<p class="sub">🔔 通知オン（${A.length}人）</p><div class="ptns">${A.map(x=>chip(x,false)).join('')}</div>`:'')+
+    (B.length?`<p class="sub">⬜ 通知をまだ許可していない選手（選べません）</p><div class="ptns">${B.map(x=>chip(x,true)).join('')}</div>`:'')+
+    (!A.length&&!B.length?'<p class="hint">見つかりません</p>':'');
+  const c=$('#putoc');if(c)c.textContent=puSel.size?[...puSel].join('、')+`（${puSel.size}人）`:'登録している全員'}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='putof')puToDraw()});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-ptn],[data-pto]');if(!t||!S.own||!t.closest('.puto'))return;
+  if(t.dataset.pto==='clr'){puSel.clear();const f=$('#putof');if(f)f.value=''}else{const n=t.dataset.ptn;puSel.has(n)?puSel.delete(n):puSel.add(n)}puToDraw()});
+// ---- 通知の予約（もとさん12/25）。GASが新しいコードになる前（resv が返らない間）は何も出さない ----
+const PZV={L:null,mode:'now',edit:''};
+const pzvJ=(d,o)=>new Date(d).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',...o});
+const pzvDay=t=>new Date(t+9*36e5).toISOString().slice(0,10);
+const pzvWhen=at=>pzvJ(at,{month:'numeric',day:'numeric',weekday:'short'})+' '+pzvJ(at,{hour:'numeric',minute:'2-digit'});
+const pzvTo=x=>x.to?x.to.join('、')+`（${x.to.length}人）`:'登録している全員';
+const PZV_ERR={'resv-past':'その時刻はもう過ぎています。先の日時を選んでください。','resv-far':'予約できるのは1年先までです。','resv-max':'予約は30件までです。','resv-gone':'この予約はもう送信されたか、取り消されています。',denied:'Apps Script を新しいコードで再デプロイしてください。'};
+function pzvSet(L){if(!Array.isArray(L))return;PZV.L=L;const w=$('#purw');if(!w)return;w.hidden=false;
+  const h=$('#purh');if(h&&!h.options.length){h.innerHTML=Array.from({length:24},(_,i)=>`<option value="${i}">${i}時</option>`).join('');$('#purm').innerHTML=Array.from({length:12},(_,i)=>`<option value="${i*5}">${String(i*5).padStart(2,'0')}分</option>`).join('');pzvTime(Date.now()+36e5)}
+  if(PZV.edit&&!L.some(x=>x.id===PZV.edit&&x.st==='wait'))pzvEnd();
+  const W=L.filter(x=>x.st==='wait'||x.st==='sending'),D=L.filter(x=>x.st==='miss'||x.st==='err').slice(0,3);
+  $('#pursn').textContent=W.length?`（予約中 ${W.length}件）`:'';
+  const E=x=>x.st==='miss'?'時刻を大きく過ぎたため送りませんでした':x.err==='no-devices'?'送れませんでした（宛先に通知オンの端末がありません）':x.err==='stopped'?'途中で止まりました（届いたか確認できていません）':'送れませんでした';
+  const card=(x,ok)=>`<li class="purc${ok?'':' ng'}${PZV.edit===x.id?' ed':''}"><b class="purt">${ok?'🕒':'⚠️'} ${esc(pzvWhen(x.at))}</b><span class="purto">宛先：${esc(pzvTo(x))}</span><span class="purb"><b>${esc(x.title)}</b>${esc(x.body)}</span>${!ok?`<span class="purng">${E(x)}</span>`:x.st==='sending'?'<span class="purng">送信中…</span>':`<span class="purx"><button type="button" data-pre="${esc(x.id)}">直す</button><button type="button" data-prx="${esc(x.id)}">取り消す</button></span>`}</li>`;
+  $('#purs').innerHTML=(W.length?`<p class="sub">予約中の通知</p><ul class="purl">${W.map(x=>card(x,true)).join('')}</ul>`:'')+(D.length?`<p class="sub">送れなかった予約</p><ul class="purl">${D.map(x=>card(x,false)).join('')}</ul>`:'')}
+function pzvTime(t){t=Math.ceil(t/3e5)*3e5;const d=pzvDay(t),h=new Date(t+9*36e5).getUTCHours(),m=new Date(t).getUTCMinutes();
+  $('#purd').value=d;$('#purd').min=pzvDay(Date.now());$('#purd').max=pzvDay(Date.now()+365*864e5);$('#purh').value=h;$('#purm').value=m}
+function pzvMode(k){PZV.mode=k;document.querySelectorAll('[data-prw]').forEach(b=>{const on=b.dataset.prw===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('#purat').hidden=k!=='at';$('#pusd').textContent=PZV.edit?'予約を直す':k==='at'?'この日時で予約する':'送信する'}
+function pzvEnd(){PZV.edit='';const e=$('#pured');if(e)e.hidden=true;$('#pubd').value='';$('#puttl').value='';puSel.clear();puToDraw();pzvTime(Date.now()+36e5);pzvMode('now')}
+async function pzvSave(say,title,body,to){const v=$('#purd').value;if(!v)throw new Error('送る日を選んでください');
+  const at=new Date(`${v}T${$('#purh').value.padStart(2,'0')}:${$('#purm').value.padStart(2,'0')}:00+09:00`);if(at<=new Date())throw new Error(PZV_ERR['resv-past']);
+  if(/\d+(\.\d+)?\s*(kg|キロ)/i.test((title+' '+body).normalize('NFKC'))&&!confirm('文面に体重の数字のようなものがあります（ロック画面に出ます）。このまま予約しますか？'))return;
+  if(!confirm(`${pzvWhen(at)} に、${to?to.join('、'):'登録している全員'}へ送る予約をします。\n\n${title.trim()||'横浜国立大学野球部'}\n${body}\n\n${+$('#purh').value>=22||+$('#purh').value<6?'※夜22時〜朝6時の時間帯です。\n':''}よろしいですか？`))return;
+  const ed=PZV.edit;say('予約しています…');const j=await pzvApi({op:'set',id:ed||undefined,at:at.toISOString(),title,body,to});pzvEnd();pzvSet(j.resv);say(`${pzvWhen(at)} に${ed?'予約を直しました':'予約しました'}。`)}
+async function pzvApi(q){try{return await api('pushResv',q)}catch(e){throw PZV_ERR[e.code]?new Error(PZV_ERR[e.code]):e}}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-prw],[data-pre],[data-prx],[data-prc]');if(!b||!S.own||!b.closest('#pushad'))return;
+  if(b.dataset.prw){if(PZV.edit&&b.dataset.prw==='now')pzvEnd();else pzvMode(b.dataset.prw);return}
+  if('prc' in b.dataset){pzvEnd();pzvSet(PZV.L);return}
+  const x=(PZV.L||[]).find(r=>r.id===(b.dataset.pre||b.dataset.prx));if(!x)return;
+  if(b.dataset.pre){PZV.edit=x.id;$('#puttl').value=x.title;$('#pubd').value=x.body;puSel.clear();(x.to||[]).forEach(n=>puSel.add(n));puToDraw();const t=Date.parse(x.at);$('#purd').value=pzvDay(t);$('#purh').value=new Date(t+9*36e5).getUTCHours();$('#purm').value=new Date(t).getUTCMinutes();
+    pzvMode('at');const n=$('#pured');n.hidden=false;n.innerHTML=`✏️ <b>${esc(pzvWhen(x.at))}</b> の予約を直しています <button type="button" class="lnk" data-prc>やめる</button>`;pzvSet(PZV.L);n.scrollIntoView({block:'center'});return}
+  if(!confirm(`${pzvWhen(x.at)} の予約を取り消します。よろしいですか？\n\n${x.body}`))return;const m=$('#pusm'),l=$('#purs');if(m&&l)l.after(m);b.disabled=true;
+  try{const j=await pzvApi({op:'del',id:x.id});if(PZV.edit===x.id)pzvEnd();pzvSet(j.resv);if(m)m.textContent='予約を取り消しました。'}catch(err){if(m)m.textContent='取り消せませんでした：'+(err.message||err.code);b.disabled=false;puAdmLoad()}});
+let puAdmT=0,puAdmBusy=false;
+function puAdmLoad(){const m=$('#pusm');if(puAdmBusy||!$('#pushad'))return;puAdmBusy=true;const k=$('#pudvt');if(k)k.textContent='読み込み中…';
+  api('pushInfo').then(j=>{puAdmDraw(j);const t=$('#pudvt');if(t)t.textContent=new Date().toLocaleTimeString('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit'})+' 時点'}).finally(()=>{puAdmBusy=false}).catch(e=>{if(m)m.textContent='読み込めませんでした：'+(e.code||e.message)+'（Apps Script を新しいコードで再デプロイしたか確認してください）'})}
+document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='lobset'&&e.target.open&&S.own)puAdmLoad()},true);
+// 管理欄が開いている間は、開き直し・「最新に更新」・画面に戻ったとき・1分ごとに読み直す（通知を許可した人の一覧を最新に）
+const puAdmOpen=()=>{const d=$('#lobset');return !!(S.own&&d&&d.open&&!d.hidden&&document.visibilityState==='visible')};
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#rf,#pudvr')&&S.own)setTimeout(puAdmLoad,e.target.closest('#rf')?1500:0)});
+document.addEventListener('visibilitychange',()=>{if(puAdmOpen())puAdmLoad()});
+setInterval(()=>{if(puAdmOpen())puAdmLoad()},60000);
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#pusv,#putsv,#pusd,#purn,#pupub,#puauto,#putsts');if(!b||!S.own)return;const m=$('#pusm');{const r=b.closest('.row')||b.closest('.puck');if(m&&r)r.after(m)}const say=t=>{if(m)m.textContent=t};b.disabled=true;
+  try{if(b.id==='pusv'){const fb=puFb($('#pufc').value,$('#puvk').value);const f=$('#pusa').files[0];
+      const q={};if($('#pufc').value.trim()||$('#puvk').value.trim()){if(!fb.apiKey||!fb.projectId||!fb.messagingSenderId||!fb.appId)throw new Error('①の貼り付けから apiKey・projectId・messagingSenderId・appId が読み取れません');if(!fb.vapid)throw new Error('②の鍵を入れてください');q.fb=fb}
+      if(f)q.sa=await f.text();if(!q.fb&&!q.sa)throw new Error('①②か③を入れてください');say('保存しています…');
+      const j=await api('pushSetup',q);puAdmDraw(j);if(q.fb){S.PUSHC={...(S.PUSHC||{}),fb:q.fb};puHead()}$('#pusa').value='';say('保存しました。'+(f?'秘密鍵の確認もOKです。ダウンロードしたJSONファイルは削除してください。':''))}
+    else if(b.id==='pupub'||b.id==='puauto'){const k=b.id==='pupub'?'pub':'auto',v=b.checked;
+      if(v&&!confirm(k==='pub'?'部員の画面に🔔ボタンと「通知を受け取りませんか？」の案内が出るようになります。よろしいですか？':'登録している端末に、自動の通知を送り始めます。よろしいですか？')){b.checked=false;return}
+      const j=await api('pushSetup',{[k]:v});puAdmDraw(j);S.PUSHC={...(S.PUSHC||{}),[k]:v};say(k==='pub'?(v?'部員に🔔ボタンを見せます。':'🔔ボタンは管理者だけになりました。'):(v?'自動の通知を始めました。':'自動の通知を止めました。'))}
+    else if(b.id==='putsts'){const L=$('#putst').value.split(/[、,，\s]+/).map(x=>x.trim()).filter(Boolean);
+      const known=players().map(a=>a.name);const bad=L.filter(n=>!known.some(k=>nk(k)===nk(n)));if(bad.length)throw new Error('選手一覧にない名前です：'+bad.join('、'));
+      const d=await api('docs');const cur=(d.docs&&d.docs.config&&d.docs.config.push)||{};const v={...cur,testers:L};await api('set',{p:'config/push',v});S.PUSHC=v;
+      say(L.length?L.join('、')+' さんに🔔ボタンが出るようにしました。本人がカルテを開き直すと表示されます。':'先に試す部員を空にしました。')}
+    else if(b.id==='putsv'){const off={},txt={};document.querySelectorAll('#putp [data-pt]').forEach(c=>{if(!c.checked)off[c.dataset.pt]=true});document.querySelectorAll('#putp [data-tx]').forEach(t=>{txt[t.dataset.tx]=t.value});
+      if(Object.values(txt).some(v=>/\d+(\.\d+)?\s*(kg|キロ)/i.test(v))&&!confirm('文面に体重の数字のようなものがあります（ロック画面に出ます）。このまま保存しますか？'))return;
+      const bh=$('#putp [data-bh]');puAdmDraw(await api('pushSetup',{off,txt,bdayH:bh?+bh.value:undefined}));say('保存しました。')}
+    else if(b.id==='pusd'){const body=$('#pubd').value.trim();if(!body)throw new Error('本文を入れてください');const to=[...puSel];
+      if(PZV.mode==='at'){await pzvSave(say,$('#puttl').value,body,to.length?to:null);return}
+      if(!confirm(`${to.length?to.join('、')+' に':'登録している全員に'}送信します。よろしいですか？`))return;const j=await api('pushSend',{title:$('#puttl').value,body,to:to.length?to:null});say(`${j.sent||0}台に送りました。`+(j.failed?`（${j.failed}台は失敗）`:''));$('#pubd').value='';puSel.clear();puToDraw();puAdmLoad()}
+    else if(b.id==='purn'){say('チェックしています…');const j=await api('pushRun');if(j.dry){say(j.would.length?'（自動の通知はオフなので送っていません）今なら送る予定：'+j.would.map(x=>x.title+'→'+x.to).join(' / '):'（自動の通知はオフ）今の時刻に送る予定のものはありません。');return}
+      say(j.skip?{quiet:'夜22時〜朝6時は送りません。','not-ready':'設定がまだです。','no-devices':'通知オンの端末がまだありません。'}[j.skip]||j.skip:(j.sent&&j.sent.length?j.sent.map(x=>x.title+' → '+x.n+'台').join(' / '):'今送るものはありませんでした。'));puAdmLoad()}}
+  catch(err){say(err.code==='sa-auth'?'秘密鍵でFirebaseにつながりませんでした：'+(err.message||''):err.code==='sa-bad'?'③のファイルが秘密鍵のJSONではないようです。':err.code==='fb-bad'?'①②の形が正しくないようです。':'うまくいきませんでした：'+(err.message||err.code))}
+  finally{b.disabled=false}});
+{const x=document.getElementById('pushadw');if(x)x.outerHTML=puAdmHTML()}
+// push-end
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
 const LOB={cfg:undefined,done:false};
 const pwN=v=>String(v||'').normalize('NFKC').replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s　]/g,'');
