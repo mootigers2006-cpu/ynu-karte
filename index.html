@@ -2164,6 +2164,7 @@ html:is([data-th=light],[data-th=book],[data-th=uni],[data-th=manga],[data-th=ne
 html[data-th]:not(:is([data-th=light],[data-th=book],[data-th=uni],[data-th=manga],[data-th=nekketsu])) .adbad{color:var(--t-on)}
 html:is([data-th=book],[data-th=nekketsu]) i[style*="background:#ff5470"]{background:#5f1a33!important}
 html[data-th] .cbar .tr i.l{background:var(--t-cy)}html[data-th] .rd-b i{background:var(--t-cy)}
+html[data-th] .gt-x{display:none}
 html[data-th] .fbh select{background:var(--panel);color:var(--ink)}
 /* ===== モチーフのテーマ（見本） ===== */
 html[data-th=board]{color-scheme:dark;--bg:#123c2d;--panel:#0c2c21;--panel2:#0f3528;--ink:#f3f1e4;--mute:#a9bfb1;--rule:#4f7565;--cy:#ffd83d;--teal:#ffd83d;--tealbg:rgb(255 216 61/.13);--goal:#ffb347;--up:#8df06a;--dn:#ff7a66;--paper:#0c2c21;
@@ -5956,17 +5957,22 @@ const TH={list:[['classic','今まで通り','#060a12','#111b2d','#22d3ee','#e8f
  sp:[['gt','元日スペシャル'],['ssn','季節のデザイン'],['ntr','ナイター'],['wx','天気のデザイン']]};
 function thPick(){const q=new URLSearchParams(location.search).get('theme');let v=q;if(!v){try{v=localStorage.getItem('ynu-th')}catch(_){}}return TH.list.some(t=>t[0]===v)?v:'classic'}
 function thSpecial(){const d=document.documentElement.dataset;return TH.sp.find(x=>x[0] in d)||null}
-function thApply(){const R=document.documentElement,v=thPick(),sp=thSpecial();const on=!sp&&v!=='classic';
+// 管理者の画面では、特別仕様の期間中でも選んだテーマを優先（もとさん12/30）。「今まで通り」なら特別仕様のまま。確認用の ?season= / ?gt= と「季節デザインの確認」はそちらを優先
+function thFree(){if(!(AUTH&&AUTH.r==='a')||thPick()==='classic')return false;const q=new URLSearchParams(location.search);if(q.get('season')||q.get('gt'))return false;try{if(['xmas','ny'].includes(localStorage.getItem('ynu-ssn')))return false}catch(_){}return true}
+const thSsn0=ssnPick;ssnPick=function(){const r=thSsn0();if(thFree())r.k=null;return r};
+function thGt(){const R=document.documentElement;try{if(!GT.on)return;if(thFree())delete R.dataset.gt;else if(!('gt' in R.dataset))R.dataset.gt='1'}catch(_){}}
+function thApply(){thGt();const R=document.documentElement,v=thPick(),sp=thSpecial();const on=!sp&&v!=='classic';
  if(on){thFont(v);if(R.dataset.th!==v)R.dataset.th=v}else if('th' in R.dataset)delete R.dataset.th;if(on&&TH.list.findIndex(t=>t[0]===v)>3)R.dataset.tm='1';else delete R.dataset.tm;
  const mt=document.querySelector('meta[name="theme-color"]');if(mt&&!sp)mt.content=TH.list.find(t=>t[0]===v)[2]}
 const thNight0=ntrPick;ntrPick=function(){return thPick()==='classic'&&thNight0()};
-function thSet(){thApply();ntrApply();thApply()}
+function thSet(){ssnApply();thApply();ntrApply();thApply()}
 function thSheet(){const o=document.createElement('div');o.className='ws';o.id='thws';
- const draw=()=>{const v=thPick();let sp=thSpecial();if(sp&&sp[0]==='ntr')sp=null;o.innerHTML=`<div class="wsp" role="dialog" aria-modal="true" aria-label="デザインテーマ"><div class="wsh"><b>🎨 デザインテーマ</b><button type="button" class="wsx" aria-label="閉じる">×</button></div><div><div class="thl" role="radiogroup" aria-label="デザインテーマ">${TH.list.map(t=>`<button type="button" role="radio" data-th-v="${t[0]}" aria-checked="${t[0]===v}"><span class="thp" style="background:${t[2]}"><i style="width:58%;background:${t[5]}"></i><span><i style="background:${t[3]};border-top:3px solid ${t[4]}"></i><i style="background:${t[3]};border-top:3px solid ${t[4]}"></i></span></span><b>${t[1]}</b></button>`).join('')}</div><p class="thn">${sp?`<b>いまは「${sp[1]}」の期間中</b>なので、そちらが優先されます。終わると選んだテーマに変わります。`:'この端末だけに反映されます。季節のデザインなど特別仕様の間は、そちらが優先されます。'}</p></div></div>`};
+ const draw=()=>{const v=thPick();let sp=thSpecial();if(sp&&sp[0]==='ntr')sp=null;const ad=AUTH&&AUTH.r==='a';o.innerHTML=`<div class="wsp" role="dialog" aria-modal="true" aria-label="デザインテーマ"><div class="wsh"><b>🎨 デザインテーマ</b><button type="button" class="wsx" aria-label="閉じる">×</button></div><div><div class="thl" role="radiogroup" aria-label="デザインテーマ">${TH.list.map(t=>`<button type="button" role="radio" data-th-v="${t[0]}" aria-checked="${t[0]===v}"><span class="thp" style="background:${t[2]}"><i style="width:58%;background:${t[5]}"></i><span><i style="background:${t[3]};border-top:3px solid ${t[4]}"></i><i style="background:${t[3]};border-top:3px solid ${t[4]}"></i></span></span><b>${t[1]}</b></button>`).join('')}</div><p class="thn">${ad?'管理者の画面では、季節のデザインの期間中でも選んだテーマに切り替わります（部員の画面では季節のデザインが優先）。':sp?`<b>いまは「${sp[1]}」の期間中</b>なので、そちらが優先されます。終わると選んだテーマに変わります。`:'この端末だけに反映されます。季節のデザインなど特別仕様の間は、そちらが優先されます。'}</p></div></div>`};
  draw();const close=()=>{o.remove();document.removeEventListener('keydown',k)};const k=e=>{if(e.key==='Escape')close()};
- o.onclick=e=>{const b=e.target.closest('[data-th-v]');if(b){try{localStorage.setItem('ynu-th',b.dataset.thV)}catch(_){}thSet();draw();const f=o.querySelector('[aria-checked=true]');if(f)f.focus()}else if(e.target===o||e.target.closest('.wsx'))close()};
+ o.onclick=e=>{const b=e.target.closest('[data-th-v]');if(b){try{localStorage.setItem('ynu-th',b.dataset.thV);if(AUTH&&AUTH.r==='a'&&localStorage.getItem('ynu-ssn')!=='off')localStorage.removeItem('ynu-ssn')}catch(_){}thSet();draw();const f=o.querySelector('[aria-checked=true]');if(f)f.focus()}else if(e.target===o||e.target.closest('.wsx'))close()};
  document.addEventListener('keydown',k);document.body.appendChild(o)}
 (()=>{const m=document.getElementById('meb');if(!m)return;const b=document.createElement('button');b.type='button';b.id='thb';b.textContent='🎨 テーマ';b.onclick=thSheet;m.parentNode.insertBefore(b,m)})();
+{const _s=startApp;startApp=function(){const r=_s.apply(this,arguments);thSet();return r}}
 thSet();new MutationObserver(thApply).observe(document.documentElement,{attributes:true,attributeFilter:['data-ssn','data-ntr','data-gt','data-wx']});
 // theme-js-end
 // ===== lobby gate (a light gate: real access is the artifact's sharing) =====
