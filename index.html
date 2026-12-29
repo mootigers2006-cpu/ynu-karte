@@ -5951,9 +5951,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
 // ナイター配色は「今まで通り」の人にだけ出す（もとさん12/29）
 // 確認用 ?theme=テーマ名（classic|dark|light|blue|board|night|book|uni|dirt|manga|nekketsu|retro）
 // 文字（Googleフォント）は選んだテーマの分だけ読み込む
-const THF={board:'Doto:wght@900',book:'Klee+One:wght@600',uni:'Graduate',manga:'Dela+Gothic+One',nekketsu:'Reggae+One',retro:'DotGothic16'};
+const THF={board:'Doto:wght@900',book:'Klee+One:wght@600',uni:'Graduate',manga:'Dela+Gothic+One',nekketsu:'Reggae+One',retro:'DotGothic16',campus:'Kiwi+Maru:wght@500',glove:'Alfa+Slab+One',locker:'Saira+Stencil+One&family=Yusei+Magic',news:'Dela+Gothic+One',card:'Alfa+Slab+One',gym:'Saira+Stencil+One',washi:'Yuji+Boku',dagashi:'Potta+One'};
+// 追加の9テーマ（もとさん12/30）はCSSも選んだ時だけ読み込む（assets/themes/名前.css）
+const THC={port:'2331ee86',campus:'0570d00c',glove:'66336890',locker:'ef7e36b4',news:'0237f7a5',card:'eaf6de87',gym:'e39e861b',washi:'fe612148',dagashi:'68188b33'};
+function thCss(v){if(!THC[v])return true;let l=document.getElementById('thc-'+v);if(l)return l.dataset.ok==='1';l=document.createElement('link');l.id='thc-'+v;l.rel='stylesheet';l.href='assets/themes/'+v+'.css?v='+THC[v];l.onload=()=>{l.dataset.ok='1';thApply()};l.onerror=()=>l.remove();document.head.appendChild(l);return false}
 function thFont(v){if(!THF[v]||document.getElementById('thf-'+v))return;const l=document.createElement('link');l.id='thf-'+v;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+THF[v]+'&display=swap';document.head.appendChild(l)}
-const TH={list:[['classic','今まで通り','#060a12','#111b2d','#22d3ee','#e8f1ff'],['dark','ダーク','#0a0a0b','#1e1e21','#f4f4f5','#a1a1aa'],['light','ライト','#f3f5f9','#ffffff','#00749c','#16202f'],['blue','チームカラーのブルー','#0a2a8c','#1743ba','#ffd45e','#ffffff'],['board','スコアボード','#123c2d','#04140e','#ffd83d','#f3f1e4'],['night','ナイトゲーム','#0b1838','#1a3069','#fff2b8','#f6f8ff'],['book','ボールとスコアブック','#f4ecd8','#fffaec','#c22f2f','#33302a'],['uni','ユニフォーム','#fff','#fff','#1d3fbb','#14214a'],['dirt','土のグラウンド','#7b4a2b','#5e3620','#4c9447','#fff7e8'],['manga','マンガ','#fff','#fff','#111','#111'],['nekketsu','熱血マンガ','#ffcf1f','#fff','#d8181e','#1a0d08'],['retro','レトロゲーム','#101024','#000','#fff','#fff']],
+const TH={list:[['classic','今まで通り','#060a12','#111b2d','#22d3ee','#e8f1ff'],['dark','ダーク','#0a0a0b','#1e1e21','#f4f4f5','#a1a1aa'],['light','ライト','#f3f5f9','#ffffff','#00749c','#16202f'],['blue','チームカラーのブルー','#0a2a8c','#1743ba','#ffd45e','#ffffff'],['board','スコアボード','#123c2d','#04140e','#ffd83d','#f3f1e4'],['night','ナイトゲーム','#0b1838','#1a3069','#fff2b8','#f6f8ff'],['book','ボールとスコアブック','#f4ecd8','#fffaec','#c22f2f','#33302a'],['uni','ユニフォーム','#fff','#fff','#1d3fbb','#14214a'],['dirt','土のグラウンド','#7b4a2b','#5e3620','#4c9447','#fff7e8'],['manga','マンガ','#fff','#fff','#111','#111'],['nekketsu','熱血マンガ','#ffcf1f','#fff','#d8181e','#1a0d08'],['retro','レトロゲーム','#101024','#000','#fff','#fff'],['port','横浜の港','#071330','#132a5e','#ffd07a','#f4f7ff'],['campus','常盤台キャンパス','#cfe0b4','#fffdf5','#a9573a','#24331f'],['glove','グラブの革','#b87a42','#d9a56a','#7a1f10','#2b1206'],['locker','ロッカールーム','#93a3ad','#e6ebee','#0d4c8c','#13202a'],['news','スポーツ新聞','#e9e3d3','#ffe326','#c9141c','#141210'],['card','野球カード','#cdb892','#fbf3dd','#e2592b','#2a2118'],['gym','ウエイト場','#17181a','#292b2e','#ffcb3a','#f4f3ef'],['washi','和紙と墨','#efe8d8','#faf6ea','#1a1714','#1a1714'],['dagashi','駄菓子屋','#b18a58','#f4e6c3','#b8402c','#7d1f16']],
  sp:[['gt','元日スペシャル'],['ssn','季節のデザイン'],['ntr','ナイター'],['wx','天気のデザイン']]};
 function thPick(){const q=new URLSearchParams(location.search).get('theme');let v=q;if(!v){try{v=localStorage.getItem('ynu-th')}catch(_){}}return TH.list.some(t=>t[0]===v)?v:'classic'}
 function thSpecial(){const d=document.documentElement.dataset;return TH.sp.find(x=>x[0] in d)||null}
@@ -5961,9 +5964,21 @@ function thSpecial(){const d=document.documentElement.dataset;return TH.sp.find(
 function thFree(){if(!(AUTH&&AUTH.r==='a')||thPick()==='classic')return false;const q=new URLSearchParams(location.search);if(q.get('season')||q.get('gt'))return false;try{if(['xmas','ny'].includes(localStorage.getItem('ynu-ssn')))return false}catch(_){}return true}
 const thSsn0=ssnPick;ssnPick=function(){const r=thSsn0();if(thFree())r.k=null;return r};
 function thGt(){const R=document.documentElement;try{if(!GT.on)return;if(thFree())delete R.dataset.gt;else if(!('gt' in R.dataset))R.dataset.gt='1'}catch(_){}}
-function thApply(){thGt();const R=document.documentElement,v=thPick(),sp=thSpecial();const on=!sp&&v!=='classic';
+function thApply(){thGt();const R=document.documentElement,v=thPick(),sp=thSpecial();const on=!sp&&v!=='classic';if(on&&!thCss(v)){thFont(v);return}
  if(on){thFont(v);if(R.dataset.th!==v)R.dataset.th=v}else if('th' in R.dataset)delete R.dataset.th;if(on&&TH.list.findIndex(t=>t[0]===v)>3)R.dataset.tm='1';else delete R.dataset.tm;
- const mt=document.querySelector('meta[name="theme-color"]');if(mt&&!sp)mt.content=TH.list.find(t=>t[0]===v)[2]}
+ const mt=document.querySelector('meta[name="theme-color"]');if(mt&&!sp)mt.content=TH.list.find(t=>t[0]===v)[2];thDeco()}
+// スポーツ新聞：カルテの上に直近の計測から見出し。ロッカー：3Dカードに登録した背番号を選手カードに出す
+function thDeco(){try{const v=document.documentElement.dataset.th;document.querySelectorAll('.nwh').forEach(e=>e.remove());
+ if(v!=='locker')document.querySelectorAll('.pc[data-no]').forEach(e=>e.removeAttribute('data-no'));
+ if((v!=='news'&&v!=='locker')||!S.main)return;const L=players();
+ if(v==='locker'){const N={};for(const a of L){const n=c3Num(a.name);if(n)N['#'+hid(a.name)]=n}
+  document.querySelectorAll('a.pc').forEach(e=>{const n=N[e.getAttribute('href')];if(n)e.dataset.no=n;else e.removeAttribute('data-no')});return}
+ const h=document.querySelector('#main .sheet .hero'),a=L.find(x=>'#'+hid(x.name)===location.hash);if(!h||!a||a.w.length<2)return;
+ const l=a.w[a.w.length-1],p=a.w[a.w.length-2],d=+(l.v-p.v).toFixed(1),up=d&&(isFinite(a.goal)?toward(a,p.v,l.v)==='up':d>0);const best=d>0&&up&&a.w.every(x=>x===l||x.v<l.v);
+ const o=document.createElement('div');o.className='nwh '+(up?'up':'no')+(up&&Math.abs(d)>=.5?' big':'')+(a.name.length>5?' long':'');
+ o.innerHTML=up?`<b>${esc(a.name)}<em>${sg(d)}kg</em><small>${md(l.d)}の計測・${best?'これまでで一番重い':'前回より前進'} ${f1(l.v)}kg</small></b><i>${best?'自己最高':'号外'}</i>`
+  :`<b>${d?`前回から ${sg(d)}kg`:`前回と同じ ${f1(l.v)}kg`}<small>${md(l.d)}の計測・${d?'次の計測で取り返そう':'次の計測で動かそう'}</small></b>`;h.before(o)}catch(_){}}
+{const _r=render;render=function(){const r=_r.apply(this,arguments);if(document.documentElement.dataset.th)thDeco();return r}}
 const thNight0=ntrPick;ntrPick=function(){return thPick()==='classic'&&thNight0()};
 function thSet(){ssnApply();thApply();ntrApply();thApply()}
 function thSheet(){const o=document.createElement('div');o.className='ws';o.id='thws';

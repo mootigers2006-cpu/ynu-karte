@@ -1,0 +1,49 @@
+html[data-th=news]{color-scheme:light;--bg:#e9e3d3;--panel:#f6f2e6;--panel2:#f6f2e6;--ink:#141210;--mute:#5b564c;--rule:#a59d8a;--cy:#c9141c;--teal:#c9141c;--tealbg:rgb(201 20 28/.13);--goal:#9a4a00;--up:#14662c;--dn:#c9141c;--paper:#f6f2e6;
+ --t-bg:#e9e3d3;--t-p:#f6f2e6;--t-p2:#f6f2e6;--t-rule:#a59d8a;--t-ink:#141210;--t-sub:#33302b;--t-mute:#5b564c;--t-cy:#c9141c;--t-on:#ffffff;--t-goal:#9a4a00;--t-up:#14662c;--t-dn:#c9141c;--t-pu:#4d3a8c;--t-tl:#0b5a78;--t-hi:#141210;--t-cm:62%;
+ --t-sf:246 242 230;--t-pf:246 242 230;--t-ac:201 20 28;--t-mf:91 86 76;--t-wf:58 53 42;--thb:20 18 16;--thk:#ffe326}
+html[data-th=news]{background:#e9e3d3}html[data-th=news] body{background:none!important}html[data-th=news] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' %3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .1 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E") 0 0/220px 220px,linear-gradient(#ece6d7,#e2dbc8)}
+html[data-th=news]{--nf:"Anton","Dela Gothic One",sans-serif}html[data-th=news] :is(.stats .v,.stats .v .num,.pc .wt,.gp,.th-st b,.cd-big b,.cd-ch b){font-family:"Anton","Dela Gothic One",sans-serif;text-shadow:none}html[data-th=news] :is(h1,h2,h3,.nm,.cd-h):not(.fbc *,.pt *){font-family:"Dela Gothic One",sans-serif}html[data-th=news] :is(h2,h3) :is(small,span):not(.fbc *,.num){font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500}
+html[data-th=news] header.top{background:#f6f2e6;color:#141210}html[data-th=news] header.top .status{color:#5b564c}html[data-th=news] .bnav{background:#f6f2e6}html[data-th=news] .bnav a{color:#5b564c}html[data-th=news] .bnav .on{color:#c9141c}html[data-th=news] #meb{color:#141210;background:none}html[data-th=news] #meb *{color:#c9141c}html[data-th=news] header.top{border-bottom:6px double #141210}html[data-th=news] .bnav{border-top:6px double #141210}
+html[data-th=news] :is(.sheet,.pc:not(.dc),.cd){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' %3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .1 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E") 0 0/220px 220px,#f6f2e6;border:0;border-top:5px solid #141210;border-bottom:1px solid #141210;border-radius:0;box-shadow:0 0 0 1px #a59d8a}
+html[data-th=news] .cd::before,html[data-th=news] .pc:not(.dc)::after{display:none}
+html[data-th=news] .th{border:0}html[data-th=news] .th img{filter:contrast(1.12) saturate(.75)}html[data-th=news] .th h1{font-family:"Dela Gothic One";font-weight:400;color:#ffe326;-webkit-text-stroke:7px #c9141c;paint-order:stroke fill;filter:none;margin-top:6px}
+html[data-th=news] .th::after{content:"横国スポーツ";position:absolute;right:10px;bottom:64px;writing-mode:vertical-rl;background:#c9141c;color:#fff;font:400 23px/1 "Dela Gothic One";padding:11px 8px;border:3px solid #fff;z-index:3}
+html[data-th=news] .pc .nm{font-size:25px;font-weight:400;line-height:1.15}html[data-th=news] .pc:nth-child(4n+1):not(.dc) .nm{background:#c9141c;color:#fff;padding:2px 9px;display:inline-block}html[data-th=news] .pc:nth-child(4n+3):not(.dc) .nm{background:#141210;color:#ffe326;padding:2px 9px;display:inline-block}
+html[data-th=news] :is(.stats .v,.stats .v .num,.pc .wt,.gp,.th-st b,.cd-big b,.cd-ch b){font-weight:400;color:#141210;letter-spacing:.01em}html[data-th=news] .pc .wt{font-size:38px;color:#c9141c!important}html[data-th=news] .th-st b{color:#fff!important}
+html[data-th=news] :is(.av,.ph):not(.pt *){filter:grayscale(1) contrast(1.2)}
+html[data-th=news] :is(.stats>div,.cd-ch>div){background:none;border:0;border-left:1px solid #141210;border-bottom:1px solid #a59d8a;border-radius:0;box-shadow:none}
+html[data-th=news]{font-synthesis:none}html[data-th=news] .cd-h{font-family:"Zen Kaku Gothic New",sans-serif!important;font-weight:900}html[data-th=news] .nwh.no small{margin-top:2px}
+html[data-th=news] .hero h2{font-size:34px;font-weight:400;line-height:1.1}
+html[data-th=news] .insight{background:none;border:0;border-top:3px solid #141210;border-bottom:3px solid #141210;border-radius:0;padding:14px 4px}html[data-th=news] .insight p{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:18px;line-height:1.7}html[data-th=news] .insight .il{display:inline-block;background:#141210;color:#fff;padding:2px 10px}
+html[data-th=news] :is(.seg,.tabs,.chips button,input,select){border-radius:0;border-color:#141210}html[data-th=news] :is(.seg,.tabs) button{border-radius:0}
+html[data-th=news] .nwh{margin:-4px 0 14px;display:grid;grid-template-columns:1fr auto;border:3px solid #141210;background:#ffe326;position:relative;overflow:hidden}
+html[data-th=news] .nwh b{font:400 44px/1.08 "Dela Gothic One";padding:14px 8px 12px 12px;color:#c9141c;-webkit-text-stroke:7px #fff;paint-order:stroke fill;letter-spacing:-.03em}html[data-th=news] .nwh b em{display:block;font-style:normal;font-size:66px;line-height:1;transform:skewX(-7deg);transform-origin:0 0}
+html[data-th=news] .nwh i{position:relative;z-index:1;writing-mode:vertical-rl;background:#141210;color:#fff;font:400 22px/1 "Dela Gothic One";padding:12px 9px;letter-spacing:.12em;text-align:center}html[data-th=news] .nwh.up{background:repeating-conic-gradient(from 0deg at 38% 60%,#ffe326 0 7deg,#ffc400 7deg 14deg)}
+html[data-th=news] .nwh.big b em{font-size:74px;letter-spacing:-.09em}html[data-th=news] .nwh.big{border-width:5px;background:repeating-conic-gradient(from 0deg at 38% 60%,#ffe326 0 5deg,#ff9d00 5deg 10deg)}html[data-th=news] .nwh.big i{background:#c9141c}html[data-th=news] .nwh.long b{font-size:34px}html[data-th=news] .nwh small{display:block;margin-top:12px;font:700 13px/1.4 "Zen Kaku Gothic New";letter-spacing:0;color:#141210;-webkit-text-stroke:0}html[data-th=news] .nwh.no{grid-template-columns:1fr;background:none;border-width:3px 0}html[data-th=news] .nwh.no b{font-size:26px;color:#141210;-webkit-text-stroke:0}html[data-th=news] .nwh.no b em{font-size:26px;transform:none}
+html[data-th=news] .pnk{background:var(--t-p)}
+html[data-th=news] .lgs.top{display:flex;flex-wrap:nowrap;width:max-content;white-space:nowrap;font-size:11px;padding-inline:4px 8px}
+html[data-th=news]{--t-cm:62%}
+html[data-th=news] svg text[fill="#fff"]{fill:var(--t-hi,#fff)}
+html[data-th=news] .cd{--cc:#c05a00}
+html[data-th=news] .cd.l2{--cc:#c8420a}
+html[data-th=news] .cd:is(.l3,.l4){--cc:#cf1f3c}
+html[data-th=news] .kcd{--cc:#c05a00}
+html[data-th=news] .kcd.done{--cc:#2f7a12}
+html[data-th=news] .kcd.on{--cc:#00749c}
+html[data-th=news] .kcd.bad{--cc:#cf1f3c}
+html[data-th=news] .cd-big b{text-shadow:none}
+html[data-th=news] .pwa{background:#fdeef0}
+html[data-th=news] .pwa-h b{color:#c01f3a}
+html[data-th=news] .pwa li{background:#fff}
+html[data-th=news] :is(.ttl,.ttlkr,.ttlb-h).gold{color:#7d5800}
+html[data-th=news] :is(.ttl,.ttlkr,.ttlb-h).red{color:#b3202c}
+html[data-th=news] :is(.ttl,.ttlkr,.ttlb-h).org{color:#a34a08}
+html[data-th=news] :is(.ttl,.ttlkr,.ttlb-h).grn{color:#3f6d08}
+html[data-th=news] .c3wait b,html:is([data-th=campus],[data-th=glove],[data-th=locker],[data-th=news],[data-th=card],[data-th=washi],[data-th=dagashi]) .c3lkt b{color:#7d5800}
+html[data-th=news] .pnk{color:#8a6300;border-color:#d9a514}
+html[data-th=news] .lgs:not(.top){color:#b33a12}
+html[data-th=news] .b3ball circle{fill:#fffdf6;stroke:#4b4238!important}
+html[data-th=news] .th-k:not(.th *){color:var(--t-cy)}
+html[data-th=news] .prmc i[style*='c084fc'],html:is([data-th=campus],[data-th=glove],[data-th=locker],[data-th=news],[data-th=card],[data-th=washi],[data-th=dagashi]) .prmc span i[style*='#c084fc']{color:#7a3fc0!important}
+html[data-th=news] .c3ar em{color:#8a5a00}
+html[data-th=news] .dco.on .dcol small{color:#2f7a12}

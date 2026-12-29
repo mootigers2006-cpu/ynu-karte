@@ -1,0 +1,45 @@
+html[data-th=dagashi]{color-scheme:light;--bg:#e0c698;--panel:#f4e6c3;--panel2:#f7ebcd;--ink:#33201a;--mute:#6e4d39;--rule:#cbb083;--cy:#b2321f;--teal:#b2321f;--tealbg:rgb(178 50 31/.13);--goal:#8f4d06;--up:#33652f;--dn:#a62216;--paper:#f4e6c3;
+ --t-bg:#e0c698;--t-p:#f4e6c3;--t-p2:#f7ebcd;--t-rule:#cbb083;--t-ink:#33201a;--t-sub:#523629;--t-mute:#6e4d39;--t-cy:#b2321f;--t-on:#fff3d6;--t-goal:#8f4d06;--t-up:#33652f;--t-dn:#a62216;--t-pu:#6b3f7a;--t-tl:#1f5f66;--t-hi:#33201a;--t-cm:62%;
+ --t-sf:247 235 205;--t-pf:244 230 195;--t-ac:178 50 31;--t-mf:110 77 57;--t-wf:90 58 26;--thb:125 31 22;--thk:#ffd970}
+html[data-th=dagashi]{background:#e0c698}html[data-th=dagashi] body{background:none!important}html[data-th=dagashi] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#fff1c81f,#3a200a33),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='120' viewBox='0 0 390 120' %3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .16' numOctaves='4' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .13 0 0 0 0 .05 0 0 0 1.600 -.62'/%3E%3C/filter%3E%3Crect width='390' height='120' fill='%23e0c698'/%3E%3Crect width='390' height='120' filter='url(%23w)' opacity='.34'/%3E%3Cpath d='M0 .5H390M0 60H390' stroke='%235a3a1a' stroke-width='2'/%3E%3Cg fill='%234a2f17'%3E%3Ccircle cx='12' cy='10' r='2'/%3E%3Ccircle cx='378' cy='10' r='2'/%3E%3Ccircle cx='12' cy='70' r='2'/%3E%3Ccircle cx='378' cy='70' r='2'/%3E%3C/g%3E%3C/svg%3E") 0 0/390px 120px}
+html[data-th=dagashi]{--nf:"Potta One",sans-serif}html[data-th=dagashi] :is(.stats .v,.stats .v .num,.pc .wt,.gp,.th-st b,.cd-big b,.cd-ch b){font-family:"Potta One",sans-serif;text-shadow:none}html[data-th=dagashi] :is(h1,h2,h3,.nm,.cd-h):not(.fbc *,.pt *){font-family:"Potta One",sans-serif}html[data-th=dagashi] :is(h2,h3) :is(small,span):not(.fbc *,.num){font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500}
+html[data-th=dagashi] header.top{background:#7d1f16;color:#fbeccb}html[data-th=dagashi] header.top .status{color:#e6bf98}html[data-th=dagashi] .bnav{background:#7d1f16}html[data-th=dagashi] .bnav a{color:#e6bf98}html[data-th=dagashi] .bnav .on{color:#ffd970}html[data-th=dagashi] #meb{color:#fbeccb;background:none}html[data-th=dagashi] #meb *{color:#ffd970}html[data-th=dagashi] header.top{border-bottom:0;padding-bottom:36px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='26' viewBox='0 0 48 26' %3E%3Cpath d='M0 0H24V14a12 12 0 0 1-24 0z' fill='%23b8402c'/%3E%3Cpath d='M24 0H48V14a12 12 0 0 1-24 0z' fill='%23f4e6c3'/%3E%3Cpath d='M0 1H48' stroke='%235a1a10' stroke-opacity='.4' stroke-width='3'/%3E%3C/svg%3E") left bottom/48px 26px repeat-x,linear-gradient(#8f2a1d,#8f2a1d) 0 0/100% calc(100% - 25px) no-repeat}html[data-th=dagashi] .bnav{border-top:5px solid #f4e6c3;background:#8f2a1d}
+html[data-th=dagashi] {--ena:#1f5f7a;font-synthesis:none}
+html[data-th=dagashi] :is(.sheet,.pc:not(.dc),.cd){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300' %3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .8 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E") 0 0/300px 300px,#f4e6c3;border:6px solid var(--e,#b8402c);border-radius:12px;box-shadow:inset 0 0 0 2px #fbf0d2,inset 0 0 22px #8a5a2a55,0 4px 8px #2a150788}
+html[data-th=dagashi] .pc:nth-child(4n+2){--e:#23627c}html[data-th=dagashi] .pc:nth-child(4n+3){--e:#3f7146}html[data-th=dagashi] .pc:nth-child(4n+4){--e:#9a620a}
+html[data-th=dagashi] .pc:not(.dc){position:relative;background:radial-gradient(75% 75% at 50% 50%,#f4e6c3 62%,transparent 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300' %3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='3' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .2 0 0 0 0 .07 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E") -40px -30px/300px 300px,#f4e6c3}html[data-th=dagashi] .pc:not(.dc)::before{content:"";position:absolute;left:50%;top:3px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e8d9b4,#6b4a22 70%)}
+html[data-th=dagashi] .pc:not(.dc)::after{display:none}html[data-th=dagashi] .cd::before{background:repeating-linear-gradient(#b8402c 0 12px,#f4e6c3 12px 24px)}
+html[data-th=dagashi] .pc .nm{font-size:21px;font-weight:400;color:var(--e,#b2321f);line-height:1.25}html[data-th=dagashi] .hero h2{font-weight:400;color:#b2321f;font-size:32px}
+html[data-th=dagashi] .sheet.sheet.sheet{margin-top:6px}html[data-th=dagashi] .hero{background:repeating-conic-gradient(from 0deg at 50% 130%,#f0c968 0 7deg,#f4e6c3 7deg 14deg);margin:-14px -14px 14px;padding:18px 14px;border-bottom:5px solid #b8402c;border-radius:6px 6px 0 0}
+html[data-th=dagashi] :is(.stats>div,.cd-ch>div){background:#fbf0d2;border:3px solid #23627c;border-radius:8px}html[data-th=dagashi] .stats>div:nth-child(4n+2),html[data-th=dagashi] .stats>div:nth-child(4n+3){border-color:#b8402c}
+html[data-th=dagashi] :is(.stats .v,.stats .v .num,.pc .wt,.gp,.th-st b,.cd-big b,.cd-ch b){color:#b2321f;font-weight:400}html[data-th=dagashi] .th-st b{color:#ffd970!important}html[data-th=dagashi] .th h1{font-weight:400;color:#ffd970;-webkit-text-stroke:6px #7d1f16;paint-order:stroke fill;filter:none}html[data-th=dagashi] .th img{filter:sepia(.45) saturate(.9) contrast(.95)}
+html[data-th=dagashi] .insight{background:#23627c;border:4px solid #f4e6c3;border-radius:10px;box-shadow:0 0 0 3px #23627c}html[data-th=dagashi] .insight p{color:#fff3d6}html[data-th=dagashi] .insight :is(.il,summary){color:#ffd970}
+html[data-th=dagashi] #modeb.modeb,html[data-th=dagashi] .topr #modeb{color:#ffd27a!important;background:#0003}
+html[data-th=glove] .insight :is(li,li *),html[data-th=card] .insight :is(li,li *),html[data-th=dagashi] .insight :is(li,li *){color:#fff3d6}
+html[data-th=dagashi] .pnk{background:var(--t-p)}
+html[data-th=dagashi] .lgs.top{display:flex;flex-wrap:nowrap;width:max-content;white-space:nowrap;font-size:11px;padding-inline:4px 8px}
+html[data-th=dagashi]{--t-cm:62%}
+html[data-th=dagashi] svg text[fill="#fff"]{fill:var(--t-hi,#fff)}
+html[data-th=dagashi] .cd{--cc:#c05a00}
+html[data-th=dagashi] .cd.l2{--cc:#c8420a}
+html[data-th=dagashi] .cd:is(.l3,.l4){--cc:#cf1f3c}
+html[data-th=dagashi] .kcd{--cc:#c05a00}
+html[data-th=dagashi] .kcd.done{--cc:#2f7a12}
+html[data-th=dagashi] .kcd.on{--cc:#00749c}
+html[data-th=dagashi] .kcd.bad{--cc:#cf1f3c}
+html[data-th=dagashi] .cd-big b{text-shadow:none}
+html[data-th=dagashi] .pwa{background:#fdeef0}
+html[data-th=dagashi] .pwa-h b{color:#c01f3a}
+html[data-th=dagashi] .pwa li{background:#fff}
+html[data-th=dagashi] :is(.ttl,.ttlkr,.ttlb-h).gold{color:#7d5800}
+html[data-th=dagashi] :is(.ttl,.ttlkr,.ttlb-h).red{color:#b3202c}
+html[data-th=dagashi] :is(.ttl,.ttlkr,.ttlb-h).org{color:#a34a08}
+html[data-th=dagashi] :is(.ttl,.ttlkr,.ttlb-h).grn{color:#3f6d08}
+html[data-th=dagashi] .c3wait b,html:is([data-th=campus],[data-th=glove],[data-th=locker],[data-th=news],[data-th=card],[data-th=washi],[data-th=dagashi]) .c3lkt b{color:#7d5800}
+html[data-th=dagashi] .pnk{color:#8a6300;border-color:#d9a514}
+html[data-th=dagashi] .lgs:not(.top){color:#b33a12}
+html[data-th=dagashi] .b3ball circle{fill:#fffdf6;stroke:#4b4238!important}
+html[data-th=dagashi] .th-k:not(.th *){color:var(--t-cy)}
+html[data-th=dagashi] .prmc i[style*='c084fc'],html:is([data-th=campus],[data-th=glove],[data-th=locker],[data-th=news],[data-th=card],[data-th=washi],[data-th=dagashi]) .prmc span i[style*='#c084fc']{color:#7a3fc0!important}
+html[data-th=dagashi] .c3ar em{color:#8a5a00}
+html[data-th=dagashi] .dco.on .dcol small{color:#2f7a12}
