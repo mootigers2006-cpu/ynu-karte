@@ -4716,7 +4716,7 @@ new MutationObserver(()=>{const c=document.querySelector('.mep .mepc');if(!c||c.
 // mode-end
 // ===== 年間まとめ（シーズンの終わりに、自分の1年を縦長スライドでふり返る） =====
 // もとさん12/14：12/31の1週間前（12/24）から公開。数字は開いた時点の最新データからその場で組み立てる（人数分の動画ファイルは作らない）。
-// 公開期間はJSTで 12/24〜翌1/31（その年のまとめ）。管理者は期間外でもカルテから確認できる。?wrd=YYYY-MM-DD で日付を指定して確認可。
+// 公開期間はJSTで 12/24〜翌1/10（その年のまとめ。もとさん1/1指定で1/31から短縮）。管理者は期間外でもカルテから確認できる。?wrd=YYYY-MM-DD で日付を指定して確認可。
 // 体重は絶対値を出さず、増加量とグラフの形だけ。デザインは紺×金・明朝見出し・数字はAnton。音はWeb Audioで自作。
 const WR={W:1080,H:1920,D:null,busy:0,raf:0,key:'',t:0,off:0,st:0,ac:null,last:-1};
 const WRC={navy:'#0b1838',navy2:'#040914',gold:'#d8b25a',gold2:'#f3dc95',gold3:'#8a6a25',ink:'#f4f1e8',mute:'#8f9bba',red:'#d9454c'};
@@ -4727,7 +4727,7 @@ const wrR=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 function wrToday(){const q=new URLSearchParams(location.search).get('wrd');if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q)){const [y,m,d]=q.split('-').map(Number);return {y,m,d}}
   const j=new Date(Date.now()+9*36e5);return {y:j.getUTCFullYear(),m:j.getUTCMonth()+1,d:j.getUTCDate()}}
 // 公開中ならまとめる年、期間外は 0
-function wrYear(){const t=wrToday();if(t.m===12&&t.d>=24)return t.y;if(t.m===1)return t.y-1;return 0}
+function wrYear(){const t=wrToday();if(t.m===12&&t.d>=24)return t.y;if(t.m===1&&t.d<=10)return t.y-1;return 0}
 const wrYearAny=()=>{const y=wrYear();if(y)return y;const t=wrToday();return t.m>=4?t.y:t.y-1};
 const wrMine=a=>!S.own&&S.me&&S.me.name===a.name;
 
@@ -4991,7 +4991,7 @@ function wrKarte(a){const Y=wrYear();if(!Y&&!S.own)return '';
   return `<button type="button" class="ywrk" data-wr="${esc(a.name)}"><span class="ywrkk">${Y||wrYearAny()} SEASON REVIEW</span><b>${wrMine(a)?'あなたの':esc(a.name)+'の'}一年をふり返る</b><span class="ywrkp">▶</span>${!Y?'<small>公開前の確認（管理者だけ）・12/24から部員に公開</small>':''}</button>`}
 function wrHome(L){const el=$('#ywr');if(!el)return;const Y=wrYear();const a=S.me&&!S.own&&L.find(x=>x.name===S.me.name);
   if(!Y||!a){el.hidden=true;el.innerHTML='';WR.key='';return}const key=Y+'|'+a.name;if(WR.key===key&&el.innerHTML)return;WR.key=key;el.hidden=false;
-  el.innerHTML=`<button type="button" class="ywrh" data-wr="${esc(a.name)}"><span class="ywrhk">${Y} SEASON REVIEW</span><span class="ywrhy">${Y}</span><b>あなたの一年</b><span class="ywrhs">${esc(a.name)}さんの1年を、50秒でふり返る</span><span class="ywrhb">▶ 見る</span><small>1/31まで公開</small></button>`}
+  el.innerHTML=`<button type="button" class="ywrh" data-wr="${esc(a.name)}"><span class="ywrhk">${Y} SEASON REVIEW</span><span class="ywrhy">${Y}</span><b>あなたの一年</b><span class="ywrhs">${esc(a.name)}さんの1年を、50秒でふり返る</span><span class="ywrhb">▶ 見る</span><small>1/10まで公開</small></button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-wr]');if(!b)return;e.preventDefault();wrOpen(b.dataset.wr)});
 window.__wr={WR,wrData,wrScenes,wrDraw,wrOpen};
 // ===== /wr
